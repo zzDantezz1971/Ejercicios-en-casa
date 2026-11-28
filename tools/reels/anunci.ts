@@ -92,6 +92,17 @@ const VIDEOS: Record<string, Video> = {
       { ms: 4500, shots: ['p-home'], k: 'Cada dia', h: 'Obre i<br /><em>comença</em>', p: 'A l’inici ja tens la taula del dia. I si vols, un avís per no oblidar-te’n.' },
     ],
   },
+  // las tablas hechas
+  fetes: {
+    intro: 'Taules fetes,<br /><em>a punt</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
+    screens: [
+      { ms: 4500, shots: ['f-list1'], k: 'Taules fetes', h: 'Tria i<br /><em>comença</em>', p: 'Taules preparades per objectiu: matí exprés, esquena sana, cames i glutis, abdominals…' },
+      { ms: 4500, shots: ['f-list2'], k: 'Per a cada moment', h: 'Cardio, força<br /><em>o estiraments</em>', p: 'Per suar, amb manuelles, per al dia de descans o després de córrer.' },
+      { ms: 4500, shots: ['f-pil'], k: 'Pilates', h: 'També<br /><em>pilates</em>', p: 'Pilates per començar, de core i d’esquena i glutis, sobre una estora.' },
+      { ms: 4500, shots: ['f-cardio'], k: 'Abans de començar', h: 'Mira què<br /><em>hi ha dins</em>', p: 'Els blocs, quants exercicis i quant temps. Prem «Fes servir aquesta taula» i a entrenar.' },
+      { ms: 4500, shots: ['f-pil-bloc'], k: 'Al teu gust', h: 'Canvia-la<br /><em>si vols</em>', p: 'Canvia un exercici per un altre, treu-lo o posa-hi temps o repeticions.' },
+    ],
+  },
   // los tipos de tablas
   taules: {
     intro: 'Crea la teva<br /><em>taula d’exercicis</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
