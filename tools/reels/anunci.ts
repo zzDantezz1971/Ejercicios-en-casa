@@ -69,6 +69,18 @@ const VIDEOS: Record<string, Video> = {
       { ms: 4500, shots: ['d-mid'], k: 'Pas a pas', h: 'Com es fa<br /><em>i què evitar</em>', p: 'Posició inicial, moviment, consell, errors habituals i una versió més fàcil.' },
     ],
   },
+  // «Crea-la per mi» paso a paso
+  creaperMi: {
+    intro: 'Crea-la<br /><em>per mi</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
+    screens: [
+      { ms: 4500, shots: ['c-obj'], k: 'Pas 1 · Objectiu', h: 'Què vols<br /><em>aconseguir?</em>', p: 'Posar-te en forma, perdre pes, guanyar força, flexibilitat, esquena sana o pilates.' },
+      { ms: 4500, shots: ['c-zona'], k: 'Pas 2 · Zona', h: 'Què vols<br /><em>treballar?</em>', p: 'Cos sencer, tren superior, cames i glutis o abdomen.' },
+      { ms: 4500, shots: ['c-temps'], k: 'Pas 3 · Temps', h: 'Quant temps<br /><em>tens?</em>', p: 'De 10 a 45 minuts. L’app hi encaixa els exercicis.' },
+      { ms: 4500, shots: ['c-nivell'], k: 'Pas 4 · Nivell', h: 'Al teu<br /><em>ritme</em>', p: 'Suau per començar, normal o intens.' },
+      { ms: 4500, shots: ['c-res'], k: 'La teva taula', h: 'Feta en<br /><em>uns segons</em>', p: 'Amb el teu material. Si no t’agrada, demana una altra proposta.' },
+      { ms: 4500, shots: ['c-bloc'], k: 'I si vols…', h: 'Canvia el<br /><em>que vulguis</em>', p: 'Canvia un exercici per un altre, treu-lo, mou-lo o posa-hi temps o repeticions.' },
+    ],
+  },
   // los tipos de tablas
   taules: {
     intro: 'Crea la teva<br /><em>taula d’exercicis</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
