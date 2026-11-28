@@ -113,6 +113,16 @@ const VIDEOS: Record<string, Video> = {
       { ms: 4500, shots: ['h-month'], k: 'Resum del mes', h: 'I el mes,<br /><em>sencer</em>', p: 'Temps per bloc i els músculs que més has treballat.' },
     ],
   },
+  // medallas y rachas
+  medalles: {
+    intro: 'Medalles<br /><em>i ratxes</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
+    screens: [
+      { ms: 4500, shots: ['x-med'], k: '72 medalles', h: 'Guanya-les<br /><em>entrenant</em>', p: 'De bronze, de plata i d’or: per entrenaments, constància, temps i calories.' },
+      { ms: 4500, shots: ['x-one'], k: 'Cada medalla', h: 'Celebra<br /><em>cada pas</em>', p: 'Quan en guanyes una, l’app t’ho diu i la pots veure quan vulguis.' },
+      { ms: 4500, shots: ['x-med2'], k: 'Constància', h: 'Ratxes i<br /><em>setmanes</em>', p: 'Dies seguits, setmanes perfectes, mesos sense parar… Cada dia suma.' },
+      { ms: 4500, shots: ['x-week'], k: 'La teva setmana', h: 'Veus com<br /><em>avances</em>', p: 'A l’inici: els dies, els minuts i les calories de la setmana, i la ratxa.' },
+    ],
+  },
   // los tipos de tablas
   taules: {
     intro: 'Crea la teva<br /><em>taula d’exercicis</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
