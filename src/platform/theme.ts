@@ -18,11 +18,13 @@ export const COLOR_INFO: Record<ColorTheme, { name: string; swatch: [string, str
   grafit: { name: 'Grafito', swatch: ['#555E6E', '#212730'] },
 };
 
-/** Temas gratis; los demás, con Prémium (sin él se ve el azul). */
-export const FREE_COLORS: ReadonlySet<ColorTheme> = new Set<ColorTheme>(['blau', 'verd']);
+/** Color de entrada (instalaciones nuevas) y el que se ve sin Prémium si el elegido es de pago. */
+export const DEFAULT_COLOR: ColorTheme = 'or';
+/** Temas gratis; los demás, con Prémium (sin él se ve el oro). */
+export const FREE_COLORS: ReadonlySet<ColorTheme> = new Set<ColorTheme>(['or', 'blau']);
 
-let pref: ThemePref = 'light';
-let color: ColorTheme = 'blau';
+let pref: ThemePref = 'dark';
+let color: ColorTheme = DEFAULT_COLOR;
 /** ¿Tiene Prémium? (lo conecta la app; al arrancar, antes de saberlo, se deja ver el tema guardado). */
 let premium: () => boolean = () => true;
 
@@ -36,7 +38,7 @@ function paint(): void {
   const light = pref === 'light' || (pref === 'auto' && !!mq?.matches);
   const root = document.documentElement;
   root.dataset.theme = light ? 'light' : 'dark';
-  const shown = FREE_COLORS.has(color) || premium() ? color : 'blau';
+  const shown = FREE_COLORS.has(color) || premium() ? color : DEFAULT_COLOR;
   if (shown === 'blau') delete root.dataset.color;
   else root.dataset.color = shown;
   // el fondo del tema (con su tinte) para la barra del navegador y las barras de Android
@@ -54,7 +56,7 @@ export function applyTheme(p: ThemePref): void {
 
 /** Aplica el tema de color. */
 export function applyColor(c: string | undefined): void {
-  color = (COLOR_THEMES as readonly string[]).includes(c ?? '') ? (c as ColorTheme) : 'blau';
+  color = (COLOR_THEMES as readonly string[]).includes(c ?? '') ? (c as ColorTheme) : DEFAULT_COLOR;
   paint();
 }
 mq?.addEventListener?.('change', () => pref === 'auto' && paint());
@@ -64,11 +66,11 @@ export function applySavedTheme(): void {
   try {
     const s = JSON.parse(localStorage.getItem('ejercicios-en-casa') ?? '{}')?.settings;
     const t = s?.theme;
-    // de entrada, claro (quien ya eligió oscuro lo tiene guardado)
-    pref = t === 'dark' || t === 'auto' ? t : 'light';
-    applyColor(s?.colorTheme);
+    // de entrada, oscuro y oro; quien ya usaba la app sigue con lo que tenía (antes era claro y azul)
+    pref = t === 'dark' || t === 'auto' || t === 'light' ? t : s ? 'light' : 'dark';
+    applyColor(s?.colorTheme ?? (s ? 'blau' : DEFAULT_COLOR));
   } catch {
-    pref = 'light';
-    applyColor('blau');
+    pref = 'dark';
+    applyColor(DEFAULT_COLOR);
   }
 }

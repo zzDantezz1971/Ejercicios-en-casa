@@ -1,5 +1,5 @@
 import { LANG, LANGS } from '../../i18n';
-import { applyColor, applyTheme, COLOR_INFO, COLOR_THEMES, FREE_COLORS, type ColorTheme } from '../../platform/theme';
+import { applyColor, applyTheme, COLOR_INFO, COLOR_THEMES, DEFAULT_COLOR, FREE_COLORS, type ColorTheme } from '../../platform/theme';
 import { flushDurable } from '../../platform/durable';
 import { showUpdateDialog, showVersionNews } from '../components/updateDialog';
 import { APP_BUILD, APP_VERSION, BUILD_TIME, checkForUpdate, updateReady } from '../../services/Updates';
@@ -120,8 +120,8 @@ export class SettingsScreen implements Screen {
 
   /** Tema de color de la app: un círculo por tema (el elegido, con ✓). */
   private colorCard(s: Settings): HTMLElement {
-    const saved = ((COLOR_THEMES as readonly string[]).includes(s.colorTheme ?? '') ? s.colorTheme : 'blau') as ColorTheme;
-    const cur = this.app.access.premium || FREE_COLORS.has(saved) ? saved : 'blau';
+    const saved = ((COLOR_THEMES as readonly string[]).includes(s.colorTheme ?? '') ? s.colorTheme : DEFAULT_COLOR) as ColorTheme;
+    const cur = this.app.access.premium || FREE_COLORS.has(saved) ? saved : DEFAULT_COLOR;
     const premium = this.app.access.premium;
     const pick = (c: ColorTheme) => {
       if (!premium && !FREE_COLORS.has(c)) return this.app.showPremium();
