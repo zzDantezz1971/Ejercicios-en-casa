@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=540" />
+<title>Portada Kasa Fit</title>
+<style>
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 540px; height: 675px; overflow: hidden; color: #fff; text-align: center; font-family: "Barlow", system-ui, sans-serif;
+    background: radial-gradient(circle at 50% 100%, rgb(61 107 245 / .5) 0%, rgb(61 107 245 / 0) 50%), radial-gradient(circle at 78% 10%, rgb(40 62 150 / .55) 0%, rgb(40 62 150 / 0) 42%), linear-gradient(180deg, #1A285C 0%, #121C42 40%, #0A1030 70%, #080B18 100%); }
+  .logo { position: absolute; left: 50%; top: 44px; width: 104px; height: 104px; margin-left: -52px; border-radius: 25px; box-shadow: 0 10px 30px rgb(0 0 0 / .5), 0 0 50px rgb(245 190 60 / .18); }
+  .k { position: absolute; left: 0; right: 0; top: 166px; font: 700 21px/1 "Barlow Condensed", sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #F5BE3C; }
+  .k::before, .k::after { content: ""; display: inline-block; width: 34px; height: 2px; background: rgb(245 190 60 / .6); vertical-align: middle; margin: 0 14px 4px; }
+  .t { position: absolute; left: 0; right: 0; top: 208px; }
+  .t .w { font: 700 52px/.95 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+  .t .b { font: italic 800 62px/.95 "Barlow Condensed", sans-serif; text-transform: uppercase; color: #5B86FF; text-shadow: 0 8px 28px rgb(61 107 245 / .4); }
+  .swoosh { display: block; width: 230px; height: 18px; margin: 10px auto 0; }
+  .sub { position: absolute; left: 0; right: 0; font: 500 21px/1.25 "Barlow", sans-serif; color: #DCE2F0; }
+  .spark { position: absolute; width: 46px; height: 42px; }
+  .phone { position: absolute; left: 50%; width: 250px; height: 520px; margin-left: -125px; border-radius: 38px; background: #06080E; padding: 9px; box-sizing: border-box;
+    box-shadow: 0 0 0 2px #3F59B8, 0 0 0 4px #141B33, 0 -10px 60px rgb(61 107 245 / .55); transform: rotate(-6deg); }
+  .phone .scr { position: relative; width: 100%; height: 100%; border-radius: 30px; overflow: hidden; background: #0B0F19; }
+  .phone .scr img { position: absolute; left: 0; width: 100%; }
+  .phone::after { content: ""; position: absolute; top: 16px; left: 50%; width: 74px; height: 19px; margin-left: -37px; border-radius: 10px; background: #06080E; }
+  .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: linear-gradient(180deg, rgb(8 11 24 / 0), rgb(8 11 24 / .9)); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <img class="logo" src="/icon-512.png" alt="" />
+  <div class="k">Exercicis en català</div>
+  <div class="t" id="t"></div>
+  <div class="sub" id="sub"></div>
+  <svg class="spark" style="left:150px;top:62px;transform:scaleX(-1)" viewBox="0 0 56 52" fill="none" stroke="#F5BE3C" stroke-width="6" stroke-linecap="round"><path d="M8 8 L12 26" /><path d="M36 4 L24 28" /><path d="M50 22 L32 34" /></svg>
+  <svg class="spark" style="right:150px;top:62px" viewBox="0 0 56 52" fill="none" stroke="#F5BE3C" stroke-width="6" stroke-linecap="round"><path d="M8 8 L12 26" /><path d="M36 4 L24 28" /><path d="M50 22 L32 34" /></svg>
+  <div class="phone" id="phone"><div class="scr"><img id="shot" alt="" /></div></div>
+  <div class="fade"></div>
+</div>
+<script type="module" src="./portada2.ts"></script>
+</body>
+</html>
