@@ -63,6 +63,8 @@ export interface SavedData {
   activePlanId?: string;
   /** Grupos de tablas de «Mis tablas». */
   groups?: TableGroup[];
+  /** Orden de «Mis tablas» elegido a mano: ids de grupos y de tablas (los que no estén, después, como siempre). */
+  tableOrder?: string[];
 }
 
 export const STORAGE_KEY = 'ejercicios-en-casa';
@@ -439,6 +441,19 @@ export class Store {
     } else {
       for (const r of this.data.routines) if (r.group === id) delete r.group;
     }
+    this.persist();
+  }
+
+  /** Ordena grupos o tablas según el orden elegido a mano en «Mis tablas» (los que no estén, al final, como venían). */
+  inTableOrder<T extends { id: string }>(items: readonly T[]): T[] {
+    const at = new Map((this.data.tableOrder ?? []).map((id, i) => [id, i]));
+    return items.map((x, i) => ({ x, k: at.has(x.id) ? at.get(x.id)! : 1e6 + i })).sort((a, b) => a.k - b.k).map((o) => o.x);
+  }
+
+  /** Guarda un orden nuevo de una lista de «Mis tablas» (grupos y tablas sueltas, o las tablas de un grupo). */
+  setTableOrder(ids: readonly string[]): void {
+    const rest = (this.data.tableOrder ?? []).filter((id) => !ids.includes(id));
+    this.data.tableOrder = [...ids, ...rest];
     this.persist();
   }
 
@@ -924,9 +939,13 @@ export class Store {
       .filter((g): g is TableGroup => !!g && typeof g.id === 'string' && typeof g.name === 'string' && !seenG.has(g.id) && !!seenG.add(g.id))
       .map((g) => ({ id: g.id, name: cleanName(g.name) }));
     for (const r of routines) if (r.group && !seenG.has(r.group)) delete r.group;
+    // orden de «Mis tablas»: solo ids que existen
+    const orderIds = new Set([...seenG, ...routines.map((r) => r.id)]);
+    const tableOrder = Array.isArray(input.tableOrder) ? [...new Set((input.tableOrder as unknown[]).filter((id): id is string => typeof id === 'string' && orderIds.has(id)))] : [];
     return {
       version: DATA_VERSION, routines, activeId, settings, history, hidden, order, orderVer: ORDER_VER, unhideVer: UNHIDE_VER, lastBackup, firstUse, favorites, weights,
       summarySeen, weekSeen, medals, medalsVer, welcomed, ...(plans.length ? { plans, activePlanId } : {}), ...(groups.length ? { groups } : {}),
+      ...(tableOrder.length ? { tableOrder } : {}),
     };
   }
 

@@ -2013,3 +2013,13 @@ button.plan-row { cursor: pointer; }
 .pick-ctrls.mr-ctrls { padding-left: 0; justify-content: flex-end; flex-wrap: nowrap; gap: 6px; }
 /* solo por tiempo: «Tiempo» fijo (no es un botón) */
 .amount-mode.only .seg { cursor: default; }
+
+/* Mis tablas: grupos y tablas se ordenan con un asa fina a la izquierda; la tarjeta ocupa el resto, sin otro marco */
+.tables-body .sortable, .group-body .sortable { gap: 12px; }
+.tables-body .sort-row { background: none; border: 0; padding: 0; gap: 2px; box-shadow: none; }
+.tables-body .sort-row.dragging { background: none; box-shadow: none; }
+.tables-body .sort-row.dragging > .sort-content > * { box-shadow: 0 14px 30px rgb(0 0 0 / .45); }
+.tables-body .sort-row.handle-first .drag-handle { width: 22px; margin-left: -6px; }
+.tables-body .sort-row.handle-first .drag-handle .ico { width: 18px; height: 18px; }
+.tables-body .sort-content { flex: 1; min-width: 0; }
+.tables-body .group-body .sort-row.handle-first .drag-handle { margin-left: -4px; }

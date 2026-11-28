@@ -10,6 +10,7 @@ import { convertToFree } from './FreeTableScreen';
 import { openNewTable } from './MakerScreens';
 import { newPlan, planTableCard, planTitle } from './PlanScreens';
 import { planText } from '../planText';
+import { sortableList } from '../components/sortable';
 
 /** Clave de la tarjeta de los planes en la lista de grupos abiertos. */
 const PLANS_KEY = '__plans';
@@ -82,9 +83,13 @@ export class TablesScreen implements Screen {
       return;
     }
     // grupos (plegados; al tocarlos se ven sus tablas) y después las tablas que no están en ningún grupo
+    // grupos y tablas sueltas, en el orden elegido (se pueden subir y bajar con el asa)
     const loose = store.routines.filter((t) => !planIds.has(t.id));
-    for (const g of store.groups) this.body.append(this.groupCard(g.id, g.name, loose.filter((t) => t.group === g.id)));
-    for (const t of loose) if (!t.group || !store.groups.some((g) => g.id === t.group)) this.body.append(this.card(t, t.id === store.active.id));
+    const top = store.inTableOrder<{ id: string; el: () => HTMLElement; label: string }>([
+      ...store.groups.map((g) => ({ id: g.id, label: g.name, el: () => this.groupCard(g.id, g.name, store.inTableOrder(loose.filter((t) => t.group === g.id))) })),
+      ...loose.filter((t) => !t.group || !store.groups.some((g) => g.id === t.group)).map((t) => ({ id: t.id, label: t.name, el: () => this.card(t, t.id === store.active.id) })),
+    ]);
+    this.body.append(this.sortable(top));
   }
 
   /** Grupos abiertos (mientras estás en la pantalla; al volver a entrar, todos plegados). */
@@ -106,8 +111,20 @@ export class TablesScreen implements Screen {
           icon('chevron', 'ico chev group-chev')),
         h('button', { class: 'more-btn', 'aria-label': `Más opciones de ${name}`, onclick: () => void this.groupMore(id, name) }, icon('more'))),
       open ? h('div', { class: 'group-body' },
-        ...(tables.length ? tables.map((t) => this.card(t, t.id === this.app.store.active.id))
+        ...(tables.length ? [this.sortable(tables.map((t) => ({ id: t.id, label: t.name, el: () => this.card(t, t.id === this.app.store.active.id) })))]
           : [h('p', { class: 'muted small' }, 'Para meter una tabla aquí, toca sus tres puntos y «Mover a un grupo».')])) : '');
+  }
+
+  /** Lista que se puede ordenar arrastrando por el asa (grupos y tablas, o las tablas de un grupo). */
+  private sortable(items: Array<{ id: string; label: string; el: () => HTMLElement }>): HTMLElement {
+    if (items.length < 2) return h('div', { class: 'tables-list' }, ...items.map((x) => x.el()));
+    return sortableList(items.map((x) => ({ content: x.el(), label: x.label })), (from, to) => {
+      const ids = items.map((x) => x.id);
+      const [m] = ids.splice(from, 1);
+      ids.splice(to, 0, m);
+      this.app.store.setTableOrder(ids);
+      this.render();
+    }, { arrows: false, handleFirst: true });
   }
 
   private async newGroup(): Promise<string | null> {
