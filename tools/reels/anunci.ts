@@ -59,6 +59,16 @@ const VIDEOS: Record<string, Video> = {
       { ms: 4500, shots: ['m-note'], k: 'Més material', h: 'Més exercicis<br /><em>per triar</em>', p: 'Si afegeixes material a Les meves dades, apareixen més exercicis a les llistes.' },
     ],
   },
+  // cada ejercicio explicado: el 3D, los músculos y cómo se hace
+  explicat: {
+    intro: 'Cada exercici<br /><em>explicat</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
+    screens: [
+      { ms: 4500, shots: ['d-top'], k: 'En 3D', h: 'Mira com<br /><em>es fa</em>', p: 'En Fit fa cada exercici tal com s’ha de fer, sense parar.' },
+      { ms: 4500, shots: ['d-rot'], k: 'Gira’l', h: 'Des de<br /><em>qualsevol angle</em>', p: 'Arrossega el dit per veure’l de cara, de costat o d’esquena.' },
+      { ms: 4500, shots: ['d-map'], k: 'Músculs', h: 'Què<br /><em>treballes</em>', p: 'Els músculs de cada exercici, per davant i per darrere.' },
+      { ms: 4500, shots: ['d-mid'], k: 'Pas a pas', h: 'Com es fa<br /><em>i què evitar</em>', p: 'Posició inicial, moviment, consell, errors habituals i una versió més fàcil.' },
+    ],
+  },
   // los tipos de tablas
   taules: {
     intro: 'Crea la teva<br /><em>taula d’exercicis</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
