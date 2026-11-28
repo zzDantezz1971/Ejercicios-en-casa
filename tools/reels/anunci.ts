@@ -123,6 +123,16 @@ const VIDEOS: Record<string, Video> = {
       { ms: 4500, shots: ['x-week'], k: 'La teva setmana', h: 'Veus com<br /><em>avances</em>', p: 'A l’inici: els dies, els minuts i les calories de la setmana, i la ratxa.' },
     ],
   },
+  // mis datos: peso, objetivo y calorías
+  dades: {
+    intro: 'Les meves<br /><em>dades</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
+    screens: [
+      { ms: 4500, shots: ['y-obj'], k: 'El teu pes', h: 'Mira com<br /><em>baixa</em>', p: 'La gràfica del pes, el teu objectiu i quant et falta per arribar-hi. També l’IMC.' },
+      { ms: 4500, shots: ['y-anota'], k: 'Anota’l', h: 'En un<br /><em>segon</em>', p: 'Toca «Anota el pes», ajusta’l amb + i − i desa’l.' },
+      { ms: 4500, shots: ['h-day'], k: 'Calories', h: 'Quantes<br /><em>has cremat</em>', p: 'Calories de cada entrenament, més precises amb el rellotge connectat.' },
+      { ms: 4500, shots: ['y-top'], k: 'Les teves dades', h: 'Només per<br /><em>a tu</em>', p: 'Edat, alçada i material, guardats al teu mòbil. Sense comptes ni anuncis.' },
+    ],
+  },
   // los tipos de tablas
   taules: {
     intro: 'Crea la teva<br /><em>taula d’exercicis</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
