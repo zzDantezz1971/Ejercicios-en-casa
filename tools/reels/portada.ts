@@ -22,6 +22,8 @@ const COVERS: Record<string, Cover> = {
   },
 };
 const c = COVERS[new URLSearchParams(location.search).get('v') ?? 'taules'];
+const LITE = new URLSearchParams(location.search).get('m') === 'lite';
+if (LITE) document.getElementById('stage')!.classList.add('lite');
 const $ = (id: string) => document.getElementById(id)!;
 
 const title = $('title');
@@ -50,8 +52,14 @@ img.style.top = `${c.shotTop * 100}%`;
 // la frase y las etiquetas, justo debajo del titular (la línea blanca, más pequeña si no cabe)
 const ready = Promise.all([document.fonts.ready, img.decode().catch(() => undefined)]).then(() => {
   const w = title.querySelector('.w') as HTMLElement;
-  for (let px = 46; w.offsetWidth > 238 && px > 30; px -= 2) w.style.fontSize = `${px}px`;
-  const y = title.offsetTop + title.offsetHeight + 16;
+  // las líneas azules, más pequeñas si no caben al lado del móvil
+  title.querySelectorAll<HTMLElement>('.b').forEach((b) => {
+    b.style.display = 'inline-block';
+    for (let px = LITE ? 70 : 60; b.offsetWidth > (LITE ? 236 : 300) && px > 34; px -= 2) b.style.fontSize = `${px}px`;
+    b.style.display = 'block';
+  });
+  for (let px = LITE ? 50 : 46; w.offsetWidth > (LITE ? 250 : 238) && px > 30; px -= 2) w.style.fontSize = `${px}px`;
+  const y = title.offsetTop + title.offsetHeight + (LITE ? 22 : 16);
   sub.style.top = `${y}px`;
   chips.style.top = `${y + sub.offsetHeight + 20}px`;
 });
