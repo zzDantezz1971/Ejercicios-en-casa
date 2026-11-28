@@ -37,11 +37,13 @@
   #stage.lite .head img { width: 82px; height: 82px; border-radius: 20px; }
   #stage.lite .head b { font-size: 44px; }
   #stage.lite .head .pill { font-size: 27px; padding: 9px 15px 7px; margin-top: 9px; box-shadow: 0 6px 18px rgb(245 190 60 / .25); }
-  #stage.lite .title { top: 172px; width: 300px; }
-  #stage.lite .title .w { font-size: 50px; }
-  #stage.lite .title .b { font-size: 70px; }
+  /* el titular, lo más grande: puede pasar un poco por delante del móvil */
+  #stage.lite .title { top: 170px; width: 330px; z-index: 2; }
+  #stage.lite .title .w { font-size: 60px; text-shadow: 0 4px 18px rgb(5 8 20 / .7); }
+  #stage.lite .title .b { font-size: 84px; text-shadow: 0 6px 22px rgb(5 8 20 / .75), 0 8px 28px rgb(61 107 245 / .35); }
+  #stage.lite .sub { z-index: 2; }
   #stage.lite .sub { font-size: 23px; width: 230px; }
-  #stage.lite .phone { left: 272px; top: 148px; width: 238px; height: 520px; }
+  #stage.lite .phone { left: 290px; top: 150px; width: 232px; height: 510px; }
   #stage.lite .foot { display: flex; }
   .foot { display: none; position: absolute; left: 38px; bottom: 40px; align-items: center; gap: 10px; font: 700 22px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .03em; color: #fff; }
   .foot svg { width: 26px; height: 26px; }

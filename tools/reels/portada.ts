@@ -55,10 +55,10 @@ const ready = Promise.all([document.fonts.ready, img.decode().catch(() => undefi
   // las líneas azules, más pequeñas si no caben al lado del móvil
   title.querySelectorAll<HTMLElement>('.b').forEach((b) => {
     b.style.display = 'inline-block';
-    for (let px = LITE ? 70 : 60; b.offsetWidth > (LITE ? 236 : 300) && px > 34; px -= 2) b.style.fontSize = `${px}px`;
+    for (let px = LITE ? 84 : 60; b.offsetWidth > (LITE ? 300 : 300) && px > 34; px -= 2) b.style.fontSize = `${px}px`;
     b.style.display = 'block';
   });
-  for (let px = LITE ? 50 : 46; w.offsetWidth > (LITE ? 250 : 238) && px > 30; px -= 2) w.style.fontSize = `${px}px`;
+  for (let px = LITE ? 60 : 46; w.offsetWidth > (LITE ? 300 : 238) && px > 30; px -= 2) w.style.fontSize = `${px}px`;
   const y = title.offsetTop + title.offsetHeight + (LITE ? 22 : 16);
   sub.style.top = `${y}px`;
   chips.style.top = `${y + sub.offsetHeight + 20}px`;
