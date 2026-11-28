@@ -10,7 +10,7 @@ Marca cada punto al probarlo. Si algo falla, haz una captura y cuéntamelo.
 - [ ] Edita una taula › un bloc › «Afegeix un exercici»: surten tots, els que ja hi són marcats; tocant-ne un de marcat es treu de la taula.
 - [ ] Les meves taules: arrossega per l’ansa per pujar o baixar grups i taules (i les taules de dins d’un grup); l’ordre es queda en tornar a entrar.
 - [ ] Gràfica del pols (entrenament amb pulsòmetre, taula amb blocs): el nom curt de cada bloc (Esc., Força, Abd., Est.) centrat damunt de la seva línia, també la del primer bloc.
-- [ ] Exercicis nous (Força i Abdominals): Curl amb pesa russa, Curl martell amb banda, Curl de bíceps assegut, Rem ample amb manuelles, Rem superman (vist des de dalt: braços amunt i colzes avall en W, sense travessar el terra), Rem a dues mans amb pesa russa, Rem inclinat amb banda, Escaladors creuats, Crunch creuat altern, Llenyataire amb banda, Girs dempeus amb pesa russa. Animació i textos bé.
+- [ ] Exercicis nous (Força i Abdominals): Curl amb pesa russa, Curl de bíceps assegut, Rem ample amb manuelles, Rem a dues mans amb pesa russa, Rem inclinat amb banda, Escaladors creuats, Crunch creuat altern, Llenyataire amb banda, Girs dempeus amb pesa russa. Animació i textos bé.
 - [ ] Inclinacions laterals amb manuella: una manuella a cada mà, alternant costats (ja no «per costats»). Elevacions laterals: manuelles paral·leles a terra.
 - [ ] Mida de lletra d’Android: posa la lletra del mòbil al màxim (Ajustos › Pantalla › Mida de la lletra) i obre l’app: s’ha de veure igual que amb la lletra normal (res més gran ni res que se surti, per exemple a Edita la taula).
 - [ ] **Repeticions** (canvi gran, revisar-ho tot):
