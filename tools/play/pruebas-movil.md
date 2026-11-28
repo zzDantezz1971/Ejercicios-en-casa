@@ -5,7 +5,13 @@ Marca cada punto al probarlo. Si algo falla, haz una captura y cuéntamelo.
 
 ## 0e. Para probar en el build 20
 - [ ] Historial agrupat: fes una taula amb un bloc x2 i una sèrie x3 (salta’n algun). A l’Historial, obre l’entrenament i el bloc: «X2» al costat del nom, la sèrie al seu requadre «X3», cada exercici un sol cop amb el temps sumat i «Fet 5 de 6» al que vas saltar. La targeta del bloc diu «N exercicis, amb repeticions M - Total».
-- [ ] Mode clar per defecte: instal·lació nova (o esborrant dades) ha d’entrar en mode clar. En mode clar, al principi de l’entrenament, el botó «Connecta el rellotge» es llegeix bé.
+- [ ] Mode fosc i or per defecte: instal·lació nova (o esborrant dades) ha d’entrar en mode fosc i color or. Qui ja tenia l’app la conserva igual (clar i blau si no ho havia canviat). Sense Prémium, els colors gratis són or i blau (el verd, amb cadenat).
+- [ ] Afegir exercicis a una taula lliure: surt la mateixa pantalla que a la taula buida (blocs, Tots / Preferits / Triats, cerca, Ordena). Els que ja hi són porten «Ja a la taula» i es poden tornar a afegir; «Com a sèrie» i «Afegeix (n)» funcionen. Enrere amb exercicis triats també els afegeix.
+- [ ] Edita una taula › un bloc › «Afegeix un exercici»: surten tots, els que ja hi són marcats; tocant-ne un de marcat es treu de la taula.
+- [ ] Les meves taules: arrossega per l’ansa per pujar o baixar grups i taules (i les taules de dins d’un grup); l’ordre es queda en tornar a entrar.
+- [ ] Gràfica del pols (entrenament amb pulsòmetre, taula amb blocs): el nom curt de cada bloc (Esc., Força, Abd., Est.) centrat damunt de la seva línia, també la del primer bloc.
+- [ ] Exercicis nous (Força i Abdominals): Curl Zottman, Curl amb pesa russa, Curl martell amb banda, Curl de bíceps assegut, Rem ample amb manuelles, Rem superman, Rem a dues mans amb pesa russa, Rem inclinat amb banda, Escaladors creuats, Crunch creuat altern, Llenyataire amb banda, Girs dempeus amb pesa russa. Animació i textos bé.
+- [ ] Inclinacions laterals amb manuella: una manuella a cada mà, alternant costats (ja no «per costats»). Elevacions laterals: manuelles paral·leles a terra.
 - [ ] Mida de lletra d’Android: posa la lletra del mòbil al màxim (Ajustos › Pantalla › Mida de la lletra) i obre l’app: s’ha de veure igual que amb la lletra normal (res més gran ni res que se surti, per exemple a Edita la taula).
 - [ ] **Repeticions** (canvi gran, revisar-ho tot):
   - [ ] Edita una taula › un bloc: a cada exercici, «Temps | Reps». Passa’n un a «Reps» (surt 12 reps; − + d’un en un). En un per costats surt «12 x costat». Planxa frontal, planxa lateral, esquat a la paret, barqueta i tots els estiraments: només temps (sense el selector).
