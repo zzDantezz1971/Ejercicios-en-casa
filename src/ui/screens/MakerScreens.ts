@@ -129,20 +129,32 @@ export interface PreviewEdit {
   rounds?: boolean;
 }
 
-/** Añadir ejercicios a un apartado: abre la lista, se eligen los que se quieran y se ponen al final. */
+/**
+ * Añadir ejercicios a un apartado: la misma pantalla que al hacer una tabla vacía (solo ese bloque). Salen todos,
+ * también los que ya están (marcados; al tocar uno de esos se quita), y los elegidos se ponen al final.
+ */
 function addTo(app: App, r: GenResult, s: SectionId, edit: PreviewEdit): void {
-  const have = new Set(SECTION_IDS.flatMap((x) => r.routine[x].map((i) => i.exerciseId)));
-  const items = r.routine[s];
+  let cur = r;
+  const have = new Set(cur.routine[s].map((i) => i.exerciseId));
   // los segundos, como los demás ejercicios del apartado (o los de siempre)
+  const items = cur.routine[s];
   const secs = items.length ? items[items.length - 1].seconds : app.store.settings.defaultSeconds;
-  app.push(new PickExerciseScreen(app, s, have, (_ids, picked) => {
-    edit.set(withSection(r, s, [...items, ...picked]));
-    app.back();
-  }, 'Añadir ejercicios', true, secs, (picked) => {
-    // los elegidos, juntos en una serie al final del bloque (2 vueltas para empezar)
-    const series = { id: newSeriesId(), rounds: 2 };
-    edit.set(withSection(r, s, [...items, ...picked.map((p) => ({ ...p, series }))]));
-    app.back();
+  app.push(new RoutineScreen(app, s, {
+    title: SECTION_TITLES[s], sub: 'Añadir ejercicios', have, only: s, defSecs: secs,
+    add: (picked) => {
+      edit.set(withSection(cur, s, [...cur.routine[s], ...picked]));
+      app.back();
+    },
+    addAsSeries: (picked) => {
+      // los elegidos, juntos en una serie al final del bloque (2 vueltas para empezar)
+      const series = { id: newSeriesId(), rounds: 2 };
+      edit.set(withSection(cur, s, [...cur.routine[s], ...picked.map((p) => ({ ...p, series }))]));
+      app.back();
+    },
+    remove: (id) => {
+      cur = withSection(cur, s, cur.routine[s].filter((i) => i.exerciseId !== id));
+      edit.set(cur);
+    },
   }));
 }
 

@@ -1,12 +1,13 @@
 import { WorkoutPlan, MAX_ROUNDS } from '../../domain/WorkoutPlan';
 import { MAX_SECONDS, MIN_SECONDS, STEP_SECONDS } from '../../domain/RoutineEditor';
-import { freeToRoutine, routineToFree, usesWeight, weightUnit, type ExerciseDef, type FreeEntry, type FreeNode } from '../../domain/types';
+import { freeToRoutine, routineToFree, usesWeight, weightUnit, type ExerciseDef, type FreeEntry, type FreeNode, type RoutineItem } from '../../domain/types';
 import type { App, Screen } from '../App';
 import { actionSheet, clear, confirmDialog, h, kg, plural, promptDialog, holdScroll, weightDialog } from '../dom';
 import { sortableList, type SortableRow } from '../components/sortable';
 import { icon } from '../icons';
 import { DetailScreen } from './DetailScreen';
-import { blockTag, header, PickExerciseScreen } from './MakerScreens';
+import { blockTag, header } from './MakerScreens';
+import { RoutineScreen } from './RoutineScreen';
 import { planText } from '../planText';
 import { amountCtrl, amountText } from '../components/amountCtrl';
 
@@ -280,24 +281,31 @@ export class FreeTableScreen implements Screen {
     this.set(free);
   }
 
-  /** Añadir ejercicios (de todos los bloques) al final de la lista o de una serie. */
+  /** Añadir ejercicios (de todos los bloques) al final de la lista o de una serie: la misma pantalla que al hacer una tabla vacía. */
   private addExercises(group: number | null): void {
     const { app } = this;
-    app.push(new PickExerciseScreen(app, null, new Set(), (_ids, items) => {
-      const free = this.free;
-      const add: FreeEntry[] = items.map((it) => ({ kind: 'ex', exerciseId: it.exerciseId, seconds: it.seconds, ...(it.weight ? { weight: it.weight } : {}), ...(it.reps ? { reps: it.reps } : {}), ...(it.repsSaved ? { repsSaved: it.repsSaved } : {}) }));
-      if (group === null) free.push(...add);
-      else (free[group] as Extract<FreeNode, { kind: 'group' }>).items.push(...add);
-      saveFree(app, this.id, free);
-      app.back();
-    }, 'Añadir ejercicios', true, undefined,
-    // al final de la lista: también juntos como una serie (2 vueltas para empezar)
-    group === null ? (items) => {
-      const free = this.free;
-      free.push({ kind: 'group', rounds: 2, items: items.map((it) => ({ kind: 'ex', exerciseId: it.exerciseId, seconds: it.seconds, ...(it.weight ? { weight: it.weight } : {}), ...(it.reps ? { reps: it.reps } : {}), ...(it.repsSaved ? { repsSaved: it.repsSaved } : {}) })) });
-      saveFree(app, this.id, free);
-      app.back();
-    } : undefined));
+    const entry = (it: RoutineItem): FreeEntry => ({ kind: 'ex', exerciseId: it.exerciseId, seconds: it.seconds, ...(it.weight ? { weight: it.weight } : {}), ...(it.reps ? { reps: it.reps } : {}), ...(it.repsSaved ? { repsSaved: it.repsSaved } : {}) });
+    // los que ya están en la tabla (salen igual, marcados; se pueden añadir otra vez)
+    const have = new Set<string>();
+    const walk = (nodes: readonly (FreeNode | FreeEntry)[]) => nodes.forEach((n) => n.kind === 'ex' ? have.add(n.exerciseId) : n.kind === 'group' ? walk(n.items) : undefined);
+    walk(this.free);
+    app.push(new RoutineScreen(app, undefined, {
+      title: 'Añadir ejercicios', sub: app.store.routines.find((r) => r.id === this.id)?.name ?? '', have, defSecs: app.store.settings.defaultSeconds,
+      add: (items) => {
+        const free = this.free;
+        if (group === null) free.push(...items.map(entry));
+        else (free[group] as Extract<FreeNode, { kind: 'group' }>).items.push(...items.map(entry));
+        saveFree(app, this.id, free);
+        app.back();
+      },
+      // al final de la lista: también juntos como una serie (2 vueltas para empezar)
+      addAsSeries: group === null ? (items) => {
+        const free = this.free;
+        free.push({ kind: 'group', rounds: 2, items: items.map(entry) });
+        saveFree(app, this.id, free);
+        app.back();
+      } : undefined,
+    }));
   }
 
   /** Añadir un descanso (pregunta cuántos segundos) al final de la lista o de una serie. */

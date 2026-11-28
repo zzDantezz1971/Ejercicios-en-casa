@@ -2023,3 +2023,10 @@ button.plan-row { cursor: pointer; }
 .tables-body .sort-row.handle-first .drag-handle .ico { width: 18px; height: 18px; }
 .tables-body .sort-content { flex: 1; min-width: 0; }
 .tables-body .group-body .sort-row.handle-first .drag-handle { margin-left: -4px; }
+/* al añadir ejercicios: los que ya están en la tabla */
+.ex-card .in-table { display: inline-flex; align-items: center; gap: 4px; margin: 4px 10px 0; padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 600; color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); align-self: flex-start; }
+.ex-card .in-table .ico { width: 12px; height: 12px; }
+/* al añadir ejercicios: arriba cuántos hay elegidos y, debajo, los botones en una fila */
+.routine-footer.pick { flex-wrap: wrap; row-gap: 8px; }
+.routine-footer.pick .footer-info { flex-basis: 100%; }
+.routine-footer.pick .btn { flex: 1 1 0; justify-content: center; white-space: nowrap; }

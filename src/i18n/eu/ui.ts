@@ -1318,4 +1318,9 @@ export const UI_EU: Record<string, string> = {
   "Cal.": "Bero.",
   "Abd.": "Abd.",
   "Estir.": "Luz.",
+  "Ya en la tabla": "Taulan dago jada",
+  "{a} ejercicio elegido": "ariketa {a} aukeratuta",
+  "{a} ejercicios elegidos": "{a} ariketa aukeratuta",
+  "Como serie": "Serie gisa",
+  "Añadir ({a})": "Gehitu ({a})",
 };

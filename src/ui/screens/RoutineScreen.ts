@@ -1,7 +1,7 @@
 import { tr } from '../../i18n';
 import { RoutineEditor } from '../../domain/RoutineEditor';
 import { clampRounds, MAX_ROUNDS, WorkoutPlan } from '../../domain/WorkoutPlan';
-import { SECTION_IDS, SECTION_TITLES, usesWeight, weightUnit, type ExerciseDef, type SectionId } from '../../domain/types';
+import { emptyRoutine, SECTION_IDS, SECTION_TITLES, usesWeight, weightUnit, type ExerciseDef, type RoutineItem, type SectionId } from '../../domain/types';
 import type { App, Screen } from '../App';
 import { actionSheet, append, clear, h, kg, plural, promptDialog, weightDialog } from '../dom';
 import { icon, SECTION_STYLE } from '../icons';
@@ -16,6 +16,25 @@ import { amountCtrl } from '../components/amountCtrl';
 
 export type ListSort = 'zona' | 'musculo' | 'material' | 'az' | 'personalizada';
 const SORT_LABELS: Record<ListSort, string> = { zona: 'Zona del cuerpo', musculo: 'Por músculo (de cabeza a pies)', material: 'Por material', az: 'Alfabético (A-Z)', personalizada: 'Personalizada' };
+/**
+ * Elegir ejercicios para añadirlos a otra tabla (la libre, o un bloque de una tabla que se está editando), con la
+ * misma pantalla que al hacer una tabla vacía. Los elegidos no se guardan hasta pulsar «Añadir» (o volver atrás).
+ */
+export interface PickMode {
+  title: string;
+  sub: string;
+  /** Ejercicios que ya están en la tabla (salen igual, con la marca «Ya en la tabla»). */
+  have: Set<string>;
+  /** Solo este bloque (añadir a un bloque de una tabla). */
+  only?: SectionId;
+  defSecs: number;
+  /** Se añaden los elegidos, en el orden en que se han tocado. */
+  add: (items: RoutineItem[]) => void;
+  /** Tabla libre: también se pueden añadir juntos, como una serie. */
+  addAsSeries?: (items: RoutineItem[]) => void;
+  /** Sin esto (tabla libre) un ejercicio que ya está se puede añadir otra vez; con esto, al tocarlo se quita de la tabla. */
+  remove?: (id: string) => void;
+}
 /** Ejercicio tal como sale en la lista: con el grupo bajo el que se ve (según el orden elegido). */
 type Listed = ExerciseDef & { listGroup: string };
 /** Preparar rutina: elegir ejercicios por apartado (se numeran en el orden en que se marcan) y su duración. */
@@ -39,9 +58,13 @@ export class RoutineScreen implements Screen {
   private search = h('input', { type: 'search', id: 'ex-search', class: 'search-input', placeholder: 'Buscar un ejercicio', 'aria-label': 'Buscar un ejercicio o una zona', autocomplete: 'off', enterkeyhint: 'search' });
   private io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && this.loadThumb(e.target as HTMLElement)), { rootMargin: '300px' });
 
-  constructor(private readonly app: App, section?: SectionId) {
-    this.editor = new RoutineEditor(app.store.routine);
+  /** Elegidos al añadir (modo `pick`), en el orden en que se han tocado. */
+  private picked: string[] = [];
+
+  constructor(private readonly app: App, section?: SectionId, private readonly pick?: PickMode) {
+    this.editor = new RoutineEditor(pick ? emptyRoutine() : app.store.routine);
     if (section) this.section = section;
+    if (pick?.only) this.section = pick.only;
     this.search.addEventListener('input', () => {
       this.query = this.search.value;
       this.renderList();
@@ -50,7 +73,7 @@ export class RoutineScreen implements Screen {
       h('header', { class: 'bar sticky' },
         h('button', { class: 'icon-btn', 'aria-label': 'Volver', onclick: () => app.back() }, icon('back')),
         this.title,
-        h('button', { class: 'icon-btn rename-btn', 'aria-label': 'Cambiar nombre', title: 'Cambiar nombre', onclick: () => void this.rename() }, icon('edit'))),
+        pick ? '' : h('button', { class: 'icon-btn rename-btn', 'aria-label': 'Cambiar nombre', title: 'Cambiar nombre', onclick: () => void this.rename() }, icon('edit'))),
       this.tabs,
       this.toolbar,
       (this.searchRow = h('div', { class: 'search-row' }, h('label', { class: 'search', for: 'ex-search' }, icon('search'), this.search), this.sortSlot)),
@@ -63,9 +86,39 @@ export class RoutineScreen implements Screen {
   }
 
   enter(): void {
-    this.editor = new RoutineEditor(this.app.store.routine);
-    this.title.replaceChildren(h('span', { class: 'subtitle' }, 'Editar tabla'), h('h1', {}, this.app.store.active.name));
+    if (this.pick) this.title.replaceChildren(h('span', { class: 'subtitle' }, this.pick.sub), h('h1', {}, this.pick.title));
+    else {
+      this.editor = new RoutineEditor(this.app.store.routine);
+      this.title.replaceChildren(h('span', { class: 'subtitle' }, 'Editar tabla'), h('h1', {}, this.app.store.active.name));
+    }
     this.render();
+  }
+
+  /** Atrás con ejercicios elegidos (al añadir): se añaden igualmente (no se pierde lo elegido). */
+  onBack(): boolean {
+    if (!this.pick || !this.picked.length) return false;
+    this.finish();
+    return true;
+  }
+
+  /** Los elegidos (al añadir), en el orden en que se han tocado, con su tiempo, repeticiones y peso. */
+  private pickedItems(): RoutineItem[] {
+    return this.picked.map((id) => {
+      const ex = this.app.catalog.get(id)!;
+      return { ...this.editor.value[ex.section].find((i) => i.exerciseId === id)! };
+    });
+  }
+
+  private finish(asSeries = false): void {
+    const items = this.pickedItems();
+    this.picked = [];
+    if (asSeries && this.pick?.addAsSeries) this.pick.addAsSeries(items);
+    else this.pick?.add(items);
+  }
+
+  /** Bloques que se ven (al añadir a un bloque, solo ese). */
+  private get sections() {
+    return this.pick?.only ? this.app.sections.filter((s) => s.id === this.pick!.only) : this.app.sections;
   }
 
   /** Cambiar el nombre de la tabla que se está editando. */
@@ -82,6 +135,7 @@ export class RoutineScreen implements Screen {
   }
 
   private save(): void {
+    if (this.pick) return;
     this.app.store.saveRoutine(this.editor.value);
   }
 
@@ -279,6 +333,13 @@ export class RoutineScreen implements Screen {
     });
     this.list.append(sortableList(rows, (from, to) => {
       this.editor.move(this.section, from, to);
+      if (this.pick) {
+        // los de este bloque, en su nuevo orden, en los mismos sitios de la lista de elegidos
+        const mine = this.editor.value[this.section].map((i) => i.exerciseId);
+        const set = new Set(mine);
+        let k = 0;
+        this.picked = this.picked.map((id) => (set.has(id) ? mine[k++] : id));
+      }
       this.save();
       this.refresh();
     }));
@@ -304,7 +365,7 @@ export class RoutineScreen implements Screen {
     clear(this.tabs);
     // cuadro con los cuatro apartados y un título claro
     this.tabs.append(h('p', { class: 'tabs-title' }, icon('tables'), 'Elige el bloque'));
-    for (const s of this.app.sections) {
+    for (const s of this.sections) {
       // solo se ve cuántos ejercicios has elegido en cada apartado (si hay alguno)
       const n = this.editor.value[s.id].length;
       this.tabs.append(
@@ -336,7 +397,7 @@ export class RoutineScreen implements Screen {
 
   /** Vueltas: botón pequeño («↻ Vueltas x1») a la derecha del primer título de la lista; al tocarlo se abre debajo el control. */
   private placeRounds(): void {
-    if (this.mode === 'sorting') return;
+    if (this.mode === 'sorting' || this.pick) return;
     const [chip, panel] = this.roundsControl();
     const first = this.list.querySelector('.group-title');
     if (first) {
@@ -375,7 +436,7 @@ export class RoutineScreen implements Screen {
       const match = (e: ExerciseDef) => normalize(`${e.name} ${tr(e.name)} ${e.id.replace(/-/g, ' ')} ${e.zone} ${tr(e.zone)} ${e.group ? tr(e.group) : ''}`).includes(q);
       const owned = new Set<string>(this.app.store.settings.equipment);
       let found = 0;
-      for (const sec of this.app.sections) {
+      for (const sec of this.sections) {
         const all = this.ordered(sec.id).filter(match);
         const hits = [...all.filter((e) => canDo(e.equip, owned)), ...all.filter((e) => !canDo(e.equip, owned))];
         if (!hits.length) continue;
@@ -436,6 +497,7 @@ export class RoutineScreen implements Screen {
         fig,
         h('span', { class: 'ex-name' }, pos ? h('span', { class: 'order' }, pos) : null, h('span', {}, ex.name, this.app.store.favorites.has(ex.id) ? icon('starFill', 'ico fav-star') : null)),
         h('span', { class: 'ex-zone' }, h('span', {}, ex.zone), ex.oneSided ? h('span', { class: 'by-sides' }, icon('sides'), 'por lados') : null),
+        this.pick?.have.has(ex.id) ? h('span', { class: 'in-table' }, icon('check'), 'Ya en la tabla') : null,
         badgeList(ex.badges)),
       h('div', { class: 'ex-actions' },
         // elegido: tiempo o repeticiones (− +)
@@ -471,6 +533,13 @@ export class RoutineScreen implements Screen {
   }
 
   private async toggle(ex: ExerciseDef): Promise<void> {
+    // al añadir a un bloque: un ejercicio que ya está en la tabla se quita al tocarlo
+    if (this.pick?.remove && this.pick.have.has(ex.id) && !this.editor.position(ex.section, ex.id)) {
+      this.pick.remove(ex.id);
+      this.pick.have.delete(ex.id);
+      this.app.haptics.tap();
+      return this.refresh();
+    }
     let weight: number | undefined;
     if (!this.editor.position(ex.section, ex.id) && usesWeight(ex)) {
       // al elegir un ejercicio con mancuerna se pide el peso (propone el último usado)
@@ -478,7 +547,9 @@ export class RoutineScreen implements Screen {
       if (w === null) return;
       weight = w || undefined;
     }
-    this.editor.toggle(ex.section, ex.id, this.app.store.settings.defaultSeconds, weight);
+    const had = !!this.editor.position(ex.section, ex.id);
+    this.editor.toggle(ex.section, ex.id, this.pick?.defSecs ?? this.app.store.settings.defaultSeconds, weight);
+    if (this.pick) this.picked = had ? this.picked.filter((x) => x !== ex.id) : [...this.picked, ex.id];
     this.app.haptics.tap();
     this.save();
     this.refresh();
@@ -504,6 +575,22 @@ export class RoutineScreen implements Screen {
       return;
     }
     this.footer.hidden = false;
+    this.footer.classList.toggle('pick', !!this.pick);
+    if (this.pick) {
+      const n = this.picked.length;
+      append(this.footer,
+        h('div', { class: 'footer-info' },
+          h('strong', {}, n ? plural(n, 'ejercicio elegido', 'ejercicios elegidos') : 'Elige los que quieras')),
+        inSection ? h('button', { class: 'btn ghost small', onclick: () => {
+          const gone = new Set(this.editor.value[this.section].map((i) => i.exerciseId));
+          this.picked = this.picked.filter((id) => !gone.has(id));
+          this.editor.clearSection(this.section);
+          this.refresh();
+        } }, 'Quitar todos') : null,
+        this.pick.addAsSeries ? h('button', { class: 'btn ghost small', disabled: n < 1, onclick: () => this.finish(true) }, icon('swap'), 'Como serie') : null,
+        h('button', { class: 'btn primary small', disabled: !n, onclick: () => this.finish() }, icon('plus'), n ? `Añadir (${n})` : 'Añadir'));
+      return;
+    }
     append(this.footer,
       h('div', { class: 'footer-info' },
         h('strong', {}, count ? planText(plan) : 'Ningún ejercicio elegido'),

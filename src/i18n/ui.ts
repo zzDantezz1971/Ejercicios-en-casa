@@ -1375,6 +1375,11 @@ const ROWS: Row[] = [
   ["Cal.", "Esc.", "Warm-up"],
   ["Abd.", "Abd.", "Abs"],
   ["Estir.", "Est.", "Str."],
+  ["Ya en la tabla", "Ja a la taula", "Already in the routine"],
+  ["{a} ejercicio elegido", "{a} exercici triat", "{a} exercise chosen"],
+  ["{a} ejercicios elegidos", "{a} exercicis triats", "{a} exercises chosen"],
+  ["Como serie", "Com a sèrie", "As a set"],
+  ["Añadir ({a})", "Afegeix ({a})", "Add ({a})"],
 ];
 
 export const UI_CA: Record<string, string> = Object.fromEntries(ROWS.map((r) => [r[0], r[1]]));

@@ -1318,4 +1318,9 @@ export const UI_GL: Record<string, string> = {
   "Cal.": "Quent.",
   "Abd.": "Abd.",
   "Estir.": "Estir.",
+  "Ya en la tabla": "Xa na táboa",
+  "{a} ejercicio elegido": "{a} exercicio escollido",
+  "{a} ejercicios elegidos": "{a} exercicios escollidos",
+  "Como serie": "Como serie",
+  "Añadir ({a})": "Engadir ({a})",
 };
