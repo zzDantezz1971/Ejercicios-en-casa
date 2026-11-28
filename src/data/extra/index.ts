@@ -8,9 +8,10 @@ import { BANDAS_STEP } from './bandasStep';
 import { OTROS } from './otros';
 import { NEW_GROUP, NUEVOS } from './nuevos';
 import { PILATES } from './pilates';
+import { FUERZA2 } from './fuerza2';
 
 /* Ejercicios nuevos por material (todavía sin animación). */
-export const EXTRAS: ExtraEx[] = [...LIBRE_A, ...LIBRE_B, ...MANCUERNAS, ...PESA_BARRA, ...BANDAS_STEP, ...OTROS, ...NUEVOS, ...PILATES];
+export const EXTRAS: ExtraEx[] = [...LIBRE_A, ...LIBRE_B, ...MANCUERNAS, ...PESA_BARRA, ...BANDAS_STEP, ...OTROS, ...NUEVOS, ...PILATES, ...FUERZA2];
 export { NEW_GROUP };
 
 /** Grupos nuevos de los apartados (traducciones). */
