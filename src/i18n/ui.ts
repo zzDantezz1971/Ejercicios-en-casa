@@ -1372,6 +1372,9 @@ const ROWS: Row[] = [
   ['por lado', 'per costat', 'per side'],
   ['≈ {a}', '≈ {a}', '≈ {a}'],
   ['Hecho {a} de {b}', 'Fet {a} de {b}', 'Done {a} of {b}'],
+  ["Cal.", "Esc.", "Warm-up"],
+  ["Abd.", "Abd.", "Abs"],
+  ["Estir.", "Est.", "Str."],
 ];
 
 export const UI_CA: Record<string, string> = Object.fromEntries(ROWS.map((r) => [r[0], r[1]]));

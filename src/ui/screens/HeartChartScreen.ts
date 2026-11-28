@@ -1,10 +1,12 @@
-import { SECTION_TITLES, type HistoryEntry } from '../../domain/types';
+import { type HistoryEntry, type SectionId } from '../../domain/types';
 import { timeText } from '../../i18n/fmtDate';
 import type { App, Screen } from '../App';
 import { h } from '../dom';
 import { icon, SECTION_STYLE } from '../icons';
 
 const NS = 'http://www.w3.org/2000/svg';
+/** Nombre corto de cada bloque (encima de su línea en la gráfica). */
+const BLOCK_SHORT: Record<SectionId, string> = { calentamiento: 'Cal.', pesas: 'Fuerza', abdominales: 'Abd.', estiramientos: 'Estir.' };
 
 /**
  * Gráfica del pulso de un entrenamiento, grande y en horizontal (girada si el móvil está en vertical): la hora de
@@ -94,16 +96,12 @@ function heartChart(e: HistoryEntry, W: number, H: number): SVGSVGElement {
   }
   el('text', { x: pad.l, y: H - 8, class: 'axis hc-end', 'text-anchor': 'start' }, clock(0));
   el('text', { x: W - pad.r, y: H - 8, class: 'axis hc-end', 'text-anchor': 'end' }, clock(total));
-  // cambios de bloque: una línea vertical con el color y el nombre del bloque que empieza
-  (e.blocks ?? []).forEach((b, i) => {
-    if (i === 0 && b.at < 5) {
-      // el primero (al empezar): solo su nombre, arriba a la izquierda
-      el('text', { x: pad.l + 4, y: 14, class: 'hc-block', fill: SECTION_STYLE[b.section].color }, SECTION_TITLES[b.section]);
-      return;
-    }
-    const bx = x(b.at);
-    el('line', { x1: bx, x2: bx, y1: pad.t - 10, y2: H - pad.b, class: 'hc-block-line', stroke: SECTION_STYLE[b.section].color });
-    el('text', { x: bx + 4, y: 14, class: 'hc-block', fill: SECTION_STYLE[b.section].color }, SECTION_TITLES[b.section]);
+  // cambios de bloque (también el primero, al empezar): una línea vertical del color del bloque, con su nombre corto
+  // centrado encima
+  (e.blocks ?? []).forEach((b) => {
+    const bx = x(b.at), color = SECTION_STYLE[b.section].color;
+    el('line', { x1: bx, x2: bx, y1: pad.t - 8, y2: H - pad.b, class: 'hc-block-line', stroke: color });
+    el('text', { x: bx, y: 14, class: 'hc-block', fill: color, 'text-anchor': 'middle' }, BLOCK_SHORT[b.section]);
   });
   // media
   el('line', { x1: pad.l, x2: W - pad.r, y1: y(hr.avg), y2: y(hr.avg), class: 'hr-avg' });

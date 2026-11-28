@@ -1315,4 +1315,7 @@ export const UI_EU: Record<string, string> = {
   "por lado": "alde bakoitzeko",
   "≈ {a}": "≈ {a}",
   "Hecho {a} de {b}": "{a}/{b} eginda",
+  "Cal.": "Bero.",
+  "Abd.": "Abd.",
+  "Estir.": "Luz.",
 };

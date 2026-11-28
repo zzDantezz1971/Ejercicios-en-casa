@@ -1315,4 +1315,7 @@ export const UI_GL: Record<string, string> = {
   "por lado": "por lado",
   "≈ {a}": "≈ {a}",
   "Hecho {a} de {b}": "Feito {a} de {b}",
+  "Cal.": "Quent.",
+  "Abd.": "Abd.",
+  "Estir.": "Estir.",
 };
