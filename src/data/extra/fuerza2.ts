@@ -3,10 +3,6 @@ import { x, type ExtraEx } from './types';
 /* Más fuerza de bíceps, espalda y oblicuos (con material variado). */
 export const FUERZA2: ExtraEx[] = [
   // ── Bíceps ──
-  x('pesas', 'Brazos', 'Curl Zottman', 'Bíceps y antebrazo', 'mancuernas', '+biceps +antebrazo', false,
-    ['De pie, una mancuerna en cada mano con las palmas hacia delante.', 'Sube las mancuernas doblando los codos. Arriba, gira las muñecas para que las palmas miren hacia abajo y baja despacio así. Abajo, vuelve a girarlas.', 'Codos pegados al cuerpo: solo se mueven los antebrazos. La bajada, lenta.', 'Balancear el cuerpo para subir.', 'Menos peso o un brazo cada vez.'],
-    ['Curl Zottman', 'Bíceps i avantbraç', 'Dempeus, una manuella a cada mà amb els palmells cap endavant.', 'Puja les manuelles doblegant els colzes. A dalt, gira els canells perquè els palmells mirin cap avall i baixa a poc a poc així. A baix, torna a girar-los.', 'Colzes enganxats al cos: només es mouen els avantbraços. La baixada, lenta.', 'Balancejar el cos per pujar.', 'Menys pes o un braç cada vegada.'],
-    ['Zottman curl', 'Biceps and forearms', 'Stand with a dumbbell in each hand, palms facing forward.', 'Curl the dumbbells up. At the top, turn your wrists so your palms face down and lower slowly like that. At the bottom, turn them back.', 'Elbows close to your body: only your forearms move. Lower slowly.', 'Swinging your body to lift.', 'Lighter weights or one arm at a time.']),
   x('pesas', 'Brazos', 'Curl con pesa rusa', 'Bíceps', 'kettlebell', '+biceps ~antebrazo', false,
     ['De pie, la pesa rusa cogida por el asa con las dos manos, delante de los muslos.', 'Sube la pesa doblando los codos hasta el pecho y bájala despacio.', 'Codos pegados al cuerpo y espalda recta.', 'Echar el tronco atrás para subirla.', 'Una pesa más ligera.'],
     ['Curl amb pesa russa', 'Bíceps', 'Dempeus, la pesa russa agafada per la nansa amb les dues mans, davant de les cuixes.', 'Puja la pesa doblegant els colzes fins al pit i baixa-la a poc a poc.', 'Colzes enganxats al cos i esquena recta.', 'Tirar el tronc enrere per pujar-la.', 'Una pesa més lleugera.'],

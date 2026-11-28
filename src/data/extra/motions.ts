@@ -97,7 +97,6 @@ const KB_FRONT_CHEST = { uaL: 100, faL: -40, uaR: 80, faR: -140, zEL: 8, zER: 8,
 
 export const EXTRA_MOTIONS: Record<string, M> = {
   // ── Más fuerza de bíceps, espalda y oblicuos ──
-  'curl-zottman': { db: 'both', f: [[{}, 150, 750], [{ ua: 85, fa: -50 }, 150, 1300]] },
   'curl-con-pesa-rusa': { kb: 'both', f: [[{ ua: 85, fa: 80, zHL: 6, zHR: -6 }, 150, 850], [{ ua: 88, fa: -55, zHL: 6, zHR: -6 }, 150, 850]] },
   'curl-martillo-con-banda': { band: 'feet', f: [[{}, 150, 850], [{ ua: 85, fa: -50 }, 150, 850]] },
   'curl-de-biceps-sentado': { db: 'both', anchor: { j: 'pel', y: -40 }, props: benchSeat, f: [
@@ -105,8 +104,11 @@ export const EXTRA_MOTIONS: Record<string, M> = {
   'remo-ancho-con-mancuernas': { db: 'both', plant: 'anR', f: [
     [{ tl: -28, th: 80, sn: 100, ua: 90, fa: 90, hd: -40 }, 150, 800],
     [{ tl: -28, th: 80, sn: 100, ua: 175, fa: 95, hd: -40, zEL: -14, zER: 14, zHL: -10, zHR: 10 }, 200, 800]] },
-  'remo-superman': { mat: 1, anchor: { j: 'pel', y: -13.1 }, f: [
-    [{ ...PRONE, ua: -4, fa: -4, tu: -6, hd: -10 }, 200, 900], [{ ...PRONE, ua: 192, fa: -18, tu: -10, hd: -14 }, 300, 900]] },
+  // visto desde arriba, boca abajo: brazos estirados por encima de la cabeza (un poco despegados del suelo) y, al tirar,
+  // los codos van hacia los lados y abajo, en forma de W, con las manos a la altura de la cabeza
+  'remo-superman': { v: 'top', prone: true, mat: 'top', f: [
+    [{ ...ANGEL_LEGS, uaL: 250, faL: 250, uaR: -70, faR: -70, sa: 0.97, hd: -100 }, 200, 900],
+    [{ ...ANGEL_LEGS, uaL: 132, faL: 218, uaR: 48, faR: -38, sa: 0.95, hd: -100 }, 300, 900]] },
   'remo-a-dos-manos-con-pesa-rusa': { kb: 'both', plant: 'anR', f: [
     [{ tl: -28, th: 80, sn: 100, ua: 90, fa: 90, hd: -40, zHL: 6, zHR: -6 }, 150, 800],
     [{ tl: -28, th: 80, sn: 100, ua: 195, fa: 98, hd: -40, zHL: 6, zHR: -6 }, 200, 800]] },
