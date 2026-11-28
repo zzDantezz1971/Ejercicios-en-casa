@@ -103,6 +103,16 @@ const VIDEOS: Record<string, Video> = {
       { ms: 4500, shots: ['f-pil-bloc'], k: 'Al teu gust', h: 'Canvia-la<br /><em>si vols</em>', p: 'Canvia un exercici per un altre, treu-lo o posa-hi temps o repeticions.' },
     ],
   },
+  // historial y calendario
+  historial: {
+    intro: 'El teu<br /><em>historial</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
+    screens: [
+      { ms: 4500, shots: ['h-cal'], k: 'Calendari', h: 'Cada dia que<br /><em>entrenes</em>', p: 'Els dies entrenats, marcats al calendari, i les teves ratxes i rècords.' },
+      { ms: 4500, shots: ['h-day'], k: 'Cada entrenament', h: 'Tot el que<br /><em>has fet</em>', p: 'Durada, calories, pulsacions (amb rellotge) i els exercicis de cada bloc.' },
+      { ms: 4500, shots: ['h-week'], k: 'Resum setmanal', h: 'Com ha anat<br /><em>la setmana</em>', p: 'Dies, temps, calories i pols, comparats amb la setmana anterior.' },
+      { ms: 4500, shots: ['h-month'], k: 'Resum del mes', h: 'I el mes,<br /><em>sencer</em>', p: 'Temps per bloc i els músculs que més has treballat.' },
+    ],
+  },
   // los tipos de tablas
   taules: {
     intro: 'Crea la teva<br /><em>taula d’exercicis</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
