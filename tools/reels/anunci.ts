@@ -81,6 +81,17 @@ const VIDEOS: Record<string, Video> = {
       { ms: 4500, shots: ['c-bloc'], k: 'I si vols…', h: 'Canvia el<br /><em>que vulguis</em>', p: 'Canvia un exercici per un altre, treu-lo, mou-lo o posa-hi temps o repeticions.' },
     ],
   },
+  // el plan de la semana
+  pla: {
+    intro: 'El teu pla<br /><em>setmanal</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
+    screens: [
+      { ms: 4500, shots: ['p-obj'], k: 'Pas 1 · Objectiu', h: 'Què vols<br /><em>aconseguir?</em>', p: 'Posar-te en forma, perdre pes, guanyar força, flexibilitat, esquena sana o pilates.' },
+      { ms: 4500, shots: ['p-dies'], k: 'Pas 2 · Dies', h: 'Quins dies<br /><em>entrenes?</em>', p: 'De 2 a 6 dies, com et vagi millor. Els altres, descans.' },
+      { ms: 4500, shots: ['p-temps'], k: 'Pas 3 · Temps', h: 'Quant temps<br /><em>cada dia?</em>', p: 'De 15 a 45 minuts, i després el nivell: suau, normal o intens.' },
+      { ms: 4500, shots: ['p-res'], k: 'La teva setmana', h: 'Una taula<br /><em>per a cada dia</em>', p: 'L’app reparteix les zones perquè descansin entre sessions.' },
+      { ms: 4500, shots: ['p-home'], k: 'Cada dia', h: 'Obre i<br /><em>comença</em>', p: 'A l’inici ja tens la taula del dia. I si vols, un avís per no oblidar-te’n.' },
+    ],
+  },
   // los tipos de tablas
   taules: {
     intro: 'Crea la teva<br /><em>taula d’exercicis</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
