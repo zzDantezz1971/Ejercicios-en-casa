@@ -48,6 +48,17 @@ const VIDEOS: Record<string, Video> = {
       { ms: 4500, shots: ['e-end'], k: 'Entrenament acabat', h: 'Bona feina!<br /><em>I queda desat</em>', p: 'Temps, exercicis, calories i ratxa: tot va a l’historial.' },
     ],
   },
+  // el material: elegir lo que tienes y ver los ejercicios que puedes hacer
+  material: {
+    intro: 'Tria el teu<br /><em>material</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
+    screens: [
+      { ms: 4500, shots: ['m-mat'], k: 'El meu material', h: 'Marca el que<br /><em>tens a casa</em>', p: 'Manuelles, pesa russa, bandes, fitball… o res: també hi ha exercicis sense material.' },
+      { ms: 4500, shots: ['m-list'], k: '+200 exercicis', h: 'Només el que<br /><em>pots fer</em>', p: 'Veus els exercicis que pots fer amb el teu material, amb la icona de cadascun.' },
+      { ms: 4500, shots: ['m-sort'], k: 'Ordena la llista', h: 'Per material<br /><em>o per zona</em>', p: 'Com et vagi millor: per zona, per múscul, per material o de la A a la Z.' },
+      { ms: 4500, shots: ['m-detail'], k: 'Cada exercici', h: 'Què necessites<br /><em>i què treballa</em>', p: 'El material, els músculs que treballa i com es fa, pas a pas.' },
+      { ms: 4500, shots: ['m-note'], k: 'Més material', h: 'Més exercicis<br /><em>per triar</em>', p: 'Si afegeixes material a Les meves dades, apareixen més exercicis a les llistes.' },
+    ],
+  },
   // los tipos de tablas
   taules: {
     intro: 'Crea la teva<br /><em>taula d’exercicis</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
