@@ -79,7 +79,7 @@ export const RAW_SECTIONS: RawSection[] = [
      ...P.line([J.pel[0]-20,-29],[J.pel[0]-20,0],4),...P.line([J.pel[0]+20,-29],[J.pel[0]+20,0],4)],f:[
    [{thL:100,thR:80,sTh:.15,uaL:180,faL:270,uaR:0,faR:-90},150,1000],
    [{thL:100,thR:80,sTh:.15,uaL:260,faL:265,uaR:-80,faR:-85},150,1000]]},
- {n:'Elevaciones laterales',z:'Hombros',v:'front',db:'both',f:[
+ {n:'Elevaciones laterales',z:'Hombros',v:'front',db:'both',dbFlat:true,f:[
    [{uaL:100,faL:100,uaR:80,faR:80},150,900],[{uaL:180,faL:185,uaR:0,faR:-5},150,900]]},
  {n:'Elevaciones frontales',z:'Hombros',db:'both',f:[
    [{},150,900],[{ua:0,fa:0},150,900]]},
@@ -119,8 +119,8 @@ export const RAW_SECTIONS: RawSection[] = [
    props:(J,P)=>P.benchFlat(J.haR[0]-44,J.haR[0]+3),f:[
    [{ua:105,fa:100,th:40,sn:30},150,900],[{ua:180,fa:90,th:5,sn:22},150,900]]},
  {g:'Core y zona lumbar'},
- {n:'Inclinaciones laterales con mancuerna',z:'Oblicuos',v:'front',db:'R',b:['caution'],f:[
-   [{tl:-84,tu:-68,uaR:90,faR:90,uaL:125,faL:35},150,900],[{tl:-96,tu:-112,uaR:90,faR:90,uaL:125,faL:35},150,900]]},
+ {n:'Inclinaciones laterales con mancuerna',z:'Oblicuos',v:'front',db:'both',dbFlat:true,b:['caution'],alternate:true,f:[
+   [{uaL:92,faL:92,uaR:88,faR:88},200,900],[{tl:-81,tu:-58,hd:-64,uaL:97,faL:97,uaR:94,faR:94},200,900]]},
  {n:'Peso muerto con mancuernas',z:'Espalda baja, glúteos e isquios',db:'both',plant:'anR',b:['caution'],f:[
    [{},250,1100],[{tl:-28,th:78,sn:102,ua:90,fa:90,hd:-40},300,1100]]},
  {g:'Piernas y glúteos'},

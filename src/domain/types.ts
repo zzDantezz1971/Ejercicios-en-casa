@@ -80,6 +80,8 @@ export interface MotionSpec {
   alternate?: boolean;
   /** Agarre martillo: las mancuernas de canto (palmas enfrentadas). */
   hammer?: boolean;
+  /** De frente: las mancuernas de delante atrás, paralelas al suelo (palmas hacia abajo; p. ej. elevaciones laterales). */
+  dbFlat?: boolean;
   /** Manos juntas (giros rusos…). */
   clasp?: boolean;
   /** Manos cerradas en puño (golpes, guardia). */

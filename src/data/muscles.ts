@@ -54,7 +54,7 @@ export const MUSCLES_BY_EXERCISE: Record<string, string> = {
   'elevaciones-de-piernas': '+abdominales ~cuadriceps',
   'toques-de-talon': '+oblicuos ~abdominales',
   'rodillas-al-pecho-sentado': '+abdominales ~cuadriceps',
-  'inclinaciones-laterales-con-mancuerna': '+oblicuos@L ~lumbar',
+  'inclinaciones-laterales-con-mancuerna': '+oblicuos ~lumbar',
   // Estiramientos
   'inclinacion-lateral-de-cuello': '-cuello@R -trapecio@R',
   'barbilla-al-pecho': '-cuello -trapecio',

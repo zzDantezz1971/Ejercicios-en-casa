@@ -41,7 +41,6 @@ const ONE_SIDED = new Set([
   'patada-de-triceps-apoyado-en-banco',
   'plancha-lateral',
   'plancha-lateral-con-elevacion-de-cadera',
-  'inclinaciones-laterales-con-mancuerna',
   'hombro-cruzado',
   'triceps-detras-de-la-cabeza',
   'estiramiento-de-antebrazos',

@@ -316,8 +316,8 @@ export const DESCRIPTIONS: Record<string, ExerciseDescription> = {
     easier: 'Apoya los talones al estirar.',
   },
   'inclinaciones-laterales-con-mancuerna': {
-    start: 'De pie, una mancuerna en una mano y la otra mano en la cintura.',
-    move: 'Inclínate hacia el lado de la mancuerna y vuelve a subir. A mitad del tiempo cambia de lado.',
+    start: 'De pie, con una mancuerna en cada mano y los brazos estirados a los lados.',
+    move: 'Inclina el tronco hacia un lado, dejando que la mancuerna baje por la pierna, y vuelve a subir. Después, hacia el otro lado. Ve alternando.',
     tip: 'Movimiento lento y sin girar el tronco. Usa poco peso por la zona lumbar.',
     mistakes: 'Inclinarte hacia delante o con impulso.',
     easier: 'Sin peso.',
