@@ -1333,4 +1333,6 @@ export const UI_EU: Record<string, string> = {
   "máxima": "gehienekoa",
   "mínima": "gutxienekoa",
   "{n} vuelta": "{n} itzuli",
+  "En un móvil Android, instala AhoTTS desde Google Play (botón de abajo).": "Android mugikor batean, instalatu AhoTTS Google Play-tik (beheko botoia).",
+  "Si ya habla en tu idioma, no hace falta hacer nada.": "Dagoeneko zure hizkuntzan hitz egiten badu, ez duzu ezer egin behar.",
 };

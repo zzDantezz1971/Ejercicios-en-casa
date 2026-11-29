@@ -1333,4 +1333,6 @@ export const UI_GL: Record<string, string> = {
   "máxima": "máxima",
   "mínima": "mínima",
   "{n} vuelta": "{n} volta",
+  "En un móvil Android, instala AhoTTS desde Google Play (botón de abajo).": "Nun móbil Android, instala AhoTTS desde Google Play (botón de abaixo).",
+  "Si ya habla en tu idioma, no hace falta hacer nada.": "Se xa fala no teu idioma, non fai falta facer nada.",
 };

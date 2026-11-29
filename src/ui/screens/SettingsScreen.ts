@@ -530,7 +530,7 @@ export class SettingsScreen implements Screen {
           : h('p', { class: 'muted small' }, 'Para instalarla: ajustes del móvil › Idioma › Salida de texto a voz › Motor de voz de Google › Instalar datos de voz.'),
       // gallego y euskera: el botón lleva a la ficha de AhoTTS en Google Play y, cuando ya está, a descargar la voz
       IS_NATIVE ? h('button', { class: 'btn small', onclick: () => { void KasaNative.openVoiceInstall(other ? { pkg: AHO_PKG } : undefined).catch(() => undefined); } }, icon('download'),
-        !other ? 'Instalar la voz' : this.app.voice.ahoInstalled ? 'Descarga la voz' : 'Instala AhoTTS') : null,
+        !other ? 'Instalar la voz' : this.app.voice.ahoInstalled ? 'Descarga la voz' : 'Instala AhoTTS') : other ? ahoPlayLink() : null,
       h('p', { class: 'muted small' }, 'Mientras, puedes elegir otra voz aquí debajo.'));
   }
 
@@ -543,10 +543,12 @@ export class SettingsScreen implements Screen {
       this.app.voice.missingOwn ? this.voiceMissing() : null,
       // web en gallego o euskera: Chrome con Google dice tener la voz y luego lee en castellano; los pasos, por si acaso
       !IS_NATIVE && !this.app.voice.missingOwn && (LANG === 'gl' || LANG === 'eu')
-        ? h('details', { class: 'voice-missing voice-help' },
-          h('summary', { class: 'small' }, h('strong', {}, `¿No habla en ${{ gl: 'galego', eu: 'euskaraz' }[LANG]}?`)),
+        // (a la vista, no plegado: el navegador no deja saber si la voz es de verdad)
+        ? h('div', { class: 'voice-missing voice-help' },
+          h('p', { class: 'small' }, h('strong', {}, `¿No habla en ${{ gl: 'galego', eu: 'euskaraz' }[LANG]}?`), ' ', 'Si ya habla en tu idioma, no hace falta hacer nada.'),
           h('p', { class: 'muted small' }, 'Google no tiene esta voz, pero la app gratuita AhoTTS sí:'),
-          ahoSteps())
+          ahoSteps(),
+          ahoPlayLink())
         : null,
       this.app.voice.engine ? h('p', { class: 'muted small voice-engine' }, `Motor de voz: ${this.app.voice.engine.label}.`) : null,
       list);
@@ -669,6 +671,11 @@ const GROUP_ICON: Record<string, IconName> = {
   'Avisos': 'volume', 'Motivación': 'bolt', 'Recordatorios': 'bell', 'Smartwatch': 'heart', 'Copia de seguridad': 'copy',
 };
 
+/** Web: enlace a la ficha de AhoTTS en Google Play (en el móvil abre la tienda). */
+function ahoPlayLink(): HTMLElement {
+  return h('a', { class: 'btn small', href: `https://play.google.com/store/apps/details?id=${AHO_PKG}`, target: '_blank', rel: 'noopener' }, icon('download'), 'Instala AhoTTS');
+}
+
 /** Gallego y euskera: pasos para tener la voz con AhoTTS (en la web, además, hay que ponerlo de motor preferido). */
 function ahoSteps(installed = false): HTMLElement {
   // app de Android: tres pasos, cada uno con el botón de debajo (que cambia cuando AhoTTS ya está)
@@ -679,7 +686,7 @@ function ahoSteps(installed = false): HTMLElement {
       h('li', {}, 'Elige la voz y descárgala. Al volver, Kasa Fit la usará sola.'));
   }
   return h('ol', { class: 'voice-steps muted small' },
-    h('li', {}, 'En un móvil Android, instala AhoTTS desde Google Play.'),
+    h('li', {}, 'En un móvil Android, instala AhoTTS desde Google Play (botón de abajo).'),
     h('li', {}, h('strong', {}, 'Abre AhoTTS e instala las voces que quieras'), ' ', '(galego, euskara…).'),
     h('li', {}, 'En los ajustes del móvil, pon AhoTTS como motor de voz preferido (Idioma › Salida de texto a voz).'),
     h('li', {}, 'Cierra el navegador del todo y vuelve a abrir Kasa Fit.'));

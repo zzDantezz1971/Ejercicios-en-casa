@@ -1390,6 +1390,8 @@ const ROWS: Row[] = [
   ["máxima", "màxima", "max"],
   ["mínima", "mínima", "min"],
   ["{n} vuelta", "{n} volta", "{n} round"],
+  ["En un móvil Android, instala AhoTTS desde Google Play (botón de abajo).", "En un mòbil Android, instal·la AhoTTS des de Google Play (botó de sota).", "On an Android phone, install AhoTTS from Google Play (button below)."],
+  ["Si ya habla en tu idioma, no hace falta hacer nada.", "Si ja parla en el teu idioma, no cal fer res.", "If it already speaks your language, there’s nothing to do."],
 ];
 
 export const UI_CA: Record<string, string> = Object.fromEntries(ROWS.map((r) => [r[0], r[1]]));
