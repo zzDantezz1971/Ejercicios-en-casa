@@ -155,6 +155,20 @@ const VIDEOS: Record<string, Video> = {
       { ms: 4500, shots: ['t-lliure-res'], k: 'Pas 6', h: 'Fes<br /><em>sèries</em>', p: 'Junta uns quants exercicis en una sèrie i tria quantes voltes es repeteix.' },
     ],
   },
+  // el menú Configuración
+  config: {
+    intro: 'Fes-la<br /><em>a la teva manera</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
+    screens: [
+      { ms: 4500, shots: ['cf-menu'], k: 'Configuració', h: 'Tot<br /><em>al teu gust</em>', p: 'Idioma, pantalla, el ninot, els temps, els avisos, recordatoris i còpia de seguretat.' },
+      { ms: 4500, shots: ['cf-idioma'], k: 'Idioma', h: 'En català<br /><em>i més</em>', p: 'Català, castellà, anglès, gallec i euskera.' },
+      { ms: 4500, shots: ['cf-pant'], k: 'Pantalla', h: 'Fosc, clar<br /><em>i colors</em>', p: 'Mode fosc, clar o automàtic, i el tema de color que més t’agradi.' },
+      { ms: 4500, shots: ['cf-ninot'], k: 'El ninot', h: 'Fes-te’l<br /><em>teu</em>', p: 'Pell, cabell, barba, roba, ulleres… Que s’assembli a tu.' },
+      { ms: 4500, shots: ['cf-temps'], k: 'Temps', h: 'Al teu<br /><em>ritme</em>', p: 'La pausa entre exercicis, el compte enrere de cada bloc i la durada de cada exercici.' },
+      { ms: 4500, shots: ['cf-avisos'], k: 'Avisos', h: 'Xiulets<br /><em>i veu</em>', p: 'Xiulets, vibració, la veu que diu cada exercici i el compte enrere, i la música.' },
+      { ms: 4500, shots: ['cf-rec'], k: 'Recordatoris', h: 'Que no se’t<br /><em>oblidi</em>', p: 'Avisos per entrenar, per anotar el pes i per fer la còpia de seguretat.' },
+      { ms: 4500, shots: ['cf-guia'], k: 'Guia de l’app', h: 'Tot,<br /><em>explicat</em>', p: 'Una guia de cada menú, pas a pas, per treure-li tot el suc.' },
+    ],
+  },
   // los tipos de tablas
   taules: {
     intro: 'Crea la teva<br /><em>taula d’exercicis</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
