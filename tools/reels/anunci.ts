@@ -143,6 +143,18 @@ const VIDEOS: Record<string, Video> = {
       { ms: 4500, shots: ['g-pay2'], k: 'Prémium', h: 'Menys d’1 €<br /><em>al mes</em>', p: '0,99 € al mes o 9,99 € l’any. Cancel·la quan vulguis des de Google Play.' },
     ],
   },
+  // cómo crear una tabla libre
+  lliure: {
+    intro: 'Crea una<br /><em>taula lliure</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
+    screens: [
+      { ms: 4500, shots: ['l-name'], k: 'Pas 1', h: 'Posa-li<br /><em>un nom</em>', p: 'A Taules › + Taula › Taula lliure, escriu el nom i prem «Crea».' },
+      { ms: 4500, shots: ['l-empty'], k: 'Pas 2', h: 'Sense blocs,<br /><em>al teu aire</em>', p: 'Una sola llista amb exercicis de qualsevol tipus, en l’ordre que vulguis.' },
+      { ms: 4500, shots: ['l-pick'], k: 'Pas 3', h: 'Tria els<br /><em>exercicis</em>', p: 'De qualsevol bloc: escalfament, força, abdominals o estiraments. Amb temps o repeticions.' },
+      { ms: 4500, shots: ['l-list'], k: 'Pas 4', h: 'Ordena’ls<br /><em>com vulguis</em>', p: 'Arrossega per l’ansa per moure’ls. Ajusta el temps, les repeticions i el pes.' },
+      { ms: 4500, shots: ['l-rest'], k: 'Pas 5', h: 'Afegeix<br /><em>descansos</em>', p: 'On tu vulguis i dels segons que vulguis.' },
+      { ms: 4500, shots: ['t-lliure-res'], k: 'Pas 6', h: 'Fes<br /><em>sèries</em>', p: 'Junta uns quants exercicis en una sèrie i tria quantes voltes es repeteix.' },
+    ],
+  },
   // los tipos de tablas
   taules: {
     intro: 'Crea la teva<br /><em>taula d’exercicis</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
