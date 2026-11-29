@@ -8,6 +8,10 @@ quien tenga el móvil en castellano (o en otro idioma sin ficha) verá la ficha 
 en catalán, castellano e inglés. Si funciona con quien busca en catalán, más adelante se añade la traducción al
 castellano (el texto ya está preparado abajo, en «Castellano», pero **no se sube todavía**).
 
+**Plan de idiomas (confirmado por David el 29 nov 2026):** primero la ficha en catalán (e inglés). Con la versión 21,
+gallego y euskera (Galicia y Euskadi). Más adelante, si funciona, se lanza en castellano para el resto de España
+(subir la ficha «Castellano» de abajo). Con el móvil en castellano, hasta entonces la ficha se ve en catalán.
+
 **29 nov 2026:** ca, es y en actualizadas (apartado «En forma, al teu ritme», pilates, repeticiones, tablas libres, música, agrupar tablas). **Las fichas gl y eu de abajo aún NO llevan estos cambios: traducirlos antes de subirlas.**
 
 **Versión 21:** se añaden las fichas en **gallego (gl-ES)** y **euskera (eu-ES)** (abajo; las revisan los amigos gallegos y de Bilbao antes de subirlas). Ese día, en las demás fichas, la última línea pasa a «En català, castellà, anglès, gallec i basc» / «In Catalan, Spanish, English, Galician and Basque».
