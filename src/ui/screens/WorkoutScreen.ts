@@ -239,7 +239,7 @@ export class WorkoutScreen implements Screen {
     const R = first && first.kind === 'exercise' ? first.rounds : 1;
     this.ui.rounds.textContent = `x${R}`;
     this.ui.rounds.hidden = R <= 1;
-    this.ui.rounds.setAttribute('aria-label', `${R} vueltas`);
+    this.ui.rounds.setAttribute('aria-label', plural(R, 'vuelta', 'vueltas'));
   }
 
   /** Un punto por ejercicio del apartado: hechos, actual y pendientes. */
