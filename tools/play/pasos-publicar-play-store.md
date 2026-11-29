@@ -118,21 +118,21 @@ Que **no quede nada en rojo** ni pendiente:
 
 ### Novetats del build 20 (catalán)
 ```
-• Mode fosc i color or per defecte.
-• Ordena les teves taules i agrupa-les com vulguis.
-• 9 exercicis nous de bíceps, esquena i oblics.
-• Afegir exercicis a una taula lliure és igual que a la taula buida.
-• La gràfica del pols, més clara.
+• Pilates: 25 exercicis, 3 taules fetes i objectiu al pla setmanal.
+• Exercicis per temps o per repeticions, i sèries dins dels blocs.
+• «Vols música?» abans de començar.
+• Mode fosc, i ordena i agrupa les teves taules.
+• Gràfica del pols en gran.
 • Petites correccions.
 ```
 
 ### Novetats del build 20 (inglés)
 ```
-• Dark mode and gold colour by default.
-• Sort your tables and group them as you like.
-• 9 new biceps, back and oblique exercises.
-• Adding exercises to a free table works like the empty table.
-• Clearer heart rate chart.
+• Pilates: 25 exercises, 3 ready-made routines and a goal in the weekly plan.
+• Exercises by time or by reps, and sets inside blocks.
+• “Want music?” before you start.
+• Dark mode, and sort and group your routines.
+• Bigger heart rate chart.
 • Small fixes.
 ```
 
@@ -141,11 +141,9 @@ Que **no quede nada en rojo** ni pendiente:
 • Ara també en gallec i basc. La veu, amb l’app gratuïta AhoTTS: Kasa Fit t’explica com tenir-la en pocs tocs.
 ```
 
-### Propuesta: dos líneas nuevas en la descripción completa (apartado «QUÈ POTS FER»)
-```
-• Fer taules lliures, sense blocs: els exercicis que vulguis, en l’ordre que vulguis, amb sèries i descansos.
-• Ordenar les teves taules i agrupar-les com vulguis.
-```
+### Ficha de la tienda (nombre y descripciones)
+Textos definitivos en `tools/play/ficha-google-play.md` (catalán, inglés y castellano actualizados el 29 nov 2026,
+con el apartado «EN FORMA, AL TEU RITME»).
 
 ---
 

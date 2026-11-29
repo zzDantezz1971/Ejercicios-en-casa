@@ -8,6 +8,8 @@ quien tenga el móvil en castellano (o en otro idioma sin ficha) verá la ficha 
 en catalán, castellano e inglés. Si funciona con quien busca en catalán, más adelante se añade la traducción al
 castellano (el texto ya está preparado abajo, en «Castellano», pero **no se sube todavía**).
 
+**29 nov 2026:** ca, es y en actualizadas (apartado «En forma, al teu ritme», pilates, repeticiones, tablas libres, música, agrupar tablas). **Las fichas gl y eu de abajo aún NO llevan estos cambios: traducirlos antes de subirlas.**
+
 **Versión 21:** se añaden las fichas en **gallego (gl-ES)** y **euskera (eu-ES)** (abajo; las revisan los amigos gallegos y de Bilbao antes de subirlas). Ese día, en las demás fichas, la última línea pasa a «En català, castellà, anglès, gallec i basc» / «In Catalan, Spanish, English, Galician and Basque».
 
 - Política de privacidad: https://zzdantezz1971.github.io/kasa-fit-privacidad/privacidad.html (repositorio aparte, público, para que siga funcionando cuando el de la app pase a privado)
@@ -26,7 +28,12 @@ Kasa Fit: Exercicis a casa
 Entrena a casa, accés en segons i sense registres. Senzill i sense anuncis.
 
 **Descripció completa**
-Entrena a casa amb rutines fetes a la teva mida: escalfament, peses, abdominals i estiraments.
+Entrena a casa amb rutines fetes a la teva mida: escalfament, peses, abdominals, pilates i estiraments.
+
+EN FORMA, AL TEU RITME
+Uns quants minuts al dia ja fan molt: guanyes força i flexibilitat, et mous amb més facilitat, tens més energia i acabes l’entrenament amb més bon humor. Tant si comences de zero com si ja entrenes, l’app s’adapta a tu.
+
+Si vols perdre pes, Kasa Fit t’ajuda a ser constant, que és el que de debò funciona: et diu les calories que gastes en cada entrenament, et deixa fixar-te un objectiu de pes i et mostra com avances setmana a setmana. Amb el pla setmanal, els recordatoris i les medalles, entrenar es converteix en un hàbit.
 
 COMENÇA EN SEGONS
 Res de registres ni de formularis interminables. Obre l’app, tria l’idioma i a entrenar: en pocs segons ja hi ets. Només et demanem unes poques dades per calcular les calories, i fins i tot aquestes són opcionals.
@@ -34,14 +41,16 @@ Res de registres ni de formularis interminables. Obre l’app, tria l’idioma i
 Cada exercici t’explica com es fa i t’assenyala en vermell els músculs que treballes i en turquesa els que estires.
 
 QUÈ POTS FER
-• Crear les teves taules amb més de 200 exercicis i triar quant dura cadascun i el pes (manuelles, pesa russa o barra).
+• Crear les teves taules amb més de 200 exercicis, per temps o per repeticions, i triar el pes (manuelles, pesa russa o barra).
+• Fer taules lliures, sense blocs: els exercicis que vulguis, en l’ordre que vulguis, amb sèries i descansos.
 • Que l’app et faci la taula, triar-ne una de feta o seguir un pla setmanal amb recordatoris.
-• Entrenar amb compte enrere, avisos per veu i vibració, i la pantalla sempre encesa.
+• Entrenar amb compte enrere, avisos per veu i vibració, la pantalla sempre encesa i la teva música.
 • Connectar un rellotge o un pulsòmetre per Bluetooth i veure el pols mentre entrenes.
 • Consultar l’historial al calendari, els minuts de cada setmana i el resum de cada mes.
 • Apuntar el pes, fixar-te un objectiu i veure’n l’evolució i l’IMC.
 • Guanyar medalles per la constància, el temps, les calories i molt més.
 • Posar-te objectius setmanals de minuts i calories.
+• Ordenar les teves taules i agrupar-les com vulguis.
 
 LES TEVES DADES SÓN TEVES
 • No cal crear cap compte.
@@ -65,7 +74,12 @@ Kasa Fit: Ejercicios en casa
 Entrena en casa, acceso en segundos y sin registros. Sencillo y sin anuncios.
 
 **Descripción completa**
-Entrena en casa con rutinas hechas a tu medida: calentamiento, pesas, abdominales y estiramientos.
+Entrena en casa con rutinas hechas a tu medida: calentamiento, pesas, abdominales, pilates y estiramientos.
+
+EN FORMA, A TU RITMO
+Unos pocos minutos al día ya cuentan mucho: ganas fuerza y flexibilidad, te mueves con más facilidad, tienes más energía y acabas el entrenamiento de mejor humor. Tanto si empiezas de cero como si ya entrenas, la app se adapta a ti.
+
+Si quieres perder peso, Kasa Fit te ayuda a ser constante, que es lo que de verdad funciona: te dice las calorías que gastas en cada entrenamiento, te deja fijarte un objetivo de peso y te muestra cómo avanzas semana a semana. Con el plan semanal, los recordatorios y las medallas, entrenar se convierte en un hábito.
 
 EMPIEZA EN SEGUNDOS
 Nada de registros ni de formularios interminables. Abres la app, eliges el idioma y a entrenar: en pocos segundos ya estás dentro. Solo te pedimos unos pocos datos para calcular las calorías, y hasta esos son opcionales.
@@ -73,14 +87,16 @@ Nada de registros ni de formularios interminables. Abres la app, eliges el idiom
 Cada ejercicio te explica cómo se hace y te marca en rojo los músculos que trabajas y en turquesa los que estiras.
 
 QUÉ PUEDES HACER
-• Crear tus tablas con más de 200 ejercicios y elegir cuánto dura cada uno y el peso (mancuernas, pesa rusa o barra).
+• Crear tus tablas con más de 200 ejercicios, por tiempo o por repeticiones, y elegir el peso (mancuernas, pesa rusa o barra).
+• Hacer tablas libres, sin bloques: los ejercicios que quieras, en el orden que quieras, con series y descansos.
 • Que la app te haga la tabla, elegir una ya hecha o seguir un plan semanal con recordatorios.
-• Entrenar con cuenta atrás, avisos por voz y vibración, y la pantalla siempre encendida.
+• Entrenar con cuenta atrás, avisos por voz y vibración, la pantalla siempre encendida y tu música.
 • Conectar un reloj o un pulsómetro por Bluetooth y ver tu pulso mientras entrenas.
 • Consultar tu historial en el calendario, los minutos de cada semana y el resumen de cada mes.
 • Anotar tu peso, fijarte un objetivo y ver su evolución y tu IMC.
 • Ganar medallas por la constancia, el tiempo, las calorías y mucho más.
 • Ponerte objetivos semanales de minutos y calorías.
+• Ordenar tus tablas y agruparlas como quieras.
 
 TUS DATOS SON TUYOS
 • No hace falta crear ninguna cuenta.
@@ -182,7 +198,12 @@ Kasa Fit: Home Workout
 Train at home, access in seconds and no sign-up. Simple and ad-free.
 
 **Full description**
-Train at home with routines made to fit you: warm-up, weights, abs and stretching.
+Train at home with routines made to fit you: warm-up, weights, abs, Pilates and stretching.
+
+GET FIT AT YOUR OWN PACE
+A few minutes a day go a long way: you gain strength and flexibility, move more easily, have more energy and finish each workout in a better mood. Whether you’re starting from scratch or already train, the app adapts to you.
+
+If you want to lose weight, Kasa Fit helps you stay consistent, which is what really works: it shows the calories you burn in each workout, lets you set a weight goal and shows your progress week by week. With the weekly plan, reminders and medals, training becomes a habit.
 
 START IN SECONDS
 No sign-up and no endless forms. Open the app, pick your language and start training: you’re in within seconds. We only ask for a few details to work out calories, and even those are optional.
@@ -190,14 +211,16 @@ No sign-up and no endless forms. Open the app, pick your language and start trai
 Each exercise explains how to do it and highlights in red the muscles you work and in teal the ones you stretch.
 
 WHAT YOU CAN DO
-• Build your own routines from over 200 exercises and choose how long each one lasts and the weight (dumbbells, kettlebell or barbell).
+• Build your own routines from over 200 exercises, by time or by reps, and choose the weight (dumbbells, kettlebell or barbell).
+• Make free routines without blocks: the exercises you want, in the order you want, with sets and rests.
 • Let the app build a routine for you, pick a ready-made one or follow a weekly plan with reminders.
-• Train with a countdown, voice and vibration cues, and the screen always on.
+• Train with a countdown, voice and vibration cues, the screen always on and your music.
 • Connect a watch or heart rate monitor over Bluetooth and see your heart rate as you train.
 • Check your history on the calendar, your minutes each week and your monthly summary.
 • Log your weight, set a goal and follow your progress and BMI.
 • Earn medals for consistency, time, calories and much more.
 • Set weekly goals for minutes and calories.
+• Sort your routines and group them as you like.
 
 YOUR DATA IS YOURS
 • No account needed.
