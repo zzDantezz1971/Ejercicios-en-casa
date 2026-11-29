@@ -1,5 +1,7 @@
 # Pendiente para la versión Android (antes de subirla a Play Store)
 
+**Guía paso a paso para publicar (con casillas): `tools/play/pasos-publicar-play-store.md`.**
+
 ## Para más adelante (anotado 29 nov 2026)
 
 - **Ficha de Google Play en gallego y euskera** (para la versión 21, que trae los dos idiomas): traducir a gl y eu la
