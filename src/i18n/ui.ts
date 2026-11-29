@@ -1380,6 +1380,12 @@ const ROWS: Row[] = [
   ["{a} ejercicios elegidos", "{a} exercicis triats", "{a} exercises chosen"],
   ["Como serie", "Com a sèrie", "As a set"],
   ["Añadir ({a})", "Afegeix ({a})", "Add ({a})"],
+  ["Instala AhoTTS", "Instal·la AhoTTS", "Install AhoTTS"],
+  ["Descarga la voz", "Descarrega la veu", "Download the voice"],
+  ["Pulsa «Instala AhoTTS» y, en Google Play, «Instalar».", "Prem «Instal·la AhoTTS» i, a Google Play, «Instal·la».", "Tap “Install AhoTTS” and then “Install” in Google Play."],
+  ["Vuelve a Kasa Fit y pulsa «Descarga la voz».", "Torna a Kasa Fit i prem «Descarrega la veu».", "Come back to Kasa Fit and tap “Download the voice”."],
+  ["Elige la voz y descárgala. Al volver, Kasa Fit la usará sola.", "Tria la veu i descarrega-la. En tornar, Kasa Fit la farà servir sola.", "Pick the voice and download it. When you come back, Kasa Fit will use it on its own."],
+  ["AhoTTS ya está instalada: solo falta descargar la voz.", "AhoTTS ja està instal·lada: només falta descarregar la veu.", "AhoTTS is installed: you just need to download the voice."],
 ];
 
 export const UI_CA: Record<string, string> = Object.fromEntries(ROWS.map((r) => [r[0], r[1]]));

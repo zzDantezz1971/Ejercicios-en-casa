@@ -5,6 +5,7 @@ import { showUpdateDialog, showVersionNews } from '../components/updateDialog';
 import { APP_BUILD, APP_VERSION, BUILD_TIME, checkForUpdate, updateReady } from '../../services/Updates';
 import { IS_NATIVE } from '../../platform/native';
 import { KasaNative } from '../../platform/kasaNative';
+import { AHO_PKG } from '../../services/Voice';
 import { healthStatus, installHealth, requestHealth } from '../../services/Health';
 import { remindersOf, type ReminderKind } from '../../domain/reminders';
 import { dayName, EVERY, RemindersScreen, WEEK } from './RemindersScreen';
@@ -522,12 +523,14 @@ export class SettingsScreen implements Screen {
     const other = LANG === 'gl' || LANG === 'eu';
     return h('div', { class: 'voice-missing' },
       h('p', { class: 'small' }, h('strong', {}, `${IS_NATIVE ? 'Tu móvil' : 'Este navegador'} no tiene voz en ${name}.`), ' ', 'Los avisos se dicen en castellano.'),
-      other ? h('p', { class: 'muted small' }, 'Google no tiene esta voz, pero la app gratuita AhoTTS sí:') : null,
-      other ? ahoSteps()
+      other ? h('p', { class: 'muted small' }, IS_NATIVE && this.app.voice.ahoInstalled ? 'AhoTTS ya está instalada: solo falta descargar la voz.' : 'Google no tiene esta voz, pero la app gratuita AhoTTS sí:') : null,
+      other ? ahoSteps(this.app.voice.ahoInstalled)
         : !IS_NATIVE
           ? h('p', { class: 'muted small' }, 'En la app de Android, si instalas la voz en el móvil, los avisos se dirán en tu idioma.')
           : h('p', { class: 'muted small' }, 'Para instalarla: ajustes del móvil › Idioma › Salida de texto a voz › Motor de voz de Google › Instalar datos de voz.'),
-      IS_NATIVE ? h('button', { class: 'btn small', onclick: () => { void KasaNative.openVoiceInstall(other ? { store: 'AhoTTS' } : undefined).catch(() => undefined); } }, icon('download'), other ? 'Buscar AhoTTS en Google Play' : 'Instalar la voz') : null,
+      // gallego y euskera: el botón lleva a la ficha de AhoTTS en Google Play y, cuando ya está, a descargar la voz
+      IS_NATIVE ? h('button', { class: 'btn small', onclick: () => { void KasaNative.openVoiceInstall(other ? { pkg: AHO_PKG } : undefined).catch(() => undefined); } }, icon('download'),
+        !other ? 'Instalar la voz' : this.app.voice.ahoInstalled ? 'Descarga la voz' : 'Instala AhoTTS') : null,
       h('p', { class: 'muted small' }, 'Mientras, puedes elegir otra voz aquí debajo.'));
   }
 
@@ -547,6 +550,23 @@ export class SettingsScreen implements Screen {
         : null,
       this.app.voice.engine ? h('p', { class: 'muted small voice-engine' }, `Motor de voz: ${this.app.voice.engine.label}.`) : null,
       list);
+    // gallego y euskera en Android: al volver de Google Play o de AhoTTS, se mira otra vez; si ha cambiado algo, la
+    // tarjeta se rehace y, si ya hay voz, se dice una frase para que se oiga que funciona
+    if (IS_NATIVE && (LANG === 'gl' || LANG === 'eu') && this.app.voice.missingOwn) {
+      const was = this.app.voice.ahoInstalled;
+      const onVisible = () => {
+        if (!card.isConnected) { document.removeEventListener('visibilitychange', onVisible); return; }
+        if (document.visibilityState !== 'visible') return;
+        void this.app.voice.checked.then(() => {
+          const v = this.app.voice;
+          if (!card.isConnected || (v.missingOwn && v.ahoInstalled === was)) return;
+          document.removeEventListener('visibilitychange', onVisible);
+          card.replaceWith(this.voiceCard());
+          if (!v.missingOwn) { v.unlock(); void v.preview(undefined, sample); }
+        });
+      };
+      document.addEventListener('visibilitychange', onVisible);
+    }
     const sample = { es: 'Hola, así sonarán los avisos.', ca: 'Hola, així sonaran els avisos.', en: 'Hi, this is how the alerts will sound.', gl: 'Ola, así soarán os avisos.', eu: 'Kaixo, horrela entzungo dira abisuak.' }[this.app.voice.lang];
     void this.app.voice.voices().then((voices) => {
       let cur = this.app.store.settings.voiceId ?? '';
@@ -650,12 +670,17 @@ const GROUP_ICON: Record<string, IconName> = {
 };
 
 /** Gallego y euskera: pasos para tener la voz con AhoTTS (en la web, además, hay que ponerlo de motor preferido). */
-function ahoSteps(): HTMLElement {
+function ahoSteps(installed = false): HTMLElement {
+  // app de Android: tres pasos, cada uno con el botón de debajo (que cambia cuando AhoTTS ya está)
+  if (IS_NATIVE) {
+    return h('ol', { class: 'voice-steps muted small' },
+      h('li', { class: installed ? 'done' : '' }, 'Pulsa «Instala AhoTTS» y, en Google Play, «Instalar».'),
+      h('li', {}, 'Vuelve a Kasa Fit y pulsa «Descarga la voz».'),
+      h('li', {}, 'Elige la voz y descárgala. Al volver, Kasa Fit la usará sola.'));
+  }
   return h('ol', { class: 'voice-steps muted small' },
-    h('li', {}, IS_NATIVE ? 'Instala AhoTTS desde Google Play (botón de abajo).' : 'En un móvil Android, instala AhoTTS desde Google Play.'),
+    h('li', {}, 'En un móvil Android, instala AhoTTS desde Google Play.'),
     h('li', {}, h('strong', {}, 'Abre AhoTTS e instala las voces que quieras'), ' ', '(galego, euskara…).'),
-    IS_NATIVE
-      ? h('li', {}, 'Vuelve a Kasa Fit: usará esa voz sola, sin cambiar nada más del móvil.')
-      : h('li', {}, 'En los ajustes del móvil, pon AhoTTS como motor de voz preferido (Idioma › Salida de texto a voz).'),
-    IS_NATIVE ? null : h('li', {}, 'Cierra el navegador del todo y vuelve a abrir Kasa Fit.'));
+    h('li', {}, 'En los ajustes del móvil, pon AhoTTS como motor de voz preferido (Idioma › Salida de texto a voz).'),
+    h('li', {}, 'Cierra el navegador del todo y vuelve a abrir Kasa Fit.'));
 }

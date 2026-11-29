@@ -72,11 +72,16 @@ export class Voice {
    */
   private webLoaded: Promise<void> = Promise.resolve();
 
+  /** App Android: ¿está instalado AhoTTS (el motor de voz con gallego y euskera)? */
+  ahoInstalled = false;
+  /** App Android: se cumple cuando se ha acabado de mirar qué motores y voces hay (al abrir y al volver a la app). */
+  checked: Promise<void> = Promise.resolve();
+
   constructor() {
     if (IS_NATIVE) {
-      void this.pickNative();
-      // al volver de instalar una voz en los ajustes del móvil, se vuelve a mirar si ya está
-      document.addEventListener?.('visibilitychange', () => { if (document.visibilityState === 'visible') void this.pickNative(); });
+      this.checked = this.pickNative();
+      // al volver de instalar una voz en los ajustes del móvil (o en AhoTTS), se vuelve a mirar si ya está
+      document.addEventListener?.('visibilitychange', () => { if (document.visibilityState === 'visible') this.checked = this.pickNative(); });
       return;
     }
     if (!this.synth) return;
@@ -106,6 +111,7 @@ export class Voice {
     const want = VOICE_CODE[LANG];
     const st = await KasaNative.voiceStatus({ lang: want }).catch(() => null);
     if (st && st.engines.length) {
+      this.ahoInstalled = st.engines.some((e) => e.engine === AHO_PKG);
       const def = st.engines.find((e) => e.isDefault) ?? st.engines.find((e) => e.engine === st.default);
       const pick = chooseEngine(st.engines, def?.engine);
       if (pick === 'default') {
@@ -253,6 +259,9 @@ export function engineHas(e: EngineStatus): boolean {
 }
 
 /** 'default' = el motor del móvil; un motor = ese otro; null = ninguno tiene el idioma (se habla en castellano). */
+/** Paquete de AhoTTS (Aholab, UPV/EHU): motor de voz gratuito con gallego y euskera, que Google no tiene. */
+export const AHO_PKG = 'com.aholab.ahottsandroid';
+
 export function chooseEngine(engines: EngineStatus[], defEngine: string | undefined): EngineStatus | 'default' | null {
   const def = engines.find((e) => e.engine === defEngine);
   if (def && engineHas(def)) return 'default';

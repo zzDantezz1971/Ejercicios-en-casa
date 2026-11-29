@@ -78,6 +78,8 @@
         <package android:name="com.spotify.music" />
         <!-- saber si está instalado Health Connect -->
         <package android:name="com.google.android.apps.healthdata" />
+        <!-- voz en gallego y euskera: saber si está AhoTTS -->
+        <package android:name="com.aholab.ahottsandroid" />
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.APP_MUSIC" />

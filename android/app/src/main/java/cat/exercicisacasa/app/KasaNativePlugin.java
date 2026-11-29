@@ -260,6 +260,27 @@ public class KasaNativePlugin extends Plugin {
         JSObject r = new JSObject();
         Context ctx = getContext();
         boolean ok = false;
+        // con «pkg»: un motor de voz concreto (p. ej., AhoTTS para gallego o euskera). Si no está, su ficha de Google
+        // Play; si ya está, su pantalla para descargar voces (o, si no la tiene, la app sin más)
+        String pkg = call.getString("pkg", null);
+        if (pkg != null) {
+            boolean installed;
+            try { ctx.getPackageManager().getPackageInfo(pkg, 0); installed = true; } catch (PackageManager.NameNotFoundException e) { installed = false; }
+            Intent[] tries = installed
+                ? new Intent[] { new Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA).setPackage(pkg), ctx.getPackageManager().getLaunchIntentForPackage(pkg) }
+                : new Intent[] { new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + pkg)), new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + pkg)) };
+            for (Intent i : tries) {
+                if (i == null) continue;
+                try {
+                    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    ctx.startActivity(i);
+                    r.put("opened", true);
+                    r.put("installed", installed);
+                    call.resolve(r);
+                    return;
+                } catch (ActivityNotFoundException | SecurityException e) { /* la siguiente */ }
+            }
+        }
         // con «store»: busca esa app en Google Play (p. ej., un motor de voz con el idioma que falta)
         String store = call.getString("store", null);
         if (store != null) {

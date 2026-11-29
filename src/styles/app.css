@@ -1904,6 +1904,7 @@ button.plan-row { cursor: pointer; }
 .tables-empty-icon .ico { width: 28px; height: 28px; }
 .tables-empty h2 { font-size: 1.4rem; text-transform: uppercase; }
 .voice-steps { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 4px; }
+.voice-steps li.done { text-decoration: line-through; opacity: .6; }
 /* Serie dentro de un bloque (tablas por bloques): el mismo recuadro que en la tabla libre */
 .block-list > .sortable > .sort-row:has(.free-group) { background: none; border: 0; padding: 0; box-shadow: none; position: relative; }
 .block-list > .sortable > .sort-row:has(.free-group) > .sort-content { flex: 1; min-width: 0; }

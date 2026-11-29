@@ -25,8 +25,9 @@ export interface KasaNative {
   musicApps(): Promise<{ apps: Array<{ package: string; label: string; icon?: string }> }>;
   /** Abre una app concreta por su paquete. */
   openApp(o: { package: string }): Promise<{ opened: boolean }>;
-  /** Abre la pantalla del móvil para instalar voces (o los ajustes de texto a voz). */
-  openVoiceInstall(o?: { store?: string }): Promise<{ opened: boolean }>;
+  /** Abre la pantalla del móvil para instalar voces (o los ajustes de texto a voz). Con pkg, la de ese motor de voz:
+   *  su ficha de Google Play si no está instalado; si ya lo está, su pantalla para descargar voces. */
+  openVoiceInstall(o?: { store?: string; pkg?: string }): Promise<{ opened: boolean; installed?: boolean }>;
 }
 
 /** Lo que contesta un motor de voz sobre un idioma (ver KasaNativePlugin.voiceStatus). */
