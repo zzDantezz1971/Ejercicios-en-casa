@@ -1338,4 +1338,6 @@ export const UI_EU: Record<string, string> = {
   "Para que los avisos se digan en {x}, el móvil necesita esa voz.": "Abisuak {x} entzuteko, mugikorrak ahots hori behar du.",
   "Google no tiene esta voz, pero puedes tenerla gratis con la app AhoTTS.": "Google-k ez du ahots hau, baina doan izan dezakezu AhoTTS aplikazioarekin.",
   "¿Quieres instalarla?": "Instalatu nahi duzu?",
+  "Elige la voz y descárgala.": "Aukeratu ahotsa eta deskargatu.",
+  "Al volver, Kasa Fit la usará sola.": "Itzultzean, Kasa Fit-ek berak erabiliko du.",
 };

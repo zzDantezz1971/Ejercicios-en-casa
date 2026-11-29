@@ -1,5 +1,11 @@
 [
   {
+    "fecha": "2026-11-29T10:38:38Z",
+    "es": "Voz en gallego y euskera: el aviso al cambiar de idioma ahora explica los pasos, también que después de instalar AhoTTS hay que descargar la voz dentro de ella. En el móvil, al volver de Google Play con AhoTTS instalada, la app te propone descargar la voz al momento.",
+    "ca": "Veu en gallec i basc: l’avís en canviar d’idioma ara explica els passos, també que després d’instal·lar AhoTTS cal descarregar-hi la veu. Al mòbil, en tornar de Google Play amb AhoTTS instal·lada, l’app et proposa descarregar la veu al moment.",
+    "en": "Galician and Basque voice: the notice when changing language now explains the steps, including that after installing AhoTTS you need to download the voice inside it. On the phone, when you come back from Google Play with AhoTTS installed, the app offers to download the voice right away."
+  },
+  {
     "fecha": "2026-11-29T10:34:15Z",
     "es": "Al cambiar de idioma, si el móvil no tiene esa voz, la app te avisa y te ofrece instalarla: catalán (y los demás) con las voces de Google; gallego y euskera, con la app gratuita AhoTTS.",
     "ca": "En canviar d’idioma, si el mòbil no té aquesta veu, l’app t’avisa i t’ofereix instal·lar-la: català (i la resta) amb les veus de Google; gallec i basc, amb l’app gratuïta AhoTTS.",

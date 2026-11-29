@@ -6,7 +6,7 @@ import { APP_BUILD, APP_VERSION, BUILD_TIME, checkForUpdate, updateReady } from 
 import { IS_NATIVE } from '../../platform/native';
 import { KasaNative } from '../../platform/kasaNative';
 import { AHO_PKG } from '../../services/Voice';
-import { markLangChanged } from '../components/voiceLangPrompt';
+import { ahoPlayLink, ahoSteps, markLangChanged } from '../components/voiceLangPrompt';
 import { healthStatus, installHealth, requestHealth } from '../../services/Health';
 import { remindersOf, type ReminderKind } from '../../domain/reminders';
 import { dayName, EVERY, RemindersScreen, WEEK } from './RemindersScreen';
@@ -672,24 +672,3 @@ const GROUP_ICON: Record<string, IconName> = {
   'Suscripción': 'star', 'Prémium': 'star', 'Idioma': 'globe', 'Pantalla': 'sun', 'Muñeco': 'user', 'Tiempos de los ejercicios': 'clock',
   'Avisos': 'volume', 'Motivación': 'bolt', 'Recordatorios': 'bell', 'Smartwatch': 'heart', 'Copia de seguridad': 'copy',
 };
-
-/** Web: enlace a la ficha de AhoTTS en Google Play (en el móvil abre la tienda). */
-function ahoPlayLink(): HTMLElement {
-  return h('a', { class: 'btn small', href: `https://play.google.com/store/apps/details?id=${AHO_PKG}`, target: '_blank', rel: 'noopener' }, icon('download'), 'Instala AhoTTS');
-}
-
-/** Gallego y euskera: pasos para tener la voz con AhoTTS (en la web, además, hay que ponerlo de motor preferido). */
-function ahoSteps(installed = false): HTMLElement {
-  // app de Android: tres pasos, cada uno con el botón de debajo (que cambia cuando AhoTTS ya está)
-  if (IS_NATIVE) {
-    return h('ol', { class: 'voice-steps muted small' },
-      h('li', { class: installed ? 'done' : '' }, 'Pulsa «Instala AhoTTS» y, en Google Play, «Instalar».'),
-      h('li', {}, 'Vuelve a Kasa Fit y pulsa «Descarga la voz».'),
-      h('li', {}, 'Elige la voz y descárgala. Al volver, Kasa Fit la usará sola.'));
-  }
-  return h('ol', { class: 'voice-steps muted small' },
-    h('li', {}, 'En un móvil Android, instala AhoTTS desde Google Play (botón de abajo).'),
-    h('li', {}, h('strong', {}, 'Abre AhoTTS e instala las voces que quieras'), ' ', '(galego, euskara…).'),
-    h('li', {}, 'En los ajustes del móvil, pon AhoTTS como motor de voz preferido (Idioma › Salida de texto a voz).'),
-    h('li', {}, 'Cierra el navegador del todo y vuelve a abrir Kasa Fit.'));
-}

@@ -2032,3 +2032,6 @@ button.plan-row { cursor: pointer; }
 .routine-footer.pick .footer-info { flex-basis: 100%; }
 .routine-footer.pick .btn { flex: 1 1 0; justify-content: center; white-space: nowrap; }
 .voice-missing a.btn { text-decoration: none; }
+.dialog-body, .dialog-body > div { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.dialog-body p { margin: 0; }
+.dialog-body .voice-steps { gap: 6px; }

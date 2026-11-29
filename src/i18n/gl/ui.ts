@@ -1338,4 +1338,6 @@ export const UI_GL: Record<string, string> = {
   "Para que los avisos se digan en {x}, el móvil necesita esa voz.": "Para que os avisos se digan en {x}, o móbil precisa esa voz.",
   "Google no tiene esta voz, pero puedes tenerla gratis con la app AhoTTS.": "Google non ten esta voz, pero podes tela de balde coa app AhoTTS.",
   "¿Quieres instalarla?": "Queres instalala?",
+  "Elige la voz y descárgala.": "Escolle a voz e descárgaa.",
+  "Al volver, Kasa Fit la usará sola.": "Ao volver, Kasa Fit usaraa soa.",
 };

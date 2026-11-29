@@ -42,7 +42,7 @@ export function humanDuration(total: number): string {
 }
 
 /** Diálogo de confirmación dentro de la página. */
-export function confirmDialog(text: string, ok: string, cancel = 'Cancelar', danger = false): Promise<boolean> {
+export function confirmDialog(text: string | Node, ok: string, cancel = 'Cancelar', danger = false): Promise<boolean> {
   return new Promise((resolve) => {
     const close = (v: boolean) => {
       wrap.remove();
@@ -54,7 +54,7 @@ export function confirmDialog(text: string, ok: string, cancel = 'Cancelar', dan
       h(
         'div',
         { class: 'dialog', role: 'dialog', 'aria-modal': 'true' },
-        h('p', {}, text),
+        typeof text === 'string' ? h('p', {}, text) : h('div', { class: 'dialog-body' }, text),
         h('div', { class: 'dialog-actions' },
           cancel ? h('button', { class: 'btn ghost', onclick: () => close(false) }, cancel) : null,
           h('button', { class: danger ? 'btn primary danger-solid' : 'btn primary', onclick: () => close(true) }, ok)),
