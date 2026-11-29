@@ -1,5 +1,11 @@
 [
   {
+    "fecha": "2026-11-29T10:34:15Z",
+    "es": "Al cambiar de idioma, si el móvil no tiene esa voz, la app te avisa y te ofrece instalarla: catalán (y los demás) con las voces de Google; gallego y euskera, con la app gratuita AhoTTS.",
+    "ca": "En canviar d’idioma, si el mòbil no té aquesta veu, l’app t’avisa i t’ofereix instal·lar-la: català (i la resta) amb les veus de Google; gallec i basc, amb l’app gratuïta AhoTTS.",
+    "en": "When you change language, if your phone doesn't have that voice, the app tells you and offers to install it: Catalan (and the rest) with Google's voices; Galician and Basque with the free AhoTTS app."
+  },
+  {
     "fecha": "2026-11-29T10:29:07Z",
     "es": "Web en gallego o euskera: en Ajustes › Voz, la ayuda para tener la voz con AhoTTS ya se ve siempre (antes estaba plegada) y tiene un botón directo a AhoTTS en Google Play.",
     "ca": "Web en gallec o basc: a Configuració › Veu, l’ajuda per tenir la veu amb AhoTTS ja es veu sempre (abans estava plegada) i té un botó directe a AhoTTS a Google Play.",

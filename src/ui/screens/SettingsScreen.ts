@@ -6,6 +6,7 @@ import { APP_BUILD, APP_VERSION, BUILD_TIME, checkForUpdate, updateReady } from 
 import { IS_NATIVE } from '../../platform/native';
 import { KasaNative } from '../../platform/kasaNative';
 import { AHO_PKG } from '../../services/Voice';
+import { markLangChanged } from '../components/voiceLangPrompt';
 import { healthStatus, installHealth, requestHealth } from '../../services/Health';
 import { remindersOf, type ReminderKind } from '../../domain/reminders';
 import { dayName, EVERY, RemindersScreen, WEEK } from './RemindersScreen';
@@ -152,6 +153,7 @@ export class SettingsScreen implements Screen {
       await flushDurable();
       // al volver a abrir, en Ajustes (no en Inicio)
       try { sessionStorage.setItem('abrir-ajustes', '1'); } catch { /* sin almacenamiento */ }
+      markLangChanged();
       location.reload();
     };
     return h('section', { class: 'card setting rest-card lang-card' },

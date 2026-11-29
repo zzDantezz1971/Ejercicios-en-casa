@@ -1335,4 +1335,7 @@ export const UI_GL: Record<string, string> = {
   "{n} vuelta": "{n} volta",
   "En un móvil Android, instala AhoTTS desde Google Play (botón de abajo).": "Nun móbil Android, instala AhoTTS desde Google Play (botón de abaixo).",
   "Si ya habla en tu idioma, no hace falta hacer nada.": "Se xa fala no teu idioma, non fai falta facer nada.",
+  "Para que los avisos se digan en {x}, el móvil necesita esa voz.": "Para que os avisos se digan en {x}, o móbil precisa esa voz.",
+  "Google no tiene esta voz, pero puedes tenerla gratis con la app AhoTTS.": "Google non ten esta voz, pero podes tela de balde coa app AhoTTS.",
+  "¿Quieres instalarla?": "Queres instalala?",
 };

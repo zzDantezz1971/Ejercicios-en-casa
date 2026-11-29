@@ -192,6 +192,11 @@ export class Voice {
     await this.useVoice(keep || undefined);
   }
 
+  /** Se cumple cuando ya se sabe qué voces hay (app Android: motores y voces; web: la lista del navegador). */
+  ready(): Promise<void> {
+    return IS_NATIVE ? this.checked : this.webLoaded;
+  }
+
   /** ¿Falta la voz del idioma de la app (y por eso los avisos se dicen en castellano)? */
   get missingOwn(): boolean {
     return this.lang !== LANG;

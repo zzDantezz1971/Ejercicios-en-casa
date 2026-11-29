@@ -1,3 +1,4 @@
+import { checkVoiceAfterLangChange } from './ui/components/voiceLangPrompt';
 import '@fontsource/barlow/latin-400.css';
 import '@fontsource/barlow/latin-500.css';
 import '@fontsource/barlow/latin-600.css';
@@ -41,6 +42,8 @@ async function start(): Promise<void> {
     try { toSettings = sessionStorage.getItem('abrir-ajustes') === '1'; sessionStorage.removeItem('abrir-ajustes'); } catch { /* sin almacenamiento */ }
     app.openTab(toSettings ? 'ajustes' : 'inicio');
   }
+  // acaba de cambiar de idioma: si el móvil no tiene esa voz, se ofrece instalarla
+  void checkVoiceAfterLangChange(app);
   // App Android actualizada desde Google Play: se enseña qué ha cambiado
   if (firstRunOfNewVersion()) void showUpdateDialog();
 }

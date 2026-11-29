@@ -1,3 +1,4 @@
+import { markLangChanged } from '../components/voiceLangPrompt';
 import { LANG, LANGS } from '../../i18n';
 import { flushDurable } from '../../platform/durable';
 import { SEXES, SEX_LABELS, type Profile, type Sex } from '../../domain/types';
@@ -85,6 +86,7 @@ export class WelcomeScreen implements Screen {
       this.app.store.saveSettings({ ...this.app.store.settings, lang: id });
       // la app se recarga en el idioma elegido y vuelve a esta misma pantalla
       await flushDurable();
+      markLangChanged();
       location.reload();
     };
     this.el.append(

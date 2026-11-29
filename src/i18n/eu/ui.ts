@@ -1335,4 +1335,7 @@ export const UI_EU: Record<string, string> = {
   "{n} vuelta": "{n} itzuli",
   "En un móvil Android, instala AhoTTS desde Google Play (botón de abajo).": "Android mugikor batean, instalatu AhoTTS Google Play-tik (beheko botoia).",
   "Si ya habla en tu idioma, no hace falta hacer nada.": "Dagoeneko zure hizkuntzan hitz egiten badu, ez duzu ezer egin behar.",
+  "Para que los avisos se digan en {x}, el móvil necesita esa voz.": "Abisuak {x} entzuteko, mugikorrak ahots hori behar du.",
+  "Google no tiene esta voz, pero puedes tenerla gratis con la app AhoTTS.": "Google-k ez du ahots hau, baina doan izan dezakezu AhoTTS aplikazioarekin.",
+  "¿Quieres instalarla?": "Instalatu nahi duzu?",
 };
