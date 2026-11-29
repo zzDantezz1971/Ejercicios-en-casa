@@ -61,7 +61,8 @@ Que **no quede nada en rojo** ni pendiente:
       (textos en `tools/play/ficha-google-play.md`).
 - [ ] **Capturas de pantalla** del móvil (mínimo 2; mejor 4-8).
 - [ ] **Icono** (512×512).
-- [ ] **Gráfico de funciones** (1024×500), 🤖 hacerlo nuevo **sin los maniquís antiguos** ← pendiente.
+- [x] **Gráfico de funciones** (1024×500): hecho el 29 nov 2026 → `tools/play/grafic/grafic-B-mobils.png` (también en el Drive,
+      carpeta «Exercicis a casa»). Frase: «Entrena a casa, al teu ritme». 👤 Falta subirlo a Play Console.
 - [ ] Categoría: **Salud y forma física**. Correo de contacto.
 
 ### 3c. Suscripción
