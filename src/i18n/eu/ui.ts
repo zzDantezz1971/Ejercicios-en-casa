@@ -1332,4 +1332,5 @@ export const UI_EU: Record<string, string> = {
   "media": "batez bestekoa",
   "máxima": "gehienekoa",
   "mínima": "gutxienekoa",
+  "{n} vuelta": "{n} itzuli",
 };

@@ -1332,4 +1332,5 @@ export const UI_GL: Record<string, string> = {
   "media": "media",
   "máxima": "máxima",
   "mínima": "mínima",
+  "{n} vuelta": "{n} volta",
 };

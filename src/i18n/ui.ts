@@ -1389,6 +1389,7 @@ const ROWS: Row[] = [
   ["media", "mitjana", "average"],
   ["máxima", "màxima", "max"],
   ["mínima", "mínima", "min"],
+  ["{n} vuelta", "{n} volta", "{n} round"],
 ];
 
 export const UI_CA: Record<string, string> = Object.fromEntries(ROWS.map((r) => [r[0], r[1]]));
