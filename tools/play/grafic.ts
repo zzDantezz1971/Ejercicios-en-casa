@@ -42,7 +42,7 @@ async function left() {
   g.fillStyle = '#fff'; g.font = '700 108px "Barlow Condensed"'; g.textBaseline = 'alphabetic';
   g.fillText('KASA FIT', x - 4, 285);
   g.fillStyle = '#F2C14E'; g.font = '600 40px Barlow';
-  g.fillText('Entrena a casa en segons', x, 340);
+  g.fillText(q.get('f') ?? 'Entrena a casa en segons', x, 340);
   // las cuatro barras de colores del logo (los cuatro bloques)
   const cols = ['#F58A3A', '#4A7BFF', '#E9467A', '#22C3A6'];
   cols.forEach((c, i) => { g.fillStyle = c; rr(x + i * 52, 368, 42, 8, 4); g.fill(); });
