@@ -170,6 +170,58 @@ const VIDEOS: Record<string, Video> = {
       { ms: 4500, shots: ['cf-guia'], k: 'Guia de l’app', h: 'Tot,<br /><em>explicat</em>', p: 'Una guia de cada menú, pas a pas, per treure-li tot el suc.' },
     ],
   },
+  // el menú Inici
+  inici: {
+    intro: 'El menú<br /><em>Inici</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
+    screens: [
+      { ms: 4500, shots: ['z-i-home'], k: 'La teva taula', h: 'Obre l’app<br /><em>i comença</em>', p: 'La taula que fas servir, amb el que hi ha dins i el botó «Comença».' },
+      { ms: 4500, shots: ['x-week'], k: 'La teva setmana', h: 'Dies, minuts<br /><em>i calories</em>', p: 'Els anells de la setmana i la ratxa de dies seguits. I una frase per motivar-te cada dia.' },
+      { ms: 4500, shots: ['z-i-canvia'], k: 'Canvia de taula', h: 'Avui,<br /><em>una altra?</em>', p: 'Tria quina taula vols fer servir, o edita la que tens.' },
+      { ms: 4500, shots: ['h-week'], k: 'Resums', h: 'Com ha anat<br /><em>la setmana</em>', p: 'Cada setmana, un avís per veure el teu resum: dies, temps, calories i músculs.' },
+    ],
+  },
+  // la tabla vacía paso a paso
+  buida: {
+    intro: 'Crea una<br /><em>taula buida</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
+    screens: [
+      { ms: 4500, shots: ['z-b-name'], k: 'Pas 1', h: 'Posa-li<br /><em>un nom</em>', p: 'A Taules › + Taula › Taula buida, escriu el nom i prem «Crea».' },
+      { ms: 4500, shots: ['z-b-pick0'], k: 'Pas 2', h: 'Bloc<br /><em>a bloc</em>', p: 'Escalfament, força, abdominals i estiraments: tria els exercicis de cada bloc.' },
+      { ms: 4500, shots: ['z-b-pes'], k: 'Pas 3', h: 'Amb quin<br /><em>pes?</em>', p: 'Si l’exercici porta manuelles o pesa, et pregunta el pes. Proposa el de l’últim cop.' },
+      { ms: 4500, shots: ['z-b-forca'], k: 'Pas 4', h: 'Temps o<br /><em>repeticions</em>', p: 'A cada exercici triat, tria si va per temps o per repeticions, i quant.' },
+      { ms: 4500, shots: ['z-b-triats'], k: 'Pas 5', h: 'Posa’ls<br /><em>en ordre</em>', p: 'A «Triats» veus els exercicis del bloc en l’ordre en què es faran. Arrossega’ls per canviar-lo.' },
+      { ms: 4500, shots: ['z-b-taula'], k: 'Fet!', h: 'La teva taula,<br /><em>a punt</em>', p: 'Queda desada a Les meves taules i ja la pots començar.' },
+    ],
+  },
+  // editar una tabla
+  edita: {
+    intro: 'Edita<br /><em>una taula</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
+    screens: [
+      { ms: 4500, shots: ['z-e-taula'], k: 'Edita la taula', h: 'Tots els blocs<br /><em>d’un cop d’ull</em>', p: 'Arrossega els blocs per canviar-ne l’ordre. Toca’n un per obrir-lo.' },
+      { ms: 4500, shots: ['z-e-bloc'], k: 'Cada bloc', h: 'Tot es<br /><em>pot canviar</em>', p: 'Temps o repeticions, el pes, l’ordre dels exercicis i les voltes del bloc.' },
+      { ms: 4500, shots: ['z-e-swap'], k: 'Canvia’l', h: 'Un exercici<br /><em>per un altre</em>', p: 'Toca les fletxes i tria’n un altre de la mateixa zona.' },
+      { ms: 4500, shots: ['z-e-serie0'], k: 'Sèries', h: 'Repeteix<br /><em>uns exercicis</em>', p: 'Marca els que vols i crea una sèrie dins del bloc, amb les voltes que vulguis.' },
+    ],
+  },
+  // grupos y orden de las tablas
+  grups: {
+    intro: 'Les meves<br /><em>taules</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
+    screens: [
+      { ms: 4500, shots: ['z-g-list'], k: 'Les meves taules', h: 'Totes les teves<br /><em>taules</em>', p: 'La que fas servir, marcada. Toca «Fes-la servir» per canviar-la, o «Edita».' },
+      { ms: 4500, shots: ['z-g-new'], k: 'Grups', h: 'Agrupa-les<br /><em>com vulguis</em>', p: 'Crea un grup amb un nom: «Setmana A», «Pilates», «Estiu»…' },
+      { ms: 4500, shots: ['z-g-more'], k: 'Mou a un grup', h: 'Cada taula<br /><em>al seu lloc</em>', p: 'Als tres punts d’una taula: mou-la a un grup, duplica-la, canvia-li el nom o esborra-la.' },
+      { ms: 4500, shots: ['z-g-open'], k: 'Ordena', h: 'Puja-les<br /><em>i baixa-les</em>', p: 'Arrossega grups i taules per l’ansa per posar-les en l’ordre que vulguis.' },
+    ],
+  },
+  // el reloj
+  rellotge: {
+    intro: 'Entrena amb<br /><em>el rellotge</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
+    screens: [
+      { ms: 4500, shots: ['cf-watch'], k: 'Connecta’l', h: 'Les teves<br /><em>pulsacions</em>', p: 'A Configuració › Smartwatch: activa la difusió del pols al rellotge i prova la connexió.' },
+      { ms: 4500, shots: ['z-r-day'], k: 'A l’historial', h: 'El pols de<br /><em>cada entrenament</em>', p: 'Mitjana, màxima i mínima, i calories calculades amb el teu pols.' },
+      { ms: 4500, shots: ['z-r-chart2'], k: 'En gran', h: 'Mira-ho<br /><em>minut a minut</em>', p: 'Toca la gràfica per veure-la en gran, amb l’hora i els canvis de bloc.' },
+      { ms: 4500, shots: ['h-week'], k: 'Resums', h: 'Cada setmana<br /><em>i cada mes</em>', p: 'El pols mitjà comparat amb la setmana i el mes anteriors.' },
+    ],
+  },
   // los tipos de tablas
   taules: {
     intro: 'Crea la teva<br /><em>taula d’exercicis</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
