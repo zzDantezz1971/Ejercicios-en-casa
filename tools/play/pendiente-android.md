@@ -1,5 +1,12 @@
 # Pendiente para la versión Android (antes de subirla a Play Store)
 
+## Para más adelante (anotado 29 nov 2026)
+
+- **Ficha de Google Play en gallego y euskera** (para la versión 21, que trae los dos idiomas): traducir a gl y eu la
+  descripción corta y la larga de `tools/play/ficha-google-play.md`, y decidir si se hacen capturas en esos idiomas.
+- **Probar en el móvil la voz con AhoTTS** cuando haya build: los 3 toques desde Configuració › Veu y el aviso al
+  cambiar de idioma (pruebas en `tools/play/pruebas-movil.md`, apartado 0e).
+
 - ✅ Hecho (falta probarlo en el móvil): **bajar la música cuando habla la app** (foco de audio «transitorio, se puede
   bajar»; `src/services/MusicDuck.ts` + `KasaNativePlugin.java`), con interruptor en Configuració › Avisos; **barras del
   sistema** del color del tema (iconos oscuros en el claro); botón **Música** en el entrenamiento (pausa y abre Spotify
