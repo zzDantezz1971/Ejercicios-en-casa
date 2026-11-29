@@ -157,7 +157,7 @@ const VIDEOS: Record<string, Video> = {
   },
   // el menú Configuración
   config: {
-    intro: 'Fes-la<br /><em>a la teva manera</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
+    intro: 'Configura-la<br /><em>al teu gust</em>', introSub: 'Exercicis en català', play: 'Gratis a Google Play',
     screens: [
       { ms: 4500, shots: ['cf-menu'], k: 'Configuració', h: 'Tot<br /><em>al teu gust</em>', p: 'Idioma, pantalla, el ninot, els temps, els avisos, recordatoris i còpia de seguretat.' },
       { ms: 4500, shots: ['cf-idioma'], k: 'Idioma', h: 'En català<br /><em>i més</em>', p: 'Català, castellà, anglès, gallec i euskera.' },
