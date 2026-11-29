@@ -1329,4 +1329,7 @@ export const UI_GL: Record<string, string> = {
   "Vuelve a Kasa Fit y pulsa «Descarga la voz».": "Volve a Kasa Fit e preme «Descarga a voz».",
   "Elige la voz y descárgala. Al volver, Kasa Fit la usará sola.": "Escolle a voz e descárgaa. Ao volver, Kasa Fit usaraa soa.",
   "AhoTTS ya está instalada: solo falta descargar la voz.": "AhoTTS xa está instalada: só falta descargar a voz.",
+  "media": "media",
+  "máxima": "máxima",
+  "mínima": "mínima",
 };

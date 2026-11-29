@@ -1,5 +1,11 @@
 [
   {
+    "fecha": "2026-11-29T09:38:15Z",
+    "es": "Historial: en el detalle de un entrenamiento con pulso, las etiquetas media, máxima y mínima ya salen en tu idioma.",
+    "ca": "Historial: al detall d’un entrenament amb pols, les etiquetes mitjana, màxima i mínima ja surten en el teu idioma.",
+    "en": "History: in a workout's details with heart rate, the average, max and min labels now show in your language."
+  },
+  {
     "fecha": "2026-11-29T09:26:15Z",
     "es": "Voz en gallego y euskera más fácil: el botón lleva directamente a AhoTTS en Google Play y, al volver, a descargar la voz. Cuando ya está, Kasa Fit la detecta sola y dice una frase de prueba.",
     "ca": "Veu en gallec i basc més fàcil: el botó porta directament a AhoTTS a Google Play i, en tornar, a descarregar la veu. Quan ja hi és, Kasa Fit la detecta sola i diu una frase de prova.",

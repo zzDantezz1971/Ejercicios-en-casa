@@ -1329,4 +1329,7 @@ export const UI_EU: Record<string, string> = {
   "Vuelve a Kasa Fit y pulsa «Descarga la voz».": "Itzuli Kasa Fit-era eta sakatu «Deskargatu ahotsa».",
   "Elige la voz y descárgala. Al volver, Kasa Fit la usará sola.": "Aukeratu ahotsa eta deskargatu. Itzultzean, Kasa Fit-ek berak erabiliko du.",
   "AhoTTS ya está instalada: solo falta descargar la voz.": "AhoTTS instalatuta dago: ahotsa deskargatzea besterik ez da falta.",
+  "media": "batez bestekoa",
+  "máxima": "gehienekoa",
+  "mínima": "gutxienekoa",
 };

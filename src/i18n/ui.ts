@@ -1386,6 +1386,9 @@ const ROWS: Row[] = [
   ["Vuelve a Kasa Fit y pulsa «Descarga la voz».", "Torna a Kasa Fit i prem «Descarrega la veu».", "Come back to Kasa Fit and tap “Download the voice”."],
   ["Elige la voz y descárgala. Al volver, Kasa Fit la usará sola.", "Tria la veu i descarrega-la. En tornar, Kasa Fit la farà servir sola.", "Pick the voice and download it. When you come back, Kasa Fit will use it on its own."],
   ["AhoTTS ya está instalada: solo falta descargar la voz.", "AhoTTS ja està instal·lada: només falta descarregar la veu.", "AhoTTS is installed: you just need to download the voice."],
+  ["media", "mitjana", "average"],
+  ["máxima", "màxima", "max"],
+  ["mínima", "mínima", "min"],
 ];
 
 export const UI_CA: Record<string, string> = Object.fromEntries(ROWS.map((r) => [r[0], r[1]]));
