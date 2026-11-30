@@ -1347,4 +1347,5 @@ export const UI_GL: Record<string, string> = {
   "Este código ya no es válido.": "Este código xa non é válido.",
   "Sin conexión: para activar el código hace falta internet.": "Sen conexión: para activar o código cómpre internet.",
   "No se ha podido comprobar el código. Vuelve a intentarlo en un rato.": "Non se puido comprobar o código. Volve tentalo nun anaco.",
+  "Datos": "Datos",
 };

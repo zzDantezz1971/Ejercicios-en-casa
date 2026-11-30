@@ -109,7 +109,7 @@ export class HomeScreen implements Screen {
           // con la tabla vacía, solo las formas de crearla (ni Editar ni Cambiar tabla)
           plan.isEmpty ? null : h('div', { class: 'hero-actions' },
             h('button', { class: 'btn glass small', onclick: () => editTable(app, table.id) }, icon('edit'), 'Editar'),
-            h('button', { class: 'btn glass small', onclick: () => app.openTab('tablas') }, icon('swap'), 'Cambiar tabla')))),
+            h('button', { class: 'btn glass small', onclick: () => app.openTab('tablas') }, icon('swap'), 'Cambiar')))),
     );
 
     // Apartados de la tabla (solo los que tienen ejercicios), justo debajo de la tabla en uso
@@ -117,15 +117,15 @@ export class HomeScreen implements Screen {
     if (table.free && !plan.isEmpty) {
       // tabla libre: una sola fila (sin bloques) que abre la lista
       const row = h('button', { class: 'sec-row free-row', onclick: () => this.app.push(new TableViewScreen(this.app)) },
-        h('span', { class: 'sec-icon' }, icon('swap')),
+        h('span', { class: 'sec-icon' }, icon('freeList')),
         h('span', { class: 'sec-text' }, h('strong', {}, 'Tabla libre'),
           h('span', { class: 'muted small' }, planText(plan))),
         icon('chevron', 'ico chev'));
-      this.el.append(h('section', { class: 'sections' }, h('h3', { class: 'block-title' }, 'Contenido de la tabla'), row));
+      this.el.append(h('section', { class: 'sections' }, h('h2', { 'data-h': '3',  class: 'block-title' }, 'Contenido de la tabla'), row));
     } else if (withEx.length) {
       this.el.append(
         h('section', { class: 'sections' },
-          h('h3', { class: 'block-title' }, 'Contenido de la tabla'),
+          h('h2', { 'data-h': '3',  class: 'block-title' }, 'Contenido de la tabla'),
           ...withEx.map((sec) => this.sectionRow(sec))),
       );
     }
@@ -140,7 +140,7 @@ export class HomeScreen implements Screen {
     this.el.append(
       h('section', { class: 'card week' },
         h('div', { class: 'week-head' },
-          h('div', {}, h('h3', {}, 'Esta semana'), h('p', { class: 'muted small' }, plural(weekCount, 'día entrenado', 'días entrenados'))),
+          h('div', {}, h('h2', { 'data-h': '3', }, 'Esta semana'), h('p', { class: 'muted small' }, plural(weekCount, 'día entrenado', 'días entrenados'))),
           h('div', { class: 'streak' + (run ? ' on' : '') }, icon('flame'), h('strong', {}, String(run)), h('span', {}, run === 1 ? 'día seguido' : 'días seguidos'))),
         h('div', { class: 'week-days' },
           ...WEEKDAY_LETTERS.map((l, i) => {
@@ -191,13 +191,13 @@ export class HomeScreen implements Screen {
     });
     // se dibujan con una pequeña animación al entrar
     requestAnimationFrame(() => requestAnimationFrame(() => svg.querySelectorAll<SVGCircleElement>('.ring-val').forEach((c) => c.setAttribute('stroke-dashoffset', c.style.getPropertyValue('--to')))));
-    return h('section', {
+    return h('div', {
       class: 'card rings-card', role: 'button', tabindex: 0, 'aria-label': 'Tu semana: ver y cambiar metas',
       onclick: () => weekGoalsDialog(this.app, { days: cur.days, mins, kcal: cur.kcal, prevKcal: prev.kcal }, () => this.render()),
     },
       svg as unknown as HTMLElement,
       h('div', { class: 'rings-legend' },
-        h('h3', { class: 'rings-title' }, 'Tu semana', icon('chevron')),
+        h('h2', { 'data-h': '3',  class: 'rings-title' }, 'Tu semana', icon('chevron')),
         ...items.map((it) => {
           const row = h('div', { class: 'rl-row' }, h('span', { class: 'rl-dot' }), h('div', {}, h('strong', {}, it.label), h('span', { class: 'muted small' }, ` ${it.value}`), it.hint ? h('span', { class: 'muted small block' }, it.hint) : null));
           row.style.setProperty('--c', it.color);
@@ -237,7 +237,7 @@ export class HomeScreen implements Screen {
     };
     const FREE: Array<[IconName, string, string, () => void]> = [
       ['edit', 'Tabla vacía', 'Elige los ejercicios de cada bloque', go.empty],
-      ['swap', 'Tabla libre', 'Cualquier ejercicio, en el orden que quieras', go.free],
+      ['freeList', 'Tabla libre', 'Cualquier ejercicio, en el orden que quieras', go.free],
     ];
     const PREM: Array<[IconName, string, string, () => void]> = [
       ['bolt', 'Créala por mí', 'Objetivo, zona y tiempo', go.gen],

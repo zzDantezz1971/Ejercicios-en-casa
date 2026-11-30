@@ -141,7 +141,7 @@ export class HistoryScreen implements Screen {
     return h('section', { class: 'card cal-card' },
       h('div', { class: 'card-head' },
         h('button', { class: 'icon-btn small', 'aria-label': 'Mes anterior', onclick: () => go(-1) }, icon('back')),
-        h('h3', { class: 'cal-title' }, title),
+        h('h2', { 'data-h': '3',  class: 'cal-title' }, title),
         h('button', { class: 'icon-btn small', 'aria-label': 'Mes siguiente', disabled: isCurrent, onclick: () => go(1) }, icon('chevron'))),
       h('div', { class: 'cal-grid' }, ...cells),
       h('p', { class: 'muted small cal-hint' }, 'Toca un día marcado para ver su entrenamiento.'));

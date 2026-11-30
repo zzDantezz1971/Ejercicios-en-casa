@@ -58,7 +58,7 @@ export class ProfileScreen implements Screen {
   private equipCard(s: Settings): HTMLElement {
     const sel = new Set<Equip>(s.equipment);
     return h('section', { class: 'card equip-card-box' },
-      h('div', { class: 'card-head' }, h('h3', {}, 'Mi material')),
+      h('div', { class: 'card-head' }, h('h2', { 'data-h': '3', }, 'Mi material')),
       h('p', { class: 'muted small' }, 'Marca lo que tengas. Los ejercicios sin material los verás siempre; con más material, verás más ejercicios.'),
       equipGrid(sel, () => this.update({ equipment: EQUIPMENT.filter((e) => sel.has(e)) })));
   }

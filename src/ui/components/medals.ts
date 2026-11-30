@@ -71,7 +71,7 @@ export function medalDialog(app: App, m: Medal): void {
     p.style.setProperty('--d', `${(k % 5) * 0.25}s`);
     return p;
   })) : null;
-  const box = h('div', { class: `medal-detail ${m.tier}${when ? '' : ' locked'}`, role: 'dialog', 'aria-modal': 'true' },
+  const box = h('div', { class: `medal-detail ${m.tier}${when ? '' : ' locked'}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': m.title },
     h('button', { class: 'icon-btn md-close', 'aria-label': 'Cerrar', onclick: close }, icon('close')),
     h('div', { class: 'md-stage' }, sparkles, medalBadge(m, !!when, true)),
     h('p', { class: 'eyebrow' }, when ? `Medalla de ${TIER_NAME[m.tier].toLowerCase()}` : 'Por conseguir'),
@@ -117,7 +117,7 @@ export function medalsBoard(app: App): HTMLElement[] {
     return h('section', { class: 'card medal-group' + (n === ms.length ? ' full' : '') + (g.id === 'fuerza' ? ' by3' : '') },
       h('div', { class: 'mg-head' },
         h('span', { class: 'mg-icon' }, icon(g.icon)),
-        h('h3', {}, g.title),
+        h('h2', { 'data-h': '3', }, g.title),
         h('span', { class: 'mg-count' }, n === ms.length ? icon('check') : null, `${n}/${ms.length}`)),
       h('div', { class: 'medal-grid' }, ...ms.flatMap((m, i) => {
         const when = have[m.id];

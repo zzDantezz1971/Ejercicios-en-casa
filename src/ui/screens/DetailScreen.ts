@@ -49,7 +49,7 @@ export class DetailScreen implements Screen {
         this.favBtn),
       h('div', { class: 'stage' }, this.canvas, ex.pending ? null : h('span', { class: 'stage-hint' }, icon('sides'), 'Arrastra para girar')),
       h('section', { class: 'detail-body' },
-        h('h2', {}, ex.name),
+        h('h1', {}, ex.name),
         h('p', { class: 'muted' }, ex.zone),
         ex.oneSided ? h('p', { class: 'by-sides' }, icon('sides'), 'por lados') : null,
         badgeList(ex.badges),
@@ -287,7 +287,7 @@ export class DetailScreen implements Screen {
     const lines = card.querySelector('.muscles')!.cloneNode(true) as HTMLElement;
     this.mapZoom = h('div', { class: 'mu-zoom', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Músculos del ejercicio', onclick: () => this.closeMap() },
       h('button', { class: 'icon-btn mu-zoom-close', 'aria-label': 'Cerrar' }, icon('close')),
-      h('h3', {}, this.ex.name), figs, lines);
+      h('h2', { 'data-h': '3', }, this.ex.name), figs, lines);
     document.body.append(this.mapZoom);
   }
 
@@ -311,7 +311,7 @@ export class DetailScreen implements Screen {
     if (!ws.length) return;
     const last = ws[ws.length - 1].kg, max = Math.max(...ws.map((w) => w.kg));
     this.weights.append(h('section', { class: 'card hr-card ex-weights' },
-      h('div', { class: 'card-head' }, h('h3', {}, 'Tus pesos'), h('span', { class: 'muted small' }, 'por mancuerna')),
+      h('div', { class: 'card-head' }, h('h2', { 'data-h': '3', }, 'Tus pesos'), h('span', { class: 'muted small' }, 'por mancuerna')),
       h('p', { class: 'muted small' }, `Último: ${kg(last)} · Máximo: ${kg(max)} · ${ws.length} ${ws.length === 1 ? 'sesión' : 'sesiones'}`),
       ws.length > 1 ? (weightChart(ws) as unknown as HTMLElement) : null));
   }
@@ -358,5 +358,5 @@ function mapImg(spec: string | undefined, back: boolean): HTMLElement {
 }
 
 function how(ic: Parameters<typeof icon>[0], title: string, text: string): HTMLElement {
-  return h('div', { class: 'how' }, h('span', { class: 'how-icon' }, icon(ic)), h('div', {}, h('h4', {}, title), h('p', {}, text)));
+  return h('div', { class: 'how' }, h('span', { class: 'how-icon' }, icon(ic)), h('div', {}, h('h2', {}, title), h('p', {}, text)));
 }

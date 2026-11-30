@@ -23,7 +23,7 @@ export class MonthScreen implements Screen {
     this.el.append(
       h('header', { class: 'bar sticky' },
         h('button', { class: 'icon-btn', 'aria-label': 'Volver', onclick: () => app.back() }, icon('back')),
-        h('span', { class: 'bar-title' }, mode === 'week' ? 'Resumen semanal' : 'Resumen del mes')),
+        h('h1', { class: 'bar-title' }, mode === 'week' ? 'Resumen semanal' : 'Resumen del mes')),
       this.body);
     // deslizar a los lados: semana (o mes) anterior / siguiente, como las flechas
     let x0 = 0, y0 = 0, t0 = 0, on = false;
@@ -131,7 +131,7 @@ export class MonthScreen implements Screen {
       const max = Math.max(...SECTION_IDS.map((sec) => bySection[sec]));
       if (max > 0) {
         this.body.append(h('section', { class: 'card' },
-          h('div', { class: 'card-head' }, h('h3', {}, 'Tiempo por bloque'), approximate ? h('span', { class: 'muted small' }, 'aprox.') : null),
+          h('div', { class: 'card-head' }, h('h2', { 'data-h': '3', }, 'Tiempo por bloque'), approximate ? h('span', { class: 'muted small' }, 'aprox.') : null),
           ...SECTION_IDS.map((sec) => {
             const st = SECTION_STYLE[sec];
             const fill = h('span', { class: 'sb-fill' });
@@ -157,7 +157,7 @@ export class MonthScreen implements Screen {
         return h('figure', { class: 'mm-fig' }, el, h('figcaption', { class: 'muted small' }, back ? 'Detrás' : 'Delante'));
       };
       this.body.append(h('section', { class: 'card muscle-map' },
-        h('div', { class: 'card-head' }, h('h3', {}, W ? 'Músculos de la semana' : 'Músculos del mes')),
+        h('div', { class: 'card-head' }, h('h2', { 'data-h': '3', }, W ? 'Músculos de la semana' : 'Músculos del mes')),
         h('div', { class: 'mm-figs' }, img(false), img(true)),
         ...muscleLines(load)));
     }
@@ -165,7 +165,7 @@ export class MonthScreen implements Screen {
     // Récords de peso
     if (cur.records.length) {
       this.body.append(h('section', { class: 'card' },
-        h('div', { class: 'card-head' }, h('h3', {}, 'Récords de peso'), h('span', { class: 'muted small' }, 'por mancuerna')),
+        h('div', { class: 'card-head' }, h('h2', { 'data-h': '3', }, 'Récords de peso'), h('span', { class: 'muted small' }, 'por mancuerna')),
         h('ul', { class: 'records' }, ...cur.records.map((r) => h('li', {},
           icon('trophy'), h('span', { class: 'rec-name' }, this.app.catalog.get(r.exerciseId)?.name ?? ''),
           h('span', { class: 'rec-kg' }, r.from != null ? `${kg(r.from)} → ${kg(r.to)}` : kg(r.to)))))));

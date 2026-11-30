@@ -52,6 +52,8 @@ const STROKE: Record<string, string> = {
   rest: 'M7 4v16M17 4v16',
   sides: 'M7 7h10l-3-3M17 17H7l3 3',
   swap: 'M7 7h11l-3-3M17 17H6l3 3',
+  /* tabla libre: una lista de ejercicios a tu manera (líneas de distinto largo y un +) */
+  freeList: 'M4 6h13M4 12h8M4 18h6M17.5 13v8M13.5 17h8',
 };
 
 const FILL: Record<string, string> = {

@@ -122,7 +122,7 @@ export function weightCards(app: App, onChange: () => void, onOpen: () => void, 
   const fill = h('span', { class: 'goal-fill' });
   if (g) fill.style.width = `${Math.round(g.done * 100)}%`;
   const objetivo = h('div', { class: 'wb-goal-box' },
-    h('h4', { class: 'wb-goal-title' }, icon('target'), 'Objetivo'),
+    h('h3', { class: 'wb-goal-title' }, icon('target'), 'Objetivo'),
     goal
       ? h('div', { class: 'wb-goal' },
         h('div', { class: 'wb-goal-line' }, h('span', {}, 'Peso objetivo'), h('strong', {}, fmtKg(goal)), g ? h('strong', { class: 'wb-pct' }, `${Math.round(g.done * 100)} %`) : null),
@@ -136,14 +136,14 @@ export function weightCards(app: App, onChange: () => void, onOpen: () => void, 
 
   // 1. Peso (con el objetivo dentro)
   const peso = !last
-    ? h('section', { class: 'card weight-card' }, h('div', { class: 'card-head' }, h('h3', {}, 'Peso')),
+    ? h('section', { class: 'card weight-card' }, h('div', { class: 'card-head' }, h('h2', { 'data-h': '3', }, 'Peso')),
       h('div', { class: 'wa-hero' }, h('p', { class: 'muted small' }, 'Anota tu peso para ver cómo evoluciona y calcular las calorías de cada entrenamiento.'), add), objetivo)
     : (() => {
       const diff = last.kg - first.kg;
       const when = dateText(new Date(last.date), { day: 'numeric', month: 'short' });
       const chip = ws.length > 1 ? h('span', { class: 'wv-diff' + (diff < 0 ? ' down' : diff > 0 ? ' up' : '') }, `${diff < 0 ? '↓ ' : diff > 0 ? '↑ ' : ''}${fmtDiff(diff).replace(/^[−+]/, '')} desde el inicio`) : null;
       return h('section', { class: 'card weight-card' },
-        h('div', { class: 'card-head' }, h('h3', {}, 'Peso'), h('button', { class: 'link-btn', onclick: onOpen }, 'Ver todo', icon('chevron'))),
+        h('div', { class: 'card-head' }, h('h2', { 'data-h': '3', }, 'Peso'), h('button', { class: 'link-btn', onclick: onOpen }, 'Ver todo', icon('chevron'))),
         h('div', { class: 'wa-hero' },
           h('div', {}, h('strong', { class: 'wa-kg' }, fmtKg(last.kg)), h('div', { class: 'wa-sub' }, chip, h('span', { class: 'muted small' }, when))),
           add),
@@ -157,7 +157,7 @@ export function weightCards(app: App, onChange: () => void, onOpen: () => void, 
   if (!last) return [peso];
   const height = profile.height;
   const v = height ? bmi(last.kg, height) : null;
-  const imc = h('section', { class: 'card weight-card' }, h('div', { class: 'card-head' }, h('h3', {}, 'IMC')),
+  const imc = h('section', { class: 'card weight-card' }, h('div', { class: 'card-head' }, h('h2', { 'data-h': '3', }, 'IMC')),
     v !== null ? bmiScale(v) : h('p', { class: 'muted small' }, 'Pon tu altura arriba para calcular tu IMC.'));
   return [peso, imc];
 }

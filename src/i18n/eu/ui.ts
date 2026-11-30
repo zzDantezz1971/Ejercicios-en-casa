@@ -1347,4 +1347,5 @@ export const UI_EU: Record<string, string> = {
   "Este código ya no es válido.": "Kode hau ez da baliozkoa jada.",
   "Sin conexión: para activar el código hace falta internet.": "Konexiorik gabe: kodea aktibatzeko internet behar da.",
   "No se ha podido comprobar el código. Vuelve a intentarlo en un rato.": "Ezin izan da kodea egiaztatu. Saiatu berriro geroxeago.",
+  "Datos": "Datuak",
 };

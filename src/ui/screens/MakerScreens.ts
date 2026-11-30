@@ -40,7 +40,7 @@ export function openNewTable(app: App): void {
       h('p', { class: 'sheet-title' }, 'Nueva tabla'),
       opt('edit', 'Tabla vacía', 'Elige tú los ejercicios', () => void emptyTable(app), free && !canAddFreeTable(app)),
       // tabla libre: una sola lista con cualquier ejercicio, descansos y series (también en la versión gratis)
-      opt('swap', 'Tabla libre', 'Cualquier ejercicio, en el orden que quieras', () => void newFreeTable(app, free && app.store.routines.length === 1), free && !canAddFreeTable(app)),
+      opt('freeList', 'Tabla libre', 'Cualquier ejercicio, en el orden que quieras', () => void newFreeTable(app, free && app.store.routines.length === 1), free && !canAddFreeTable(app)),
       opt('bolt', 'Créala por mí', 'Elige objetivo, zona y tiempo', () => app.push(new GeneratorScreen(app)), free),
       opt('tables', 'Tablas hechas', 'Elige una ya preparada (espalda, pilates, fuerza…) y empieza', () => app.push(new TemplatesScreen(app)), free),
       // plan de la semana: una tabla para cada día de entrenamiento
@@ -752,7 +752,7 @@ export class PickExerciseScreen implements Screen {
         this.list.append(head);
         const gr = listGrouping(sec.exercises, 'zona');
         for (const { key, items } of groupedList(mine, sec.exercises, 'zona')) {
-          if (key) this.list.append(h('h3', { class: 'maker-sec pick-group zone-title' }, gr.icon(key), gr.title(key)));
+          if (key) this.list.append(h('h2', { 'data-h': '3',  class: 'maker-sec pick-group zone-title' }, gr.icon(key), gr.title(key)));
           for (const ex of items) this.row(ex);
         }
       }

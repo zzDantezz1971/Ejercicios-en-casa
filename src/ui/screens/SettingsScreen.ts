@@ -220,7 +220,7 @@ export class SettingsScreen implements Screen {
           h('strong', {}, 'Health Connect'),
           h('p', { class: 'muted small' }, 'Tus entrenamientos (tiempo, calorías y pulsaciones del reloj) y tu peso aparecen en Samsung Health, Google Fit, Fitbit y otras apps de salud. Kasa Fit solo escribe: nunca lee tus datos de salud.')));
       if (st.status === 'install') {
-        wrap.append(h('h3', { class: 'block-title' }, 'Apps de salud'), h('section', { class: 'card health-card' }, head,
+        wrap.append(h('h2', { 'data-h': '3',  class: 'block-title' }, 'Apps de salud'), h('section', { class: 'card health-card' }, head,
           h('p', { class: 'muted small' }, 'Para usarlo, instala la app gratuita Health Connect de Google.'),
           h('button', { class: 'btn primary block', onclick: () => installHealth() }, icon('download'), 'Instalar Health Connect')));
         return;
@@ -240,7 +240,7 @@ export class SettingsScreen implements Screen {
         }
         void paint();
       } });
-      wrap.append(h('h3', { class: 'block-title' }, 'Apps de salud'), h('section', { class: 'card health-card' }, head,
+      wrap.append(h('h2', { 'data-h': '3',  class: 'block-title' }, 'Apps de salud'), h('section', { class: 'card health-card' }, head,
         h('label', { class: 'switch-row', for: 'set-health' },
           h('span', { class: 'set-text' }, h('strong', {}, 'Guardar los entrenamientos en Health Connect'),
             h('span', { class: 'muted block small' }, 'Desde ahora, al acabar cada entrenamiento y al anotar el peso.')),
@@ -458,12 +458,12 @@ export class SettingsScreen implements Screen {
           h('span', { class: 'set-icon' }, icon('info')),
           h('div', { class: 'set-text' }, h('strong', {}, 'Guía de la app'), h('p', { class: 'muted small' }, 'Todo lo que puede hacer Kasa Fit, explicado paso a paso.')),
           icon('chevron'))),
-      h('h3', { class: 'block-title' }, IS_NATIVE ? 'Suscripción' : 'Prémium'), this.accessCard(),
-      h('h3', { class: 'block-title' }, 'Idioma'), this.langCard(),
-      h('h3', { class: 'block-title' }, 'Pantalla'), this.themeCard(s), this.colorCard(s),
+      h('h2', { 'data-h': '3',  class: 'block-title' }, IS_NATIVE ? 'Suscripción' : 'Prémium'), this.accessCard(),
+      h('h2', { 'data-h': '3',  class: 'block-title' }, 'Idioma'), this.langCard(),
+      h('h2', { 'data-h': '3',  class: 'block-title' }, 'Pantalla'), this.themeCard(s), this.colorCard(s),
       // el muñeco no se despliega: va directo a su pantalla
-      h('h3', { class: 'block-title', 'data-go': 'look' }, 'Muñeco'),
-      h('h3', { class: 'block-title' }, 'Tiempos de los ejercicios'), this.restCard(s));
+      h('h2', { 'data-h': '3',  class: 'block-title', 'data-go': 'look' }, 'Muñeco'),
+      h('h2', { 'data-h': '3',  class: 'block-title' }, 'Tiempos de los ejercicios'), this.restCard(s));
     // cuenta atrás y duración inicial: en una sola tarjeta, con el título y el contador en la misma fila
     this.body.append(h('section', { class: 'card setting-list' },
       ...FIELDS.map((f) => {
@@ -484,7 +484,7 @@ export class SettingsScreen implements Screen {
           h('span', { class: 'set-text' }, h('strong', {}, label), h('span', { class: 'muted block small' }, help)),
           h('input', { type: 'checkbox', id: `set-${key}`, class: 'switch', checked: s[key], onchange: (e: Event) => this.update({ [key]: (e.target as HTMLInputElement).checked }) })));
     append(this.body,
-      h('h3', { class: 'block-title' }, 'Avisos'),
+      h('h2', { 'data-h': '3',  class: 'block-title' }, 'Avisos'),
       toggle('sound', 'volume', 'Pitidos y vibración', 'Al empezar y acabar cada ejercicio, y en los últimos 3 segundos.'),
       toggle('voice', 'voice', 'Avisos por voz', 'Dice el nombre del ejercicio, el siguiente y cuándo cambiar de lado.'),
       s.voice ? toggle('voiceCount', 'hourglass', 'Cuenta atrás por voz', 'Dice "tres, dos, uno" al final de cada ejercicio, descanso y cuenta atrás.') : null,
@@ -508,16 +508,16 @@ export class SettingsScreen implements Screen {
           }[this.app.voice.lang]);
         },
       }, icon('volume'), 'Probar sonido y voz'),
-      h('h3', { class: 'block-title' }, 'Motivación'),
+      h('h2', { 'data-h': '3',  class: 'block-title' }, 'Motivación'),
       toggle('phrases', 'bolt', 'Frases motivadoras', 'Una frase distinta cada día en Inicio.'),
-      h('h3', { class: 'block-title' }, 'Recordatorios'),
+      h('h2', { 'data-h': '3',  class: 'block-title' }, 'Recordatorios'),
       this.remindersCard(),
-      h('h3', { class: 'block-title' }, 'Smartwatch'),
+      h('h2', { 'data-h': '3',  class: 'block-title' }, 'Smartwatch'),
       this.watchSection(),
       this.healthSection(),
       // copia a mano solo en la web (en la app de Android los datos van en la copia automática de Google)
       // en la app de Android también: para traer la copia de la web (o de otro móvil) y guardar una a mano
-      h('h3', { class: 'block-title' }, 'Copia de seguridad'),
+      h('h2', { 'data-h': '3',  class: 'block-title' }, 'Copia de seguridad'),
       this.backupSection(),
       this.versionSection(),
       this.rateCard(),

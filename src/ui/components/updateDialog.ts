@@ -24,7 +24,7 @@ export async function showUpdateDialog(): Promise<void> {
   const news = await loadNews();
   const wrap = h('div', { class: 'dialog-wrap', onclick: (e: Event) => e.target === wrap && wrap.remove() },
     h('div', { class: 'dialog update-dialog', role: 'dialog', 'aria-modal': 'true' },
-      h('h3', {}, 'Novedades'),
+      h('h2', { 'data-h': '3', }, 'Novedades'),
       news.length ? h('ul', { class: 'news-list' }, ...news.map((t) => h('li', {}, t))) : h('p', { class: 'muted' }, 'Mejoras y arreglos.'),
       IS_NATIVE
         ? h('div', { class: 'dialog-actions' }, h('button', { class: 'btn primary', onclick: () => wrap.remove() }, 'Cerrar'))
@@ -59,7 +59,7 @@ export async function showVersionNews(): Promise<void> {
   const days = [...new Set(entries.map((e) => day(e.fecha)))];
   const wrap = h('div', { class: 'dialog-wrap', onclick: (e: Event) => e.target === wrap && wrap.remove() },
     h('div', { class: 'dialog update-dialog', role: 'dialog', 'aria-modal': 'true' },
-      APP_BUILD ? h('h3', {}, `Novedades de la versión ${APP_BUILD}`) : h('h3', {}, 'Últimas novedades'),
+      APP_BUILD ? h('h2', { 'data-h': '3', }, `Novedades de la versión ${APP_BUILD}`) : h('h2', { 'data-h': '3', }, 'Últimas novedades'),
       entries.length
         ? h('div', { class: 'news-days', 'data-no-tr': '' }, ...days.map((d) => h('div', { class: 'news-day' },
           h('p', { class: 'muted small news-date' }, d),

@@ -1404,6 +1404,7 @@ const ROWS: Row[] = [
   ["Este código ya no es válido.", "Aquest codi ja no és vàlid.", "This code is no longer valid."],
   ["Sin conexión: para activar el código hace falta internet.", "Sense connexió: per activar el codi cal internet.", "No connection: you need internet to activate the code."],
   ["No se ha podido comprobar el código. Vuelve a intentarlo en un rato.", "No s’ha pogut comprovar el codi. Torna-ho a provar d’aquí a una estona.", "The code couldn’t be checked. Please try again in a while."],
+  ["Datos", "Dades", "My data"],
 ];
 
 export const UI_CA: Record<string, string> = Object.fromEntries(ROWS.map((r) => [r[0], r[1]]));

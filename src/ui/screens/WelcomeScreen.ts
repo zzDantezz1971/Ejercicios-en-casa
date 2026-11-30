@@ -203,7 +203,7 @@ export class WelcomeScreen implements Screen {
       const close = (v: 'add' | 'skip') => { wrap.remove(); resolve(v); };
       const wrap = h('div', { class: 'dialog-wrap', onclick: (e: Event) => e.target === wrap && close('add') },
         h('div', { class: 'dialog', role: 'alertdialog', 'aria-modal': 'true' },
-          h('h3', {}, 'Faltan datos'),
+          h('h2', { 'data-h': '3', }, 'Faltan datos'),
           h('p', {}, msg),
           h('p', { class: 'muted small' }, 'Puedes añadirlos ahora o más tarde en Mis datos.'),
           h('div', { class: 'dialog-actions' },

@@ -13,7 +13,7 @@ export class WeightScreen implements Screen {
     this.el.append(
       h('header', { class: 'bar sticky' },
         h('button', { class: 'icon-btn', 'aria-label': 'Volver', onclick: () => app.back() }, icon('back')),
-        h('span', { class: 'bar-title' }, 'Peso')),
+        h('h1', { class: 'bar-title' }, 'Peso')),
       this.body);
   }
 

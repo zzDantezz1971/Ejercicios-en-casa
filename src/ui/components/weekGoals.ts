@@ -45,7 +45,7 @@ export function weekGoalsDialog(app: App, info: { days: number; mins: number; kc
   const close = () => wrap.remove();
   const wrap = h('div', { class: 'dialog-wrap', onclick: (e: Event) => e.target === wrap && close() },
     h('div', { class: 'dialog week-goals', role: 'dialog', 'aria-modal': 'true' },
-      h('h3', {}, 'Tu semana'),
+      h('h2', { 'data-h': '3', }, 'Tu semana'),
       h('p', { class: 'muted small' }, 'Los anillos se llenan de lunes a domingo a medida que entrenas.'),
       row('var(--sec-warm)', 'calendar', 'Días', `${info.days} de 7`, 'Días de la semana en los que has entrenado.'),
       row('var(--accent)', 'clock', 'Minutos', `${info.mins} min`, 'Tiempo entrenado esta semana. La OMS recomienda al menos 150 minutos a la semana.',

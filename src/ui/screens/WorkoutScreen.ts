@@ -38,7 +38,7 @@ export class WorkoutScreen implements Screen {
     dots: h('div', { class: 'w-dots' }),
     canvas: h('canvas', { class: 'stage-canvas' }),
     phase: h('span', { class: 'w-phase' }),
-    name: h('h2', { class: 'w-name' }),
+    name: h('h1', { class: 'w-name' }),
     side: h('span', { class: 'w-side' }),
     next: h('p', { class: 'w-next' }),
     time: document.createElementNS(NS, 'text'),

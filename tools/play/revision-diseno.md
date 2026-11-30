@@ -35,3 +35,13 @@ la bienvenida, la guía, los avisos, «Crea-la per mi» y «Edita la taula» sal
 
 Puntos fuertes: jerarquía clara (un solo botón principal por pantalla), tarjetas coherentes, colores de bloque
 consistentes en toda la app, pantalla de entrenamiento muy limpia (cronómetro grande, 3 botones grandes).
+
+## Arreglado (30 nov 2026)
+- A y B: tokens `--accent-fill` (relleno con texto legible), `--amber`, colores de bloque más oscuros en modo claro,
+  oro con texto oscuro en modo oscuro y más oscuro en claro, tarjeta principal del tema oro más oscura, botones de cristal
+  con fondo oscuro; títulos en orden (h1 → h2 → h3, los antiguos h3 son h2 con `data-h="3"`) y título principal en
+  todas las pantallas; nombre del diálogo de medalla.
+- C: «Canvia» en vez de «Canvia de taula», icono propio de la taula lliure (`freeList`), pestaña «Dades», miniaturas
+  cuadradas más cerca (`object-view-box`).
+- Comprobado con axe: **0 fallos** en las 23 pantallas (oro, claro y oscuro) y en las pestañas y la ficha de ejercicio
+  de los 7 temas de color (claro y oscuro).

@@ -31,7 +31,7 @@ const TABS: Array<{ id: TabId; label: string; icon: IconName }> = [
   { id: 'tablas', label: 'Tablas', icon: 'tables' },
   { id: 'historial', label: 'Historial', icon: 'calendar' },
   { id: 'medallas', label: 'Medallas', icon: 'trophy' },
-  { id: 'datos', label: 'Mis datos', icon: 'user' },
+  { id: 'datos', label: 'Datos', icon: 'user' },
   { id: 'ajustes', label: 'Ajustes', icon: 'settings' },
 ];
 

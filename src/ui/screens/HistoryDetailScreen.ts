@@ -29,7 +29,7 @@ export class HistoryDetailScreen implements Screen {
     const blocks = blocksOf(items);
     if (blocks.length) {
       list.push(h('section', { class: 'sections' },
-        h('h3', { class: 'block-title' }, 'Contenido del entrenamiento'),
+        h('h2', { 'data-h': '3',  class: 'block-title' }, 'Contenido del entrenamiento'),
         ...blocks.map((s) => {
           const its = items.filter((i) => i.section === s);
           const st = SECTION_STYLE[s];
@@ -58,7 +58,7 @@ export class HistoryDetailScreen implements Screen {
     this.el.append(
       h('header', { class: 'bar sticky' },
         h('button', { class: 'icon-btn', 'aria-label': 'Volver', onclick: () => app.back() }, icon('back')),
-        h('span', { class: 'bar-title' }, 'Entrenamiento')),
+        h('h1', { class: 'bar-title' }, 'Entrenamiento')),
       h('section', { class: 'detail-body hd-body' },
         e.routineName ? h('span', { class: 'h-name' }, e.routineName) : null,
         h('h2', { class: 'hd-date' }, dateText(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })),
@@ -156,7 +156,7 @@ function heartCard(hr: HeartSummary, open: () => void): HTMLElement {
   for (const [k, v] of Object.entries({ x1: pad, x2: W - pad, y1: y(hr.avg), y2: y(hr.avg), class: 'hr-avg' })) avg.setAttribute(k, String(v));
   svg.append(area, avg, line);
   return h('section', { class: 'card hr-card' },
-    h('div', { class: 'card-head' }, h('h3', {}, 'Pulsaciones'), h('span', { class: 'muted small' }, 'ppm')),
+    h('div', { class: 'card-head' }, h('h2', { 'data-h': '3', }, 'Pulsaciones'), h('span', { class: 'muted small' }, 'ppm')),
     h('div', { class: 'hr-nums' },
       h('div', {}, h('strong', {}, String(hr.avg)), h('span', { class: 'muted small' }, 'media')),
       h('div', {}, h('strong', {}, String(hr.max)), h('span', { class: 'muted small' }, 'máxima')),
