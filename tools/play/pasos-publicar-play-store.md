@@ -1,6 +1,6 @@
 # Cómo publicar Kasa Fit en Google Play · guía paso a paso
 
-Guía para David (escrita el 29 nov 2026). Ve marcando cada casilla cuando esté hecha.
+Guía para David (escrita el 29 nov 2026, actualizada el 30 nov 2026). Ve marcando cada casilla cuando esté hecha.
 Al lado de cada paso pone **quién** lo hace: 👤 tú · 🤖 Claude · 🔎 Google.
 
 **Dónde estamos ahora:** la app está en **prueba cerrada** con el build 19 y 12 probadores (desde el 18 nov 2026).
@@ -49,17 +49,19 @@ El **workflow** es el proceso automático de GitHub que fabrica ese archivo a pa
 Que **no quede nada en rojo** ni pendiente:
 - [ ] **Permisos de salud (Health Connect):** declarar los 4 permisos de escritura (ejercicio, calorías activas,
       frecuencia cardíaca y peso), explicar para qué se usan y poner el enlace a la política de privacidad.
-- [ ] **Seguridad de los datos:** que los pagos los gestiona Google Play y la app no guarda datos de pago.
+- [x] **Seguridad de los datos:** actualizada y **enviada a revisión el 30 nov 2026** (identificador cifrado del móvil para
+      los códigos: recogido, opcional, no compartido). Solo falta que Google la apruebe.
 - [ ] **Clasificación de contenido** (cuestionario).
 - [ ] **Público objetivo** (mayores de edad).
 - [ ] **Anuncios:** «No tiene anuncios».
 - [ ] **Acceso a la app:** se puede usar sin registrarse.
-- [ ] **Política de privacidad:** enlace puesto.
+- [x] **Política de privacidad:** actualizada el 30 nov 2026 (apartado «Códigos de acceso»). Enlace:
+      https://zzdantezz1971.github.io/kasa-fit-privacidad/privacidad.html
 
 ### 3b. Ficha de la tienda (Play Console › Crecimiento › **Ficha de Play Store**)
 - [ ] Nombre, descripción breve y descripción completa en **catalán** (principal) e **inglés**
-      (textos en `tools/play/ficha-google-play.md`).
-- [ ] **Capturas de pantalla** del móvil (mínimo 2; mejor 4-8).
+      (textos más abajo, en «Textos para copiar»; ya llevan el apartado nuevo «En forma, al teu ritme»).
+- [ ] **Capturas de pantalla** del móvil (mínimo 2; mejor 4-8). 🤖 Las preparo nuevas (las de ahora son de antes del modo oscuro).
 - [ ] **Icono** (512×512).
 - [x] **Gráfico de funciones** (1024×500): hecho el 29 nov 2026 → `tools/play/grafic/grafic-B-mobils.png` (también en el Drive,
       carpeta «Exercicis a casa»). Frase: «Entrena a casa, al teu ritme». 👤 Falta subirlo a Play Console.
@@ -69,6 +71,12 @@ Que **no quede nada en rojo** ni pendiente:
 - [x] Suscripción `premium` creada (0,99 €/mes y 9,99 €/año).
 - [ ] 👤 Play Console › Configuración › **Pruebas de licencias**: tu cuenta de Google añadida, para probar la compra sin pagar.
 - [ ] 👤 Probar la compra en el build 20.
+
+### 3d. Servidor de los códigos de acceso (hecho el 30 nov 2026)
+- [x] Servidor en Cloudflare (gratis): cada código vale en **2 móviles** como mucho.
+- [x] **Página de administración** (ver códigos, liberar un móvil, anular un código):
+      https://kasafit-codis.exercicisacasa-app-088.workers.dev/admin (con tu contraseña de administración).
+- [ ] 👤 Probarlo con el build 20 (activar un código, un 2.º móvil, un 3.º rechazado).
 
 ## Etapa 4 · Pedir el acceso a producción (a partir del 2 dic 2026)
 
@@ -147,9 +155,103 @@ Que **no quede nada en rojo** ni pendiente:
 • Ara també en gallec i basc. La veu, amb l’app gratuïta AhoTTS: Kasa Fit t’explica com tenir-la en pocs tocs.
 ```
 
-### Ficha de la tienda (nombre y descripciones)
-Textos definitivos en `tools/play/ficha-google-play.md` (catalán, inglés y castellano actualizados el 29 nov 2026,
-con el apartado «EN FORMA, AL TEU RITME»).
+### Ficha de la tienda en catalán (principal)
+#### Nom de l’app (màx. 30)
+```
+Kasa Fit: Exercicis a casa
+```
+
+#### Descripció breu (màx. 80)
+```
+Entrena a casa, accés en segons i sense registres. Senzill i sense anuncis.
+```
+
+#### Descripció completa
+```
+Entrena a casa amb rutines fetes a la teva mida: escalfament, peses, abdominals, pilates i estiraments.
+
+EN FORMA, AL TEU RITME
+Uns quants minuts al dia ja fan molt: guanyes força i flexibilitat, et mous amb més facilitat, tens més energia i acabes l’entrenament amb més bon humor. Tant si comences de zero com si ja entrenes, l’app s’adapta a tu.
+
+Si vols perdre pes, Kasa Fit t’ajuda a ser constant, que és el que de debò funciona: et diu les calories que gastes en cada entrenament, et deixa fixar-te un objectiu de pes i et mostra com avances setmana a setmana. Amb el pla setmanal, els recordatoris i les medalles, entrenar es converteix en un hàbit.
+
+COMENÇA EN SEGONS
+Res de registres ni de formularis interminables. Obre l’app, tria l’idioma i a entrenar: en pocs segons ja hi ets. Només et demanem unes poques dades per calcular les calories, i fins i tot aquestes són opcionals.
+
+Cada exercici t’explica com es fa i t’assenyala en vermell els músculs que treballes i en turquesa els que estires.
+
+QUÈ POTS FER
+• Crear les teves taules amb més de 200 exercicis, per temps o per repeticions, i triar el pes (manuelles, pesa russa o barra).
+• Fer taules lliures, sense blocs: els exercicis que vulguis, en l’ordre que vulguis, amb sèries i descansos.
+• Que l’app et faci la taula, triar-ne una de feta o seguir un pla setmanal amb recordatoris.
+• Entrenar amb compte enrere, avisos per veu i vibració, la pantalla sempre encesa i la teva música.
+• Connectar un rellotge o un pulsòmetre per Bluetooth i veure el pols mentre entrenes.
+• Consultar l’historial al calendari, els minuts de cada setmana i el resum de cada mes.
+• Apuntar el pes, fixar-te un objectiu i veure’n l’evolució i l’IMC.
+• Guanyar medalles per la constància, el temps, les calories i molt més.
+• Posar-te objectius setmanals de minuts i calories.
+• Ordenar les teves taules i agrupar-les com vulguis.
+
+LES TEVES DADES SÓN TEVES
+• No cal crear cap compte.
+• Tot es guarda només al teu mòbil, i entra a la còpia automàtica d’Android.
+• Sense anuncis i sense seguiment.
+• Pots fer i recuperar còpies de seguretat quan vulguis.
+
+GRATIS I PRÈMIUM
+Gratis: tots els exercicis, una taula i l’historial de la setmana. Amb Prèmium (mensual o anual) ho tens tot: «Crea-la per mi», taules fetes, pla setmanal, resums, objectiu de pes, temes i més. Es paga i es cancel·la a Google Play.
+
+En català, castellà i anglès.
+```
+
+### Ficha de la tienda en inglés
+#### App name (max. 30)
+```
+Kasa Fit: Home Workout
+```
+
+#### Short description (max. 80)
+```
+Train at home, access in seconds and no sign-up. Simple and ad-free.
+```
+
+#### Full description
+```
+Train at home with routines made to fit you: warm-up, weights, abs, Pilates and stretching.
+
+GET FIT AT YOUR OWN PACE
+A few minutes a day go a long way: you gain strength and flexibility, move more easily, have more energy and finish each workout in a better mood. Whether you’re starting from scratch or already train, the app adapts to you.
+
+If you want to lose weight, Kasa Fit helps you stay consistent, which is what really works: it shows the calories you burn in each workout, lets you set a weight goal and shows your progress week by week. With the weekly plan, reminders and medals, training becomes a habit.
+
+START IN SECONDS
+No sign-up and no endless forms. Open the app, pick your language and start training: you’re in within seconds. We only ask for a few details to work out calories, and even those are optional.
+
+Each exercise explains how to do it and highlights in red the muscles you work and in teal the ones you stretch.
+
+WHAT YOU CAN DO
+• Build your own routines from over 200 exercises, by time or by reps, and choose the weight (dumbbells, kettlebell or barbell).
+• Make free routines without blocks: the exercises you want, in the order you want, with sets and rests.
+• Let the app build a routine for you, pick a ready-made one or follow a weekly plan with reminders.
+• Train with a countdown, voice and vibration cues, the screen always on and your music.
+• Connect a watch or heart rate monitor over Bluetooth and see your heart rate as you train.
+• Check your history on the calendar, your minutes each week and your monthly summary.
+• Log your weight, set a goal and follow your progress and BMI.
+• Earn medals for consistency, time, calories and much more.
+• Set weekly goals for minutes and calories.
+• Sort your routines and group them as you like.
+
+YOUR DATA IS YOURS
+• No account needed.
+• Everything is stored only on your phone, and included in Android’s automatic backup.
+• No ads and no tracking.
+• Make and restore backups whenever you like.
+
+FREE AND PREMIUM
+Free: every exercise, one routine and this week’s history. With Premium (monthly or yearly) you get everything: “Make it for me”, ready-made routines, weekly plan, summaries, weight goal, themes and more. Payment and cancellation are handled in Google Play.
+
+In Catalan, Spanish and English.
+```
 
 ---
 
@@ -164,4 +266,6 @@ Apunta aquí todo lo que digan los probadores y lo que se haya cambiado. Fecha �
 - **nov 2026:** cambios hechos durante la prueba (van en el build 20): modo oscuro, grupos de tablas, orden propio de
   los bloques, Pilates, ejercicios nuevos, el botón «atrás» cierra la app de verdad, gráfica del pulso más clara.
 - **nov 2026:** se preparan el gallego y el euskera (versión 21), con ayuda para tener la voz con AhoTTS.
+- **30 nov 2026:** valoración en Google Play dentro de la app, códigos de acceso limitados a 2 móviles (servidor propio)
+  y la app arranca más rápido (de 5 a 3,5 segundos con conexión lenta).
 - (añadir aquí lo siguiente…)
