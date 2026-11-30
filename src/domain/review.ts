@@ -1,11 +1,11 @@
 /*
  * Cuándo pedir la valoración en Google Play (app Android). La ventana de estrellas la pone Google y él decide si
  * de verdad sale (tiene su propio límite); aquí solo se elige un buen momento y no se pide demasiado:
- * - después de un entrenamiento guardado, a partir del 5.º;
+ * - después de un entrenamiento guardado, a partir del 2.º;
  * - como mucho una vez cada 90 días, y 3 veces en total.
  */
 
-export const REVIEW_MIN_WORKOUTS = 5;
+export const REVIEW_MIN_WORKOUTS = 2;
 export const REVIEW_EVERY_DAYS = 90;
 export const REVIEW_MAX_ASKS = 3;
 
