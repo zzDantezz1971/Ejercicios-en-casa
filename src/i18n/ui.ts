@@ -1397,6 +1397,8 @@ const ROWS: Row[] = [
   ["¿Quieres instalarla?", "Vols instal·lar-la?", "Do you want to install it?"],
   ["Elige la voz y descárgala.", "Tria la veu i descarrega-la.", "Pick the voice and download it."],
   ["Al volver, Kasa Fit la usará sola.", "En tornar, Kasa Fit la farà servir sola.", "When you come back, Kasa Fit will use it on its own."],
+  ["Valora Kasa Fit", "Valora Kasa Fit", "Rate Kasa Fit"],
+  ["¿Te gusta? Tu valoración en Google Play ayuda a que otros la encuentren.", "T’agrada? La teva valoració a Google Play ajuda que altres la trobin.", "Enjoying it? Your rating on Google Play helps others find it."],
 ];
 
 export const UI_CA: Record<string, string> = Object.fromEntries(ROWS.map((r) => [r[0], r[1]]));

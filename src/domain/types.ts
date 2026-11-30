@@ -266,6 +266,8 @@ export interface Settings {
   reminders?: Partial<import('./reminders').ReminderSettings>;
   /** Metas de la semana en Inicio: minutos y calorías (null = lo de la semana pasada). */
   weekGoals: { minutes: number; kcal: number | null };
+  /** Días (ISO) en que la app ha pedido la valoración de Google Play (app Android). */
+  reviewAsks?: string[];
 }
 
 export const SEXES = ['h', 'm', 'x', 'n'] as const;

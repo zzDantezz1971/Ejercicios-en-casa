@@ -1340,4 +1340,6 @@ export const UI_EU: Record<string, string> = {
   "¿Quieres instalarla?": "Instalatu nahi duzu?",
   "Elige la voz y descárgala.": "Aukeratu ahotsa eta deskargatu.",
   "Al volver, Kasa Fit la usará sola.": "Itzultzean, Kasa Fit-ek berak erabiliko du.",
+  "Valora Kasa Fit": "Baloratu Kasa Fit",
+  "¿Te gusta? Tu valoración en Google Play ayuda a que otros la encuentren.": "Gustatzen zaizu? Google Playn emandako balorazioak beste batzuei aurkitzen laguntzen die.",
 };

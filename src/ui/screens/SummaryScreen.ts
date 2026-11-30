@@ -2,6 +2,7 @@ import type { SessionSummary } from '../../domain/WorkoutSession';
 import { SECTION_TITLES, type HeartSummary } from '../../domain/types';
 import { caloriesOf } from '../../domain/calories';
 import { checkAndCelebrate } from '../components/medals';
+import { maybeAskReview } from '../../services/Review';
 import type { App, Screen } from '../App';
 import { h, humanDuration } from '../dom';
 import { icon, SECTION_STYLE } from '../icons';
@@ -12,7 +13,7 @@ import { streak } from '../dates';
 export class SummaryScreen implements Screen {
   readonly el = h('main', { class: 'screen summary' });
 
-  constructor(private readonly app: App, s: SessionSummary, tableName: string, heart?: HeartSummary | null, saved = true) {
+  constructor(private readonly app: App, s: SessionSummary, tableName: string, heart?: HeartSummary | null, private readonly saved = true) {
     const win = s.completed;
     if (s.exercisesDone) {
       const c = this.calories(s, heart);
@@ -83,7 +84,10 @@ export class SummaryScreen implements Screen {
       this.checked = true;
       // tras la fanfarria, la voz dice el resumen (se calla si se vuelve al inicio)
       if (this.phrase) window.setTimeout(() => { if (this.app.current === this) this.app.voice.say(this.phrase); }, 1600);
-      window.setTimeout(() => checkAndCelebrate(this.app), 900);
+      // después (y después de las medallas, si hay): la valoración en Google Play, si toca
+      window.setTimeout(() => checkAndCelebrate(this.app, () => {
+        if (this.saved) window.setTimeout(() => { if (this.app.current === this) maybeAskReview(this.app); }, 2500);
+      }), 900);
     }
   }
 

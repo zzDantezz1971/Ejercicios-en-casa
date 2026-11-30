@@ -6,6 +6,7 @@ import { APP_BUILD, APP_VERSION, BUILD_TIME, checkForUpdate, updateReady } from 
 import { IS_NATIVE } from '../../platform/native';
 import { KasaNative } from '../../platform/kasaNative';
 import { AHO_PKG } from '../../services/Voice';
+import { PLAY_URL } from '../../services/Review';
 import { ahoPlayLink, ahoSteps, markLangChanged } from '../components/voiceLangPrompt';
 import { healthStatus, installHealth, requestHealth } from '../../services/Health';
 import { remindersOf, type ReminderKind } from '../../domain/reminders';
@@ -60,6 +61,17 @@ export class SettingsScreen implements Screen {
     this.render();
     window.scrollTo(0, y);
     requestAnimationFrame(() => window.scrollTo(0, y));
+  }
+
+  /** App Android: botón para valorar Kasa Fit en Google Play (abre la ficha). */
+  private rateCard(): HTMLElement | null {
+    if (!IS_NATIVE) return null;
+    return h('button', { class: 'card version-card version-open rate-card', onclick: () => window.open(PLAY_URL, '_blank') },
+      icon('star'),
+      h('div', { class: 'set-text' },
+        h('strong', {}, 'Valora Kasa Fit'),
+        h('p', { class: 'muted small' }, '¿Te gusta? Tu valoración en Google Play ayuda a que otros la encuentren.')),
+      icon('chevron', 'ico chev'));
   }
 
   /** Fecha y hora de la versión instalada y botón para buscar una nueva. */
@@ -508,6 +520,7 @@ export class SettingsScreen implements Screen {
       h('h3', { class: 'block-title' }, 'Copia de seguridad'),
       this.backupSection(),
       this.versionSection(),
+      this.rateCard(),
       !this.app.voice.available ? h('p', { class: 'muted' }, 'Este navegador no tiene voz disponible.') : null,
     );
     this.groupify();

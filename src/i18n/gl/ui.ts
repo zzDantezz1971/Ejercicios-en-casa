@@ -1340,4 +1340,6 @@ export const UI_GL: Record<string, string> = {
   "¿Quieres instalarla?": "Queres instalala?",
   "Elige la voz y descárgala.": "Escolle a voz e descárgaa.",
   "Al volver, Kasa Fit la usará sola.": "Ao volver, Kasa Fit usaraa soa.",
+  "Valora Kasa Fit": "Valora Kasa Fit",
+  "¿Te gusta? Tu valoración en Google Play ayuda a que otros la encuentren.": "Gústache? A túa valoración en Google Play axuda a que outras persoas a atopen.",
 };

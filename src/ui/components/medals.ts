@@ -13,14 +13,15 @@ export function medalBadge(m: Medal, earned = true, big = false): HTMLElement {
 }
 
 /** Comprueba medallas nuevas y, si las hay, las celebra. */
-export function checkAndCelebrate(app: App): void {
+export function checkAndCelebrate(app: App, onDone?: () => void): void {
   const fresh = app.store.checkMedals();
-  if (fresh.length) celebrate(app, fresh.map((id) => MEDALS.find((m) => m.id === id)!).filter(Boolean));
+  if (fresh.length) celebrate(app, fresh.map((id) => MEDALS.find((m) => m.id === id)!).filter(Boolean), onDone);
+  else onDone?.();
 }
 
 /** Pantalla de celebración con las medallas conseguidas (una tras otra). */
-export function celebrate(app: App, medals: Medal[]): void {
-  if (!medals.length) return;
+export function celebrate(app: App, medals: Medal[], onDone?: () => void): void {
+  if (!medals.length) return void onDone?.();
   const name = app.store.settings.profile.name;
   let i = 0;
   const confetti = h('div', { class: 'confetti', 'aria-hidden': 'true' }, ...Array.from({ length: 40 }, (_, k) => {
@@ -49,7 +50,7 @@ export function celebrate(app: App, medals: Medal[]): void {
   const next = () => {
     i++;
     if (i < medals.length) show();
-    else wrap.remove();
+    else { wrap.remove(); onDone?.(); }
   };
   document.body.append(wrap);
   app.haptics.start();
