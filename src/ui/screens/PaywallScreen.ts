@@ -75,9 +75,18 @@ export class PaywallScreen implements Screen {
     const codeInput = h('input', { class: 'text-input', type: 'text', autocomplete: 'off', autocapitalize: 'characters', placeholder: 'NOMBRE-XXXX-XXXX', 'aria-label': 'Código de acceso' });
     const codeMsg = h('p', { class: 'muted small', 'aria-live': 'polite' });
     const redeem = async () => {
-      const name = await this.app.access.redeem(codeInput.value);
-      if (name) return this.done();
-      codeMsg.textContent = this.app.access.codesReady ? 'Este código no es válido.' : 'Esta versión de la app no puede comprobar códigos.';
+      codeMsg.classList.remove('pw-err');
+      codeMsg.textContent = 'Comprobando…';
+      const r = await this.app.access.redeem(codeInput.value);
+      if (r.ok) return this.done();
+      codeMsg.textContent = {
+        invalid: 'Este código no es válido.',
+        full: 'Este código ya se está usando en dos móviles.',
+        revoked: 'Este código ya no es válido.',
+        offline: 'Sin conexión: para activar el código hace falta internet.',
+        server: 'No se ha podido comprobar el código. Vuelve a intentarlo en un rato.',
+        unready: 'Esta versión de la app no puede comprobar códigos.',
+      }[r.reason];
       codeMsg.classList.add('pw-err');
     };
 

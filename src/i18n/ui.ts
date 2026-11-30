@@ -1399,6 +1399,11 @@ const ROWS: Row[] = [
   ["Al volver, Kasa Fit la usará sola.", "En tornar, Kasa Fit la farà servir sola.", "When you come back, Kasa Fit will use it on its own."],
   ["Valora Kasa Fit", "Valora Kasa Fit", "Rate Kasa Fit"],
   ["¿Te gusta? Tu valoración en Google Play ayuda a que otros la encuentren.", "T’agrada? La teva valoració a Google Play ajuda que altres la trobin.", "Enjoying it? Your rating on Google Play helps others find it."],
+  ["Comprobando…", "Comprovant…", "Checking…"],
+  ["Este código ya se está usando en dos móviles.", "Aquest codi ja s’està fent servir en dos mòbils.", "This code is already being used on two phones."],
+  ["Este código ya no es válido.", "Aquest codi ja no és vàlid.", "This code is no longer valid."],
+  ["Sin conexión: para activar el código hace falta internet.", "Sense connexió: per activar el codi cal internet.", "No connection: you need internet to activate the code."],
+  ["No se ha podido comprobar el código. Vuelve a intentarlo en un rato.", "No s’ha pogut comprovar el codi. Torna-ho a provar d’aquí a una estona.", "The code couldn’t be checked. Please try again in a while."],
 ];
 
 export const UI_CA: Record<string, string> = Object.fromEntries(ROWS.map((r) => [r[0], r[1]]));

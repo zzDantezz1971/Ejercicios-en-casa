@@ -1,7 +1,8 @@
 import { Preferences } from '@capacitor/preferences';
 import { NativePurchases, PURCHASE_TYPE, type Product } from '@capgo/native-purchases';
 import { IS_NATIVE } from '../platform/native';
-import { checkCode } from './accessCodes';
+import { KasaNative } from '../platform/kasaNative';
+import { deviceHash, verifyToken } from './activationToken';
 
 /* Acceso a la app de Google Play: suscripción (0,99 €/mes o 9,99 €/año, con prueba gratis de Google)
    o un código de acceso gratis. Sin suscripción ni código se usa la versión gratis: todos los ejercicios y una sola
@@ -16,15 +17,37 @@ export const SUB_ID = 'premium';
 export const PLANS = { mensual: 'mensual', anual: 'anual' } as const;
 export type PlanId = keyof typeof PLANS;
 
-/** Códigos anulados (por nombre). Para retirar uno, se añade aquí y se publica una versión nueva. */
-const REVOKED: readonly string[] = [];
-
-const SECRET: string = import.meta.env.VITE_ACCESS_SECRET ?? '';
+/*
+ * Códigos de acceso: se activan en el servidor de activaciones (Cloudflare, carpeta worker/), que deja usar cada
+ * código en 2 móviles como mucho y devuelve una firma. La app guarda la firma y la comprueba sin conexión con la
+ * clave pública (VITE_ACTIVATION_PUBKEY, la pone el workflow de Android). Desde la página de administración del
+ * servidor se puede liberar un móvil o anular un código: la app lo ve al comprobarlo (cada pocos días, con conexión).
+ */
+const SERVER: string = import.meta.env.VITE_ACTIVATION_URL || 'https://kasafit-codis.exercicisacasa-app-088.workers.dev';
+const PUBKEY: JsonWebKey | null = (() => {
+  try { return JSON.parse(import.meta.env.VITE_ACTIVATION_PUBKEY ?? '') as JsonWebKey; } catch { return null; }
+})();
+/** Cada cuántos días se pregunta al servidor si el código sigue valiendo. */
+const RECHECK_DAYS = 3;
 const KEY = 'acceso';
+const DEVICE_KEY = 'mobil';
 /** Sin conexión con Google Play, se mantiene el acceso unos días desde la última comprobación buena. */
 const OFFLINE_DAYS = 5;
 
-interface Saved { code?: string; subOkUntil?: number }
+interface Saved {
+  /** Firma de la activación del código (del servidor). */
+  token?: string;
+  /** Última vez que el servidor dijo que el código sigue valiendo (ms). */
+  checkedAt?: number;
+  /** Código de una versión anterior (sin servidor): se activa en el servidor en cuanto hay conexión. */
+  code?: string;
+  subOkUntil?: number;
+}
+
+/** Resultado de canjear un código. */
+export type RedeemResult =
+  | { ok: true; name: string }
+  | { ok: false; reason: 'invalid' | 'full' | 'revoked' | 'offline' | 'server' | 'unready' };
 
 export interface PlanOffer {
   plan: PlanId;
@@ -82,13 +105,23 @@ export class Access {
     } catch {
       this.saved = {};
     }
-    if (this.saved.code) {
-      const name = await checkCode(SECRET, this.saved.code, REVOKED);
-      if (name) {
+    if (this.saved.token && PUBKEY) {
+      const device = await this.device();
+      const t = await verifyToken(PUBKEY, this.saved.token, device);
+      if (t) {
         this.kind = 'code';
-        this.codeName = name;
+        this.codeName = t.n;
+        // de vez en cuando (con conexión): ¿se ha anulado o se ha liberado este móvil?
+        if (Date.now() - (this.saved.checkedAt ?? 0) > RECHECK_DAYS * 864e5) void this.recheck(t.n, device);
         return;
       }
+    }
+    if (this.saved.code) {
+      // código canjeado con una versión anterior: sigue valiendo y se activa en el servidor (en este móvil)
+      this.kind = 'code';
+      this.codeName = this.saved.code.split('-')[0] || null;
+      void this.migrate(this.saved.code);
+      return;
     }
     await this.checkSubscription();
   }
@@ -151,19 +184,71 @@ export class Access {
     return this.checkSubscription();
   }
 
-  /** false si esta versión se compiló sin la clave de los códigos (entonces ningún código vale). */
-  get codesReady(): boolean {
-    return SECRET.length > 0;
+  /** Canjea un código de acceso en el servidor (hace falta conexión). */
+  async redeem(code: string): Promise<RedeemResult> {
+    if (!PUBKEY || !code.trim()) return { ok: false, reason: PUBKEY ? 'invalid' : 'unready' };
+    const device = await this.device();
+    let res: Response;
+    try {
+      res = await fetch(`${SERVER}/activate`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, device }) });
+    } catch {
+      return { ok: false, reason: 'offline' };
+    }
+    const data = (await res.json().catch(() => ({}))) as { token?: string; error?: string };
+    if (res.ok && data.token) {
+      const t = await verifyToken(PUBKEY, data.token, device);
+      if (!t) return { ok: false, reason: 'server' };
+      this.kind = 'code';
+      this.codeName = t.n;
+      await this.save({ ...this.saved, token: data.token, checkedAt: Date.now(), code: undefined });
+      return { ok: true, name: t.n };
+    }
+    const reason = data.error === 'full' || data.error === 'revoked' || data.error === 'invalid' ? data.error : 'server';
+    return { ok: false, reason };
   }
 
-  /** Canjea un código de acceso. Devuelve el nombre si es válido. */
-  async redeem(code: string): Promise<string | null> {
-    const name = await checkCode(SECRET, code, REVOKED);
-    if (!name) return null;
-    this.kind = 'code';
-    this.codeName = name;
-    await this.save({ ...this.saved, code: code.trim().toUpperCase() });
-    return name;
+  /** Identificador cifrado de este móvil (con el de Android; si no lo hay, uno al azar guardado en la app). */
+  private async device(): Promise<string> {
+    let raw = '';
+    try { raw = (await KasaNative.deviceId()).id; } catch { /* versión sin esta función */ }
+    if (!raw) {
+      try {
+        raw = (await Preferences.get({ key: DEVICE_KEY })).value ?? '';
+        if (!raw) {
+          raw = crypto.randomUUID();
+          await Preferences.set({ key: DEVICE_KEY, value: raw });
+        }
+      } catch {
+        raw = 'sense-id';
+      }
+    }
+    return deviceHash(raw);
+  }
+
+  /** ¿Sigue valiendo el código en este móvil? Si el servidor dice que no, se quita (sin conexión, no cambia nada). */
+  private async recheck(name: string, device: string): Promise<void> {
+    try {
+      const res = await fetch(`${SERVER}/status`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, device }) });
+      if (!res.ok) return;
+      const { ok } = (await res.json()) as { ok?: boolean };
+      if (ok) await this.save({ ...this.saved, checkedAt: Date.now() });
+      else await this.dropCode();
+    } catch {
+      /* sin conexión: se vuelve a probar en el próximo arranque */
+    }
+  }
+
+  /** Código de una versión anterior: se activa en el servidor. Si no se puede usar en este móvil, se quita. */
+  private async migrate(code: string): Promise<void> {
+    const r = await this.redeem(code);
+    if (!r.ok && (r.reason === 'full' || r.reason === 'revoked' || r.reason === 'invalid')) await this.dropCode();
+  }
+
+  private async dropCode(): Promise<void> {
+    this.codeName = null;
+    if (this.kind === 'code') this.kind = 'none';
+    await this.save({ ...this.saved, token: undefined, code: undefined, checkedAt: undefined });
+    await this.checkSubscription();
   }
 
   /** Pantalla de Google Play para cambiar de plan o cancelar. */

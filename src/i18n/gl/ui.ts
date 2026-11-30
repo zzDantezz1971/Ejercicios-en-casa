@@ -1342,4 +1342,9 @@ export const UI_GL: Record<string, string> = {
   "Al volver, Kasa Fit la usará sola.": "Ao volver, Kasa Fit usaraa soa.",
   "Valora Kasa Fit": "Valora Kasa Fit",
   "¿Te gusta? Tu valoración en Google Play ayuda a que otros la encuentren.": "Gústache? A túa valoración en Google Play axuda a que outras persoas a atopen.",
+  "Comprobando…": "Comprobando…",
+  "Este código ya se está usando en dos móviles.": "Este código xa se está a usar en dous móbiles.",
+  "Este código ya no es válido.": "Este código xa non é válido.",
+  "Sin conexión: para activar el código hace falta internet.": "Sen conexión: para activar o código cómpre internet.",
+  "No se ha podido comprobar el código. Vuelve a intentarlo en un rato.": "Non se puido comprobar o código. Volve tentalo nun anaco.",
 };

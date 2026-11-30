@@ -1342,4 +1342,9 @@ export const UI_EU: Record<string, string> = {
   "Al volver, Kasa Fit la usará sola.": "Itzultzean, Kasa Fit-ek berak erabiliko du.",
   "Valora Kasa Fit": "Baloratu Kasa Fit",
   "¿Te gusta? Tu valoración en Google Play ayuda a que otros la encuentren.": "Gustatzen zaizu? Google Playn emandako balorazioak beste batzuei aurkitzen laguntzen die.",
+  "Comprobando…": "Egiaztatzen…",
+  "Este código ya se está usando en dos móviles.": "Kode hau dagoeneko bi mugikorretan erabiltzen ari da.",
+  "Este código ya no es válido.": "Kode hau ez da baliozkoa jada.",
+  "Sin conexión: para activar el código hace falta internet.": "Konexiorik gabe: kodea aktibatzeko internet behar da.",
+  "No se ha podido comprobar el código. Vuelve a intentarlo en un rato.": "Ezin izan da kodea egiaztatu. Saiatu berriro geroxeago.",
 };

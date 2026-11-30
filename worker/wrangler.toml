@@ -1,0 +1,10 @@
+# Servidor de activaciones de los códigos de Kasa Fit (Cloudflare Workers, plan gratis).
+# Lo sube el workflow «Servidor d'activacions» (.github/workflows/servidor.yml); el id del KV lo pone él.
+name = "kasafit-codis"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "CODIS"
+id = "KV_ID"

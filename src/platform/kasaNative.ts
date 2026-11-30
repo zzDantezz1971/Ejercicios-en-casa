@@ -28,6 +28,8 @@ export interface KasaNative {
   /** Abre la pantalla del móvil para instalar voces (o los ajustes de texto a voz). Con pkg, la de ese motor de voz:
    *  su ficha de Google Play si no está instalado; si ya lo está, su pantalla para descargar voces. */
   openVoiceInstall(o?: { store?: string; pkg?: string }): Promise<{ opened: boolean; installed?: boolean }>;
+  /** Identificador del móvil (ANDROID_ID), para los códigos de acceso. La app lo cifra antes de enviarlo. */
+  deviceId(): Promise<{ id: string }>;
 }
 
 /** Lo que contesta un motor de voz sobre un idioma (ver KasaNativePlugin.voiceStatus). */

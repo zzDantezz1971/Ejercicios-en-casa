@@ -48,10 +48,14 @@ jobs:
           echo "ANDROID_VERSION_CODE=${{ github.run_number }}" >> "$GITHUB_ENV"
           PREV=$(gh api "repos/${{ github.repository }}/actions/workflows/android.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].created_at' 2>/dev/null || true)
           echo "ANDROID_PREV_BUILD=$PREV" >> "$GITHUB_ENV"
-      # clave de los códigos de acceso gratis (secreto ACCESS_CODE_SECRET); sin él, los códigos no funcionan
-      - run: npm run build:android
+      # códigos de acceso: la app lleva solo la clave pública de las activaciones (sacada de ACCESS_CODE_SECRET);
+      # la clave secreta se queda en el servidor de activaciones. Sin el secreto, los códigos no funcionan.
+      - name: Clau pública de les activacions
         env:
-          VITE_ACCESS_SECRET: ${{ secrets.ACCESS_CODE_SECRET }}
+          ACCESS_CODE_SECRET: ${{ secrets.ACCESS_CODE_SECRET }}
+        run: |
+          if [ -n "$ACCESS_CODE_SECRET" ]; then echo "VITE_ACTIVATION_PUBKEY=$(node tools/activation/keys.cjs public)" >> "$GITHUB_ENV"; fi
+      - run: npm run build:android
       - name: APK de prueba
         working-directory: android
         run: ./gradlew --no-daemon assembleDebug

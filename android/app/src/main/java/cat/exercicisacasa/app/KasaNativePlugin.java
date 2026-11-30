@@ -20,6 +20,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.Settings;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
 import android.speech.tts.Voice;
@@ -114,6 +115,18 @@ public class KasaNativePlugin extends Plugin {
             }
         }
         call.resolve();
+    }
+
+    /**
+     * Identificador del móvil para los códigos de acceso (ANDROID_ID: es propio de esta app y de este móvil, y se
+     * mantiene al reinstalar). La app lo cifra antes de enviarlo al servidor de activaciones.
+     */
+    @PluginMethod
+    public void deviceId(PluginCall call) {
+        String id = Settings.Secure.getString(getContext().getContentResolver(), Settings.Secure.ANDROID_ID);
+        JSObject r = new JSObject();
+        r.put("id", id == null ? "" : id);
+        call.resolve(r);
     }
 
     /** Cierra la app y la quita de las apps recientes (con «atrás» desde Inicio). */

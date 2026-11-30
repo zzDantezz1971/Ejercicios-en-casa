@@ -2,11 +2,13 @@
   "$schema": "https://unpkg.com/knip@5/schema.json",
   "entry": [
     "tools/**/*.{ts,cjs}",
-    "tests/**/*.test.ts"
+    "tests/**/*.test.ts",
+    "worker/src/index.ts"
   ],
   "project": [
     "src/**/*.ts",
-    "tools/**/*.{ts,cjs}"
+    "tools/**/*.{ts,cjs}",
+    "worker/src/**/*.ts"
   ],
   "ignoreExportsUsedInFile": true,
   "ignoreDependencies": [

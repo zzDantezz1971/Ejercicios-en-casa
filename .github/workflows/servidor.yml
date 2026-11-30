@@ -1,0 +1,79 @@
+name: Servidor d'activacions
+
+# Puja a Cloudflare el servidor que activa els codis d'accés (carpeta worker/). No compila l'app ni gasta números
+# de build. Fa servir els secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, ACCESS_CODE_SECRET i
+# ACTIVATION_ADMIN_PASSWORD. S'executa a mà (Actions › Run workflow) i quan canvia el codi del servidor.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, ccr-585051fd-lwbi4u]
+    paths:
+      - 'worker/**'
+      - 'src/services/accessCodes.ts'
+      - 'src/services/activationToken.ts'
+      - 'tools/activation/**'
+      - '.github/workflows/servidor.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: servidor
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      ACCESS_CODE_SECRET: ${{ secrets.ACCESS_CODE_SECRET }}
+      ADMIN_PASSWORD: ${{ secrets.ACTIVATION_ADMIN_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Comprovar els secrets
+        run: |
+          ok=1
+          for v in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID ACCESS_CODE_SECRET ADMIN_PASSWORD; do
+            if [ -z "${!v}" ]; then echo "::error::Falta el secret de GitHub per a $v."; ok=0; fi
+          done
+          [ "$ok" = 1 ]
+      - name: Base de dades dels codis (KV)
+        # es crea la primera vegada; després es fa servir la mateixa (sense wrangler.toml al directori: nom exacte)
+        run: |
+          find_kv() { npx -y wrangler@4 kv namespace list 2>/dev/null | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const a=JSON.parse(s.slice(s.indexOf('[')));const n=a.find(x=>x.title==='kasafit-codis');process.stdout.write(n?n.id:'')}catch{}})"; }
+          ID=$(find_kv)
+          if [ -z "$ID" ]; then
+            npx -y wrangler@4 kv namespace create kasafit-codis
+            ID=$(find_kv)
+          fi
+          if [ -z "$ID" ]; then echo "::error::No s'ha pogut crear ni trobar la base de dades KV."; exit 1; fi
+          sed -i "s/KV_ID/$ID/" worker/wrangler.toml
+      - name: Pujar el servidor
+        working-directory: worker
+        run: npx -y wrangler@4 deploy
+      - name: Secrets del servidor
+        run: |
+          umask 077
+          F="$RUNNER_TEMP/secrets.json"
+          node -e "
+            const { execSync } = require('node:child_process');
+            const jwk = execSync('node tools/activation/keys.cjs private').toString();
+            require('fs').writeFileSync(process.argv[1], JSON.stringify({
+              ACCESS_CODE_SECRET: process.env.ACCESS_CODE_SECRET,
+              ADMIN_PASSWORD: process.env.ADMIN_PASSWORD,
+              ACTIVATION_JWK: jwk,
+            }));" "$F"
+          (cd worker && npx -y wrangler@4 secret bulk "$F")
+          rm -f "$F"
+      - name: Adreça
+        run: |
+          SUB=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{process.stdout.write(JSON.parse(s).result.subdomain)}catch{}})")
+          URL="https://kasafit-codis.${SUB:-<subdomini>}.workers.dev"
+          echo "Servidor: $URL — administració: $URL/admin"
+          echo "### Servidor d'activacions pujat" >> "$GITHUB_STEP_SUMMARY"
+          echo "Administració dels codis: $URL/admin" >> "$GITHUB_STEP_SUMMARY"
+          curl -s -o /dev/null -w "Prova de la pàgina /admin: HTTP %{http_code}\n" "$URL/admin" || true
