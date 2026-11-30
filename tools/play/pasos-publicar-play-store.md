@@ -61,7 +61,8 @@ Que **no quede nada en rojo** ni pendiente:
 ### 3b. Ficha de la tienda (Play Console › Crecimiento › **Ficha de Play Store**)
 - [ ] Nombre, descripción breve y descripción completa en **catalán** (principal) e **inglés**
       (textos más abajo, en «Textos para copiar»; ya llevan el apartado nuevo «En forma, al teu ritme»).
-- [ ] **Capturas de pantalla** del móvil (mínimo 2; mejor 4-8). 🤖 Las preparo nuevas (las de ahora son de antes del modo oscuro).
+- [x] **Capturas de pantalla** nuevas (30 nov 2026): 8 en catalán y 8 en inglés, 1080 × 1920, en el Drive
+      (carpeta «Exercicis a casa › Kasa Fit · Captures Google Play») y en `tools/play/captures/`. 👤 Falta subirlas a Play Console.
 - [ ] **Icono** (512×512).
 - [x] **Gráfico de funciones** (1024×500): hecho el 29 nov 2026 → `tools/play/grafic/grafic-B-mobils.png` (también en el Drive,
       carpeta «Exercicis a casa»). Frase: «Entrena a casa, al teu ritme». 👤 Falta subirlo a Play Console.
