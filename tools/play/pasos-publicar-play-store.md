@@ -123,6 +123,9 @@ Que **no quede nada en rojo** ni pendiente:
 • «Vols música?» abans de començar.
 • Mode fosc, i ordena i agrupa les teves taules.
 • Gràfica del pols en gran.
+• L’app arrenca més de pressa.
+• Codis d’accés: valen en dos mòbils.
+• Valora Kasa Fit des de Configuració.
 • Petites correccions.
 ```
 
@@ -133,6 +136,9 @@ Que **no quede nada en rojo** ni pendiente:
 • “Want music?” before you start.
 • Dark mode, and sort and group your routines.
 • Bigger heart rate chart.
+• The app starts faster.
+• Access codes: they work on two phones.
+• Rate Kasa Fit from Settings.
 • Small fixes.
 ```
 
