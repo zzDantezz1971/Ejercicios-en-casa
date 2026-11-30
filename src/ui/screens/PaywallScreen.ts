@@ -67,6 +67,7 @@ export class PaywallScreen implements Screen {
     const planCard = (o: PlanOffer) =>
       h('button', { class: 'card pw-plan' + (o.plan === 'anual' ? ' best' : ''), disabled: this.busy || !CAN_PAY, onclick: () => void this.buy(o) },
         h('div', { class: 'pw-plan-txt' },
+          o.trialDays ? h('span', { class: 'pw-trial-tag' }, `${o.trialDays} días gratis`) : null,
           h('strong', {}, o.plan === 'anual' ? 'Anual' : 'Mensual'),
           h('span', { class: 'muted small' }, o.trialDays ? `${o.trialDays} días gratis y después ${o.price}` : o.plan === 'anual' ? 'Un pago al año, se renueva cada año' : 'Un pago al mes, se renueva cada mes')),
         h('span', { class: 'pw-price' }, o.price, h('small', {}, o.plan === 'anual' ? '/año' : '/mes')),
@@ -97,6 +98,12 @@ export class PaywallScreen implements Screen {
       h('div', { class: 'welcome-top pw-top' },
         h('img', { class: 'welcome-logo', src: `${import.meta.env.BASE_URL}icon-192.png`, alt: '' }),
         h('h1', {}, 'Organiza todo tu entrenamiento')),
+      trial && !this.error ? h('section', { class: 'pw-trial', 'aria-label': `Pruébalo ${trial} días gratis` },
+        h('h2', { class: 'pw-trial-title' }, `Pruébalo ${trial} días gratis`),
+        h('ol', { class: 'pw-steps' },
+          h('li', {}, h('strong', {}, 'Hoy'), h('span', {}, 'Tienes todo Prémium desde ahora, sin pagar nada.')),
+          h('li', {}, h('strong', {}, `Día ${trial}`), h('span', {}, 'Si no lo has cancelado, empieza el plan que elijas.')),
+          h('li', {}, h('strong', {}, 'Si lo cancelas antes'), h('span', {}, 'No pagas nada. Se cancela en Google Play, en dos toques.')))) : null,
       h('ul', { class: 'pw-perks' },
         ...['Todas las tablas que quieras', 'Tablas hechas a tu medida según tu objetivo, zona y tiempo, o listas para usar', 'Plan de la semana: una tabla para cada día que entrenas', 'Todo tu historial y tus récords, siempre', 'Resumen de cada semana y de cada mes', 'Objetivo de peso: mira cuánto te falta para llegar', 'Personaliza el muñeco y elige entre siete temas de color', 'Copia de seguridad de tus tablas e historial'].map((t) =>
           h('li', {}, icon('check'), t)),
@@ -108,8 +115,7 @@ export class PaywallScreen implements Screen {
           : this.error ? [h('p', { class: 'muted small' }, 'No se han podido cargar los precios de Google Play. Comprueba la conexión y vuelve a intentarlo.')]
           : [...plans.filter((o) => o.plan === 'anual'), ...plans.filter((o) => o.plan !== 'anual')].map(planCard))),
       this.error ? null : h('ul', { class: 'pw-perks pw-pay' },
-        ...[trial ? `Pruébalo ${trial} días gratis: si no te convence, cancélalo y no pagas nada` : null, 'Menos de 2 € al mes con el plan anual', 'Un solo pago desbloquea toda la app', 'Cancela cuando quieras desde Google Play']
-          .filter((t): t is string => !!t).map((t) => h('li', {}, icon('check'), t))),
+        ...['Menos de 2 € al mes con el plan anual', 'Un solo pago desbloquea toda la app', 'Cancela cuando quieras desde Google Play'].map((t) => h('li', {}, icon('check'), t))),
       this.error ? h('button', { class: 'btn ghost block', onclick: () => { this.offers = null; this.error = false; this.render(); void this.load(); } }, 'Reintentar') : null,
       // condiciones claras (Google lo exige): cobro con la cuenta de Google, renovación automática y cómo cancelar
       h('p', { class: 'muted small pw-legal' }, trial

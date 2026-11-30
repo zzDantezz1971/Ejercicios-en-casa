@@ -1350,4 +1350,11 @@ export const UI_GL: Record<string, string> = {
   "Datos": "Datos",
   "Pruébalo {d} días gratis: si no te convence, cancélalo y no pagas nada": "Próbao {d} días de balde: se non che convence, cancélao e non pagas nada",
   "Menos de 2 € al mes con el plan anual": "Menos de 2 € ao mes co plan anual",
+  "{d} días gratis": "{d} días de balde",
+  "Pruébalo {d} días gratis": "Próbao {d} días de balde",
+  "Día {d}": "Día {d}",
+  "Tienes todo Prémium desde ahora, sin pagar nada.": "Tes todo o Prémium desde agora, sen pagar nada.",
+  "Si no lo has cancelado, empieza el plan que elijas.": "Se non o cancelaches, comeza o plan que escollas.",
+  "Si lo cancelas antes": "Se o cancelas antes",
+  "No pagas nada. Se cancela en Google Play, en dos toques.": "Non pagas nada. Cancélase en Google Play, con dous toques.",
 };

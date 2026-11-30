@@ -1350,4 +1350,11 @@ export const UI_EU: Record<string, string> = {
   "Datos": "Datuak",
   "Pruébalo {d} días gratis: si no te convence, cancélalo y no pagas nada": "Probatu {d} egunez doan: konbentzitzen ez bazaitu, ezeztatu eta ez duzu ezer ordainduko",
   "Menos de 2 € al mes con el plan anual": "Hilean 2 € baino gutxiago urteko planarekin",
+  "{d} días gratis": "{d} egun doan",
+  "Pruébalo {d} días gratis": "Probatu {d} egunez doan",
+  "Día {d}": "{d}. eguna",
+  "Tienes todo Prémium desde ahora, sin pagar nada.": "Premium osoa duzu oraintxe bertatik, ezer ordaindu gabe.",
+  "Si no lo has cancelado, empieza el plan que elijas.": "Ezeztatu ez baduzu, aukeratutako plana hasiko da.",
+  "Si lo cancelas antes": "Lehenago ezeztatzen baduzu",
+  "No pagas nada. Se cancela en Google Play, en dos toques.": "Ez duzu ezer ordaintzen. Google Playn ezeztatzen da, bi ukitutan.",
 };

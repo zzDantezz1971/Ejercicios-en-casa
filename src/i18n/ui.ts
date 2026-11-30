@@ -1407,6 +1407,13 @@ const ROWS: Row[] = [
   ["Datos", "Dades", "My data"],
   ["Pruébalo {d} días gratis: si no te convence, cancélalo y no pagas nada", "Prova-ho {d} dies gratis: si no et convenç, cancel·la-ho i no pagues res", "Try it free for {d} days: if you don’t like it, cancel and pay nothing"],
   ["Menos de 2 € al mes con el plan anual", "Menys de 2 € al mes amb el pla anual", "Less than €2 a month with the yearly plan"],
+  ["{d} días gratis", "{d} dies gratis", "{d} days free"],
+  ["Pruébalo {d} días gratis", "Prova-ho {d} dies gratis", "Try it free for {d} days"],
+  ["Día {d}", "Dia {d}", "Day {d}"],
+  ["Tienes todo Prémium desde ahora, sin pagar nada.", "Tens tot el Prèmium des d’ara, sense pagar res.", "You get all of Premium right now, without paying anything."],
+  ["Si no lo has cancelado, empieza el plan que elijas.", "Si no l’has cancel·lat, comença el pla que hagis triat.", "If you haven’t cancelled, the plan you chose begins."],
+  ["Si lo cancelas antes", "Si el cancel·les abans", "If you cancel before then"],
+  ["No pagas nada. Se cancela en Google Play, en dos toques.", "No pagues res. Es cancel·la a Google Play, amb dos tocs.", "You pay nothing. Cancel in Google Play with two taps."],
 ];
 
 export const UI_CA: Record<string, string> = Object.fromEntries(ROWS.map((r) => [r[0], r[1]]));
