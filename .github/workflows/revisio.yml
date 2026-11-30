@@ -25,7 +25,13 @@ jobs:
       - run: npm run build
       - name: Lighthouse
         # a vegades el Chrome del servidor de GitHub no arrenca a la primera: es torna a provar una vegada
-        run: npx lhci autorun || (echo "Chrome no ha arrencat: es torna a provar" && sleep 10 && rm -rf .lighthouseci && npx lhci autorun)
+        run: |
+          if ! npx lhci autorun; then
+            echo "Chrome no ha arrencat, es torna a provar"
+            sleep 10
+            rm -rf .lighthouseci
+            npx lhci autorun
+          fi
       - name: Informe de Lighthouse
         if: always()
         uses: actions/upload-artifact@v4
