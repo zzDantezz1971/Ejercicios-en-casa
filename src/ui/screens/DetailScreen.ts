@@ -3,7 +3,7 @@ import { bodyMaps } from '../components/bodyMaps';
 import { exerciseWeights } from '../../domain/weights';
 import { weightChart } from '../components/weightCard';
 import { usesWeight, type ExerciseDef } from '../../domain/types';
-import { FigureView } from '../../figure/FigureView';
+import { FigureView } from '../../figure/lazy';
 import type { App, Screen } from '../App';
 import { badgeList, equipChips } from '../components/badges';
 import { h, kg } from '../dom';

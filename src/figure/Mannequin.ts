@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { MotionSpec, PropOp } from '../domain/types';
 import { LEN, Motion, type Joints, type Pose, type Side } from './poses';
-import { anatomyMaterial } from './anatomy';
+import { anatomyMaterial } from './anatomyMaterial';
 import { getFigureStyle } from './skinAsset';
 import { getLook, lookHair, type Look } from './look';
 import { toonify } from './toon';

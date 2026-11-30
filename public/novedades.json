@@ -1,5 +1,11 @@
 [
   {
+    "fecha": "2026-11-30T00:16:19Z",
+    "es": "La app arranca más rápido: el muñeco en 3D se descarga solo cuando hace falta verlo, y los textos en gallego y euskera solo si la app está en esos idiomas. Con una conexión lenta, la primera vez está lista en unos 3,5 segundos en vez de 5.",
+    "ca": "L’app arrenca més de pressa: el ninot en 3D es descarrega només quan cal veure’l, i els textos en gallec i basc només si l’app està en aquests idiomes. Amb una connexió lenta, la primera vegada està a punt en uns 3,5 segons en lloc de 5.",
+    "en": "The app starts faster: the 3D figure is only downloaded when it needs to be shown, and the Galician and Basque texts only if the app is in those languages. On a slow connection, the first time it’s ready in about 3.5 seconds instead of 5."
+  },
+  {
     "fecha": "2026-11-30T00:00:58Z",
     "es": "App Android: después de un entrenamiento (a partir del 2.º), la app te puede pedir que la valores con la ventana de estrellas de Google Play, sin salir de la app; como mucho una vez cada 3 meses. Y en Ajustes hay un botón nuevo, «Valora Kasa Fit», que abre su ficha en Google Play.",
     "ca": "App Android: després d’un entrenament (a partir del 2n), l’app et pot demanar que la valoris amb la finestra d’estrelles de Google Play, sense sortir de l’app; com a molt un cop cada 3 mesos. I a Configuració hi ha un botó nou, «Valora Kasa Fit», que obre la seva fitxa a Google Play.",

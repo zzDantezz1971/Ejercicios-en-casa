@@ -6,10 +6,6 @@ import { EX3 } from './ex3';
 import { EX4, GROUPS } from './ex4';
 import { UI_CA, UI_EN } from './ui';
 import { EXTRA_GROUPS, EXTRA_T } from '../data/extra';
-import { UI_GL } from './gl/ui';
-import { UI_EU } from './eu/ui';
-import { EX_GL, GROUPS_GL } from './gl/ex';
-import { EX_EU, GROUPS_EU } from './eu/ex';
 import { IS_NATIVE } from '../platform/native';
 
 export type Lang = 'ca' | 'es' | 'en' | 'gl' | 'eu';
@@ -46,11 +42,18 @@ export const LOCALE = ({ ca: 'ca-ES', es: 'es-ES', en: 'en-GB', gl: 'gl-ES', eu:
 /** Separador decimal (7,5 kg / 7.5 kg). */
 export const DEC = LANG === 'en' ? '.' : ',';
 const EX: Record<string, { ca: ExT; en: ExT }> = { ...EX1, ...EX2, ...EX3, ...EX4, ...EXTRA_T };
-const EX_NEW: Record<'gl' | 'eu', Record<string, ExT>> = { gl: EX_GL, eu: EX_EU };
+/** Gallego o euskera: sus textos (interfaz, ejercicios, grupos y frases) se descargan aparte, solo en ese idioma. */
+type Pack = typeof import('./gl/pack');
+let pack: Pack | null = null;
+const EX_NEW: Partial<Record<'gl' | 'eu', Record<string, ExT>>> = {};
+/** Frases motivadoras del gallego o el euskera (undefined en los demás idiomas). */
+export function packPhrases(): string[] | undefined {
+  return pack?.PHRASES;
+}
 
 /** Textos de un ejercicio en un idioma (sin castellano). */
 function exIn(id: string, lang: Exclude<Lang, 'es'>): ExT | undefined {
-  return lang === 'gl' || lang === 'eu' ? EX_NEW[lang][id] : EX[id]?.[lang];
+  return lang === 'gl' || lang === 'eu' ? EX_NEW[lang]?.[id] : EX[id]?.[lang];
 }
 
 /** Textos de un ejercicio en el idioma en uso (o undefined en castellano). */
@@ -71,10 +74,10 @@ const patterns: Array<{ re: RegExp; keys: string[]; out: string }> = [];
 
 function load(lang: Lang): void {
   if (lang === 'es') return;
-  const ui = { ca: UI_CA, en: UI_EN, gl: UI_GL, eu: UI_EU }[lang];
+  const ui = lang === 'gl' || lang === 'eu' ? pack?.UI ?? {} : { ca: UI_CA, en: UI_EN }[lang];
   const groups = { ...GROUPS, ...EXTRA_GROUPS };
   if (lang === 'gl' || lang === 'eu') {
-    const g = lang === 'gl' ? GROUPS_GL : GROUPS_EU;
+    const g = pack?.GROUPS ?? {};
     for (const es of Object.keys(groups)) if (g[es]) exact[es] = g[es];
   } else for (const [es, tr] of Object.entries(groups)) exact[es] = tr[lang];
   for (const [es, t] of Object.entries(ui)) {
@@ -97,15 +100,29 @@ function load(lang: Lang): void {
   // los patrones más largos (más específicos) primero
   patterns.sort((a, b) => b.re.source.length - a.re.source.length);
 }
-load(LANG);
-
 const missing = new Set<string>();
 /** Textos que ya están en el idioma de destino (no cuentan como pendientes). */
 const known = new Set<string>();
-if (LANG !== 'es') {
-  Object.values(exact).forEach((v) => known.add(v));
-  Object.keys(EX).forEach((id) => exIn(id, LANG as Exclude<Lang, 'es'>)?.forEach((t) => t && known.add(t)));
+function init(): void {
+  load(LANG);
+  if (LANG !== 'es') {
+    Object.values(exact).forEach((v) => known.add(v));
+    Object.keys(EX).forEach((id) => exIn(id, LANG as Exclude<Lang, 'es'>)?.forEach((t) => t && known.add(t)));
+  }
 }
+
+/**
+ * Listo para traducir. En gallego y euskera, después de descargar sus textos: el resto de la app se carga
+ * después (main.ts), porque algunos textos se traducen al cargar cada módulo.
+ */
+export const i18nReady: Promise<void> =
+  LANG === 'gl' || LANG === 'eu'
+    ? (LANG === 'gl' ? import('./gl/pack') : import('./eu/pack')).then((m) => {
+      pack = m;
+      EX_NEW[LANG as 'gl' | 'eu'] = m.EX;
+      init();
+    })
+    : Promise.resolve(init());
 
 /** Traduce un texto en castellano al idioma en uso. Si no se conoce, se deja como está. */
 export function tr(text: string): string {

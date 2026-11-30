@@ -176,6 +176,7 @@ export class FigureView {
  * Miniaturas estáticas para las listas: un único renderizador compartido dibuja cada ejercicio
  * una vez y guarda la imagen. Así una lista de 70 fichas no abre 70 contextos 3D.
  */
+/** @public (se usa con import() en figure/lazy.ts) */
 export class Thumbnails {
   private renderer: THREE.WebGLRenderer | null = null;
   private cache = new Map<string, string>();

@@ -1,4 +1,4 @@
-import { FigureView } from '../../figure/FigureView';
+import { FigureView } from '../../figure/lazy';
 import { DEFAULT_LOOK, HAIR_COLORS, lookHair, setLook, SHIRT_COLORS, SHOE_COLORS, SHORTS_COLORS, SKIN_TONES, type Beard, type Body, type Bottom, type Glasses, type Headband, type Hair, type Look, type Top } from '../../figure/look';
 import type { ExerciseDef } from '../../domain/types';
 import type { App, Screen } from '../App';

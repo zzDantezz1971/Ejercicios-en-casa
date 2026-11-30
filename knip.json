@@ -1,7 +1,15 @@
 {
   "$schema": "https://unpkg.com/knip@5/schema.json",
-  "entry": ["src/main.ts", "tools/**/*.{ts,cjs}", "tests/**/*.test.ts"],
-  "project": ["src/**/*.ts", "tools/**/*.{ts,cjs}"],
+  "entry": [
+    "tools/**/*.{ts,cjs}",
+    "tests/**/*.test.ts"
+  ],
+  "project": [
+    "src/**/*.ts",
+    "tools/**/*.{ts,cjs}"
+  ],
   "ignoreExportsUsedInFile": true,
-  "ignoreDependencies": ["playwright"]
+  "ignoreDependencies": [
+    "playwright"
+  ]
 }

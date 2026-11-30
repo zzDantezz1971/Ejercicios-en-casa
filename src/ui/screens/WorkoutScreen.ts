@@ -4,7 +4,7 @@ import { KasaNative } from '../../platform/kasaNative';
 import { WorkoutSession, type SessionSummary, MIN_HISTORY_SEC } from '../../domain/WorkoutSession';
 import { SECTION_TITLES, summarizeHeart, type ExerciseDef, type HistoryEntry, type SavedRoutine, type SectionId } from '../../domain/types';
 import { caloriesOf } from '../../domain/calories';
-import { FigureView } from '../../figure/FigureView';
+import { FigureView } from '../../figure/lazy';
 import { Coach } from '../../services/Coach';
 import type { App, Screen } from '../App';
 import { confirmDialog, h, kg, mmss, plural, humanDuration } from '../dom';

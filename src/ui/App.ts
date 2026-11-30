@@ -14,7 +14,7 @@ import { Access } from '../services/Access';
 import { durableStorage } from '../platform/durable';
 import { CATALOG, SECTIONS } from '../data/catalog';
 import { Store } from '../domain/Store';
-import { Thumbnails } from '../figure/FigureView';
+import { Thumbnails } from '../figure/lazy';
 import { Haptics } from '../services/Haptics';
 import { ScreenAwake } from '../services/ScreenAwake';
 import { Sounds } from '../services/Sounds';
