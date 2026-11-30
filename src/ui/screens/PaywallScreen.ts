@@ -99,9 +99,9 @@ export class PaywallScreen implements Screen {
         h('img', { class: 'welcome-logo', src: `${import.meta.env.BASE_URL}icon-192.png`, alt: '' }),
         h('h1', {}, 'Organiza todo tu entrenamiento')),
       trial && !this.error ? h('section', { class: 'pw-trial', 'aria-label': `Pruébalo ${trial} días gratis` },
-        h('h2', { class: 'pw-trial-title' }, `Pruébalo ${trial} días gratis`),
+        h('h2', { class: 'pw-trial-title' }, `Empieza con ${trial} días gratis`),
         h('ol', { class: 'pw-steps' },
-          h('li', {}, h('strong', {}, 'Hoy'), h('span', {}, 'Tienes todo Prémium desde ahora, sin pagar nada.')),
+          h('li', {}, h('strong', {}, 'Hoy'), h('span', {}, 'Eliges un plan y empiezas la prueba: todo Prémium, sin pagar nada.')),
           h('li', {}, h('strong', {}, `Día ${trial}`), h('span', {}, 'Si no lo has cancelado, empieza el plan que elijas.')),
           h('li', {}, h('strong', {}, 'Si lo cancelas antes'), h('span', {}, 'No pagas nada. Se cancela en Google Play, en dos toques.')))) : null,
       h('ul', { class: 'pw-perks' },
@@ -110,6 +110,7 @@ export class PaywallScreen implements Screen {
         h('li', {}, icon('check'), 'Y mucho más 😃')),
       h('p', { class: 'muted small pw-free' }, 'Ahora tienes la versión gratis: todos los ejercicios, una tabla y el historial de la semana en curso.'),
       CAN_PAY ? null : h('p', { class: 'note pw-preview' }, icon('info'), 'Vista previa: en la versión web no se puede pagar. La suscripción solo funciona en la app de Google Play.'),
+      trial && !this.error && plans ? h('p', { class: 'pw-pick' }, 'Toca un plan para empezar la prueba gratis') : null,
       h('section', { class: 'pw-plans' },
         ...(plans === null ? [h('p', { class: 'muted small' }, 'Cargando precios…')]
           : this.error ? [h('p', { class: 'muted small' }, 'No se han podido cargar los precios de Google Play. Comprueba la conexión y vuelve a intentarlo.')]

@@ -1410,6 +1410,7 @@ button.wd:active .wd-dot { transform: scale(.92); }
 .pw-plan-txt strong { font: 700 1.15rem/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
 .pw-price { font: 700 1.5rem/1 var(--display); white-space: nowrap; }
 .pw-price small { font-size: .9rem; color: var(--muted); margin-left: 2px; }
+.pw-pick { margin: 4px 0 -2px; text-align: center; font-weight: 700; color: var(--accent-2); }
 .pw-trial-tag { align-self: flex-start; background: var(--accent-fill); color: var(--accent-ink); font: 700 .78rem/1 var(--body); padding: 4px 9px; border-radius: 99px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
 /* recuadro de la prueba gratis: qué pasa hoy, el día 7 y si se cancela antes */
 .pw-trial { border: 1.5px solid var(--accent); border-radius: var(--radius); padding: 14px 16px; background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }

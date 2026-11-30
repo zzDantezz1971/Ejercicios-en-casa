@@ -1414,6 +1414,9 @@ const ROWS: Row[] = [
   ["Si no lo has cancelado, empieza el plan que elijas.", "Si no l’has cancel·lat, comença el pla que hagis triat.", "If you haven’t cancelled, the plan you chose begins."],
   ["Si lo cancelas antes", "Si el cancel·les abans", "If you cancel before then"],
   ["No pagas nada. Se cancela en Google Play, en dos toques.", "No pagues res. Es cancel·la a Google Play, amb dos tocs.", "You pay nothing. Cancel in Google Play with two taps."],
+  ["Empieza con {d} días gratis", "Comença amb {d} dies gratis", "Start with {d} days free"],
+  ["Eliges un plan y empiezas la prueba: todo Prémium, sin pagar nada.", "Tries un pla i comences la prova: tot el Prèmium, sense pagar res.", "You choose a plan and start the trial: all of Premium, without paying anything."],
+  ["Toca un plan para empezar la prueba gratis", "Toca un pla per començar la prova gratis", "Tap a plan to start the free trial"],
 ];
 
 export const UI_CA: Record<string, string> = Object.fromEntries(ROWS.map((r) => [r[0], r[1]]));

@@ -1357,4 +1357,7 @@ export const UI_GL: Record<string, string> = {
   "Si no lo has cancelado, empieza el plan que elijas.": "Se non o cancelaches, comeza o plan que escollas.",
   "Si lo cancelas antes": "Se o cancelas antes",
   "No pagas nada. Se cancela en Google Play, en dos toques.": "Non pagas nada. Cancélase en Google Play, con dous toques.",
+  "Empieza con {d} días gratis": "Comeza con {d} días de balde",
+  "Eliges un plan y empiezas la prueba: todo Prémium, sin pagar nada.": "Escolles un plan e comezas a proba: todo o Prémium, sen pagar nada.",
+  "Toca un plan para empezar la prueba gratis": "Toca un plan para comezar a proba de balde",
 };

@@ -1357,4 +1357,7 @@ export const UI_EU: Record<string, string> = {
   "Si no lo has cancelado, empieza el plan que elijas.": "Ezeztatu ez baduzu, aukeratutako plana hasiko da.",
   "Si lo cancelas antes": "Lehenago ezeztatzen baduzu",
   "No pagas nada. Se cancela en Google Play, en dos toques.": "Ez duzu ezer ordaintzen. Google Playn ezeztatzen da, bi ukitutan.",
+  "Empieza con {d} días gratis": "Hasi {d} egun doan",
+  "Eliges un plan y empiezas la prueba: todo Prémium, sin pagar nada.": "Plan bat aukeratu eta proba hasten duzu: Premium osoa, ezer ordaindu gabe.",
+  "Toca un plan para empezar la prueba gratis": "Ukitu plan bat doako proba hasteko",
 };
