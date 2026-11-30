@@ -139,8 +139,8 @@ const VIDEOS: Record<string, Video> = {
     screens: [
       { ms: 4500, shots: ['m-list'], k: 'Gratis', h: 'Tots els<br /><em>exercicis</em>', p: 'Més de 200 exercicis, explicats pas a pas i en 3D, sense pagar res.' },
       { ms: 4500, shots: ['w1'], k: 'Gratis', h: 'Entrena<br /><em>des del primer dia</em>', p: 'Una taula per entrenar amb veu en català, i l’historial de la setmana. Sense anuncis.' },
-      { ms: 4500, shots: ['g-pay'], k: 'Prémium', h: 'Organitza<br /><em>tot el teu entrenament</em>', p: 'Totes les taules, Crea-la per mi, taules fetes, pla setmanal, resums, objectiu de pes i més.' },
-      { ms: 4500, shots: ['g-pay2'], k: 'Prémium', h: 'Menys d’1 €<br /><em>al mes</em>', p: '0,99 € al mes o 9,99 € l’any. Cancel·la quan vulguis des de Google Play.' },
+      { ms: 4500, shots: ['g-pay'], k: 'Prémium', h: 'Menys de 2 €<br /><em>al mes</em>', p: '1,99 € al mes o 19,99 € l’any. Cancel·la quan vulguis des de Google Play.' },
+      { ms: 4500, shots: ['g-pay2'], k: 'Prémium', h: 'Prova-ho<br /><em>7 dies gratis</em>', p: 'Totes les taules, Crea-la per mi, pla setmanal i més. Si el cancel·les abans, no pagues res.' },
     ],
   },
   // cómo crear una tabla libre
