@@ -53,8 +53,14 @@ una vista previa de la versión gratis). Falta configurarlo en Google:
     Secretos de GitHub: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `ACCESS_CODE_SECRET`, `ACTIVATION_ADMIN_PASSWORD`.
   - La app lleva solo la clave pública (la saca el workflow de Android de `ACCESS_CODE_SECRET`); la secreta está en el servidor.
   - Para anular un código ya no hace falta publicar versión: botón «Anular» en la administración (la app lo nota en ≤3 días con conexión).
-  - **Pendiente:** política de privacidad (identificador cifrado del móvil) y Play Console › Seguridad de los datos
-    («ID de dispositivo u otros identificadores»: recogido, no compartido, cifrado en tránsito, para funcionalidad de la app y prevención del fraude).
+  - Política de privacidad: apartado «Codis d’accés / Códigos de acceso / Access codes» escrito en `public/privacidad.html`
+    (30 nov 2026). **Pendiente: copiarlo al repositorio `kasa-fit-privacidad`** (es la dirección que tiene Play Console).
+  - **Pendiente, Play Console › Contenido de la app › Seguridad de los datos** (añadir a lo que ya había):
+    - Tipo de datos: **Identificadores de dispositivo u otros identificadores** → **Recogidos: sí** · **Compartidos: no**.
+    - ¿Se tratan de forma efímera? **No** (se guardan en el servidor).
+    - ¿Obligatorio u opcional? **Opcional** (solo si el usuario activa un código).
+    - Finalidad: **Funcionalidad de la aplicación** y **Prevención de fraudes, seguridad y cumplimiento**.
+    - Datos cifrados en tránsito: **Sí** (HTTPS). Los usuarios pueden pedir que se eliminen sus datos: **Sí** (por correo).
 
 ## Prueba cerrada (después del build 19)
 
