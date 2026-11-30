@@ -46,10 +46,15 @@ una vista previa de la versión gratis). Falta configurarlo en Google:
 - Generador (privado): https://claude.ai/artifact/EKvF3G6CsbJ1gFWQ4ApaAW — crea la clave y los códigos.
 - La clave va como secreto de GitHub **`ACCESS_CODE_SECRET`** (Settings › Secrets and variables › Actions) antes de
   compilar la app con el workflow «App Android». Sin ese secreto, los códigos no funcionan.
-- Para anular un código: añadir el nombre a `REVOKED` en `src/services/Access.ts` y publicar una versión nueva.
-- Más adelante (decidido dejarlo para cuando haga falta): **servidor de activaciones** (p. ej. Cloudflare, plan gratis)
-  para limitar cada código a 2 móviles, ver qué códigos se han canjeado y liberar plazas. Ahora la app comprueba los códigos
-  sin internet y nadie sabe si se usan ni en cuántos móviles. Los códigos ya repartidos seguirían valiendo.
+- ✅ **Servidor de activaciones (30 nov 2026, Cloudflare, plan gratis):** cada código vale en **2 móviles** como mucho.
+  - **Administración (ver códigos, liberar un móvil, anular):** https://kasafit-codis.exercicisacasa-app-088.workers.dev/admin
+    (contraseña: el secreto `ACTIVATION_ADMIN_PASSWORD`).
+  - Código en `worker/`; se sube con el workflow «Servidor d'activacions» (solo y cada vez que cambia el servidor).
+    Secretos de GitHub: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `ACCESS_CODE_SECRET`, `ACTIVATION_ADMIN_PASSWORD`.
+  - La app lleva solo la clave pública (la saca el workflow de Android de `ACCESS_CODE_SECRET`); la secreta está en el servidor.
+  - Para anular un código ya no hace falta publicar versión: botón «Anular» en la administración (la app lo nota en ≤3 días con conexión).
+  - **Pendiente:** política de privacidad (identificador cifrado del móvil) y Play Console › Seguridad de los datos
+    («ID de dispositivo u otros identificadores»: recogido, no compartido, cifrado en tránsito, para funcionalidad de la app y prevención del fraude).
 
 ## Prueba cerrada (después del build 19)
 
