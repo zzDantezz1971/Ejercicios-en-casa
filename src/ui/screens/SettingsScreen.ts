@@ -646,7 +646,7 @@ export class SettingsScreen implements Screen {
     const kids = [...this.body.children] as HTMLElement[];
     let content: HTMLElement | null = null;
     for (const el of kids) {
-      if (el.matches('h3.block-title[data-go]')) {
+      if (el.matches('.block-title[data-go]')) {
         // un apartado que abre directamente su pantalla (con la flecha hacia la derecha)
         const key = el.textContent ?? '';
         el.replaceWith(h('section', { class: 'card set-group' },
@@ -655,7 +655,7 @@ export class SettingsScreen implements Screen {
             h('span', { class: 'set-group-title' }, key),
             icon('chevron', 'ico set-group-chev'))));
         content = null;
-      } else if (el.matches('h3.block-title')) {
+      } else if (el.matches('.block-title')) {
         const key = el.textContent ?? '';
         const isOpen = this.open.has(key);
         const box = h('div', { class: 'set-group-body', hidden: !isOpen });

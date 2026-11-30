@@ -1,5 +1,11 @@
 [
   {
+    "fecha": "2026-11-30T13:42:07Z",
+    "es": "Arreglado: en Ajustes, los apartados volvían a salir todos abiertos y algunos no se podían abrir. Ahora salen cerrados y se abren y cierran al tocarlos, como antes.",
+    "ca": "Arreglat: a Configuració, els apartats sortien tots oberts i alguns no es podien obrir. Ara surten tancats i s’obren i es tanquen en tocar-los, com abans.",
+    "en": "Fixed: in Settings, all the sections were showing open and some couldn’t be opened. They now start closed and open and close when you tap them, as before."
+  },
+  {
     "fecha": "2026-11-30T13:32:43Z",
     "es": "Prémium: los planes van arriba del todo; debajo, cómo funciona la prueba gratis de 7 días, y al final todo lo que incluye Prémium.",
     "ca": "Prèmium: els plans van a dalt de tot; a sota, com funciona la prova gratis de 7 dies, i al final tot el que inclou el Prèmium.",
