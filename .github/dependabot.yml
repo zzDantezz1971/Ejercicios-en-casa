@@ -1,0 +1,31 @@
+# Dependabot: propone actualizar les llibreries una vegada per setmana (dilluns), totes juntes en una sola proposta
+# (pull request). Les proves (workflow «Proves») passen sobre cada proposta abans d'acceptar-la.
+# Els canvis de versió grans (major: Capacitor 9, three.js…) no es proposen sols: es fan a mà, amb calma.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Europe/Madrid
+    open-pull-requests-limit: 3
+    groups:
+      llibreries:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    commit-message:
+      prefix: "Llibreries"
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      accions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "Workflows"

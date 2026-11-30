@@ -1,0 +1,55 @@
+name: Proves
+
+# Sobre cada proposta de canvi (pull request, p. ex. les de Dependabot): tipus, proves de la lògica,
+# compilació de la web i de l'app Android (sense signar) i proves de pantalles. Si tot surt en verd, es pot acceptar.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  proves:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run knip
+      - name: Navegador per a les proves
+        run: npx playwright install --with-deps chromium
+      - name: Proves de pantalles
+        run: npm run e2e
+      - name: Informe de les proves
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-proves
+          path: |
+            e2e-informe
+            test-results
+          if-no-files-found: ignore
+  android:
+    # que l'app Android encara es compila amb les llibreries noves (APK de prova, sense signar)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npx vite build --mode android && npx cap sync android
+      - name: APK de prova
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
