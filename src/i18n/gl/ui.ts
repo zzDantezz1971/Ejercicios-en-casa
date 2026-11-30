@@ -1348,4 +1348,6 @@ export const UI_GL: Record<string, string> = {
   "Sin conexión: para activar el código hace falta internet.": "Sen conexión: para activar o código cómpre internet.",
   "No se ha podido comprobar el código. Vuelve a intentarlo en un rato.": "Non se puido comprobar o código. Volve tentalo nun anaco.",
   "Datos": "Datos",
+  "Pruébalo {d} días gratis: si no te convence, cancélalo y no pagas nada": "Próbao {d} días de balde: se non che convence, cancélao e non pagas nada",
+  "Menos de 2 € al mes con el plan anual": "Menos de 2 € ao mes co plan anual",
 };

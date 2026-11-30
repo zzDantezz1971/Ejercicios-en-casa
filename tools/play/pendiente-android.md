@@ -18,7 +18,10 @@
   (recordársela a David cuando instale la app de prueba).
 - Crear la app en Play Console cuando acabe la verificación; prueba cerrada.
 
-## Suscripción (0,99 €/mes o 9,99 €/año, sin prueba gratis)
+## Suscripción (1,99 €/mes o 19,99 €/año, 7 días de prueba gratis; decidido el 30 nov 2026, ver `tools/play/estudio-precio.md`)
+
+**30 nov 2026:** precio subido a 1,99 € / 19,99 € y oferta de prueba gratis de 7 días en los dos planes base
+(Play Console). La app ya elige la oferta con prueba si la cuenta puede usarla (`Access.offers()`).
 
 **Estado (17 nov 2026): HECHO en Play Console** — perfil de pagos creado; suscripción `premium` (nombre «Kasa Fit Prèmium»,
 ventajas en ca/es/en-GB) con planes base `mensual` (0,99 €) y `anual` (9,99 €) activos, precios convertidos a todos los

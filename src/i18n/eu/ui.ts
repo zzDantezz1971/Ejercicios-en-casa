@@ -1348,4 +1348,6 @@ export const UI_EU: Record<string, string> = {
   "Sin conexión: para activar el código hace falta internet.": "Konexiorik gabe: kodea aktibatzeko internet behar da.",
   "No se ha podido comprobar el código. Vuelve a intentarlo en un rato.": "Ezin izan da kodea egiaztatu. Saiatu berriro geroxeago.",
   "Datos": "Datuak",
+  "Pruébalo {d} días gratis: si no te convence, cancélalo y no pagas nada": "Probatu {d} egunez doan: konbentzitzen ez bazaitu, ezeztatu eta ez duzu ezer ordainduko",
+  "Menos de 2 € al mes con el plan anual": "Hilean 2 € baino gutxiago urteko planarekin",
 };
