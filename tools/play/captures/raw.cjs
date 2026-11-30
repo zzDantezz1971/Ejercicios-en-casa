@@ -6,6 +6,8 @@ const fs = require('fs'), path = require('path');
 const lang = process.argv[2] || 'ca';
 const OUT = path.join(__dirname, 'raw', lang);
 const demo = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../e2e/fixtures/demo-ca.json'), 'utf8'));
+// Fit con el aspecto de los vídeos y del gráfico de la ficha (camiseta de tirantes, mallas granates, gafas de sol y barba)
+const FIT = { skin: '#C68B62', shirt: '#2F5BEA', shorts: '#7A1F2B', shoe: '#E5484D', glasses: 'sun', beard: 'stubble', hair: 'none', top: 'tank', bottom: 'leggings', body: 'man', headband: 'none' };
 const L = {
   ca: { block: 'Escalfament', crea: 'Crea-la per mi', fetes: 'Taules fetes', nova: 'Nova taula', music: 'Comença sense música', start: 'Comença' },
   en: { block: 'Warm-up', crea: 'Make it for me', fetes: 'Ready-made routines', nova: 'New routine', music: 'Start without music', start: 'Start' },
@@ -19,7 +21,7 @@ const L = {
   const p = await ctx.newPage();
   const home = async () => {
     await p.goto('http://127.0.0.1:5174/');
-    await p.evaluate((d) => { localStorage.clear(); localStorage.setItem('ejercicios-en-casa', JSON.stringify(d)); }, { ...demo, routines: demo.routines.map((r) => ({ ...r, name: lang === 'en' ? 'Full routine' : r.name })), settings: { ...demo.settings, lang, theme: 'dark', askWatch: false } });
+    await p.evaluate((d) => { localStorage.clear(); localStorage.setItem('ejercicios-en-casa', JSON.stringify(d)); }, { ...demo, routines: demo.routines.map((r) => ({ ...r, name: lang === 'en' ? 'Full routine' : r.name })), settings: { ...demo.settings, lang, theme: 'dark', askWatch: false, look: FIT } });
     await p.reload(); await p.waitForTimeout(2500);
   };
   const tab = (i) => p.locator('.tab-item').nth(i).click();
