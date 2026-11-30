@@ -8,3 +8,5 @@ dist-android
 __pycache__/
 tools/reels/out/
 .lighthouseci/
+e2e-informe/
+test-results/

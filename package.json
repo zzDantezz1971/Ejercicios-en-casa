@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "build:android": "tsc --noEmit && vite build --mode android && cap sync android",
     "knip": "knip",
-    "lighthouse": "vite build && lhci autorun"
+    "lighthouse": "vite build && lhci autorun",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@capacitor-community/bluetooth-le": "^8.3.0",
@@ -31,8 +32,10 @@
     "three": "^0.170.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@capacitor/cli": "^8.6.0",
     "@lhci/cli": "^0.15.1",
+    "@playwright/test": "^1.63.0",
     "@types/three": "^0.170.0",
     "jsdom": "^26.1.0",
     "knip": "^5.88.1",

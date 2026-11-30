@@ -1,0 +1,97 @@
+/* Recorridos principales de la app (en catalán, con los datos de ejemplo de e2e/fixtures/demo-ca.json). */
+import { expect, test } from '@playwright/test';
+import { expectAccessible, open, tab } from './helpers';
+
+test('bienvenida: elegir idioma y llegar a Inicio', async ({ page }) => {
+  const errors = await open(page, { data: false });
+  await page.getByRole('button', { name: /Català/ }).click();
+  await page.getByRole('button', { name: 'Continua' }).click();
+  // pasos 2 y 3 (datos y material): se pueden saltar o continuar
+  for (let i = 0; i < 4 && !(await page.locator('.tab-item').first().isVisible()); i++) {
+    const next = page.getByRole('button', { name: /Continua|Comença|Salta|Ara no|Continuar sense|Som-hi/ }).last();
+    await next.click();
+    await page.waitForTimeout(400);
+  }
+  await expect(page.locator('.tab-item').first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+const TABS = ['Bon', 'Les meves taules', 'Historial', 'Medalles', 'Les meves dades', 'Configuració'];
+for (const theme of ['dark', 'light'] as const) {
+  test(`las 6 pestañas se abren y son accesibles (${theme === 'dark' ? 'modo oscuro' : 'modo claro'})`, async ({ page }) => {
+    const errors = await open(page, { theme });
+    for (let i = 0; i < 6; i++) {
+      await tab(page, i);
+      await expect(page.getByRole('heading', { level: 1 }).first()).toContainText(new RegExp(TABS[i], 'i'));
+      await expectAccessible(page);
+    }
+    expect(errors).toEqual([]);
+  });
+}
+
+test('Configuració: los apartados salen cerrados y se abren y cierran', async ({ page }) => {
+  await open(page);
+  await tab(page, 5);
+  const bodies = page.locator('.set-group-body');
+  expect(await bodies.count()).toBeGreaterThanOrEqual(8);
+  for (const b of await bodies.all()) await expect(b).toBeHidden();
+  const avisos = page.getByRole('button', { name: 'Avisos' });
+  await avisos.click();
+  await expect(avisos).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByText('Xiulets i vibració')).toBeVisible();
+  await avisos.click();
+  await expect(avisos).toHaveAttribute('aria-expanded', 'false');
+  // «Ninot» abre su pantalla
+  await page.getByRole('button', { name: 'Ninot' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/Personalitza el ninot/i);
+});
+
+test('entrenamiento: empezar, pausar y salir', async ({ page }) => {
+  const errors = await open(page);
+  await page.getByRole('button', { name: 'Comença', exact: true }).first().click();
+  await page.getByText('Comença sense música').click();
+  await expect(page.locator('.w-name')).toBeVisible();
+  await page.getByRole('button', { name: /Pausa/ }).click();
+  await expect(page.getByRole('button', { name: /Continua|Reprèn/ }).first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('ficha de un ejercicio: título, Fit y cómo se hace', async ({ page }) => {
+  const errors = await open(page);
+  await page.getByRole('button', { name: /Escalfament/ }).first().click();
+  await page.locator('.tv-row').first().click();
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('canvas').first()).toBeVisible();
+  await expectAccessible(page);
+  expect(errors).toEqual([]);
+});
+
+test('nueva tabla: las opciones y «Crea-la per mi»', async ({ page }) => {
+  await open(page);
+  await tab(page, 1);
+  await page.getByRole('button', { name: 'Nova taula' }).click();
+  for (const t of ['Taula buida', 'Taula lliure', 'Crea-la per mi', 'Taules fetes', 'Pla setmanal']) await expect(page.getByText(t, { exact: true }).first()).toBeVisible();
+  await page.getByText('Crea-la per mi', { exact: true }).click();
+  await expect(page.getByText(/Quin és el teu objectiu/i)).toBeVisible();
+});
+
+test('Prémium: planes arriba y la prueba gratis de 7 días explicada', async ({ page }) => {
+  await open(page, { freePreview: true });
+  await tab(page, 1);
+  await page.getByRole('button', { name: 'Nova taula' }).click();
+  await page.getByText('Crea-la per mi', { exact: true }).click();
+  await expect(page.getByText('Toca un pla per començar la prova gratis')).toBeVisible();
+  await expect(page.getByText(/Comença amb 7 dies gratis/i)).toBeVisible();
+  await expect(page.locator('.pw-plan')).toHaveCount(2);
+  await expect(page.getByText('19,99 €').first()).toBeVisible();
+  await expectAccessible(page);
+});
+
+test('idioma: pasar a castellano', async ({ page }) => {
+  await open(page);
+  await tab(page, 5);
+  await page.getByRole('button', { name: 'Idioma' }).click();
+  await page.getByRole('button', { name: 'Castellano' }).click();
+  await page.waitForLoadState('load');
+  await expect(page.locator('.tab-item').first()).toContainText('Inicio');
+});

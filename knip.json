@@ -3,12 +3,14 @@
   "entry": [
     "tools/**/*.{ts,cjs}",
     "tests/**/*.test.ts",
-    "worker/src/index.ts"
+    "worker/src/index.ts",
+    "e2e/**/*.ts"
   ],
   "project": [
     "src/**/*.ts",
     "tools/**/*.{ts,cjs}",
-    "worker/src/**/*.ts"
+    "worker/src/**/*.ts",
+    "e2e/**/*.ts"
   ],
   "ignoreExportsUsedInFile": true,
   "ignoreDependencies": [
