@@ -42,13 +42,6 @@ function tableName(plan: Pick<WeekPlan, 'goal'>, day: number, kind: DayKind): st
   return `${tr('Plan')} · ${dayName(day)} · ${tr(kindLabel(plan, kind))}`;
 }
 
-/** Abre la lista de planes (para elegir el que se usa o crear otro); si no hay ninguno, el asistente. */
-export function openPlan(app: App): void {
-  if (!app.access.premium) { app.showPremium(); return; }
-  if (app.store.plans.length) app.push(new PlansScreen(app));
-  else app.push(new PlanWizardScreen(app));
-}
-
 /** El plan y el día al que pertenece una tabla (si es de un plan). */
 export function planDayOf(app: App, routineId: string): { plan: WeekPlan; day: PlanDay } | undefined {
   for (const plan of app.store.plans) {
@@ -130,11 +123,6 @@ function startDay(app: App, planId: string, d: PlanDay): void {
   const plan = WorkoutPlan.forTable(r, app.catalog, app.store.settings);
   if (plan.isEmpty) { app.push(new PlanDayScreen(app, planId, d.day)); return; }
   void startWorkout(app, plan, r);
-}
-
-/** Resumen de un plan guardado. */
-export function planSummary(p: WeekPlan): string {
-  return summary({ ...p, n: p.days.length });
 }
 
 /** Resumen del plan: «Ganar fuerza · 4 días · 30 min · Normal». */
@@ -414,28 +402,6 @@ class DraftDayScreen implements Screen {
           h('button', { class: 'btn ghost block', onclick: () => { this.ask.remove = true; set(generate(o, genCtx(app))); window.scrollTo({ top: 0 }); } }, icon('swap'), 'Otra propuesta'),
           h('button', { class: 'btn primary block big', disabled: isEmptyResult(x.r), onclick: () => app.back() }, icon('check'), 'Listo'))));
     restore();
-  }
-}
-
-/** Mis planes de la semana: lista para elegir cuál ver o poner en uso, y crear otro. */
-export class PlansScreen implements Screen {
-  readonly el = h('main', { class: 'screen maker-screen' });
-
-  constructor(private readonly app: App) {}
-
-  enter(): void {
-    this.render();
-  }
-
-  private render(): void {
-    const { app } = this;
-    clear(this.el);
-    this.el.append(header(app, app.store.plans.length > 1 ? 'Planes de la semana' : 'Plan de la semana'));
-    const body = h('div', { class: 'maker-body' });
-    this.el.append(body);
-    // las tarjetas de los planes, como las de las tablas dentro de un grupo
-    body.append(h('div', { class: 'plans-list' }, ...app.store.plans.map((p) => planTableCard(app, p, { after: () => this.render() }))));
-    body.append(h('button', { class: 'maker-add', onclick: () => newPlan(app) }, icon('plus'), 'Nuevo plan de la semana'));
   }
 }
 

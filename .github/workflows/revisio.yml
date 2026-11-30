@@ -1,0 +1,34 @@
+name: Revisió de qualitat
+
+# En cada canvi: codi sense fer servir (knip) i qualitat de la web (Lighthouse: velocitat, accessibilitat,
+# bones pràctiques). No publica res; l'informe de Lighthouse queda als «Artifacts» de l'execució.
+on:
+  push:
+    branches: [main, ccr-585051fd-lwbi4u]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  revisio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Codi sense fer servir (knip)
+        run: npm run knip
+      - run: npm run build
+      - name: Lighthouse
+        run: npx lhci autorun
+      - name: Informe de Lighthouse
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-lighthouse
+          path: .lighthouseci/informe
+          if-no-files-found: ignore

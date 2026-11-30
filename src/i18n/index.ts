@@ -45,9 +45,6 @@ export const LANG: Lang = readLang();
 export const LOCALE = ({ ca: 'ca-ES', es: 'es-ES', en: 'en-GB', gl: 'gl-ES', eu: 'eu-ES' } as const)[LANG];
 /** Separador decimal (7,5 kg / 7.5 kg). */
 export const DEC = LANG === 'en' ? '.' : ',';
-/** Código de idioma para la voz. */
-export const VOICE_LANG = LOCALE;
-
 const EX: Record<string, { ca: ExT; en: ExT }> = { ...EX1, ...EX2, ...EX3, ...EX4, ...EXTRA_T };
 const EX_NEW: Record<'gl' | 'eu', Record<string, ExT>> = { gl: EX_GL, eu: EX_EU };
 

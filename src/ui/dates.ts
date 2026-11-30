@@ -1,8 +1,6 @@
 import type { HistoryEntry } from '../domain/types';
 import { LANG } from '../i18n';
 
-const DAY = 864e5;
-
 /** "2026-11-03" en hora local. */
 export function dayKey(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -39,18 +37,6 @@ export function streak(history: readonly HistoryEntry[], now = new Date()): numb
     d = addDays(d, -1);
   }
   return n;
-}
-
-/** Minutos entrenados en cada una de las últimas `weeks` semanas (la última es la actual). */
-export function minutesPerWeek(history: readonly HistoryEntry[], weeks: number, now = new Date()): Array<{ start: Date; minutes: number }> {
-  const current = startOfWeek(now);
-  const out = Array.from({ length: weeks }, (_, i) => ({ start: addDays(current, -7 * (weeks - 1 - i)), minutes: 0 }));
-  for (const e of history) {
-    const w = startOfWeek(new Date(e.date)).getTime();
-    const idx = Math.round((w - out[0].start.getTime()) / (7 * DAY));
-    if (idx >= 0 && idx < weeks) out[idx].minutes += e.durationSec / 60;
-  }
-  return out;
 }
 
 export function greeting(now = new Date(), name?: string): string {

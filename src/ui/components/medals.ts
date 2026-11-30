@@ -92,24 +92,6 @@ export function medalDialog(app: App, m: Medal): void {
   if (when) app.haptics.start();
 }
 
-/** Tarjeta del Historial con todas las medallas (conseguidas y por conseguir). */
-export function medalsCard(app: App): HTMLElement {
-  const have = app.store.medals;
-  const got = MEDALS.filter((m) => have[m.id]).length;
-  const info = h('p', { class: 'medal-info muted small', 'aria-live': 'polite' }, 'Toca una medalla para ver su ficha.');
-  return h('section', { class: 'card medals-card' },
-    h('div', { class: 'card-head' }, h('h3', {}, 'Medallas'), h('span', { class: 'muted small' }, LANG === 'en' ? `${got} of ${MEDALS.length}` : LANG === 'eu' ? `${got} / ${MEDALS.length}` : `${got} de ${MEDALS.length}`)),
-    h('div', { class: 'medal-grid' }, ...MEDALS.map((m) => {
-      const when = have[m.id];
-      return h('button', {
-        class: 'medal-cell' + (when ? '' : ' locked'),
-        'aria-label': `${m.title}${when ? ', conseguida' : ', por conseguir'}`,
-        onclick: () => medalDialog(app, m),
-      }, medalBadge(m, !!when), h('span', { class: 'medal-name' }, m.title));
-    })),
-    info);
-}
-
 /** Pestaña Medallas: resumen arriba y las medallas por grupos. */
 export function medalsBoard(app: App): HTMLElement[] {
   const have = app.store.medals;

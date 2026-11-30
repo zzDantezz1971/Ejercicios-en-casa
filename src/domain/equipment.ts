@@ -33,8 +33,3 @@ export function parseNeed(spec: string | undefined): EquipNeed {
 export function canDo(need: EquipNeed | undefined, owned: ReadonlySet<string>): boolean {
   return !need?.length || need.every((alts) => alts.some((e) => owned.has(e)));
 }
-
-/** Material de cada requisito, para mostrarlo ("Mancuernas", "Banco o Step"). */
-export function needList(need: EquipNeed | undefined): Equip[][] {
-  return need ?? [];
-}

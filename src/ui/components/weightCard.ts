@@ -19,18 +19,6 @@ export function fmtDiff(d: number): string {
   return d < 0 ? `−${v} kg` : d > 0 ? `+${v} kg` : '0 kg';
 }
 
-/** Fila con el IMC y su clasificación. */
-export function bmiRow(kg: number, cm: number, firstKg?: number): HTMLElement {
-  const v = bmi(kg, cm);
-  const c = bmiCategory(v);
-  const change = firstKg !== undefined && firstKg !== kg ? v - bmi(firstKg, cm) : 0;
-  return h('div', { class: 'bmi-row' },
-    h('span', { class: 'bmi-label' }, 'IMC'),
-    h('strong', {}, String(v).replace('.', DEC)),
-    h('span', { class: 'bmi-tag ' + c.tone }, c.label),
-    change ? h('span', { class: 'muted small' }, `${change < 0 ? '−' : '+'}${Math.abs(change).toFixed(1).replace('.', DEC)} desde el inicio`) : null);
-}
-
 /** Anota el peso de hoy. Devuelve true si se guardó. */
 export async function askWeight(app: App): Promise<boolean> {
   const kg = await bodyWeightDialog('Tu peso de hoy', app.store.currentWeight ?? 75);

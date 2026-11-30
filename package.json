@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "build:android": "tsc --noEmit && vite build --mode android && cap sync android"
+    "build:android": "tsc --noEmit && vite build --mode android && cap sync android",
+    "knip": "knip",
+    "lighthouse": "vite build && lhci autorun"
   },
   "dependencies": {
     "@capacitor-community/bluetooth-le": "^8.3.0",
@@ -30,8 +32,10 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^8.6.0",
+    "@lhci/cli": "^0.15.1",
     "@types/three": "^0.170.0",
     "jsdom": "^26.1.0",
+    "knip": "^5.88.1",
     "typescript": "^5.8.3",
     "vite": "^6.3.5",
     "vite-plugin-pwa": "^1.0.0",

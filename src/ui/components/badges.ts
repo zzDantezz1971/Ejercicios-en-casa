@@ -15,11 +15,6 @@ export function badgeList(badges?: Badge[]): HTMLElement | null {
   return h('span', { class: 'badges' }, ...badges.map((b) => h('span', { class: `badge ${LABELS[b][0]}` }, LABELS[b][1])));
 }
 
-/** Marca sobre el maniquí: el ejercicio se hace en dos partes (un lado y luego el otro). */
-export function sidesMark(small = false): HTMLElement {
-  return h('span', { class: 'sides-mark' + (small ? ' small' : ''), title: 'Se hace por lados', 'aria-label': 'Se hace por lados' }, icon('sides'));
-}
-
 /** Material que necesita un ejercicio, en pastillas pequeñas ("Mancuernas", "Banco o Step").
     Las que el usuario no tiene salen marcadas. */
 export function equipChips(need: Equip[][] | undefined, owned?: ReadonlySet<string>): HTMLElement | null {

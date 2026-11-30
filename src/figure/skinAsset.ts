@@ -4,6 +4,7 @@ import type { SkinData } from './SkinnedFigure';
    Si no se puede cargar, las figuras usan el maniquí de piezas como reserva. */
 let skin: SkinData | undefined;
 
+/** @public (prueba del cuerpo anatómico: ver tools/maniqui/README.md) */
 export async function loadSkin(timeoutMs = 6000): Promise<void> {
   try {
     const ctrl = new AbortController();
@@ -16,6 +17,7 @@ export async function loadSkin(timeoutMs = 6000): Promise<void> {
   }
 }
 
+/** @public */
 export function getSkin(): SkinData | undefined {
   return skin;
 }
