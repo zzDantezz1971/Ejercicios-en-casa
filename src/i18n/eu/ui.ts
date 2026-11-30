@@ -1360,4 +1360,5 @@ export const UI_EU: Record<string, string> = {
   "Empieza con {d} días gratis": "Hasi {d} egun doan",
   "Eliges un plan y empiezas la prueba: todo Prémium, sin pagar nada.": "Plan bat aukeratu eta proba hasten duzu: Premium osoa, ezer ordaindu gabe.",
   "Toca un plan para empezar la prueba gratis": "Ukitu plan bat doako proba hasteko",
+  "Qué incluye Prémium": "Zer dakar Premiumek",
 };

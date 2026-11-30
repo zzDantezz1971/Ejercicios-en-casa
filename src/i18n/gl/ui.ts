@@ -1360,4 +1360,5 @@ export const UI_GL: Record<string, string> = {
   "Empieza con {d} días gratis": "Comeza con {d} días de balde",
   "Eliges un plan y empiezas la prueba: todo Prémium, sin pagar nada.": "Escolles un plan e comezas a proba: todo o Prémium, sen pagar nada.",
   "Toca un plan para empezar la prueba gratis": "Toca un plan para comezar a proba de balde",
+  "Qué incluye Prémium": "Que inclúe o Prémium",
 };

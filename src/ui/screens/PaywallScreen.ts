@@ -98,17 +98,6 @@ export class PaywallScreen implements Screen {
       h('div', { class: 'welcome-top pw-top' },
         h('img', { class: 'welcome-logo', src: `${import.meta.env.BASE_URL}icon-192.png`, alt: '' }),
         h('h1', {}, 'Organiza todo tu entrenamiento')),
-      trial && !this.error ? h('section', { class: 'pw-trial', 'aria-label': `Pruébalo ${trial} días gratis` },
-        h('h2', { class: 'pw-trial-title' }, `Empieza con ${trial} días gratis`),
-        h('ol', { class: 'pw-steps' },
-          h('li', {}, h('strong', {}, 'Hoy'), h('span', {}, 'Eliges un plan y empiezas la prueba: todo Prémium, sin pagar nada.')),
-          h('li', {}, h('strong', {}, `Día ${trial}`), h('span', {}, 'Si no lo has cancelado, empieza el plan que elijas.')),
-          h('li', {}, h('strong', {}, 'Si lo cancelas antes'), h('span', {}, 'No pagas nada. Se cancela en Google Play, en dos toques.')))) : null,
-      h('ul', { class: 'pw-perks' },
-        ...['Todas las tablas que quieras', 'Tablas hechas a tu medida según tu objetivo, zona y tiempo, o listas para usar', 'Plan de la semana: una tabla para cada día que entrenas', 'Todo tu historial y tus récords, siempre', 'Resumen de cada semana y de cada mes', 'Objetivo de peso: mira cuánto te falta para llegar', 'Personaliza el muñeco y elige entre siete temas de color', 'Copia de seguridad de tus tablas e historial'].map((t) =>
-          h('li', {}, icon('check'), t)),
-        h('li', {}, icon('check'), 'Y mucho más 😃')),
-      h('p', { class: 'muted small pw-free' }, 'Ahora tienes la versión gratis: todos los ejercicios, una tabla y el historial de la semana en curso.'),
       CAN_PAY ? null : h('p', { class: 'note pw-preview' }, icon('info'), 'Vista previa: en la versión web no se puede pagar. La suscripción solo funciona en la app de Google Play.'),
       trial && !this.error && plans ? h('p', { class: 'pw-pick' }, 'Toca un plan para empezar la prueba gratis') : null,
       h('section', { class: 'pw-plans' },
@@ -118,6 +107,18 @@ export class PaywallScreen implements Screen {
       this.error ? null : h('ul', { class: 'pw-perks pw-pay' },
         ...['Menos de 2 € al mes con el plan anual', 'Un solo pago desbloquea toda la app', 'Cancela cuando quieras desde Google Play'].map((t) => h('li', {}, icon('check'), t))),
       this.error ? h('button', { class: 'btn ghost block', onclick: () => { this.offers = null; this.error = false; this.render(); void this.load(); } }, 'Reintentar') : null,
+      trial && !this.error ? h('section', { class: 'pw-trial', 'aria-label': `Pruébalo ${trial} días gratis` },
+        h('h2', { class: 'pw-trial-title' }, `Empieza con ${trial} días gratis`),
+        h('ol', { class: 'pw-steps' },
+          h('li', {}, h('strong', {}, 'Hoy'), h('span', {}, 'Eliges un plan y empiezas la prueba: todo Prémium, sin pagar nada.')),
+          h('li', {}, h('strong', {}, `Día ${trial}`), h('span', {}, 'Si no lo has cancelado, empieza el plan que elijas.')),
+          h('li', {}, h('strong', {}, 'Si lo cancelas antes'), h('span', {}, 'No pagas nada. Se cancela en Google Play, en dos toques.')))) : null,
+      h('h2', { 'data-h': '3', class: 'block-title pw-perks-title' }, 'Qué incluye Prémium'),
+      h('ul', { class: 'pw-perks' },
+        ...['Todas las tablas que quieras', 'Tablas hechas a tu medida según tu objetivo, zona y tiempo, o listas para usar', 'Plan de la semana: una tabla para cada día que entrenas', 'Todo tu historial y tus récords, siempre', 'Resumen de cada semana y de cada mes', 'Objetivo de peso: mira cuánto te falta para llegar', 'Personaliza el muñeco y elige entre siete temas de color', 'Copia de seguridad de tus tablas e historial'].map((t) =>
+          h('li', {}, icon('check'), t)),
+        h('li', {}, icon('check'), 'Y mucho más 😃')),
+      h('p', { class: 'muted small pw-free' }, 'Ahora tienes la versión gratis: todos los ejercicios, una tabla y el historial de la semana en curso.'),
       // condiciones claras (Google lo exige): cobro con la cuenta de Google, renovación automática y cómo cancelar
       h('p', { class: 'muted small pw-legal' }, trial
         ? `Los primeros ${trial} días son gratis. Si no cancelas antes, Google Play cobra el plan elegido con el método de pago de tu cuenta de Google y lo renueva cada mes o cada año hasta que lo canceles. Si cancelas durante la prueba, no pagas nada. Se cancela en Google Play › Pagos y suscripciones.`
