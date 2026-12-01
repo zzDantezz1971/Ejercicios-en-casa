@@ -1,5 +1,11 @@
 [
   {
+    "fecha": "2026-12-01T17:02:16Z",
+    "es": "Arreglado: a veces «Actualizar ahora» no hacía nada (pasaba cuando llegaban dos versiones nuevas sin cerrar la app). Ahora siempre se actualiza.",
+    "ca": "Arreglat: de vegades «Actualitza ara» no feia res (passava quan arribaven dues versions noves sense tancar l’app). Ara sempre s’actualitza.",
+    "en": "Fixed: sometimes “Update now” did nothing (it happened when two new versions arrived without closing the app). It now always updates."
+  },
+  {
     "fecha": "2026-12-01T16:57:04Z",
     "es": "Series: vuelven a verse dentro de un solo recuadro dorado (con sus lados a izquierda y derecha), sin un cuadro aparte para la cabecera.",
     "ca": "Sèries: tornen a veure’s dins d’un sol requadre daurat (amb els costats a esquerra i dreta), sense un quadre a part per a la capçalera.",

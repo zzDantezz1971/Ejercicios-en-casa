@@ -3,7 +3,6 @@ import { IS_NATIVE } from '../platform/native';
 
 /* Actualizaciones de la app: busca versiones nuevas al abrirla, al volver a ella y cada 30 min,
    y avisa para aplicarlas con un toque. */
-let updateSW: ((reload?: boolean) => Promise<void>) | null = null;
 let registration: ServiceWorkerRegistration | undefined;
 let ready = false;
 /** Cuándo se ha abierto la app (para aplicar sola una versión nueva que llega justo al abrirla). */
@@ -21,7 +20,7 @@ export const PREV_BUILD: string = typeof __PREV_BUILD__ !== 'undefined' ? __PREV
 export function initUpdates(): void {
   // en la app Android las versiones nuevas llegan por Google Play
   if (IS_NATIVE || !('serviceWorker' in navigator)) return;
-  updateSW = registerSW({
+  registerSW({
     immediate: true,
     onNeedRefresh() {
       ready = true;
@@ -29,7 +28,7 @@ export function initUpdates(): void {
       // al volver a abrirse se enseñan las novedades
       if (Date.now() - OPENED < 30_000 && !document.querySelector('.screen.workout')) {
         try { localStorage.setItem(FROM_KEY, BUILD_TIME); } catch { /* sin almacenamiento: no se enseñarán */ }
-        void updateSW?.(true);
+        void applyUpdate();
         return;
       }
       listeners.forEach((f) => f());
@@ -65,10 +64,21 @@ export function onUpdateReady(fn: () => void): () => void {
   return () => listeners.delete(fn);
 }
 
-/** Aplica la versión nueva (la app se recarga). */
+/** Aplica la versión nueva (la app se recarga). La versión que espera se activa y, en cuanto toma el control, se
+ *  recarga; si no avisa (pasaba con la segunda versión nueva sin cerrar la app), se recarga igualmente a los 3 s. */
 export async function applyUpdate(): Promise<void> {
-  if (updateSW) await updateSW(true);
-  else location.reload();
+  let reloading = false;
+  const reload = () => { if (!reloading) { reloading = true; location.reload(); } };
+  try {
+    const reg = registration ?? (await navigator.serviceWorker?.getRegistration());
+    const waiting = reg?.waiting;
+    if (!waiting) return reload();
+    navigator.serviceWorker.addEventListener('controllerchange', reload, { once: true });
+    waiting.postMessage({ type: 'SKIP_WAITING' });
+    setTimeout(reload, 3000);
+  } catch {
+    reload();
+  }
 }
 
 /** Busca una versión nueva ahora. Devuelve true si la hay. */
