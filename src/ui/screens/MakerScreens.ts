@@ -5,6 +5,7 @@ import {
   type GenContext, type GenOptions, type GenResult, type Goal,
 } from '../../domain/generator';
 import { clampRounds, MAX_ROUNDS, WorkoutPlan } from '../../domain/WorkoutPlan';
+import { moveInSeriesList, seriesOf, type SeriesTok } from '../../domain/seriesList';
 import { blockRuns, emptyRoutine, newSeriesId, SECTION_IDS, sectionOrder, SECTION_TITLES, usesWeight, weightUnit, type ExerciseDef, type RoutineItem, type SectionId } from '../../domain/types';
 import { tr } from '../../i18n';
 import type { App, Screen } from '../App';
@@ -132,19 +133,26 @@ export interface PreviewEdit {
  * Añadir ejercicios a un apartado: la misma pantalla que al hacer una tabla vacía (solo ese bloque). Salen todos,
  * también los que ya están (marcados; al tocar uno de esos se quita), y los elegidos se ponen al final.
  */
-function addTo(app: App, r: GenResult, s: SectionId, edit: PreviewEdit): void {
+function addTo(app: App, r: GenResult, s: SectionId, edit: PreviewEdit, series?: { id: string; rounds: number }): void {
   let cur = r;
   const have = new Set(cur.routine[s].map((i) => i.exerciseId));
   // los segundos, como los demás ejercicios del apartado (o los de siempre)
   const items = cur.routine[s];
   const secs = items.length ? items[items.length - 1].seconds : app.store.settings.defaultSeconds;
   app.push(new RoutineScreen(app, s, {
-    title: SECTION_TITLES[s], sub: 'Añadir ejercicios', have, only: s, defSecs: secs,
+    title: SECTION_TITLES[s], sub: series ? 'Añadir a la serie' : 'Añadir ejercicios', have, only: s, defSecs: secs,
     add: (picked) => {
-      edit.set(withSection(cur, s, [...cur.routine[s], ...picked]));
+      const list = cur.routine[s];
+      if (series) {
+        // a la serie: detrás de su último ejercicio
+        const last = list.map((x) => x.series?.id).lastIndexOf(series.id);
+        const next = list.slice();
+        next.splice(last < 0 ? next.length : last + 1, 0, ...picked.map((p) => ({ ...p, series })));
+        edit.set(withSection(cur, s, next));
+      } else edit.set(withSection(cur, s, [...list, ...picked]));
       app.back();
     },
-    addAsSeries: (picked) => {
+    addAsSeries: series ? undefined : (picked) => {
       // los elegidos, juntos en una serie al final del bloque (2 vueltas para empezar)
       const series = { id: newSeriesId(), rounds: 2 };
       edit.set(withSection(cur, s, [...cur.routine[s], ...picked.map((p) => ({ ...p, series }))]));
@@ -365,7 +373,7 @@ export function preview(app: App, r: GenResult, edit?: PreviewEdit): HTMLElement
         if (op === 'undo') edit!.set(withSection(r, s, items.map((x) => { if (x.series?.id !== run.id) return x; const { series: _s, ...rest } = x; return rest; })));
         if (op === 'del') edit!.set(withSection(r, s, items.filter((x) => x.series?.id !== run.id)));
       };
-      const head = h('div', { class: 'free-group-head' },
+      const head = h('div', { class: 'free-group-head' + (edit ? ' s-head-box' : '') },
         h('div', { class: 'free-group-top' },
           h('span', { class: 'free-group-title' }, h('strong', {}, 'Serie'), h('span', { class: 'muted small' }, '· ', plural(idx.length, 'ejercicio', 'ejercicios'))),
           edit ? h('button', { class: 'icon-btn small', 'aria-label': 'Más opciones de la serie', onclick: () => void menu() }, icon('more')) : h('span', { class: 'sec-rounds' }, `x${run.rounds}`)),
@@ -374,17 +382,10 @@ export function preview(app: App, r: GenResult, edit?: PreviewEdit): HTMLElement
             h('button', { 'aria-label': 'Menos vueltas', disabled: run.rounds <= 1, onclick: () => setRounds(run.rounds - 1) }, '−'),
             h('span', { class: 'secs' }, `x${run.rounds}`),
             h('button', { 'aria-label': 'Más vueltas', disabled: run.rounds >= MAX_ROUNDS, onclick: () => setRounds(run.rounds + 1) }, '+'))) : null);
+      // al editar, solo la cabecera (sus ejercicios y su pie van en la misma lista que los demás)
+      if (edit) return head;
       const inner = idx.map((k) => rowAt[k]!);
-      return h('div', { class: 'free-group block-series' }, head,
-        // dentro de la serie también se ordena arrastrando
-        edit ? sortableList(inner, (from, to) => {
-          const next = items.slice();
-          const part = idx.map((k) => next[k]);
-          const [moved] = part.splice(from, 1);
-          part.splice(to, 0, moved);
-          idx.forEach((k, j) => { next[k] = part[j]; });
-          edit.set(withSection(r, s, next));
-        }, { arrows: false, handleFirst: true }) : h('div', { class: 'block-series-rows' }, ...inner.map((x) => x.content)));
+      return h('div', { class: 'free-group block-series' }, head, h('div', { class: 'block-series-rows' }, ...inner.map((x) => x.content)));
     };
     const outer: SortableRow[] = runs.map((run) => (run.id ? { content: seriesBox(run), label: 'Serie' } : rowAt[run.start]!));
     // marcando ejercicios del bloque para juntarlos en una serie: filas con casilla (las de las series, apagadas)
@@ -427,13 +428,39 @@ export function preview(app: App, r: GenResult, edit?: PreviewEdit): HTMLElement
       sbody.append(list);
       continue;
     }
-    // se ordena arrastrando con el asa (sin flechas); una serie se mueve entera
-    if (edit) sbody.append(h('div', { class: 'block-list' }, sortableList(outer, (from, to) => {
-      const parts = runs.map((run) => items.slice(run.start, run.end + 1));
-      const [moved] = parts.splice(from, 1);
-      parts.splice(to, 0, moved);
-      edit.set(withSection(r, s, parts.flat()));
-    }, { arrows: false, handleFirst: true })));
+    // se ordena arrastrando con el asa (sin flechas), en una sola lista: un ejercicio entra o sale de una serie según
+    // dónde se suelte, y la serie entera se mueve por su cabecera
+    if (edit) {
+      const toks: Array<SeriesTok<number, string>> = [];
+      const rows: SortableRow[] = [];
+      const rounds = new Map<string, number>();
+      for (const run of runs) {
+        if (run.id) {
+          rounds.set(run.id, run.rounds);
+          toks.push({ t: 'head', g: run.id });
+          rows.push({ content: seriesBox(run), label: 'Serie', cls: 's-head' });
+        }
+        for (let k = run.start; k <= run.end; k++) {
+          if (!rowAt[k]) continue;
+          toks.push({ t: 'item', v: k });
+          rows.push({ ...rowAt[k]!, cls: run.id ? 's-in' : undefined });
+        }
+        if (run.id) {
+          const series = { id: run.id, rounds: run.rounds };
+          toks.push({ t: 'foot', g: run.id });
+          rows.push({ fixed: true, label: '', cls: 's-foot', content: h('button', { class: 'btn ghost small s-add', onclick: () => addTo(app, r, s, edit, series) }, icon('plus'), 'Añadir a la serie') });
+        }
+      }
+      sbody.append(h('div', { class: 'block-list series-flat' }, sortableList(rows, (from, to) => {
+        const placed = seriesOf(moveInSeriesList(toks, from, to)).map(({ v, g }) => {
+          const { series: _s, ...rest } = items[v];
+          return g ? { ...rest, series: { id: g, rounds: rounds.get(g)! } } : rest;
+        });
+        // los que no están en el catálogo (no se ven), al final
+        const lost = items.filter((_, k) => !rowAt[k]);
+        edit.set(withSection(r, s, [...placed, ...lost]));
+      }, { arrows: false, handleFirst: true })));
+    }
     else for (const row of outer) sbody.append(row.content);
     if (edit) sbody.append(h('button', { class: 'maker-add', onclick: () => (!items.length && edit.addEmpty ? edit.addEmpty(s) : addTo(app, r, s, edit)) }, icon('plus'), 'Añadir un ejercicio'));
     // juntar en una serie ejercicios que ya están en el bloque (si hay al menos dos fuera de series)

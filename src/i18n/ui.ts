@@ -1420,6 +1420,7 @@ const ROWS: Row[] = [
   ["Qué incluye Prémium", "Què inclou el Prèmium", "What Premium includes"],
   ["Ejercicios de pilates de este bloque. Pulsa Seleccionar para ponerlo en su lugar.", "Exercicis de pilates d’aquest bloc. Prem Selecciona per posar-lo al seu lloc.", "Pilates exercises in this block. Tap Select to put one in its place."],
   ["Tus ejercicios favoritos de este bloque. Pulsa Seleccionar para ponerlo en su lugar.", "Els teus exercicis preferits d’aquest bloc. Prem Selecciona per posar-lo al seu lloc.", "Your favourite exercises in this block. Tap Select to put one in its place."],
+  ["Añadir a la serie", "Afegeix a la sèrie", "Add to the set"],
 ];
 
 export const UI_CA: Record<string, string> = Object.fromEntries(ROWS.map((r) => [r[0], r[1]]));

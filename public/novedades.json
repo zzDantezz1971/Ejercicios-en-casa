@@ -1,5 +1,11 @@
 [
   {
+    "fecha": "2026-12-01T16:29:06Z",
+    "es": "Series más fáciles de cambiar: arrastra un ejercicio por el asa para meterlo en una serie o sacarlo (está dentro si queda entre la cabecera de la serie y su botón de abajo), y la serie entera se mueve arrastrando su cabecera. En las tablas por bloques, cada serie tiene ahora «Añadir a la serie».",
+    "ca": "Sèries més fàcils de canviar: arrossega un exercici per la nansa per posar-lo dins d’una sèrie o treure’l (és a dins si queda entre la capçalera de la sèrie i el seu botó de sota), i la sèrie sencera es mou arrossegant-ne la capçalera. A les taules per blocs, cada sèrie té ara «Afegeix a la sèrie».",
+    "en": "Sets are easier to change: drag an exercise by its handle to move it into or out of a set (it’s inside if it sits between the set’s header and its button below), and the whole set moves by dragging its header. In routines with blocks, each set now has “Add to the set”."
+  },
+  {
     "fecha": "2026-12-01T15:40:07Z",
     "es": "Cambiar un ejercicio por otro ahora usa la misma pantalla que para añadir ejercicios: con fichas grandes, Favoritos, Pilates, el buscador y «Ordenar». Tocas «Seleccionar» y ya está cambiado; los que ya están en la tabla salen marcados y no se pueden elegir.",
     "ca": "Canviar un exercici per un altre ara fa servir la mateixa pantalla que per afegir exercicis: amb fitxes grans, Preferits, Pilates, el cercador i «Ordena». Prems «Selecciona» i ja està canviat; els que ja són a la taula surten marcats i no es poden triar.",

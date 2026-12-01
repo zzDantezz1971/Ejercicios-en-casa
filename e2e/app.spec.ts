@@ -103,6 +103,43 @@ test('cambiar un ejercicio: la misma pantalla que para añadir, y se cambia al e
   expect(errors).toEqual([]);
 });
 
+test('series: añadir a una serie y arrastrar un ejercicio dentro', async ({ page }) => {
+  const errors = await open(page);
+  await tab(page, 1);
+  await page.getByRole('button', { name: 'Nova taula' }).click();
+  await page.getByText('Taules fetes', { exact: true }).first().click();
+  await page.locator('button').filter({ hasText: /min/ }).first().click();
+  await page.getByText('Escalfament', { exact: true }).first().click();
+  await page.getByRole('button', { name: /sèrie\)/ }).click();
+  await page.locator('.free-pickrow').nth(1).click();
+  await page.locator('.free-pickrow').nth(2).click();
+  await page.getByRole('button', { name: /Crea la sèrie/ }).click();
+  const rows = page.locator('.series-flat .sortable > li');
+  const layout = async () => (await rows.evaluateAll((ls) => ls.map((l) => (l.classList.contains('s-head') ? '[' : l.classList.contains('s-foot') ? ']' : l.classList.contains('s-in') ? 'in' : 'out')))).join(' ');
+  await expect.poll(layout).toBe('out [ in in ] out');
+  // «Afegeix a la sèrie»: el elegido va al final de la serie
+  await page.getByRole('button', { name: 'Afegeix a la sèrie' }).click();
+  const card = page.locator('.ex-card:not(:has(.in-table))').filter({ hasNot: page.locator('.equip-marks .missing') }).first();
+  const name = (await card.locator('.ex-name').innerText()).trim();
+  await card.locator('.select-btn').click();
+  const ok = page.getByRole('button', { name: /acord/ });
+  if (await ok.isVisible().catch(() => false)) await ok.click();
+  await page.locator('.routine-footer .btn.primary').click();
+  await expect.poll(layout).toBe('out [ in in in ] out');
+  await expect(rows.nth(4).locator('.maker-title')).toHaveText(name);
+  // arrastrar el primero (fuera) dentro de la serie
+  const handle = await rows.nth(0).locator('.drag-handle').boundingBox();
+  const target = await rows.nth(2).boundingBox();
+  await page.mouse.move(handle!.x + handle!.width / 2, handle!.y + handle!.height / 2);
+  await page.mouse.down();
+  const y0 = handle!.y + handle!.height / 2, y1 = target!.y + target!.height * 0.8;
+  for (let i = 1; i <= 15; i++) await page.mouse.move(handle!.x + handle!.width / 2, y0 + ((y1 - y0) * i) / 15);
+  await page.mouse.up();
+  await expect.poll(layout).toBe('[ in in in in ] out');
+  await expectAccessible(page);
+  expect(errors).toEqual([]);
+});
+
 test('Prémium: planes arriba y la prueba gratis de 7 días explicada', async ({ page }) => {
   await open(page, { freePreview: true });
   await tab(page, 1);

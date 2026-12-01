@@ -1879,19 +1879,10 @@ button.plan-row { cursor: pointer; }
 .free-pickrow.on > .maker-row { border-color: var(--accent); }
 .free-row { --sec: var(--accent); }
 .free-group { --sec: var(--accent); }
-/* la fila de una serie no lleva marco propio (el marco es el de la serie) */
-.free-list > .sortable > .sort-row:has(.free-group) { background: none; border: 0; padding: 0; box-shadow: none; }
-.free-list > .sortable > .sort-row:has(.free-group) > .sort-content { flex: 1; min-width: 0; }
 .free-group-head { flex-direction: column; align-items: stretch; gap: 6px; }
 .free-group-top { display: flex; align-items: center; gap: 8px; }
 .free-rounds { align-self: flex-start; }
-.free-group .sortable > .sort-row { background: var(--surface); }
-/* serie: el asa para moverla va dentro de su recuadro (arriba a la izquierda), sin columna vacía al lado */
-.free-list > .sortable > .sort-row:has(.free-group) { position: relative; }
-.free-list > .sortable > .sort-row:has(.free-group) > .drag-handle { position: absolute; left: 8px; top: 10px; height: 36px; width: 36px; z-index: 2; }
-.free-list > .sortable > .sort-row:has(.free-group) .free-group-top { padding-left: 38px; min-height: 36px; }
 .free-group { padding: 8px; }
-.free-group .sortable > .sort-row { padding: 6px; }
 .free-group .maker-acts .icon-btn.small { width: 34px; height: 34px; }
 /* Inicio sin tabla: «Crea tu primera tabla» */
 .hero-start .hero-lead { margin: 2px 0 12px; opacity: .85; }
@@ -1914,10 +1905,6 @@ button.plan-row { cursor: pointer; }
 .voice-steps { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 4px; }
 .voice-steps li.done { text-decoration: line-through; opacity: .6; }
 /* Serie dentro de un bloque (tablas por bloques): el mismo recuadro que en la tabla libre */
-.block-list > .sortable > .sort-row:has(.free-group) { background: none; border: 0; padding: 0; box-shadow: none; position: relative; }
-.block-list > .sortable > .sort-row:has(.free-group) > .sort-content { flex: 1; min-width: 0; }
-.block-list > .sortable > .sort-row:has(.free-group) > .drag-handle { position: absolute; left: 8px; top: 10px; height: 36px; width: 36px; z-index: 2; }
-.block-list > .sortable > .sort-row:has(.free-group) .free-group-top { padding-left: 38px; min-height: 36px; }
 .block-series-rows { display: flex; flex-direction: column; gap: 8px; }
 .tv-list .free-group { margin: 4px 0; }
 .free-pickrow.picking-off { opacity: .5; cursor: default; }
@@ -2042,3 +2029,14 @@ button.plan-row { cursor: pointer; }
 .dialog-body, .dialog-body > div { display: flex; flex-direction: column; gap: 10px; text-align: left; }
 .dialog-body p { margin: 0; }
 .dialog-body .voice-steps { gap: 6px; }
+/* Series en una sola lista (al editar): la cabecera con su recuadro, y sus ejercicios y su pie metidos hacia dentro con
+   una línea a la izquierda; así un ejercicio se arrastra dentro o fuera de la serie */
+.series-flat > .sortable { gap: 8px; }
+.series-flat .sort-row.s-head { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); border: 2px solid var(--accent); border-radius: 18px; padding: 6px 8px; }
+.series-flat .s-head-box .free-group-top { padding-left: 0; }
+.series-flat .sort-row.s-in, .series-flat .sort-fixed.s-foot { margin-left: 18px; }
+.series-flat .s-in::before, .series-flat .s-foot::before { content: ''; position: absolute; left: -13px; top: -9px; bottom: -9px; width: 3px; border-radius: 2px; background: var(--accent); }
+.series-flat .s-foot::before { bottom: 50%; }
+.series-flat .sort-fixed.s-foot { position: relative; padding: 0; }
+.series-flat .s-add { width: 100%; justify-content: center; border-style: dashed; }
+.series-flat .sort-row.s-in.dragging::before { display: none; }

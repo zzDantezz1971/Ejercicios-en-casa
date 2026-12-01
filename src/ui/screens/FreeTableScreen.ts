@@ -1,6 +1,7 @@
 import { WorkoutPlan, MAX_ROUNDS } from '../../domain/WorkoutPlan';
 import { MAX_SECONDS, MIN_SECONDS, STEP_SECONDS } from '../../domain/RoutineEditor';
-import { freeToRoutine, routineToFree, usesWeight, weightUnit, type ExerciseDef, type FreeEntry, type FreeNode, type RoutineItem } from '../../domain/types';
+import { freeToRoutine, routineToFree, usesWeight, weightUnit, type ExerciseDef, type FreeEntry, type FreeGroup, type FreeNode, type RoutineItem } from '../../domain/types';
+import { moveInSeriesList, seriesOf, type SeriesTok } from '../../domain/seriesList';
 import type { App, Screen } from '../App';
 import { actionSheet, clear, confirmDialog, h, kg, plural, promptDialog, holdScroll, weightDialog } from '../dom';
 import { sortableList, type SortableRow } from '../components/sortable';
@@ -108,15 +109,40 @@ export class FreeTableScreen implements Screen {
       });
       body.append(list);
     } else {
-      const rows: SortableRow[] = free.map((n, i) => ({
-        content: n.kind === 'group' ? this.groupBox(n, i, free, shown) : this.entryRow(n, shown, { free, at: [i] }),
-        label: n.kind === 'group' ? 'Serie' : n.kind === 'rest' ? 'Descanso' : app.catalog.get(n.exerciseId)?.name ?? '',
-      }));
-      if (rows.length) body.append(h('div', { class: 'free-list' }, sortableList(rows, (from, to) => {
-        const next = this.free;
-        const [moved] = next.splice(from, 1);
-        next.splice(to, 0, moved);
-        this.set(next);
+      // una sola lista: cada serie es su cabecera, sus ejercicios y su pie; un ejercicio entra o sale de una serie según
+      // dónde se suelte, y la serie entera se mueve por su cabecera
+      const label = (e: FreeEntry) => (e.kind === 'rest' ? 'Descanso' : app.catalog.get(e.exerciseId)?.name ?? '');
+      const toks: Array<SeriesTok<FreeEntry, number>> = [];
+      const rows: SortableRow[] = [];
+      free.forEach((n, i) => {
+        if (n.kind !== 'group') {
+          toks.push({ t: 'item', v: n });
+          rows.push({ content: this.entryRow(n, shown, { free, at: [i] }), label: label(n) });
+          return;
+        }
+        toks.push({ t: 'head', g: i });
+        rows.push({ content: h('div', { class: 's-head-box' }, this.groupHead(n, i, free)), label: 'Serie', cls: 's-head' });
+        n.items.forEach((e, j) => {
+          toks.push({ t: 'item', v: e });
+          rows.push({ content: this.entryRow(e, shown, { free, at: [i, j] }), label: label(e), cls: 's-in' });
+        });
+        toks.push({ t: 'foot', g: i });
+        rows.push({ fixed: true, label: '', cls: 's-foot', content: h('div', { class: 'free-group-adds' },
+          h('button', { class: 'btn ghost small s-add', onclick: () => this.addExercises(i) }, icon('plus'), 'Ejercicios'),
+          h('button', { class: 'btn ghost small s-add', onclick: () => void this.addRest(i) }, icon('hourglass'), 'Descanso')) });
+      });
+      if (rows.length) body.append(h('div', { class: 'free-list series-flat' }, sortableList(rows, (from, to) => {
+        const next: FreeNode[] = [];
+        let open = null as { g: number; node: FreeGroup } | null;
+        for (const { v, g } of seriesOf(moveInSeriesList(toks, from, to))) {
+          if (g === null) { open = null; next.push(v); continue; }
+          if (open?.g !== g) {
+            open = { g, node: { kind: 'group', rounds: (free[g] as FreeGroup).rounds, items: [] } };
+            next.push(open.node);
+          }
+          open.node.items.push(v);
+        }
+        this.set(clone(next));
       }, { arrows: false, handleFirst: true })));
       body.append(h('div', { class: 'free-adds' },
         h('button', { class: 'maker-add', onclick: () => this.addExercises(null) }, icon('plus'), 'Añadir ejercicios'),
@@ -233,26 +259,6 @@ export class FreeTableScreen implements Screen {
           h('button', { 'aria-label': 'Menos vueltas', disabled: g.rounds <= 1, onclick: () => setRounds(g.rounds - 1) }, '−'),
           h('span', { class: 'secs' }, `x${g.rounds}`),
           h('button', { 'aria-label': 'Más vueltas', disabled: g.rounds >= MAX_ROUNDS, onclick: () => setRounds(g.rounds + 1) }, '+'))));
-  }
-
-  /** Una serie: su cabecera y sus ejercicios (que se ordenan arrastrando dentro de la serie). */
-  private groupBox(g: Extract<FreeNode, { kind: 'group' }>, i: number, free: FreeNode[], shown: ExerciseDef[]): HTMLElement {
-    const rows: SortableRow[] = g.items.map((e, j) => ({
-      content: this.entryRow(e, shown, { free, at: [i, j] }),
-      label: e.kind === 'rest' ? 'Descanso' : this.app.catalog.get(e.exerciseId)?.name ?? '',
-    }));
-    return h('div', { class: 'free-group' },
-      this.groupHead(g, i, free),
-      sortableList(rows, (from, to) => {
-        const next = this.free;
-        const items = (next[i] as typeof g).items;
-        const [moved] = items.splice(from, 1);
-        items.splice(to, 0, moved);
-        this.set(next);
-      }, { arrows: false, handleFirst: true }),
-      h('div', { class: 'free-group-adds' },
-        h('button', { class: 'btn ghost small', onclick: () => this.addExercises(i) }, icon('plus'), 'Ejercicios'),
-        h('button', { class: 'btn ghost small', onclick: () => void this.addRest(i) }, icon('hourglass'), 'Descanso')));
   }
 
   private async groupMenu(i: number, free: FreeNode[]): Promise<void> {

@@ -8,6 +8,8 @@ export interface SortableRow {
   label: string;
   /** Fila fija (un título de grupo): no se mueve, pero las demás pueden pasar por encima o por debajo. */
   fixed?: boolean;
+  /** Clases de más para la fila (p. ej. las de una serie: su cabecera, sus ejercicios y su pie). */
+  cls?: string;
 }
 
 /**
@@ -23,13 +25,13 @@ export function sortableList(rows: SortableRow[], onMove: (from: number, to: num
   const list = h('ol', { class: 'sortable' });
   rows.forEach((r, i) => {
     if (r.fixed) {
-      const li = h('li', { class: 'sort-fixed' }, r.content);
+      const li = h('li', { class: 'sort-fixed' + (r.cls ? ' ' + r.cls : '') }, r.content);
       li.dataset.index = String(i);
       list.append(li);
       return;
     }
     const handle = h('span', { class: 'drag-handle', 'aria-hidden': 'true' }, icon('tables'));
-    const li = h('li', { class: 'sort-row' + (opts.handleFirst ? ' handle-first' : '') },
+    const li = h('li', { class: 'sort-row' + (opts.handleFirst ? ' handle-first' : '') + (r.cls ? ' ' + r.cls : '') },
       opts.handleFirst ? handle : '',
       h('div', { class: 'sort-content' }, r.content),
       opts.arrows === false ? '' : h('div', { class: 'sort-arrows' },
