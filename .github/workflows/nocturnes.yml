@@ -1,0 +1,50 @@
+name: Proves nocturnes
+
+# Les proves de pantalles (Playwright) es fan un cop al dia, de matinada, i no cada vegada que es publica (així la web
+# es publica en 2-3 minuts). Si avui no hi ha hagut cap canvi, no es fan. Si alguna falla, GitHub envia un correu.
+on:
+  schedule:
+    # 02:17 UTC = 03:17 a l'hivern i 04:17 a l'estiu (hora de Madrid)
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  proves:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hi ha canvis de les últimes 24 hores?
+        id: canvis
+        run: |
+          last=$(git log -1 --format=%ct)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ $(( $(date +%s) - last )) -gt 90000 ]; then
+            echo "Cap canvi des d'ahir: no cal provar res."
+            echo "fer=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "fer=si" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.canvis.outputs.fer == 'si'
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.canvis.outputs.fer == 'si'
+        run: npm ci
+      - name: Navegador per a les proves
+        if: steps.canvis.outputs.fer == 'si'
+        run: npx playwright install --with-deps chromium
+      - name: Proves de pantalles
+        if: steps.canvis.outputs.fer == 'si'
+        run: npm run e2e
+      - name: Informe de les proves
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-proves
+          path: |
+            e2e-informe
+            test-results
+          if-no-files-found: ignore

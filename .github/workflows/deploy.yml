@@ -26,20 +26,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      # pruebas de pantallas (Playwright): si alguna falla, la web no se publica
-      - name: Navegador per a les proves
-        run: npx playwright install --with-deps chromium
-      - name: Proves de pantalles
-        run: npm run e2e
-      - name: Informe de les proves
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: informe-proves
-          path: |
-            e2e-informe
-            test-results
-          if-no-files-found: ignore
+      # las pruebas de pantallas (Playwright) se hacen una vez al día, de madrugada: workflow «Proves nocturnes»
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
