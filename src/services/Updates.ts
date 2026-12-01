@@ -6,6 +6,10 @@ import { IS_NATIVE } from '../platform/native';
 let updateSW: ((reload?: boolean) => Promise<void>) | null = null;
 let registration: ServiceWorkerRegistration | undefined;
 let ready = false;
+/** Cuándo se ha abierto la app (para aplicar sola una versión nueva que llega justo al abrirla). */
+const OPENED = Date.now();
+/** Versión desde la que se ha actualizado sola (para enseñar después sus novedades). */
+const FROM_KEY = 'ejercicios-en-casa-actualitzat-des-de';
 const listeners = new Set<() => void>();
 
 export const BUILD_TIME: string = typeof __BUILD_TIME__ !== 'undefined' ? __BUILD_TIME__ : new Date().toISOString();
@@ -21,6 +25,13 @@ export function initUpdates(): void {
     immediate: true,
     onNeedRefresh() {
       ready = true;
+      // recién abierta (o recargada) y sin entrenar: se aplica sola, sin esperar a que se toque el aviso;
+      // al volver a abrirse se enseñan las novedades
+      if (Date.now() - OPENED < 30_000 && !document.querySelector('.screen.workout')) {
+        try { localStorage.setItem(FROM_KEY, BUILD_TIME); } catch { /* sin almacenamiento: no se enseñarán */ }
+        void updateSW?.(true);
+        return;
+      }
       listeners.forEach((f) => f());
     },
     onRegisteredSW(_url, reg) {
@@ -31,6 +42,17 @@ export function initUpdates(): void {
       });
     },
   });
+}
+
+/** Si la app se acaba de actualizar sola: la versión que había antes (y se olvida). */
+export function updatedFrom(): string | null {
+  try {
+    const from = localStorage.getItem(FROM_KEY);
+    localStorage.removeItem(FROM_KEY);
+    return from && from !== BUILD_TIME ? from : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Hay una versión nueva descargada y lista para usar. */

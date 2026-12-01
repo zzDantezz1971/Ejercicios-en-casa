@@ -1,5 +1,11 @@
 [
   {
+    "fecha": "2026-12-01T16:52:17Z",
+    "es": "Las versiones nuevas llegan antes: si hay una al abrir la app (o al recargarla), se pone sola y después te enseña las novedades, sin tener que tocar el aviso. Durante un entrenamiento nunca se actualiza.",
+    "ca": "Les versions noves arriben abans: si n’hi ha una en obrir l’app (o en tornar-la a carregar), s’hi posa sola i després t’ensenya les novetats, sense haver de tocar l’avís. Durant un entrenament no s’actualitza mai.",
+    "en": "New versions arrive sooner: if there’s one when you open the app (or reload it), it installs itself and then shows you what’s new, without tapping the notice. It never updates during a workout."
+  },
+  {
     "fecha": "2026-12-01T16:43:27Z",
     "es": "Arreglado: los ejercicios de dentro de una serie se salían por la derecha de la pantalla.",
     "ca": "Arreglat: els exercicis de dins d’una sèrie sortien per la dreta de la pantalla.",

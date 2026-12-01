@@ -14,7 +14,7 @@ import { ProfileScreen } from './ui/screens/ProfileScreen';
 import { TablesScreen } from './ui/screens/TablesScreen';
 import { WelcomeScreen } from './ui/screens/WelcomeScreen';
 import { PaywallScreen } from './ui/screens/PaywallScreen';
-import { firstRunOfNewVersion, initUpdates, onUpdateReady } from './services/Updates';
+import { firstRunOfNewVersion, initUpdates, onUpdateReady, updatedFrom } from './services/Updates';
 import { showUpdateDialog } from './ui/components/updateDialog';
 import { h } from './ui/dom';
 import { startTranslating } from './i18n';
@@ -46,6 +46,9 @@ async function start(): Promise<void> {
   void checkVoiceAfterLangChange(app);
   // App Android actualizada desde Google Play: se enseña qué ha cambiado
   if (firstRunOfNewVersion()) void showUpdateDialog();
+  // web que se acaba de actualizar sola al abrirla: qué ha cambiado
+  const from = updatedFrom();
+  if (from) void showUpdateDialog(from);
 }
 
 startTranslating();
