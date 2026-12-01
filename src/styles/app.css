@@ -2029,14 +2029,18 @@ button.plan-row { cursor: pointer; }
 .dialog-body, .dialog-body > div { display: flex; flex-direction: column; gap: 10px; text-align: left; }
 .dialog-body p { margin: 0; }
 .dialog-body .voice-steps { gap: 6px; }
-/* Series en una sola lista (al editar): la cabecera con su recuadro, y sus ejercicios y su pie metidos hacia dentro con
-   una línea a la izquierda; así un ejercicio se arrastra dentro o fuera de la serie */
+/* Series en una sola lista (al editar): un solo recuadro dorado que va de la cabecera de la serie a su pie, con sus
+   ejercicios dentro; así un ejercicio se arrastra dentro o fuera de la serie */
 .series-flat > .sortable { gap: 8px; }
-.series-flat .sort-row.s-head { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); border: 2px solid var(--accent); border-radius: 18px; padding: 6px 8px; }
+.series-flat .sort-row.s-head { background: none; box-shadow: none; border: 2px solid var(--accent); border-bottom: 0; border-radius: 18px 18px 0 0; padding: 8px 8px 0; }
 .series-flat .s-head-box .free-group-top { padding-left: 0; }
-.series-flat .sort-row.s-in, .series-flat .sort-fixed.s-foot { margin-left: 18px; width: auto; min-width: 0; }
-.series-flat .s-in::before, .series-flat .s-foot::before { content: ''; position: absolute; left: -13px; top: -9px; bottom: -9px; width: 3px; border-radius: 2px; background: var(--accent); }
-.series-flat .s-foot::before { bottom: 50%; }
-.series-flat .sort-fixed.s-foot { position: relative; padding: 0; }
+.series-flat .sort-row.s-in, .series-flat .sort-fixed.s-foot { margin: 0 12px; width: auto; min-width: 0; }
+/* los lados del recuadro (también por los huecos entre filas) */
+.series-flat .s-in::before, .series-flat .s-foot::before { content: ''; position: absolute; left: -12px; right: -12px; top: -9px; bottom: -9px; border: 2px solid var(--accent); border-top: 0; border-bottom: 0; pointer-events: none; }
+/* el pie cierra el recuadro por abajo */
+.series-flat .sort-fixed.s-foot { position: relative; padding: 0 0 10px; }
+.series-flat .s-foot::before { bottom: 0; border-bottom: 2px solid var(--accent); border-radius: 0 0 18px 18px; }
 .series-flat .s-add { width: 100%; justify-content: center; border-style: dashed; }
 .series-flat .sort-row.s-in.dragging::before { display: none; }
+/* las filas de ejercicio tienen 1 px de borde propio: sus lados se colocan 1 px más afuera para quedar en línea */
+.series-flat .s-in::before { left: -13px; right: -13px; top: -10px; bottom: -10px; }
