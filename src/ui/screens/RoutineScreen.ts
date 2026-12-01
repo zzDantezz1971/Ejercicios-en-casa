@@ -34,6 +34,9 @@ export interface PickMode {
   addAsSeries?: (items: RoutineItem[]) => void;
   /** Sin esto (tabla libre) un ejercicio que ya está se puede añadir otra vez; con esto, al tocarlo se quita de la tabla. */
   remove?: (id: string) => void;
+  /** Cambiar un ejercicio por otro: se elige uno solo y, al tocar «Seleccionar», ya está (sin «Elegidos» ni botón de abajo).
+   *  Los que ya están en la tabla salen marcados, pero no se pueden elegir. */
+  swap?: (item: RoutineItem) => void;
 }
 /** Ejercicio tal como sale en la lista: con el grupo bajo el que se ve (según el orden elegido). */
 type Listed = ExerciseDef & { listGroup: string };
@@ -177,7 +180,7 @@ export class RoutineScreen implements Screen {
     // orden: Todos/Favoritos/Elegidos; después el tipo de orden, Ordenar lista y Vueltas (el buscador va debajo)
     this.toolbar.append(h('div', { class: 'segmented' }, seg('all', 'Todos'), seg('fav', h('span', { class: 'seg-fav' }, icon('starFill'), 'Favoritos')),
       // solo los de pilates de este bloque (si tiene alguno)
-      this.pilatesIn(this.section) ? seg('pilates', 'Pilates') : null, seg('chosen', `Elegidos (${n})`)));
+      this.pilatesIn(this.section) ? seg('pilates', 'Pilates') : null, this.pick?.swap ? null : seg('chosen', `Elegidos (${n})`)));
     if (this.mode === 'all') {
       // ordenar la lista por zona, músculo, material o nombre (cada uno con su propio orden personalizado):
       // botón «Ordenar» al lado del buscador, que abre la lista de órdenes
@@ -199,10 +202,10 @@ export class RoutineScreen implements Screen {
         } }, icon('tables'), 'Ordenar lista') : null);
     }
     if (this.mode === 'pilates') {
-      this.hint.replaceChildren('Ejercicios de pilates de este bloque. Pulsa Seleccionar para añadirlo a la tabla.');
+      this.hint.replaceChildren(this.pick?.swap ? 'Ejercicios de pilates de este bloque. Pulsa Seleccionar para ponerlo en su lugar.' : 'Ejercicios de pilates de este bloque. Pulsa Seleccionar para añadirlo a la tabla.');
     } else if (this.mode === 'fav') {
       this.hint.replaceChildren(this.favs().length
-        ? 'Tus ejercicios favoritos de este bloque. Pulsa Seleccionar para añadirlo a la tabla.'
+        ? (this.pick?.swap ? 'Tus ejercicios favoritos de este bloque. Pulsa Seleccionar para ponerlo en su lugar.' : 'Tus ejercicios favoritos de este bloque. Pulsa Seleccionar para añadirlo a la tabla.')
         : h('span', {}, 'Aún no tienes favoritos en este bloque. Toca un ejercicio y pulsa la estrella ', icon('star', 'ico inline'), '.'));
     } else if (this.mode === 'chosen') {
       this.hint.replaceChildren(n
@@ -504,7 +507,7 @@ export class RoutineScreen implements Screen {
         pos && secs !== undefined ? amountCtrl(ex, this.editor.value[ex.section].find((i) => i.exerciseId === ex.id)!,
           (a) => { this.editor.setAmount(ex.section, ex.id, a); this.save(); this.refresh(); }) : null,
         pos && usesWeight(ex) ? this.weightButton(ex, this.editor.weight(ex.section, ex.id)) : null,
-        h('button', { class: 'select-btn' + (pos ? ' on' : ''), 'aria-pressed': String(!!pos), onclick: () => void this.toggle(ex) },
+        h('button', { class: 'select-btn' + (pos ? ' on' : ''), 'aria-pressed': String(!!pos), disabled: !!this.pick?.swap && this.pick.have.has(ex.id), onclick: () => void this.toggle(ex) },
           ...(pos ? [icon('check'), h('span', {}, 'Seleccionado')] : [icon('plus'), h('span', {}, 'Seleccionar')]))),
     );
     return card;
@@ -533,6 +536,19 @@ export class RoutineScreen implements Screen {
   }
 
   private async toggle(ex: ExerciseDef): Promise<void> {
+    // cambiar uno por otro: al elegirlo ya está (con el peso, si lleva mancuernas)
+    if (this.pick?.swap) {
+      if (this.pick.have.has(ex.id)) return;
+      let weight: number | undefined;
+      if (usesWeight(ex)) {
+        const w = await weightDialog(ex.name, this.app.store.lastWeight(ex.id) ?? (/barra/.test(weightUnit(ex)) ? 20 : 5), weightUnit(ex));
+        if (w === null) return;
+        weight = w || undefined;
+      }
+      this.app.haptics.tap();
+      this.pick.swap({ exerciseId: ex.id, seconds: this.pick.defSecs, ...(weight ? { weight } : {}) });
+      return;
+    }
     // al añadir a un bloque: un ejercicio que ya está en la tabla se quita al tocarlo
     if (this.pick?.remove && this.pick.have.has(ex.id) && !this.editor.position(ex.section, ex.id)) {
       this.pick.remove(ex.id);
@@ -570,7 +586,7 @@ export class RoutineScreen implements Screen {
     const rounds = this.app.store.active.rounds ?? {};
     const plan = WorkoutPlan.build(r, this.app.catalog, this.app.store.settings, rounds, this.app.store.active.order);
     const inSection = r[this.section].length;
-    if (this.mode === 'sorting') {
+    if (this.mode === 'sorting' || this.pick?.swap) {
       this.footer.hidden = true;
       return;
     }

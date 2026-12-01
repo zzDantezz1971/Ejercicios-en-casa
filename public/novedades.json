@@ -1,5 +1,11 @@
 [
   {
+    "fecha": "2026-12-01T15:40:07Z",
+    "es": "Cambiar un ejercicio por otro ahora usa la misma pantalla que para añadir ejercicios: con fichas grandes, Favoritos, Pilates, el buscador y «Ordenar». Tocas «Seleccionar» y ya está cambiado; los que ya están en la tabla salen marcados y no se pueden elegir.",
+    "ca": "Canviar un exercici per un altre ara fa servir la mateixa pantalla que per afegir exercicis: amb fitxes grans, Preferits, Pilates, el cercador i «Ordena». Prems «Selecciona» i ja està canviat; els que ja són a la taula surten marcats i no es poden triar.",
+    "en": "Swapping an exercise for another now uses the same screen as adding exercises: big cards, Favourites, Pilates, search and “Sort”. Tap “Select” and it’s swapped; the ones already in the routine are marked and can’t be chosen."
+  },
+  {
     "fecha": "2026-11-30T13:42:07Z",
     "es": "Arreglado: en Ajustes, los apartados volvían a salir todos abiertos y algunos no se podían abrir. Ahora salen cerrados y se abren y cierran al tocarlos, como antes.",
     "ca": "Arreglat: a Configuració, els apartats sortien tots oberts i alguns no es podien obrir. Ara surten tancats i s’obren i es tanquen en tocar-los, com abans.",

@@ -10,7 +10,6 @@ import { tr } from '../../i18n';
 import type { App, Screen } from '../App';
 import { actionSheet, clear, confirmDialog, h, humanDuration, kg, plural, promptDialog, weightDialog, holdScroll } from '../dom';
 import { sortableList, type SortableRow } from '../components/sortable';
-import { groupedList, listGrouping } from '../listGrouping';
 import { icon, SECTION_STYLE, type IconName } from '../icons';
 import { DetailScreen } from './DetailScreen';
 import { RoutineScreen } from './RoutineScreen';
@@ -303,12 +302,16 @@ export function preview(app: App, r: GenResult, edit?: PreviewEdit): HTMLElement
       const swapBtn = edit ? h('button', { class: 'icon-btn small', 'aria-label': `Cambiar ${ex.name} por otro`, onclick: () => {
           // la lista para elegir el que lo sustituye (sin los que ya están en la tabla); conserva el tiempo
           const have = new Set(SECTION_IDS.flatMap((x) => r.routine[x].map((y) => y.exerciseId)));
-          app.push(new PickExerciseScreen(app, s, have, ([id]) => {
-            const next = items.slice();
-            next[i] = { exerciseId: id, seconds: it.seconds, ...(it.series ? { series: it.series } : {}), ...(it.reps ? { reps: it.reps } : {}), ...(it.repsSaved ? { repsSaved: it.repsSaved } : {}) };
-            edit.set(withSection(r, s, next));
-            app.back();
-          }, `Cambiar ${ex.name}`));
+          // la misma pantalla que para añadir ejercicios (bloque, favoritos, pilates, buscador y orden), eligiendo uno solo
+          app.push(new RoutineScreen(app, s, {
+            title: SECTION_TITLES[s], sub: `Cambiar ${ex.name}`, have, only: s, defSecs: it.seconds, add: () => undefined,
+            swap: (n) => {
+              const next = items.slice();
+              next[i] = { ...n, seconds: it.seconds, ...(it.series ? { series: it.series } : {}), ...(it.reps ? { reps: it.reps } : {}), ...(it.repsSaved ? { repsSaved: it.repsSaved } : {}) };
+              edit.set(withSection(r, s, next));
+              app.back();
+            },
+          }));
         } }, icon('swap')) : '';
       // quitar: apartado de los demás botones y con aviso (que se puede desactivar para esta lista)
       const removeBtn = edit ? h('button', { class: 'icon-btn small danger maker-remove', 'aria-label': `Quitar ${ex.name} de la tabla`, onclick: async () => {
@@ -653,166 +656,10 @@ export function isEmptyResult(r: GenResult | null): boolean {
   return !r || SECTION_IDS.every((s) => !r.routine[s].length);
 }
 
-const fold = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-
-/** Elegir un ejercicio para añadirlo a un apartado de la tabla nueva (con tu material; con buscador). */
-type PickSort = 'bloques' | 'zona' | 'musculo' | 'material' | 'az';
-const PICK_SORTS: Record<PickSort, string> = { bloques: 'Por bloques', zona: 'Zona del cuerpo', musculo: 'Por músculo', material: 'Por material', az: 'Alfabético (A-Z)' };
-
 /** Etiqueta pequeña con el bloque de un ejercicio (con su color). */
 export function blockTag(ex: ExerciseDef): HTMLElement {
   const st = SECTION_STYLE[ex.section];
   const tag = h('span', { class: 'free-tag' }, icon(st.icon), SECTION_TITLES[ex.section]);
   tag.style.setProperty('--sec', st.color);
   return tag;
-}
-
-/** Con `s` = null, todos los ejercicios de la app (tabla libre), ordenados por bloques de entrada. */
-export class PickExerciseScreen implements Screen {
-  readonly el = h('main', { class: 'screen maker-screen' });
-  private readonly list = h('div', { class: 'maker-preview' });
-  private readonly foot = h('div', { class: 'pick-foot' });
-  private q = '';
-  private sort: PickSort;
-  /** Elegidos (en el orden en que se han tocado), si se pueden elegir varios. */
-  private chosen: string[] = [];
-  /** Tiempo y peso de cada elegido (se cambian en la misma lista, antes de añadirlos). */
-  private opts = new Map<string, { seconds: number; weight?: number; reps?: number; repsSaved?: number }>();
-
-  /**
-   * Lista de ejercicios de un apartado. Con `multi`, se tocan los que se quieran (se marcan) y se añaden todos
-   * con el botón de abajo (o al volver atrás); sin `multi` (cambiar uno), al tocarlo ya está.
-   */
-  constructor(private readonly app: App, private readonly s: SectionId | null, private readonly have: ReadonlySet<string>,
-    private readonly pick: (ids: string[], items: RoutineItem[]) => void, sub = 'Añadir un ejercicio', private readonly multi = false,
-    private readonly defSecs = app.store.settings.defaultSeconds,
-    /** Tabla libre: también se pueden añadir los elegidos juntos, como una serie que se repite. */
-    private readonly pickGroup?: (items: RoutineItem[]) => void) {
-    this.sort = s ? 'zona' : 'bloques';
-    const search = h('input', { class: 'search-input', type: 'search', placeholder: 'Buscar ejercicio o zona', 'aria-label': 'Buscar', oninput: () => { this.q = search.value; this.paint(); } });
-    // ordenar la lista (empieza siempre por zona; no se guarda)
-    const sort = h('select', { class: 'sort-select', 'aria-label': 'Ordenar por', onchange: (e: Event) => {
-      this.sort = (e.target as HTMLSelectElement).value as PickSort;
-      (e.target as HTMLSelectElement).blur();
-      this.paint();
-    } }, ...(Object.entries(PICK_SORTS) as Array<[PickSort, string]>).filter(([v]) => (s ? v !== 'bloques' : v !== 'zona')).map(([v, label]) => h('option', { value: v, selected: v === this.sort }, label)));
-    this.el.append(header(app, s ? SECTION_TITLES[s] : 'Todos los ejercicios', sub), h('div', { class: 'maker-body' },
-      h('div', { class: 'pick-tools' },
-        h('label', { class: 'search pick-search' }, icon('search'), search),
-        h('label', { class: 'pick-sort' }, icon('tables'), h('span', { class: 'muted small' }, 'Ordenar:'), sort)),
-      this.list, multi ? this.foot : ''));
-    this.paint();
-  }
-
-  /** Atrás con ejercicios marcados: se añaden igualmente (no se pierde lo elegido). */
-  onBack(): boolean {
-    if (!this.multi || !this.chosen.length) return false;
-    this.done();
-    return true;
-  }
-
-  /** Añade los marcados (se vacía antes: al volver atrás se vuelve a pasar por onBack). */
-  private done(asGroup = false): void {
-    const ids = this.chosen;
-    this.chosen = [];
-    const items: RoutineItem[] = ids.map((id) => {
-      const o = this.opts.get(id);
-      return { exerciseId: id, seconds: o?.seconds ?? this.defSecs, ...(o?.weight ? { weight: o.weight } : {}), ...(o?.reps ? { reps: o.reps } : {}), ...(o?.repsSaved ? { repsSaved: o.repsSaved } : {}) };
-    });
-    if (asGroup && this.pickGroup) this.pickGroup(items);
-    else this.pick(ids, items);
-  }
-
-  private paintFoot(): void {
-    const n = this.chosen.length;
-    this.foot.replaceChildren(h('button', { class: 'btn primary block big', disabled: !n, onclick: () => this.done() },
-      icon('plus'), n ? `Añadir ${plural(n, 'ejercicio', 'ejercicios')}` : 'Elige los que quieras'),
-      // tabla libre: los elegidos, juntos en una serie (que se repite las vueltas que se elijan)
-      this.pickGroup ? h('button', { class: 'btn ghost block pick-group-btn', disabled: n < 1, onclick: () => this.done(true) }, icon('swap'), n ? `Añadirlos como serie (${n})` : 'Añadirlos como serie') : '');
-  }
-
-  private paint(): void {
-    const { app } = this;
-    const owned = new Set<string>(app.store.settings.equipment);
-    const q = fold(this.q.trim());
-    const keep = (e: ExerciseDef) => !this.have.has(e.id) && !e.pending && canDo(e.equip, owned)
-      && (!q || fold(`${e.name} ${tr(e.name)} ${e.zone} ${e.group ? tr(e.group) : ''}`).includes(q));
-    const all = this.s ? app.sections.find((x) => x.id === this.s)?.exercises ?? [] : app.sections.flatMap((x) => x.exercises);
-    const exs = all.filter(keep);
-    clear(this.list);
-    this.shown = [];
-    if (this.sort === 'bloques') {
-      // por bloques (Calentamiento, Fuerza…) y, dentro de cada uno, por zonas de arriba abajo, como en las listas de siempre
-      for (const sec of app.sections) {
-        const mine = sec.exercises.filter(keep);
-        if (!mine.length) continue;
-        const st = SECTION_STYLE[sec.id];
-        const head = h('h2', { class: 'maker-sec pick-block' }, icon(st.icon), SECTION_TITLES[sec.id]);
-        head.style.setProperty('--sec', st.color);
-        this.list.append(head);
-        const gr = listGrouping(sec.exercises, 'zona');
-        for (const { key, items } of groupedList(mine, sec.exercises, 'zona')) {
-          if (key) this.list.append(h('h2', { 'data-h': '3',  class: 'maker-sec pick-group zone-title' }, gr.icon(key), gr.title(key)));
-          for (const ex of items) this.row(ex);
-        }
-      }
-    } else {
-      // agrupados según el orden elegido, igual que en la lista de crear una tabla (en A-Z, sin grupos)
-      const gr = listGrouping(all, this.sort);
-      for (const { key, items } of groupedList(exs, all, this.sort)) {
-        if (key) this.list.append(h('h2', { class: 'maker-sec pick-group zone-title' }, gr.icon(key), gr.title(key)));
-        for (const ex of items) this.row(ex);
-      }
-    }
-    if (!exs.length) this.list.append(h('p', { class: 'muted' }, 'No hay más ejercicios para añadir.'));
-    if (this.multi) this.paintFoot();
-  }
-
-  /** Ejercicios de la lista, en su orden (para pasar de uno a otro en la ficha). */
-  private shown: ExerciseDef[] = [];
-
-  private row(ex: ExerciseDef): void {
-    this.shown.push(ex);
-    this.list.append(this.buildRow(ex));
-  }
-
-  /** Fila de un ejercicio: la miniatura y el nombre abren la ficha; el botón de la derecha lo elige.
-   *  Elegido (en la lista de varios): debajo, su tiempo (− +) y, si lleva mancuernas, el peso. */
-  private buildRow(ex: ExerciseDef): HTMLElement {
-    const { app } = this;
-    const img = h('img', { class: 'maker-thumb', alt: '' });
-    void app.thumbs.get(ex).then((url) => (img.src = url));
-    const on = this.chosen.includes(ex.id);
-    const shown = this.shown;
-    const repaint = () => row.replaceWith(this.buildRow(ex));
-    const sel = h('button', { class: 'pick-sel', 'aria-pressed': this.multi ? String(on) : null, 'aria-label': `Elegir ${ex.name}`, onclick: () => {
-      if (!this.multi) { this.pick([ex.id], [{ exerciseId: ex.id, seconds: this.defSecs }]); return; }
-      app.haptics.tap();
-      this.chosen = on ? this.chosen.filter((x) => x !== ex.id) : [...this.chosen, ex.id];
-      repaint();
-      this.paintFoot();
-    } }, icon(on ? 'check' : 'plus'));
-    const o = this.opts.get(ex.id) ?? { seconds: this.defSecs };
-    const set = (next: { seconds: number; weight?: number; reps?: number; repsSaved?: number }) => { this.opts.set(ex.id, next); repaint(); };
-    // tiempo o repeticiones (− +) y el peso, en una línea
-    const ctrls = this.multi && on ? h('div', { class: 'pick-ctrls mr-ctrls' },
-      amountCtrl(ex, o, (a) => set({ ...(o.weight ? { weight: o.weight } : {}), ...a })),
-      usesWeight(ex) ? h('button', { class: 'weight-btn small' + (o.weight ? '' : ' none'), 'aria-label': `Peso de ${ex.name}: ${o.weight ? kg(o.weight) + ' por mancuerna' : 'sin peso'}. Cambiar`, onclick: async () => {
-        const w = await weightDialog(ex.name, o.weight ?? app.store.lastWeight(ex.id) ?? (/barra/.test(weightUnit(ex)) ? 20 : 5), weightUnit(ex));
-        if (w === null) return;
-        const { weight: _w, ...rest } = o;
-        set({ ...rest, ...(w ? { weight: w } : {}) });
-      } }, icon('dumbbell'), o.weight ? kg(o.weight) : 'Sin peso') : '') : '';
-    const row: HTMLElement = h('div', { class: 'maker-row maker-pick' + (on ? ' on' : '') },
-      h('div', { class: 'pick-top' },
-        h('button', { class: 'maker-open', 'aria-label': `Cómo se hace: ${ex.name}`, onclick: () => app.push(new DetailScreen(app, ex, shown)) },
-          img,
-          h('span', { class: 'maker-name' }, h('span', {}, ex.name),
-            // con todos los ejercicios (tabla libre), al lado de la zona, de qué bloque es cada uno
-            this.s ? h('span', { class: 'maker-secs muted small' }, ex.zone) : h('span', { class: 'free-sub' }, blockTag(ex), h('span', { class: 'maker-secs muted small' }, ex.zone)),
-            ex.oneSided ? h('span', { class: 'by-sides small' }, icon('sides'), 'por lados') : '')),
-        sel),
-      ctrls);
-    return row;
-  }
 }

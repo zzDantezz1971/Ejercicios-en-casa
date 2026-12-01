@@ -1361,4 +1361,6 @@ export const UI_GL: Record<string, string> = {
   "Eliges un plan y empiezas la prueba: todo Prémium, sin pagar nada.": "Escolles un plan e comezas a proba: todo o Prémium, sen pagar nada.",
   "Toca un plan para empezar la prueba gratis": "Toca un plan para comezar a proba de balde",
   "Qué incluye Prémium": "Que inclúe o Prémium",
+  "Ejercicios de pilates de este bloque. Pulsa Seleccionar para ponerlo en su lugar.": "Exercicios de pilates deste bloque. Preme Seleccionar para poñelo no seu lugar.",
+  "Tus ejercicios favoritos de este bloque. Pulsa Seleccionar para ponerlo en su lugar.": "Os teus exercicios favoritos deste bloque. Preme Seleccionar para poñelo no seu lugar.",
 };

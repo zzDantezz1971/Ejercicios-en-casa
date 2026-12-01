@@ -75,6 +75,34 @@ test('nueva tabla: las opciones y «Crea-la per mi»', async ({ page }) => {
   await expect(page.getByText(/Quin és el teu objectiu/i)).toBeVisible();
 });
 
+test('cambiar un ejercicio: la misma pantalla que para añadir, y se cambia al elegirlo', async ({ page }) => {
+  const errors = await open(page);
+  await tab(page, 1);
+  await page.getByRole('button', { name: 'Nova taula' }).click();
+  await page.getByText('Taules fetes', { exact: true }).first().click();
+  await page.locator('button').filter({ hasText: /min/ }).first().click();
+  await page.getByText('Força', { exact: true }).first().click();
+  const swap = page.getByRole('button', { name: /^Canvia .* per un altre$/ }).first();
+  const old = (await swap.getAttribute('aria-label'))!.replace(/^Canvia (.*) per un altre$/, '$1');
+  await swap.click();
+  // la de añadir: bloque, pestañas (sin «Triats»), buscador, «Ordena» y fichas
+  await expect(page.getByText('Tria el bloc')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Tots' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Triats/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Ordena' })).toBeVisible();
+  // los que ya están en la tabla no se pueden elegir
+  await expect(page.locator('.ex-card', { hasText: old }).locator('.select-btn')).toBeDisabled();
+  await expectAccessible(page);
+  const card = page.locator('.ex-card:has(.select-btn:not([disabled]))').filter({ hasNot: page.locator('.equip-marks .missing') }).first();
+  const name = (await card.locator('.ex-name').innerText()).trim();
+  await card.locator('.select-btn').click();
+  const ok = page.getByRole('button', { name: /acord/ });
+  if (await ok.isVisible().catch(() => false)) await ok.click();
+  await expect(page.locator('.maker-name', { hasText: name })).toBeVisible();
+  await expect(page.locator('.maker-name', { hasText: old })).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 test('Prémium: planes arriba y la prueba gratis de 7 días explicada', async ({ page }) => {
   await open(page, { freePreview: true });
   await tab(page, 1);

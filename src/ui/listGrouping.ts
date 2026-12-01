@@ -64,10 +64,3 @@ export function listGrouping(exercises: readonly ExerciseDef[], sort: GroupSort)
   return { keyOf, keys, title, icon: ico };
 }
 
-/** Los ejercicios por grupos (en el orden de los grupos) y, dentro de cada grupo, alfabético. */
-export function groupedList(exercises: readonly ExerciseDef[], all: readonly ExerciseDef[], sort: GroupSort): Array<{ key: string; items: ExerciseDef[] }> {
-  const gr = listGrouping(all, sort);
-  const segs = new Map<string, ExerciseDef[]>(gr.keys.map((k) => [k, []]));
-  for (const e of [...exercises].sort(byName)) segs.get(gr.keyOf(e))?.push(e);
-  return [...segs.entries()].filter(([, items]) => items.length).map(([key, items]) => ({ key, items }));
-}
