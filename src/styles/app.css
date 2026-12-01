@@ -2034,7 +2034,7 @@ button.plan-row { cursor: pointer; }
 .series-flat > .sortable { gap: 8px; }
 .series-flat .sort-row.s-head { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); border: 2px solid var(--accent); border-radius: 18px; padding: 6px 8px; }
 .series-flat .s-head-box .free-group-top { padding-left: 0; }
-.series-flat .sort-row.s-in, .series-flat .sort-fixed.s-foot { margin-left: 18px; }
+.series-flat .sort-row.s-in, .series-flat .sort-fixed.s-foot { margin-left: 18px; width: auto; min-width: 0; }
 .series-flat .s-in::before, .series-flat .s-foot::before { content: ''; position: absolute; left: -13px; top: -9px; bottom: -9px; width: 3px; border-radius: 2px; background: var(--accent); }
 .series-flat .s-foot::before { bottom: 50%; }
 .series-flat .sort-fixed.s-foot { position: relative; padding: 0; }

@@ -136,6 +136,8 @@ test('series: añadir a una serie y arrastrar un ejercicio dentro', async ({ pag
   for (let i = 1; i <= 15; i++) await page.mouse.move(handle!.x + handle!.width / 2, y0 + ((y1 - y0) * i) / 15);
   await page.mouse.up();
   await expect.poll(layout).toBe('[ in in in in ] out');
+  // los ejercicios de la serie caben en la pantalla (no se salen por la derecha)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await expectAccessible(page);
   expect(errors).toEqual([]);
 });

@@ -1,5 +1,11 @@
 [
   {
+    "fecha": "2026-12-01T16:43:27Z",
+    "es": "Arreglado: los ejercicios de dentro de una serie se salían por la derecha de la pantalla.",
+    "ca": "Arreglat: els exercicis de dins d’una sèrie sortien per la dreta de la pantalla.",
+    "en": "Fixed: the exercises inside a set went off the right edge of the screen."
+  },
+  {
     "fecha": "2026-12-01T16:29:06Z",
     "es": "Series más fáciles de cambiar: arrastra un ejercicio por el asa para meterlo en una serie o sacarlo (está dentro si queda entre la cabecera de la serie y su botón de abajo), y la serie entera se mueve arrastrando su cabecera. En las tablas por bloques, cada serie tiene ahora «Añadir a la serie».",
     "ca": "Sèries més fàcils de canviar: arrossega un exercici per la nansa per posar-lo dins d’una sèrie o treure’l (és a dins si queda entre la capçalera de la sèrie i el seu botó de sota), i la sèrie sencera es mou arrossegant-ne la capçalera. A les taules per blocs, cada sèrie té ara «Afegeix a la sèrie».",
