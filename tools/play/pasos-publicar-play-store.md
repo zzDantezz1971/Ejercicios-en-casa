@@ -131,7 +131,7 @@ Que **no quede nada en rojo** ni pendiente:
 • Prova el Prèmium 7 dies gratis.
 • Pilates: 25 exercicis, 3 taules fetes i objectiu al pla setmanal.
 • Exercicis per temps o per repeticions, i sèries dins dels blocs.
-• Arrossega exercicis dins i fora de les sèries, i canvia’ls des de la mateixa pantalla d’afegir.
+• Arrossega exercicis dins i fora de les sèries.
 • «Vols música?» abans de començar.
 • Mode fosc, i ordena i agrupa les teves taules.
 • Gràfica del pols en gran.
@@ -146,7 +146,7 @@ Que **no quede nada en rojo** ni pendiente:
 • Try Premium free for 7 days.
 • Pilates: 25 exercises, 3 ready-made routines and a goal in the weekly plan.
 • Exercises by time or by reps, and sets inside blocks.
-• Drag exercises into and out of sets, and swap them from the same screen as adding.
+• Drag exercises into and out of sets.
 • “Want music?” before you start.
 • Dark mode, and sort and group your routines.
 • Bigger heart rate chart.
