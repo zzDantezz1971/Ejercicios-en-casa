@@ -69,7 +69,8 @@ Que **no quede nada en rojo** ni pendiente:
 - [ ] Categoría: **Salud y forma física**. Correo de contacto.
 
 ### 3c. Suscripción
-- [x] Suscripción `premium` creada (0,99 €/mes y 9,99 €/año).
+- [x] Suscripción `premium` creada: **1,99 €/mes y 19,99 €/año** (subida el 30 nov 2026), con **7 días de prueba gratis**
+      (ofertas `prueba-7-dias-mensual` y `prueba-7-dias-anual`).
 - [ ] 👤 Play Console › Configuración › **Pruebas de licencias**: tu cuenta de Google añadida, para probar la compra sin pagar.
 - [ ] 👤 Probar la compra en el build 20.
 
@@ -269,4 +270,11 @@ Apunta aquí todo lo que digan los probadores y lo que se haya cambiado. Fecha �
 - **nov 2026:** se preparan el gallego y el euskera (versión 21), con ayuda para tener la voz con AhoTTS.
 - **30 nov 2026:** valoración en Google Play dentro de la app, códigos de acceso limitados a 2 móviles (servidor propio)
   y la app arranca más rápido (de 5 a 3,5 segundos con conexión lenta).
+- **30 nov 2026:** a partir de un grupo de opinión, el Prémium pasa a 1,99 €/mes o 19,99 €/año con **7 días de prueba
+  gratis**, y la pantalla de Prémium se ordena para que se entienda mejor (los planes arriba, cómo funciona la prueba,
+  qué incluye).
+- **1 dic 2026:** «Cambiar un ejercicio» usa la misma pantalla que «Añadir ejercicios» (favoritos, Pilates, buscador);
+  las series se pueden ampliar y los ejercicios se arrastran dentro o fuera de ellas; la web se actualiza sola al abrirla.
+- **2 dic 2026:** arreglado el muñeco del «Crunch amb manuella» (los brazos atravesaban el pecho).
+- **2-3 dic 2026:** se cumplen los 14 días de prueba cerrada con 12 probadores.
 - (añadir aquí lo siguiente…)
