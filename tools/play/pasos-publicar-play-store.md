@@ -46,8 +46,8 @@ El **workflow** es el proceso automático de GitHub que fabrica ese archivo a pa
 
 ## Etapa 3 · Dejar preparada la ficha y los formularios (se puede hacer ya)
 
-### 3a. Contenido de la app (Play Console › Política › **Contenido de la app**)
-Que **no quede nada en rojo** ni pendiente:
+### 3a. Contenido de la app (Play Console › Monitorizar y mejorar › Política y programas › **Contenido de la app**)
+Que **no quede nada en rojo** ni pendiente. ✅ **3 dic 2026: «Ya estás al día», no falta nada.**
 - [ ] **Permisos de salud (Health Connect):** declarar los 4 permisos de escritura (ejercicio, calorías activas,
       frecuencia cardíaca y peso), explicar para qué se usan y poner el enlace a la política de privacidad.
 - [x] **Seguridad de los datos:** actualizada y **enviada a revisión el 30 nov 2026** (identificador cifrado del móvil para
