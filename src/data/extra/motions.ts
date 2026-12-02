@@ -394,9 +394,10 @@ export const EXTRA_MOTIONS: Record<string, M> = {
     // brazos estirados por delante del cuerpo (acortados de frente = hacia la cámara), para que al cruzar no lo atraviesen
     [{ tl: -84, tu: -80, uaL: 48, faL: 48, uaR: 82, faR: 82, sa: 0.8, zHL: 2, zHR: 2, tw: 22, thL: 100, snL: 100, thR: 80, snR: 80 }, 150, 800],
     [{ tl: -94, tu: -98, uaL: -120, faL: -125, uaR: -135, faR: -140, sa: 0.8, zHL: 2, zHR: 2, tw: -22, thL: 100, snL: 100, thR: 80, snR: 80 }, 200, 800]] },
-  // la mancuerna, cruzada sobre el pecho y cogida por los lados (cada mano por fuera de un disco)
-  'crunch-con-mancuerna': mocapCrunch({ tl: 180, tu: 180, hd: 184, ...KNEES, ua: -115, fa: 15, zHL: 2, zHR: -2, zEL: -4, zER: 4 },
-    { tu: 203, hd: 214, ua: -92, fa: 38 }, { mat: 1, feetDown: true, db: 'two', dbAcross: true, anchor: { j: 'pel', y: -12.1 }, az: 20, el: 18 }),
+  // la mancuerna, cruzada sobre el pecho y cogida por los lados (cada mano por fuera de un disco): codos abajo, junto al
+  // cuerpo, y las manos sobre el pecho (como en el crunch normal), también al subir
+  'crunch-con-mancuerna': mocapCrunch({ tl: 180, tu: 180, hd: 184, ...KNEES, ua: -22, fa: 176, zHL: 16, zHR: -16, zEL: 6, zER: -6 },
+    { tu: 203, hd: 214, ua: 1, fa: 199 }, { mat: 1, feetDown: true, db: 'two', dbAcross: true, anchor: { j: 'pel', y: -12.1 }, az: 20, el: 18 }),
 
   // ── Pesa rusa ──
   'swing-con-pesa-rusa': { kb: 'both', plant: 'anR', f: [
