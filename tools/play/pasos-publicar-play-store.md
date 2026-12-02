@@ -163,13 +163,14 @@ Que **no quede nada en rojo** ni pendiente:
 
 ### Ficha de la tienda en catalán (principal)
 #### Nom de l’app (màx. 30)
+Només el títol de la fitxa diu «Kasa Fitness» (per la cerca «fitness»); l’app, la icona i la resta continuen sent Kasa Fit.
 ```
-Kasa Fit: Exercicis a casa
+Kasa Fitness: Exercicis a casa
 ```
 
 #### Descripció breu (màx. 80)
 ```
-Entrena a casa, accés en segons i sense registres. Senzill i sense anuncis.
+El teu gimnàs a casa: rutines, pilates, estiraments i més. Sense anuncis.
 ```
 
 #### Descripció completa
@@ -205,7 +206,7 @@ LES TEVES DADES SÓN TEVES
 • Pots fer i recuperar còpies de seguretat quan vulguis.
 
 GRATIS I PRÈMIUM
-Gratis: tots els exercicis, una taula i l’historial de la setmana. Amb Prèmium (mensual o anual) ho tens tot: «Crea-la per mi», taules fetes, pla setmanal, resums, objectiu de pes, temes i més. Es paga i es cancel·la a Google Play.
+Gratis: tots els exercicis, una taula i l’historial de la setmana. Amb Prèmium (mensual o anual) ho tens tot: «Crea-la per mi», taules fetes, pla setmanal, resums, objectiu de pes, temes i més. Prova’l 7 dies gratis: si el cancel·les abans, no pagues res. Es paga i es cancel·la a Google Play.
 
 En català, castellà i anglès.
 ```
@@ -213,12 +214,12 @@ En català, castellà i anglès.
 ### Ficha de la tienda en inglés
 #### App name (max. 30)
 ```
-Kasa Fit: Home Workout
+Kasa Fitness: Home Workout
 ```
 
 #### Short description (max. 80)
 ```
-Train at home, access in seconds and no sign-up. Simple and ad-free.
+Your home gym: routines, Pilates, stretching and more. No ads.
 ```
 
 #### Full description
@@ -254,7 +255,7 @@ YOUR DATA IS YOURS
 • Make and restore backups whenever you like.
 
 FREE AND PREMIUM
-Free: every exercise, one routine and this week’s history. With Premium (monthly or yearly) you get everything: “Make it for me”, ready-made routines, weekly plan, summaries, weight goal, themes and more. Payment and cancellation are handled in Google Play.
+Free: every exercise, one routine and this week’s history. With Premium (monthly or yearly) you get everything: “Make it for me”, ready-made routines, weekly plan, summaries, weight goal, themes and more. Try it free for 7 days: cancel before then and you pay nothing. Payment and cancellation are handled in Google Play.
 
 In Catalan, Spanish and English.
 ```
