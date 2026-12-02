@@ -60,6 +60,11 @@ Que **no quede nada en rojo** ni pendiente. ✅ **3 dic 2026: «Ya estás al dí
       https://zzdantezz1971.github.io/kasa-fit-privacidad/privacidad.html
 
 ### 3b. Ficha de la tienda (Play Console › Crecimiento › **Ficha de Play Store**)
+**Orden de los idiomas de la ficha (decidido el 3 dic 2026):** 1) catalán (principal) e inglés; 2) gallego y euskera
+(con la versión 21); 3) por último, castellano. Sin ficha en castellano, quien tiene el móvil en castellano ve la catalana
+(y la encuentra buscando en catalán). Cuando se añada la castellana: título «Kasa Fitness: Entreno en casa» y una línea
+final con las palabras en catalán («Kasa Fit: Exercicis a casa») para no perder esas búsquedas. Añadir un idioma a la
+ficha no necesita publicar una versión nueva de la app.
 - [ ] Nombre, descripción breve y descripción completa en **catalán** (principal) e **inglés**
       (textos más abajo, en «Textos para copiar»; ya llevan el apartado nuevo «En forma, al teu ritme»).
 - [x] **Capturas de pantalla** nuevas (30 nov 2026): 8 en catalán y 8 en inglés, 1080 × 1920, en el Drive
