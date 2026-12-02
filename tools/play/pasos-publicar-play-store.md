@@ -28,17 +28,18 @@ Para cuentas personales, Google no deja publicar hasta que hay **12 probadores d
       Si alguno se va, el contador puede volver a empezar: mejor tener 1-2 probadores de más.
 - [ ] 👤 Ir **apuntando lo que dicen los probadores** (ver la sección «Diario de la prueba» al final).
       Basta con contármelo y 🤖 lo apunto aquí.
-- [ ] 👤 Comprobar en Play Console › **Panel** que pone que ya se cumplen los requisitos (12 probadores, 14 días).
+- [x] 👤 Comprobar en Play Console › **Panel** que pone que ya se cumplen los requisitos (12 probadores, 14 días). **Hecho el 2 dic 2026.**
 
 ## Etapa 2 · Subir el build 20 a la prueba cerrada
 
 El **build** es cada versión compilada de la app (el archivo `.aab` que se sube a Google Play).
 El **workflow** es el proceso automático de GitHub que fabrica ese archivo a partir del código.
 
-- [ ] 👤 En GitHub: repositorio **Ejercicios-en-casa** › pestaña **Actions** › **App Android** › **Run workflow**.
-- [ ] 👤 Cuando acabe (unos minutos), descargar el archivo `.aab` que ha generado.
-- [ ] 👤 Play Console › **Prueba** › **Prueba cerrada** › **Crear versión** › subir el `.aab`.
-- [ ] 👤 Pegar las **Novetats** (textos más abajo, en «Textos para copiar») › **Guardar** › **Revisar versión** › **Enviar a revisión**.
+- [x] 🤖 En GitHub: repositorio **Ejercicios-en-casa** › pestaña **Actions** › **App Android** › **Run workflow**. **Build 20 hecho el 2 dic 2026.**
+- [x] 👤 Cuando acabe (unos minutos), descargar el archivo `.aab` que ha generado (**con la sesión de GitHub iniciada**: si no, no deja descargarlo).
+- [x] 👤 Play Console › **Prueba** › **Prueba cerrada** › **Crear versión** › subir el `.aab`.
+- [x] 👤 Pegar las **Novetats** (textos más abajo, en «Textos para copiar») › **Guardar** › **Revisar versión** › **Enviar a revisión**
+      (si no sale el botón: **Resumen de la publicación** › «Enviar cambios para revisión»). **Enviado el 2 dic 2026.**
 - [ ] 👤 Cuando llegue al móvil, instalarla y 🤖 te paso la **lista de pruebas** (`tools/play/pruebas-movil.md`, apartado 0e)
       para ir comprobando que todo funciona: modo oscuro, grupos de tablas, ejercicios nuevos, etc.
 - [ ] 👤🤖 Si sale algún error, se arregla y se compila otro build antes de seguir.
@@ -82,7 +83,7 @@ Que **no quede nada en rojo** ni pendiente:
 
 ## Etapa 4 · Pedir el acceso a producción (a partir del 2 dic 2026)
 
-- [ ] 👤 Play Console › **Panel** › **Solicitar acceso a producción**.
+- [x] 👤 Play Console › **Panel** › **Solicitar acceso a producción**. **Pedido el 2 dic 2026.**
 - [ ] 👤 Responder las preguntas de Google. 🤖 Te preparo las respuestas con lo apuntado en el «Diario de la prueba».
       Preguntan cosas como:
       - ¿Cómo encontraste a los probadores?
@@ -90,7 +91,19 @@ Que **no quede nada en rojo** ni pendiente:
       - ¿Qué opinaron? ¿Qué cambiaste gracias a ellos?
       - ¿Para quién es la app y qué la hace útil?
       - ¿Cómo sabes que está lista para publicarse?
-- [ ] 👤 Enviar.
+- [x] 👤 Enviar. Respuestas enviadas (máx. 300 caracteres cada una):
+      - *Valor:* Kasa Fit ayuda a entrenar en casa con constancia, sin cuenta ni anuncios: más de 200 ejercicios explicados en 3D,
+        rutinas propias o hechas por la app, plan semanal, voz guía, historial, calorías y peso. En catalán, castellano e inglés,
+        y los datos solo en el móvil.
+      - *Audiencia:* Adultos que quieren entrenar en casa sin gimnasio: quien empieza de cero o tiene poco tiempo, quien quiere
+        perder peso o ser constante y quien ya entrena con mancuernas o bandas. Especialmente hablantes de catalán, con pocas
+        apps de ejercicio en su lengua. No es para menores.
+      - *Cambios por la prueba:* Con sus opiniones añadimos la tabla libre (ejercicios de cualquier tipo en el orden que quieras,
+        con series y descansos), modo oscuro, Pilates, repeticiones, grupos de tablas y un pulso más claro. Arranca más rápido,
+        aclaramos el Prémium y corregimos errores. Llegará la polea de pesas.
+      - *Por qué está lista:* Tras 14 días con 12 probadores usándola de verdad, corregimos todo lo que encontraron y ya no
+        aparecen errores graves ni cierres. Cada cambio pasa cientos de pruebas automáticas y lo probamos en varios móviles.
+        La última versión reúne lo que pidieron y funciona de forma estable.
 
 ## Etapa 5 · Esperar a Google (hasta unos 7 días)
 
