@@ -12,6 +12,16 @@ describe('pickFew (voces para elegir)', () => {
     expect(r.every((x) => x.name.endsWith('-local'))).toBe(true);
     expect(new Set(r.map((x) => x.name)).size).toBe(3);
   });
+  it('sin la voz «-language» de Google (es la principal repetida), si hay otras', () => {
+    const r = nativeVoiceList([
+      { voiceURI: 'ca-ES-language', name: 'català Espanya', lang: 'ca-ES' },
+      { voiceURI: 'ca-es-x-caf-local', name: 'català Espanya', lang: 'ca-ES' },
+      { voiceURI: 'ca-es-x-caf-network', name: 'català Espanya', lang: 'ca-ES' },
+    ], 'ca');
+    expect(r.map((x) => x.id)).toEqual(['ca-es-x-caf-local']);
+    // si es la única que hay, se queda
+    expect(nativeVoiceList([{ voiceURI: 'ca-ES-language', name: 'català', lang: 'ca-ES' }], 'ca').length).toBe(1);
+  });
   it('en inglés, las británicas si las hay', () => {
     const r = pickFew([
       { id: 'a', name: 'en-us-x-iob-local', lang: 'en-US' },

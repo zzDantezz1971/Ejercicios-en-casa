@@ -1,5 +1,11 @@
 [
   {
+    "fecha": "2026-12-03T18:09:14Z",
+    "es": "Ajustes › Voz: ya no sale la misma voz dos veces (la primera y la segunda sonaban igual).",
+    "ca": "Configuració › Veu: ja no surt la mateixa veu dues vegades (la primera i la segona sonaven igual).",
+    "en": "Settings › Voice: the same voice no longer appears twice (the first and second sounded the same)."
+  },
+  {
     "fecha": "2026-12-03T18:06:55Z",
     "es": "Ajustes › Tema de color: los dos colores gratis, dorado y azul, salen los primeros.",
     "ca": "Configuració › Tema de color: els dos colors gratis, daurat i blau, surten els primers.",

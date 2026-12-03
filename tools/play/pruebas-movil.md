@@ -4,6 +4,7 @@ Recordatorio: **cuando instales la app de prueba** (el APK de GitHub o la prueba
 Marca cada punto al probarlo. Si algo falla, haz una captura y cuéntamelo.
 
 ## 0f. Para probar en el build 21
+- [ ] Veus: a Configuració › Veu, en català, castellà i anglès, cada «Veu 1, 2, 3» ha de sonar diferent (abans la 1a i la 2a eren la mateixa). Si en un idioma només en surt una, ha de dir que el mòbil només en té una.
 - [ ] Colors: a Configuració › Tema de color, el primer és el daurat i el segon el blau (els dos gratis); després, els de Prèmium amb el cadenat.
 
 ## 0e. Para probar en el build 20

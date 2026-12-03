@@ -17,8 +17,12 @@ const MAX_VOICES = 3;
  * si las hay, y como mucho MAX_VOICES.
  */
 export function pickFew(voices: Array<{ id: string; name: string; lang: string }>): Array<{ id: string; name: string }> {
-  const gb = voices.filter((v) => /^en[-_]gb$/i.test(v.lang));
-  const pool = gb.length ? gb : voices;
+  // el motor de Google añade una voz «es-ES-language» (o «ca-ES-language»…) que no es una voz más: es la principal
+  // del idioma con otro nombre, y salía repetida (la 1.ª y la 2.ª sonaban igual). Solo se deja si no hay otra.
+  const real = voices.filter((v) => !/[-_]language$/i.test(v.name));
+  const all = real.length ? real : voices;
+  const gb = all.filter((v) => /^en[-_]gb$/i.test(v.lang));
+  const pool = gb.length ? gb : all;
   const base = (n: string) => n.toLowerCase().replace(/[-_](local|network)$/, '');
   const seen = new Map<string, { id: string; name: string }>();
   for (const v of pool) {
