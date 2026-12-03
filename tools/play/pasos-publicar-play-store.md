@@ -135,6 +135,8 @@ ficha no necesita publicar una versión nueva de la app.
 
 ## Etapa 7 · Después del lanzamiento
 
+- [ ] 👤 **Añadir Andorra** (catalán, euro): Producción › **Países o regiones** › Añadir › Andorra › Guardar ›
+      Resumen de la publicación › Enviar cambios para revisión. Hacerlo cuando la app ya esté publicada (antes reiniciaría la revisión).
 - [ ] 👤 Buscar «Kasa Fit» en Play Store desde un móvil y comprobar que sale bien.
 - [ ] 👤 Hacer una compra real de la suscripción (y cancelarla si quieres) y probar un código de acceso.
 - [ ] 👤 Avisar a los probadores y pedirles una **valoración** en Play Store.
