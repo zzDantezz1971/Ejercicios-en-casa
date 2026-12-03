@@ -144,6 +144,10 @@ ficha no necesita publicar una versión nueva de la app.
 - [ ] 🤖 **Versión 21:** gallego y euskera + polea de pesas. Con ella: ficha de Play en gallego y euskera
       y cambiar la última línea de las fichas a «En català, castellà, anglès, gallec i basc».
 - Para cada versión nueva: primero a la prueba cerrada, se prueba, y luego «Promocionar versión › Producción».
+- [ ] 🤖👤 **Mirar la posibilidad de publicar en Huawei AppGallery** (los Huawei desde 2019 no tienen Google Play).
+      Comprobar: normas de AppGallery para suscripciones (si obliga a usar su sistema de pago, Huawei IAP, o si se
+      puede publicar con el Prémium solo por códigos), cuenta de desarrollador (gratuita, con verificación de
+      identidad), y qué partes de la app dependen de Google (compras, Health Connect, valoración en Play).
 
 ---
 
