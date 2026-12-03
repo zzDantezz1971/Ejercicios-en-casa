@@ -6,8 +6,9 @@ import { dateText } from '../../i18n/fmtDate';
 
 export interface Entry { fecha: string; es: string[]; ca: string[]; en: string[]; gl?: string[]; eu?: string[] }
 
-/** Lee las novedades de la versión nueva (siempre del servidor, nunca de la copia guardada). */
-async function loadNews(from?: string): Promise<string[]> {
+/** Lee las novedades de la versión nueva (siempre del servidor, nunca de la copia guardada). En la web, solo las que
+ *  son de verdad nuevas: si no hay ninguna (una versión sin cambios que se vean), queda vacía. */
+export async function loadNews(from?: string): Promise<string[]> {
   try {
     const res = await fetch(`${import.meta.env.BASE_URL}novedades.json?t=${Date.now()}`, { cache: 'no-store' });
     const all = (await res.json()) as Entry[];
@@ -15,7 +16,8 @@ async function loadNews(from?: string): Promise<string[]> {
     // app Android: lo que ha llegado desde la versión anterior
     const fresh = from ? all.filter((e) => e.fecha > from && e.fecha <= BUILD_TIME)
       : IS_NATIVE ? all.filter((e) => !!previousBuild && e.fecha > previousBuild && e.fecha <= BUILD_TIME) : all.filter((e) => e.fecha > BUILD_TIME);
-    return (fresh.length ? fresh : all.slice(0, 1)).flatMap((e) => e[LANG] ?? e.es);
+    // app Android sin fecha anterior: la última novedad, para no enseñar el cuadro vacío
+    return (fresh.length || !IS_NATIVE ? fresh : all.slice(0, 1)).flatMap((e) => e[LANG] ?? e.es);
   } catch {
     return [];
   }
@@ -24,6 +26,8 @@ async function loadNews(from?: string): Promise<string[]> {
 /** Antes de actualizar: qué ha cambiado, y botones para actualizar ahora o más tarde. */
 export async function showUpdateDialog(from?: string): Promise<void> {
   const news = await loadNews(from);
+  // ya actualizada sola y sin novedades nuevas: no hay nada que enseñar (antes salía otra vez la última, ya vista)
+  if (from && !news.length) return;
   const wrap = h('div', { class: 'dialog-wrap', onclick: (e: Event) => e.target === wrap && wrap.remove() },
     h('div', { class: 'dialog update-dialog', role: 'dialog', 'aria-modal': 'true' },
       h('h2', { 'data-h': '3', }, 'Novedades'),

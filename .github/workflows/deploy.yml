@@ -3,6 +3,16 @@ name: Publicar en GitHub Pages
 on:
   push:
     branches: [main, ccr-585051fd-lwbi4u]
+    # si solo cambian documentos, herramientas o pruebas, la web no cambia: no se vuelve a publicar (cada publicación
+    # cuenta como «versión nueva» en los móviles)
+    paths-ignore:
+      - '**/*.md'
+      - 'tools/**'
+      - 'tests/**'
+      - 'e2e/**'
+      - 'worker/**'
+      - 'android/**'
+      - '.github/dependabot.yml'
   workflow_dispatch:
 
 permissions:

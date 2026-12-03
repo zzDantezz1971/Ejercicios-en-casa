@@ -1,5 +1,11 @@
 [
   {
+    "fecha": "2026-12-03T15:50:39Z",
+    "es": "Arreglado: el aviso de versión nueva salía a menudo y enseñaba novedades que ya habías visto. Ahora solo avisa cuando hay algo nuevo.",
+    "ca": "Arreglat: l’avís de versió nova sortia sovint i ensenyava novetats que ja havies vist. Ara només avisa quan hi ha alguna cosa nova.",
+    "en": "Fixed: the new-version notice showed up often with news you had already seen. It now only appears when there’s something new."
+  },
+  {
     "fecha": "2026-12-02T11:35:04Z",
     "es": "Crunch con mancuerna: los brazos y la mancuerna ya no atraviesan el pecho del muñeco; la mancuerna queda justo encima.",
     "ca": "Crunch amb manuella: els braços i la manuella ja no travessen el pit del ninot; la manuella queda just a sobre.",

@@ -15,7 +15,7 @@ import { TablesScreen } from './ui/screens/TablesScreen';
 import { WelcomeScreen } from './ui/screens/WelcomeScreen';
 import { PaywallScreen } from './ui/screens/PaywallScreen';
 import { firstRunOfNewVersion, initUpdates, onUpdateReady, updatedFrom } from './services/Updates';
-import { showUpdateDialog } from './ui/components/updateDialog';
+import { loadNews, showUpdateDialog } from './ui/components/updateDialog';
 import { h } from './ui/dom';
 import { startTranslating } from './i18n';
 
@@ -57,7 +57,10 @@ void start();
 // Funciona sin conexión. Cuando hay una versión nueva, un aviso permite aplicarla con un toque
 // (no aparece durante un entrenamiento).
 initUpdates();
-onUpdateReady(() => {
+onUpdateReady(async () => {
+  if (document.querySelector('.update-banner')) return;
+  // una versión sin novedades nuevas no avisa: se pondrá sola la próxima vez que se abra la app
+  if (!(await loadNews()).length) return;
   if (document.querySelector('.update-banner')) return;
   const banner = h('div', { class: 'update-banner', role: 'status' },
     h('span', {}, 'Nueva versión disponible'),
