@@ -112,6 +112,8 @@ ficha no necesita publicar una versión nueva de la app.
 
 ## Etapa 5 · Esperar a Google (hasta unos 7 días)
 
+✅ **3 dic 2026: acceso a producción concedido.**
+
 - [ ] 🔎 Google revisa la petición. Llega un correo con la respuesta.
 - Si dicen que **no**: explican el motivo (a menudo, que la prueba no fue suficiente). Se corrige, se sigue con la
   prueba cerrada unos días más y se vuelve a pedir. No pasa nada grave.
@@ -119,14 +121,15 @@ ficha no necesita publicar una versión nueva de la app.
 
 ## Etapa 6 · Publicar la primera versión
 
-- [ ] 👤 Play Console › **Prueba** › **Prueba cerrada** › en la versión del build 20 › **Promocionar versión** › **Producción**.
+- [x] 👤 Play Console › **Prueba** › **Prueba cerrada** › en la versión del build 20 › **Promocionar versión** › **Producción**.
+      (Si dice «El canal ya tiene una versión en borrador»: Producción › Versiones › editar ese borrador.)
       (Así se publica el mismo archivo ya probado, sin compilar otro.)
-- [ ] 👤 Pegar las **Novetats** en catalán e inglés.
-- [ ] 👤 **Países:** España (y los que quieras).
+- [x] 👤 Pegar las **Novetats** en catalán e inglés (la ficha inglesa es **en-GB**: las notas van con `<en-GB>`).
+- [x] 👤 **Países:** España y Andorra.
 - [ ] 👤 Opcional: **lanzamiento escalonado** (p. ej. al 20 % de usuarios primero, y luego al 100 %).
 - [ ] 👤 Opcional: activar la **publicación gestionada** (Resumen de la publicación). Así, cuando Google lo apruebe,
       eres tú quien pulsa «Publicar» y eliges el día.
-- [ ] 👤 **Resumen de la publicación** › **Enviar a revisión**.
+- [x] 👤 **Resumen de la publicación** › **Enviar a revisión**. **Enviado el 3 dic 2026, 19:55** (lanzamiento completo, 100 %).
 - [ ] 🔎 Google revisa la versión (de unas horas a unos días).
 - [ ] 🎉 La app aparece en Play Store para todo el mundo.
 
