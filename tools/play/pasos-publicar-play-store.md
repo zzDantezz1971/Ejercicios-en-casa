@@ -130,8 +130,9 @@ ficha no necesita publicar una versión nueva de la app.
 - [ ] 👤 Opcional: activar la **publicación gestionada** (Resumen de la publicación). Así, cuando Google lo apruebe,
       eres tú quien pulsa «Publicar» y eliges el día.
 - [x] 👤 **Resumen de la publicación** › **Enviar a revisión**. **Enviado el 3 dic 2026, 19:55** (lanzamiento completo, 100 %).
-- [ ] 🔎 Google revisa la versión (de unas horas a unos días).
-- [ ] 🎉 La app aparece en Play Store para todo el mundo.
+- [x] 🔎 Google revisa la versión (de unas horas a unos días). **Aprobada en 9 minutos.**
+- [x] 🎉 La app aparece en Play Store para todo el mundo. **¡PUBLICADA el 3 dic 2026 a las 20:03!** (envío 6, España y Ecuador)
+      https://play.google.com/store/apps/details?id=cat.exercicisacasa.app
 
 ## Etapa 7 · Después del lanzamiento
 
