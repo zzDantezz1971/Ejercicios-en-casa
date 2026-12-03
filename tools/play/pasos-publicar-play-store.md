@@ -125,7 +125,7 @@ ficha no necesita publicar una versión nueva de la app.
       (Si dice «El canal ya tiene una versión en borrador»: Producción › Versiones › editar ese borrador.)
       (Así se publica el mismo archivo ya probado, sin compilar otro.)
 - [x] 👤 Pegar las **Novetats** en catalán e inglés (la ficha inglesa es **en-GB**: las notas van con `<en-GB>`).
-- [x] 👤 **Países:** España y Ecuador (3 dic 2026). Pendiente de decidir: ¿quitar Ecuador o añadir Andorra? (cambiarlo después de publicar; antes reiniciaría la revisión).
+- [x] 👤 **Países:** España y Ecuador (3 dic 2026; Ecuador a propósito: familia y amigos). Andorra se puede añadir más adelante.
 - [ ] 👤 Opcional: **lanzamiento escalonado** (p. ej. al 20 % de usuarios primero, y luego al 100 %).
 - [ ] 👤 Opcional: activar la **publicación gestionada** (Resumen de la publicación). Así, cuando Google lo apruebe,
       eres tú quien pulsa «Publicar» y eliges el día.
