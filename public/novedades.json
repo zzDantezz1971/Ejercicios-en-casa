@@ -1,5 +1,11 @@
 [
   {
+    "fecha": "2026-12-03T18:06:55Z",
+    "es": "Ajustes › Tema de color: los dos colores gratis, dorado y azul, salen los primeros.",
+    "ca": "Configuració › Tema de color: els dos colors gratis, daurat i blau, surten els primers.",
+    "en": "Settings › Colour theme: the two free colours, gold and blue, now come first."
+  },
+  {
     "fecha": "2026-12-03T15:50:39Z",
     "es": "Arreglado: el aviso de versión nueva salía a menudo y enseñaba novedades que ya habías visto. Ahora solo avisa cuando hay algo nuevo.",
     "ca": "Arreglat: l’avís de versió nova sortia sovint i ensenyava novetats que ja havies vist. Ara només avisa quan hi ha alguna cosa nova.",

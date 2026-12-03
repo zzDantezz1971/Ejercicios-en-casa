@@ -3,6 +3,9 @@
 Recordatorio: **cuando instales la app de prueba** (el APK de GitHub o la prueba interna de Play), repasa esta lista.
 Marca cada punto al probarlo. Si algo falla, haz una captura y cuéntamelo.
 
+## 0f. Para probar en el build 21
+- [ ] Colors: a Configuració › Tema de color, el primer és el daurat i el segon el blau (els dos gratis); després, els de Prèmium amb el cadenat.
+
 ## 0e. Para probar en el build 20
 - [ ] Sèries: en un bloc amb una sèrie (o a una taula lliure), arrossega per la nansa un exercici solt fins a dins de la sèrie (entre la capçalera i el botó de sota): ha de quedar ficat cap a dins, amb la línia daurada a l’esquerra, i el comptador «Sèrie · N exercicis» ha de pujar. Arrossega’n un de la sèrie cap a fora: surt. Arrossega la capçalera de la sèrie: es mou sencera. A les taules per blocs, «Afegeix a la sèrie» posa els triats al final de la sèrie. Fes un entrenament amb la taula: la sèrie es repeteix les voltes triades amb els exercicis nous.
 - [ ] Canviar un exercici: en una taula (feta, «Crea-la per mi», el pla o una de les teves en editar-la), toca ⇄ en un exercici. Ha de sortir la mateixa pantalla que «Afegeix exercicis»: «Tria el bloc», Tots / Preferits / Pilates (sense «Triats»), el cercador, «Ordena» i les fitxes grans. Els que ja són a la taula surten amb «Ja a la taula» i el botó apagat. Prem «Selecciona» en un altre (si porta manuelles, demana el pes): torna a la taula amb l’exercici canviat, amb el mateix temps o repeticions.

@@ -5,7 +5,8 @@ import { KasaNative } from './kasaNative';
 export type ThemePref = 'dark' | 'light' | 'auto';
 
 /** Temas de color: «blau» es el de siempre. Los colores están en app.css (:root[data-color="…"]). */
-export const COLOR_THEMES = ['blau', 'verd', 'taronja', 'or', 'lila', 'rosa', 'grafit'] as const;
+// en Configuració salen en este orden: primero los dos gratis (oro, el de entrada, y azul) y después los de Prémium
+export const COLOR_THEMES = ['or', 'blau', 'verd', 'taronja', 'lila', 'rosa', 'grafit'] as const;
 export type ColorTheme = (typeof COLOR_THEMES)[number];
 /** Nombre (en castellano; se traduce en pantalla) y color de muestra de cada tema. */
 export const COLOR_INFO: Record<ColorTheme, { name: string; swatch: [string, string] }> = {
