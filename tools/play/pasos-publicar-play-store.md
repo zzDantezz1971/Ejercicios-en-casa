@@ -136,6 +136,10 @@ ficha no necesita publicar una versión nueva de la app.
 
 ## Etapa 7 · Después del lanzamiento
 
+- [ ] 👤 **Nombre de desarrollador: «Kasa Apps»** (decidido el 3 dic 2026; antes «DavidRS»). Para todas las apps.
+      Play Console › Configuración › Detalles de la cuenta › Nombre de desarrollador.
+- [ ] 👤 **Categoría: «Salud y fitness»** (salía «Salud y bienestar»): Presencia en la tienda › Configuración de la
+      tienda › Categoría › Resumen de la publicación › Enviar cambios para revisión.
 - [ ] 👤 **Añadir Andorra** (catalán, euro): Producción › **Países o regiones** › Añadir › Andorra › Guardar ›
       Resumen de la publicación › Enviar cambios para revisión. Hacerlo cuando la app ya esté publicada (antes reiniciaría la revisión).
 - [ ] 👤 Buscar «Kasa Fit» en Play Store desde un móvil y comprobar que sale bien.
