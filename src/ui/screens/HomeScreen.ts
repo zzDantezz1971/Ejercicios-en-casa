@@ -101,7 +101,7 @@ export class HomeScreen implements Screen {
           plan.isEmpty
             // tabla vacía: las mismas formas de crearla que en Tablas › Nueva
             ? h('div', { class: 'hero-empty hero-opts' },
-              this.opt('edit', 'Tabla vacía', 'Elige tú los ejercicios', () => app.push(new RoutineScreen(app))),
+              this.opt('freeList', 'Tabla libre', 'Cualquier ejercicio, en el orden que quieras', () => void newFreeTable(app, activeIsEmpty(app))),
               this.opt('bolt', 'Créala por mí', 'Objetivo, zona y tiempo', () => (app.access.premium ? app.push(new GeneratorScreen(app, activeIsEmpty(app))) : app.showPremium()), !app.access.premium),
               this.opt('tables', 'Tablas hechas', 'Elige una ya preparada (espalda, pilates, fuerza…) y empieza', () => (app.access.premium ? app.push(new TemplatesScreen(app, activeIsEmpty(app))) : app.showPremium()), !app.access.premium),
               this.opt('calendar', 'Plan de la semana', 'Una tabla para cada día', () => newPlan(app), !app.access.premium))
@@ -229,14 +229,12 @@ export class HomeScreen implements Screen {
     const first = app.store.routines.length <= 1;
     const title = first ? 'Crea tu primera tabla' : 'Esta tabla está vacía';
     const go = {
-      empty: () => app.push(new RoutineScreen(app)),
       free: () => void newFreeTable(app, activeIsEmpty(app)),
       gen: () => (premium ? app.push(new GeneratorScreen(app, activeIsEmpty(app))) : app.showPremium()),
       tpl: () => (premium ? app.push(new TemplatesScreen(app, activeIsEmpty(app))) : app.showPremium()),
       plan: () => newPlan(app),
     };
     const FREE: Array<[IconName, string, string, () => void]> = [
-      ['edit', 'Tabla vacía', 'Elige los ejercicios de cada bloque', go.empty],
       ['freeList', 'Tabla libre', 'Cualquier ejercicio, en el orden que quieras', go.free],
     ];
     const PREM: Array<[IconName, string, string, () => void]> = [

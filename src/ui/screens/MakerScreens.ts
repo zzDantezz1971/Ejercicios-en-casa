@@ -38,7 +38,6 @@ export function openNewTable(app: App): void {
   const wrap = h('div', { class: 'dialog-wrap sheet-wrap', onclick: (e: Event) => e.target === wrap && close() },
     h('div', { class: 'sheet maker-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Nueva tabla' },
       h('p', { class: 'sheet-title' }, 'Nueva tabla'),
-      opt('edit', 'Tabla vacía', 'Elige tú los ejercicios', () => void emptyTable(app), free && !canAddFreeTable(app)),
       // tabla libre: una sola lista con cualquier ejercicio, descansos y series (también en la versión gratis)
       opt('freeList', 'Tabla libre', 'Cualquier ejercicio, en el orden que quieras', () => void newFreeTable(app, free && app.store.routines.length === 1), free && !canAddFreeTable(app)),
       opt('bolt', 'Créala por mí', 'Elige objetivo, zona y tiempo', () => app.push(new GeneratorScreen(app)), free),
@@ -52,15 +51,6 @@ export function openNewTable(app: App): void {
 /** Versión gratis: solo una tabla. Si la única que hay está vacía, se rellena esa. */
 export function canAddFreeTable(app: App): boolean {
   return app.store.routines.length < 1 || (app.store.routines.length === 1 && activeIsEmpty(app));
-}
-
-async function emptyTable(app: App): Promise<void> {
-  // versión gratis con su única tabla vacía: se eligen los ejercicios de esa misma tabla
-  if (!app.access.premium && app.store.routines.length === 1) { app.push(new RoutineScreen(app)); return; }
-  const name = await promptDialog('Nombre de la nueva tabla', '', 'Crear');
-  if (!name) return;
-  app.store.createRoutine(name);
-  app.push(new RoutineScreen(app));
 }
 
 /** Guarda la tabla propuesta (en la activa si está vacía y se pidió así) y lleva a Inicio para empezar. */

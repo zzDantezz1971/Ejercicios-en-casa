@@ -1075,7 +1075,7 @@ export const UI_EU: Record<string, string> = {
   "Personaliza el muñeco y elige entre siete temas de color": "Pertsonalizatu panpina eta aukeratu zazpi kolore-gairen artean",
   "Copia de seguridad de tus tablas e historial": "Zure taulen eta historialaren segurtasun-kopia",
   "Ahora tienes la versión gratis: todos los ejercicios, una tabla y el historial de la semana en curso.": "Orain doako bertsioa duzu: ariketa guztiak, taula bat eta uneko asteko historiala.",
-  "Gratis: todos los ejercicios, con el muñeco y cómo se hacen; una tabla (con «Tabla vacía») y el historial de la semana en curso.": "Doan: ariketa guztiak, panpinarekin eta nola egiten diren; taula bat («Taula hutsa» aukerarekin) eta uneko asteko historiala.",
+  "Gratis: todos los ejercicios, con el muñeco y cómo se hacen; una tabla (con «Tabla libre») y el historial de la semana en curso.": "Doan: ariketa guztiak, panpinarekin eta nola egiten diren; taula bat («Taula librea» aukerarekin) eta uneko asteko historiala.",
   "Prémium: tablas sin límite, «Créala por mí», tablas hechas, el plan de la semana, todo el historial, los resúmenes, el objetivo de peso, la personalización completa del muñeco, todos los temas de color y la copia de seguridad. Se paga y se cancela en Google Play.": "Premium: mugarik gabeko taulak, «Egin niretzat», taula eginak, asteko plana, historial osoa, laburpenak, pisu-helburua, panpinaren pertsonalizazio osoa, kolore-gai guztiak eta segurtasun-kopia. Google Playn ordaintzen eta uzten da.",
   "Objetivo de peso: mira cuánto te falta para llegar": "Pisu-helburua: begiratu zenbat falta zaizun iristeko",
   "Elegir {x}": "Aukeratu {x}",

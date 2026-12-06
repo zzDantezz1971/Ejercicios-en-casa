@@ -1075,7 +1075,7 @@ export const UI_GL: Record<string, string> = {
   "Personaliza el muñeco y elige entre siete temas de color": "Personaliza o boneco e escolle entre sete temas de cor",
   "Copia de seguridad de tus tablas e historial": "Copia de seguridade das túas táboas e historial",
   "Ahora tienes la versión gratis: todos los ejercicios, una tabla y el historial de la semana en curso.": "Agora tes a versión gratuíta: todos os exercicios, unha táboa e o historial da semana en curso.",
-  "Gratis: todos los ejercicios, con el muñeco y cómo se hacen; una tabla (con «Tabla vacía») y el historial de la semana en curso.": "Gratis: todos os exercicios, co boneco e como se fan; unha táboa (con «Táboa baleira») e o historial da semana en curso.",
+  "Gratis: todos los ejercicios, con el muñeco y cómo se hacen; una tabla (con «Tabla libre») y el historial de la semana en curso.": "Gratis: todos os exercicios, co boneco e como se fan; unha táboa (con «Táboa libre») e o historial da semana en curso.",
   "Prémium: tablas sin límite, «Créala por mí», tablas hechas, el plan de la semana, todo el historial, los resúmenes, el objetivo de peso, la personalización completa del muñeco, todos los temas de color y la copia de seguridad. Se paga y se cancela en Google Play.": "Prémium: táboas sen límite, «Faima por min», táboas feitas, o plan da semana, todo o historial, os resumos, o obxectivo de peso, a personalización completa do boneco, todos os temas de cor e a copia de seguridade. Págase e cancélase en Google Play.",
   "Objetivo de peso: mira cuánto te falta para llegar": "Obxectivo de peso: mira canto che falta para chegar",
   "Elegir {x}": "Escoller {x}",

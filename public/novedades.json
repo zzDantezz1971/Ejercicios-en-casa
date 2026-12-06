@@ -1,5 +1,11 @@
 [
   {
+    "fecha": "2026-12-06T17:53:59Z",
+    "es": "Para hacer una tabla a tu manera, ahora hay una sola opción: «Tabla libre» (cualquier ejercicio, en el orden que quieras). Ya no sale «Tabla vacía». Tus tablas siguen igual.",
+    "ca": "Per fer una taula a la teva manera, ara hi ha una sola opció: «Taula lliure» (qualsevol exercici, en l’ordre que vulguis). Ja no surt «Taula buida». Les teves taules continuen igual.",
+    "en": "To build a routine your own way there’s now a single option: “Free routine” (any exercise, in any order). “Empty routine” is gone. Your routines stay the same."
+  },
+  {
     "fecha": "2026-12-03T18:09:14Z",
     "es": "Ajustes › Voz: ya no sale la misma voz dos veces (la primera y la segunda sonaban igual).",
     "ca": "Configuració › Veu: ja no surt la mateixa veu dues vegades (la primera i la segona sonaven igual).",

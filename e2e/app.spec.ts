@@ -70,7 +70,9 @@ test('nueva tabla: las opciones y «Crea-la per mi»', async ({ page }) => {
   await open(page);
   await tab(page, 1);
   await page.getByRole('button', { name: 'Nova taula' }).click();
-  for (const t of ['Taula buida', 'Taula lliure', 'Crea-la per mi', 'Taules fetes', 'Pla setmanal']) await expect(page.getByText(t, { exact: true }).first()).toBeVisible();
+  for (const t of ['Taula lliure', 'Crea-la per mi', 'Taules fetes', 'Pla setmanal']) await expect(page.getByText(t, { exact: true }).first()).toBeVisible();
+  // «Taula buida» ya no está: para hacerla tú, la taula lliure
+  await expect(page.getByText('Taula buida', { exact: true })).toHaveCount(0);
   await page.getByText('Crea-la per mi', { exact: true }).click();
   await expect(page.getByText(/Quin és el teu objectiu/i)).toBeVisible();
 });
