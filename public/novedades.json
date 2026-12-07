@@ -1,5 +1,11 @@
 [
   {
+    "fecha": "2026-12-07T11:47:29Z",
+    "es": "Inicio: en la semana, los días que aún no han llegado se leen mejor (antes salían muy apagados).",
+    "ca": "Inici: a la setmana, els dies que encara no han arribat es llegeixen millor (abans sortien molt apagats).",
+    "en": "Home: in the week strip, the days still to come are easier to read (they used to be very faint)."
+  },
+  {
     "fecha": "2026-12-06T17:53:59Z",
     "es": "Para hacer una tabla a tu manera, ahora hay una sola opción: «Tabla libre» (cualquier ejercicio, en el orden que quieras). Ya no sale «Tabla vacía». Tus tablas siguen igual.",
     "ca": "Per fer una taula a la teva manera, ara hi ha una sola opció: «Taula lliure» (qualsevol exercici, en l’ordre que vulguis). Ja no surt «Taula buida». Les teves taules continuen igual.",

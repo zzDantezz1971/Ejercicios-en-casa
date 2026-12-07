@@ -195,7 +195,8 @@ button:focus-visible, input:focus-visible, label:focus-within { outline: 2px sol
 }
 .wd.done .wd-dot { background: linear-gradient(135deg, var(--accent-fill), var(--accent-deep)); color: var(--accent-ink); }
 .wd.today .wd-dot { box-shadow: inset 0 0 0 2px var(--accent-2); color: var(--fg); }
-.wd.future .wd-dot { opacity: .45; }
+/* días que aún no han llegado: sin fondo, solo un contorno fino (el número se sigue leyendo bien; antes, con opacidad, no tenía contraste) */
+.wd.future .wd-dot { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
 
 .sections { display: flex; flex-direction: column; gap: 8px; }
 .sec-row {
