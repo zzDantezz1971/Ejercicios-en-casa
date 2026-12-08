@@ -143,8 +143,9 @@ ficha no necesita publicar una versión nueva de la app.
   Enlace corto **kasaapps.cat/kasafit** → Kasa Fit en Google Play (para Instagram).
 - Correo **info@kasaapps.cat** (redirección de CDmon al Gmail de la app). Puesto en Play Console como correo de contacto.
 - Play Console: sitio web **https://kasaapps.cat** (cuenta y ficha). Nombre de desarrollador **Kasa Apps**.
-- Pendiente: la dirección pública es la de casa (sale porque eres «comerciante», ley europea DSA). Para cambiarla,
-  una dirección real que no sea la de casa (gestor, oficina virtual) desde el perfil de pagos de Google.
+- La dirección pública es la de casa (sale porque eres «comerciante», ley europea DSA). Decidido el 8 dic 2026:
+  se queda así por ahora. Si algún día se quiere cambiar: una dirección real que no sea la de casa (gestor, oficina
+  virtual) desde el perfil de pagos de Google.
 
 - [ ] 👤 **Nombre de desarrollador: «Kasa Apps»** (decidido el 3 dic 2026; antes «DavidRS»). Para todas las apps.
       Play Console › Configuración › Detalles de la cuenta › Nombre de desarrollador.
