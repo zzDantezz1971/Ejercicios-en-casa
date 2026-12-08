@@ -144,6 +144,26 @@ test('series: añadir a una serie y arrastrar un ejercicio dentro', async ({ pag
   expect(errors).toEqual([]);
 });
 
+test('Créala por mí › Circuito (HIIT): una tabla libre con una serie que se repite', async ({ page }) => {
+  const errors = await open(page);
+  await tab(page, 1);
+  await page.getByRole('button', { name: 'Nova taula' }).click();
+  await page.getByText('Crea-la per mi', { exact: true }).first().click();
+  await page.getByText('Circuit (HIIT)', { exact: true }).click();
+  await page.getByText('Cos sencer', { exact: true }).first().click();
+  await page.getByRole('button', { name: '20 min' }).click();
+  await page.getByText('Normal', { exact: true }).first().click();
+  // la propuesta: una serie con vueltas y descansos
+  await expect(page.locator('.free-preview .free-group')).toHaveCount(1);
+  await expect(page.locator('.free-preview .free-group .sec-rounds')).toHaveText(/x[2-8]/);
+  await expect(page.locator('.free-preview .free-rest').first()).toBeVisible();
+  await expectAccessible(page);
+  await page.getByRole('button', { name: /Desa la taula/ }).click();
+  await page.getByRole('button', { name: /Desa|Guardar/ }).last().click();
+  await expect(page.getByText(/Circuit \(HIIT\) · 20 min/i).first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('Prémium: planes arriba y la prueba gratis de 7 días explicada', async ({ page }) => {
   await open(page, { freePreview: true });
   await tab(page, 1);

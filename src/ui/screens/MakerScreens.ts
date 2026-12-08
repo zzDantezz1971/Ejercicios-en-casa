@@ -1,12 +1,13 @@
 import { TEMPLATES, type TableTemplate } from '../../data/templates';
 import { canDo, EQUIP_INFO, type Equip } from '../../domain/equipment';
 import {
-  generate, GOAL_INFO, GOALS, LEVEL_INFO, noZone, LEVELS, MINUTES, suggestedName, tableSeconds, ZONE_INFO, ZONES,
+  generate, GOAL_INFO, MAKER_GOALS, LEVEL_INFO, noZone, LEVELS, MINUTES, suggestedName, tableSeconds, ZONE_INFO, ZONES,
   type GenContext, type GenOptions, type GenResult, type Goal,
 } from '../../domain/generator';
 import { clampRounds, MAX_ROUNDS, WorkoutPlan } from '../../domain/WorkoutPlan';
 import { moveInSeriesList, seriesOf, type SeriesTok } from '../../domain/seriesList';
-import { blockRuns, emptyRoutine, newSeriesId, SECTION_IDS, sectionOrder, SECTION_TITLES, usesWeight, weightUnit, type ExerciseDef, type RoutineItem, type SectionId } from '../../domain/types';
+import { generateHiit } from '../../domain/hiit';
+import { blockRuns, emptyRoutine, newSeriesId, SECTION_IDS, sectionOrder, SECTION_TITLES, usesWeight, weightUnit, type ExerciseDef, type FreeNode, type RoutineItem, type SectionId } from '../../domain/types';
 import { tr } from '../../i18n';
 import type { App, Screen } from '../App';
 import { actionSheet, clear, confirmDialog, h, humanDuration, kg, plural, promptDialog, weightDialog, holdScroll } from '../dom';
@@ -15,7 +16,7 @@ import { icon, SECTION_STYLE, type IconName } from '../icons';
 import { DetailScreen } from './DetailScreen';
 import { RoutineScreen } from './RoutineScreen';
 import { newPlan } from './PlanScreens';
-import { newFreeTable } from './FreeTableScreen';
+import { freePreview, newFreeTable, saveFree } from './FreeTableScreen';
 import { planText } from '../planText';
 import { amountCtrl, amountText } from '../components/amountCtrl';
 
@@ -66,6 +67,17 @@ async function saveTable(app: App, defName: string, r: GenResult, fillActive: bo
 }
 
 /** Botón para guardar la propuesta. */
+/** Guarda el circuito HIIT propuesto como tabla libre (en la activa si está vacía y se pidió así) y lleva a Inicio. */
+async function saveFreeTable(app: App, defName: string, free: FreeNode[], fillActive: boolean): Promise<void> {
+  if (!app.access.premium) { app.showPremium(); return; }
+  const name = await promptDialog('Nombre de la tabla', defName, 'Guardar');
+  if (!name) return;
+  const id = fillActive ? app.store.active.id : app.store.createFreeRoutine(name).id;
+  saveFree(app, id, free, name);
+  app.haptics.tap();
+  app.openTab('inicio');
+}
+
 function saveButton(_app: App, r: GenResult, label: string, save: () => void): HTMLElement[] {
   return [h('button', { class: 'btn primary block big', disabled: isEmptyResult(r), onclick: save }, icon('check'), label)];
 }
@@ -495,6 +507,8 @@ export class GeneratorScreen implements Screen {
   private step = 0;
   private o: Partial<GenOptions> = {};
   private result: GenResult | null = null;
+  /** Circuito (HIIT): la propuesta es una tabla libre. */
+  private freeResult: FreeNode[] | null = null;
   /** Preguntar antes de quitar (para esta propuesta). */
   private ask = { remove: true };
 
@@ -521,12 +535,17 @@ export class GeneratorScreen implements Screen {
 
   private next(): void {
     this.step = this.step === 0 && !this.askZone ? 2 : this.step + 1;
-    if (this.step === 4) {
-      this.result = generate(this.o as GenOptions, this.ctx());
-      this.ask = { remove: true };
-    }
+    if (this.step === 4) this.propose();
     this.render();
     window.scrollTo({ top: 0 });
+  }
+
+  /** Hace una propuesta: el circuito HIIT como tabla libre; los demás objetivos, por bloques. */
+  private propose(): void {
+    const o = this.o as GenOptions;
+    if (o.goal === 'hiit') { this.freeResult = generateHiit(o, this.ctx()); this.result = null; }
+    else { this.result = generate(o, this.ctx()); this.freeResult = null; }
+    this.ask = { remove: true };
   }
 
   /** Vuelve a pintar sin mover la pantalla (al cambiar la tabla propuesta). */
@@ -551,7 +570,7 @@ export class GeneratorScreen implements Screen {
         icon('chevron', 'ico chev'));
     if (this.step === 0) {
       body.append(h('h2', { class: 'maker-q' }, '¿Cuál es tu objetivo?'),
-        ...GOALS.map((g: Goal) => opt(GOAL_INFO[g].name, GOAL_INFO[g].help, this.o.goal === g, () => {
+        ...MAKER_GOALS.map((g: Goal) => opt(GOAL_INFO[g].name, GOAL_INFO[g].help, this.o.goal === g, () => {
           this.o.goal = g;
           if (noZone(g)) this.o.zone = 'entero';
         }, GOAL_INFO[g].icon)));
@@ -565,6 +584,18 @@ export class GeneratorScreen implements Screen {
     } else if (this.step === 3) {
       body.append(h('h2', { class: 'maker-q' }, '¿Qué nivel?'),
         ...LEVELS.map((l) => opt(LEVEL_INFO[l].name, LEVEL_INFO[l].help, this.o.level === l, () => (this.o.level = l))));
+    } else if (this.freeResult) {
+      // circuito HIIT: la propuesta como tabla libre (se edita después de guardarla)
+      const o = this.o as GenOptions;
+      const free = this.freeResult;
+      const secs = WorkoutPlan.buildFree(free, this.app.catalog, this.app.store.settings).estimatedSeconds;
+      body.append(
+        h('h2', { class: 'maker-q' }, 'Tu tabla'),
+        h('p', { class: 'muted maker-summary' }, [GOAL_INFO[o.goal].name, ZONE_INFO[o.zone].name, LEVEL_INFO[o.level].name].map((t) => tr(t)).join(' · ') + ' · ' + humanDuration(secs)),
+        freePreview(this.app, free),
+        h('div', { class: 'maker-actions' },
+          h('button', { class: 'btn ghost block', onclick: () => { this.propose(); this.render(); window.scrollTo({ top: 0 }); } }, icon('swap'), 'Otra propuesta'),
+          h('button', { class: 'btn primary block big', onclick: () => void saveFreeTable(this.app, `${tr(GOAL_INFO.hiit.name)} · ${o.minutes} min`, free, this.fillActive) }, icon('check'), 'Guardar la tabla')));
     } else if (this.result) {
       const o = this.o as GenOptions;
       const name = suggestedName(o);

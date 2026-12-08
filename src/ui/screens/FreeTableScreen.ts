@@ -51,6 +51,11 @@ export async function convertToFree(app: App, id: string): Promise<boolean> {
   return true;
 }
 
+/** Vista de solo lectura de una lista libre (la propuesta del circuito HIIT de «Créala por mí», antes de guardarla). */
+export function freePreview(app: App, free: FreeNode[]): HTMLElement {
+  return new FreeTableScreen(app, '').preview(free);
+}
+
 /** Editar una tabla libre. */
 export class FreeTableScreen implements Screen {
   readonly el = h('main', { class: 'screen maker-screen free-screen' });
@@ -155,6 +160,16 @@ export class FreeTableScreen implements Screen {
   /** Fila de un ejercicio o de un descanso: tiempo (− +) y ⋯. `at`: dónde está ([i] fuera, [i, j] dentro de una serie). */
   private entryRow(e: FreeEntry, shown: ExerciseDef[], where: { free: FreeNode[]; at: number[] }): HTMLElement {
     return this.entryContent(e, shown, where);
+  }
+
+  /** Solo lectura: las filas y las series (con sus vueltas), sin botones. */
+  preview(free: FreeNode[]): HTMLElement {
+    const shown = free.flatMap((n) => (n.kind === 'group' ? n.items : [n])).map((e) => (e.kind === 'ex' ? this.app.catalog.get(e.exerciseId) : undefined)).filter((e): e is ExerciseDef => !!e);
+    const list = h('div', { class: 'free-list free-preview' });
+    free.forEach((n, i) => list.append(n.kind === 'group'
+      ? h('div', { class: 'free-group' }, this.groupHead(n, i, free, true), ...n.items.map((e) => this.entryContent(e, shown, null)))
+      : this.entryContent(n, shown, null)));
+    return list;
   }
 
   private entryContent(e: FreeEntry, shown: ExerciseDef[], where: { free: FreeNode[]; at: number[] } | null): HTMLElement {

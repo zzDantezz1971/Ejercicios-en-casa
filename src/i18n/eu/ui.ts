@@ -1364,4 +1364,6 @@ export const UI_EU: Record<string, string> = {
   "Ejercicios de pilates de este bloque. Pulsa Seleccionar para ponerlo en su lugar.": "Bloke honetako pilates ariketak. Sakatu Hautatu haren ordez jartzeko.",
   "Tus ejercicios favoritos de este bloque. Pulsa Seleccionar para ponerlo en su lugar.": "Bloke honetako zure ariketa gogokoak. Sakatu Hautatu haren ordez jartzeko.",
   "Añadir a la serie": "Gehitu seriera",
+  "Circuito (HIIT)": "Zirkuitua (HIIT)",
+  "Ejercicios intensos con descansos cortos, en vueltas.": "Ariketa biziak atseden laburrekin, txandaka.",
 };

@@ -8,7 +8,7 @@ import { emptyRoutine, SECTION_IDS, type ExerciseDef, type Routine, type Section
  * (sin repetir el mismo músculo seguido), estira los músculos que se han trabajado y ajusta el total al tiempo pedido.
  */
 
-export type Goal = 'forma' | 'perder' | 'fuerza' | 'flexibilidad' | 'espalda' | 'pilates';
+export type Goal = 'forma' | 'perder' | 'hiit' | 'fuerza' | 'flexibilidad' | 'espalda' | 'pilates';
 export type Zone = 'entero' | 'superior' | 'inferior' | 'abdomen';
 export type Level = 'suave' | 'normal' | 'intenso';
 
@@ -39,7 +39,10 @@ export interface GenResult {
   order?: SectionId[];
 }
 
+/** Objetivos del plan de la semana (tablas por bloques). */
 export const GOALS: readonly Goal[] = ['forma', 'perder', 'fuerza', 'flexibilidad', 'espalda', 'pilates'];
+/** Objetivos de «Créala por mí»: los mismos y el circuito HIIT (que sale como tabla libre, con domain/hiit.ts). */
+export const MAKER_GOALS: readonly Goal[] = ['forma', 'perder', 'hiit', 'fuerza', 'flexibilidad', 'espalda', 'pilates'];
 
 /** Objetivos en los que no se pregunta la zona. */
 export const noZone = (g: Goal): boolean => g === 'espalda' || g === 'flexibilidad' || g === 'pilates';
@@ -51,6 +54,7 @@ export const MINUTES: readonly number[] = [10, 15, 20, 30, 45];
 export const GOAL_INFO: Record<Goal, { name: string; help: string; icon: string }> = {
   forma: { name: 'Ponerme en forma', help: 'Un poco de todo: fuerza, abdominales y estiramientos.', icon: 'bolt' },
   perder: { name: 'Perder peso', help: 'Más pulsaciones: circuitos con poco descanso.', icon: 'flame' },
+  hiit: { name: 'Circuito (HIIT)', help: 'Ejercicios intensos con descansos cortos, en vueltas.', icon: 'clock' },
   fuerza: { name: 'Ganar fuerza', help: 'Más ejercicios de fuerza y más vueltas.', icon: 'dumbbell' },
   flexibilidad: { name: 'Flexibilidad', help: 'Movilidad y estiramientos.', icon: 'stretch' },
   espalda: { name: 'Espalda sana', help: 'Suave: movilidad, core y estiramientos de espalda.', icon: 'heart' },
@@ -80,6 +84,8 @@ const ZONE_MUSCLES: Record<Zone | 'espalda', readonly string[]> = {
 const SHARE: Record<Goal, Record<SectionId, number>> = {
   forma: { calentamiento: 0.17, pesas: 0.43, abdominales: 0.2, estiramientos: 0.2 },
   perder: { calentamiento: 0.3, pesas: 0.37, abdominales: 0.18, estiramientos: 0.15 },
+  // el circuito no usa este reparto (lo arma domain/hiit.ts); solo por si se pide una tabla por bloques
+  hiit: { calentamiento: 0.2, pesas: 0.45, abdominales: 0.2, estiramientos: 0.15 },
   fuerza: { calentamiento: 0.13, pesas: 0.6, abdominales: 0.14, estiramientos: 0.13 },
   flexibilidad: { calentamiento: 0.22, pesas: 0, abdominales: 0, estiramientos: 0.78 },
   espalda: { calentamiento: 0.2, pesas: 0.18, abdominales: 0.27, estiramientos: 0.35 },
@@ -106,7 +112,7 @@ export function parseMuscles(spec: string | undefined): { works: Map<string, num
 }
 
 /** El músculo que más trabaja (para no repetirlo seguido). */
-function mainMuscle(ex: ExerciseDef): string {
+export function mainMuscle(ex: ExerciseDef): string {
   const { works, stretches } = parseMuscles(ex.muscles);
   let best = '', w = 0;
   for (const [k, v] of works) if (v > w) { best = k; w = v; }
@@ -116,7 +122,7 @@ function mainMuscle(ex: ExerciseDef): string {
 const targetZone = (o: GenOptions): Zone | 'espalda' => (o.goal === 'espalda' ? 'espalda' : o.zone);
 
 /** Cuánto encaja un ejercicio en la zona (0 = nada). En estiramientos cuentan los músculos que estira. */
-function zoneScore(ex: ExerciseDef, zone: Zone | 'espalda', section: SectionId): number {
+export function zoneScore(ex: ExerciseDef, zone: Zone | 'espalda', section: SectionId): number {
   const target = ZONE_MUSCLES[zone];
   if (!target.length) return 1;
   const { works, stretches } = parseMuscles(ex.muscles);
@@ -128,7 +134,7 @@ function zoneScore(ex: ExerciseDef, zone: Zone | 'espalda', section: SectionId):
 }
 
 /** ¿Se puede proponer este ejercicio con estas opciones? */
-function allowed(ex: ExerciseDef, o: GenOptions, owned: ReadonlySet<string>): boolean {
+export function allowed(ex: ExerciseDef, o: GenOptions, owned: ReadonlySet<string>): boolean {
   if (ex.pending || !canDo(ex.equip, owned)) return false;
   // en suave y para la espalda, nada marcado como exigente
   if ((o.level === 'suave' || o.goal === 'espalda') && ex.badges?.includes('caution')) return false;
@@ -138,7 +144,7 @@ function allowed(ex: ExerciseDef, o: GenOptions, owned: ReadonlySet<string>): bo
 }
 
 /** Peso de cada candidato para el sorteo, según el apartado, el objetivo y la zona. */
-function weightOf(ex: ExerciseDef, section: SectionId, o: GenOptions, worked: ReadonlySet<string>): number {
+export function weightOf(ex: ExerciseDef, section: SectionId, o: GenOptions, worked: ReadonlySet<string>): number {
   const zone = targetZone(o);
   let w = 0.2;
   if (section === 'calentamiento') {
@@ -169,7 +175,7 @@ function weightOf(ex: ExerciseDef, section: SectionId, o: GenOptions, worked: Re
 }
 
 /** Sorteo ponderado sin repetir; procura no poner seguido el mismo músculo principal. */
-function pick(cands: ExerciseDef[], weights: Map<string, number>, n: number, rng: () => number): ExerciseDef[] {
+export function pick(cands: ExerciseDef[], weights: Map<string, number>, n: number, rng: () => number): ExerciseDef[] {
   const pool = cands.filter((e) => (weights.get(e.id) ?? 0) > 0);
   const out: ExerciseDef[] = [];
   while (out.length < n && pool.length) {
@@ -186,7 +192,7 @@ function pick(cands: ExerciseDef[], weights: Map<string, number>, n: number, rng
 }
 
 /** Orden dentro del calentamiento: movilidad, activación y, al final, lo que sube pulsaciones. */
-function warmupRank(ex: ExerciseDef): number {
+export function warmupRank(ex: ExerciseDef): number {
   const g = ex.group ?? '';
   return /movilidad/i.test(g) ? 0 : /activaci/i.test(g) ? 1 : /pulsaciones/i.test(g) ? 2 : 3;
 }

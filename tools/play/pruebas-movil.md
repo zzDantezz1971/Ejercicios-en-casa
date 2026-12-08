@@ -4,6 +4,7 @@ Recordatorio: **cuando instales la app de prueba** (el APK de GitHub o la prueba
 Marca cada punto al probarlo. Si algo falla, haz una captura y cuéntamelo.
 
 ## 0f. Para probar en el build 21
+- [ ] Circuit (HIIT): Nova taula › Crea-la per mi › «Circuit (HIIT)» › zona, temps i nivell. Ha de sortir una taula lliure: escalfament, una sèrie que es repeteix (xN) amb exercicis barrejats i un descans curt després de cadascun (Suau 30/30, Normal 40/20, Intens 45/15) i 60 s al final de cada volta, i estiraments al final. «Una altra proposta» en fa una altra. Desa-la: queda com a taula lliure (es pot editar) i el temps total s'acosta al triat. Fes-ne l'entrenament: la sèrie es repeteix les voltes i els descansos duren el que toca.
 - [ ] Nova taula: ja no hi ha «Taula buida»; la primera opció és «Taula lliure» (a Taules › Nova taula, a Inici «Crea la teva primera taula» i a Inici amb la taula buida). En la versió gratis, «Taula lliure» fa servir la seva única taula. Les taules per blocs que ja tens (i les de «Crea-la per mi», fetes i del pla) s'editen igual que abans.
 - [ ] Veus: a Configuració › Veu, en català, castellà i anglès, cada «Veu 1, 2, 3» ha de sonar diferent (abans la 1a i la 2a eren la mateixa). Si en un idioma només en surt una, ha de dir que el mòbil només en té una.
 - [ ] Colors: a Configuració › Tema de color, el primer és el daurat i el segon el blau (els dos gratis); després, els de Prèmium amb el cadenat.

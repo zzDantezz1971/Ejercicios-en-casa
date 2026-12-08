@@ -1364,4 +1364,6 @@ export const UI_GL: Record<string, string> = {
   "Ejercicios de pilates de este bloque. Pulsa Seleccionar para ponerlo en su lugar.": "Exercicios de pilates deste bloque. Preme Seleccionar para poñelo no seu lugar.",
   "Tus ejercicios favoritos de este bloque. Pulsa Seleccionar para ponerlo en su lugar.": "Os teus exercicios favoritos deste bloque. Preme Seleccionar para poñelo no seu lugar.",
   "Añadir a la serie": "Engadir á serie",
+  "Circuito (HIIT)": "Circuíto (HIIT)",
+  "Ejercicios intensos con descansos cortos, en vueltas.": "Exercicios intensos con descansos curtos, en voltas.",
 };
