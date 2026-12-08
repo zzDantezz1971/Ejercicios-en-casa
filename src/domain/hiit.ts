@@ -31,6 +31,39 @@ const PATTERN: Record<Zone, readonly Slot[]> = {
   abdomen: ['cardio', 'core', 'lower', 'core', 'cardio', 'core', 'upper', 'core'],
 };
 
+/**
+ * Ejercicios aptos para el circuito, por tipo (revisados a mano: dinámicos, de músculos grandes y que se pueden
+ * hacer rápido; fuera los estáticos, los de aislamiento, los lentos o de equilibrio y la barra con peso).
+ * Lista completa para revisar: tools/play/hiit-exercicis.md.
+ */
+export const HIIT_EXERCISES: Record<Slot, readonly string[]> = {
+  cardio: [
+    'saltos-de-tijera-jumping-jacks', 'skipping-rodillas-arriba', 'saltos-de-esquiador', 'patinador', 'talones-al-gluteo',
+    'punetazos-al-aire', 'saltos-adelante-y-atras', 'saltos-alternando-piernas', 'codo-a-la-rodilla-contraria',
+    'saltos-suaves-en-el-sitio', 'paso-lateral-con-brazos', 'saltar-a-la-comba', 'comba-alternando-pies',
+    'comba-con-rodillas-altas', 'comba-hacia-atras', 'saltos-laterales-sobre-el-step', 'burpees', 'escaladores',
+    'escaladores-cruzados',
+  ],
+  lower: [
+    'sentadillas-sin-peso', 'sentadilla-sumo-sin-peso', 'sentadilla-con-brazos-arriba', 'zancadas-alternas', 'zancada-atras',
+    'sentadilla-con-salto', 'sentadilla-bulgara-con-silla', 'subida-a-silla', 'sentadilla-con-mancuernas-a-los-hombros',
+    'zancadas-hacia-delante-con-mancuernas', 'sentadilla-sumo-con-mancuerna', 'sentadilla-goblet-con-pesa-rusa',
+    'zancada-atras-con-pesa-rusa', 'subidas-al-step', 'zancada-atras-desde-el-step', 'sentadilla-con-banda',
+    'swing-con-pesa-rusa', 'swing-con-mancuerna', 'thruster-con-mancuernas',
+  ],
+  upper: [
+    'flexiones', 'flexiones-con-rodillas-apoyadas', 'flexiones-inclinadas-en-silla', 'flexiones-declinadas',
+    'flexiones-con-apertura-en-t', 'flexiones-diamante', 'plancha-a-flexion-arriba-y-abajo', 'fondos-de-triceps-en-banco',
+    'remo-renegado', 'press-de-hombro-con-pesa-rusa', 'press-de-hombros-con-banda', 'remo-con-banda', 'gusano-inchworm',
+    'press-de-suelo-con-mancuernas',
+  ],
+  core: [
+    'plancha-con-rodilla-al-codo', 'bicicleta', 'crunch-cruzado-alterno', 'rodillas-al-pecho-sentado', 'patadas-de-aleteo',
+    'crunch-inverso', 'giro-ruso-con-mancuerna', 'giro-ruso-con-pesa-rusa', 'lenador-con-mancuerna',
+    'plancha-con-elevacion-de-pierna', 'abdominal-completo', 'ocho-con-pesa-rusa',
+  ],
+};
+
 /** Ejercicios de la serie según los minutos (las vueltas llenan el resto). */
 function circuitSize(minutes: number): number {
   return minutes <= 10 ? 4 : minutes <= 20 ? 5 : 6;
@@ -50,15 +83,21 @@ export function generateHiit(o: GenOptions, ctx: GenContext): FreeNode[] {
     return got;
   };
 
-  // grupos de candidatos para la serie
+  // candidatos de la serie: la lista HIIT de cada tipo (con el material y el nivel del usuario);
+  // si un tipo se queda vacío, los grupos generales de antes
   const warm = exs('calentamiento');
   const pesas = exs('pesas');
+  const listed = (slot: Slot) => HIIT_EXERCISES[slot].flatMap((id) => {
+    const e = ctx.catalog.get(id);
+    return e && allowed(e, o, ctx.owned) ? [e] : [];
+  });
+  const orElse = (l: ExerciseDef[], fallback: () => ExerciseDef[]) => (l.length ? l : fallback());
   const pool: Record<Slot, ExerciseDef[]> = {
-    cardio: warm.filter((e) => /pulsaciones|comba/i.test(e.group ?? '')),
-    lower: pesas.filter((e) => zoneScore(e, 'inferior', 'pesas') >= 2 || /cuerpo entero/i.test(e.group ?? '')),
-    upper: pesas.filter((e) => zoneScore(e, 'superior', 'pesas') >= 2),
+    cardio: orElse(listed('cardio'), () => warm.filter((e) => /pulsaciones|comba/i.test(e.group ?? ''))),
+    lower: orElse(listed('lower'), () => pesas.filter((e) => zoneScore(e, 'inferior', 'pesas') >= 2 || /cuerpo entero/i.test(e.group ?? ''))),
+    upper: orElse(listed('upper'), () => pesas.filter((e) => zoneScore(e, 'superior', 'pesas') >= 2)),
     // core: los abdominales (los «Core» del bloque de fuerza, como el puente, trabajan sobre todo glúteos)
-    core: exs('abdominales'),
+    core: orElse(listed('core'), () => exs('abdominales')),
   };
 
   // la serie: un ejercicio de cada tipo, en el orden de la zona (si un tipo se queda sin ejercicios, de otro)

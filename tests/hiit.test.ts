@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CATALOG, SECTIONS } from '../src/data/catalog';
 import { LEVELS, MINUTES, ZONES, type GenContext } from '../src/domain/generator';
-import { generateHiit, HIIT_TIMES, ROUND_REST } from '../src/domain/hiit';
+import { generateHiit, HIIT_EXERCISES, HIIT_TIMES, ROUND_REST } from '../src/domain/hiit';
 import { WorkoutPlan } from '../src/domain/WorkoutPlan';
 import { canDo } from '../src/domain/equipment';
 import { DEFAULT_SETTINGS, freeEntries, type FreeNode } from '../src/domain/types';
@@ -58,5 +58,16 @@ describe('Créala por mí › Circuito (HIIT)', () => {
       if (Math.abs(t - target) > target * 0.2) worst.push(`${zone}/${level}/${minutes}: ${Math.round(t / 60)} min`);
     }
     expect(worst).toEqual([]);
+  });
+
+  it('la lista HIIT existe en el catálogo y la serie solo sale de ella', () => {
+    const all = Object.values(HIIT_EXERCISES).flat();
+    expect(new Set(all).size).toBe(all.length);
+    for (const id of all) expect(CATALOG.get(id), id).toBeDefined();
+    for (const owned of [[], ALL]) for (const zone of ZONES) for (const level of LEVELS) for (const seed of [1, 2, 3]) {
+      const f = generateHiit({ goal: 'hiit', zone, level, minutes: 30 }, ctx(owned, seed));
+      const g = f.find((n) => n.kind === 'group') as Extract<FreeNode, { kind: 'group' }>;
+      for (const e of g.items) if (e.kind === 'ex') expect(all, e.exerciseId).toContain(e.exerciseId);
+    }
   });
 });
