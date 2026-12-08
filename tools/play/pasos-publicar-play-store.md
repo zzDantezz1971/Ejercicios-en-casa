@@ -136,6 +136,16 @@ ficha no necesita publicar una versión nueva de la app.
 
 ## Etapa 7 · Después del lanzamiento
 
+**Kasa Apps (hecho el 7-8 dic 2026):**
+- Dominio propio **kasaapps.cat** (CDmon, 1 año, sin renovación automática: recordatorio el 7 nov 2027).
+  DNS: 4 registros A de «@» a GitHub Pages (185.199.108-111.153) y CNAME «www» → zzdantezz1971.github.io.
+- Web **https://kasaapps.cat** (repositorio `kasaapps-web`, GitHub Pages, rama main) con la tarjeta de Kasa Fit.
+  Enlace corto **kasaapps.cat/kasafit** → Kasa Fit en Google Play (para Instagram).
+- Correo **info@kasaapps.cat** (redirección de CDmon al Gmail de la app). Puesto en Play Console como correo de contacto.
+- Play Console: sitio web **https://kasaapps.cat** (cuenta y ficha). Nombre de desarrollador **Kasa Apps**.
+- Pendiente: la dirección pública es la de casa (sale porque eres «comerciante», ley europea DSA). Para cambiarla,
+  una dirección real que no sea la de casa (gestor, oficina virtual) desde el perfil de pagos de Google.
+
 - [ ] 👤 **Nombre de desarrollador: «Kasa Apps»** (decidido el 3 dic 2026; antes «DavidRS»). Para todas las apps.
       Play Console › Configuración › Detalles de la cuenta › Nombre de desarrollador.
 - [ ] 👤 **Categoría: «Salud y fitness»** (salía «Salud y bienestar»): Presencia en la tienda › Configuración de la
