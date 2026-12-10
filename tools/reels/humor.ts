@@ -2,6 +2,7 @@
    Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu. window.ready dice cuándo está dibujada. */
 import '@fontsource/barlow/latin-500.css';
 import '@fontsource/barlow/latin-600.css';
+import '@fontsource/barlow/latin-600-italic.css';
 import '@fontsource/barlow-condensed/latin-700.css';
 import '@fontsource/barlow-condensed/latin-800-italic.css';
 import * as THREE from 'three';
@@ -48,16 +49,17 @@ function background() {
     g.fillStyle = gl; g.fillRect(0, 0, W, H);
   }
 }
-/** Fit haciendo un ejercicio (instante `ms`) dentro del escenario gris de la app. */
-function fitStage(id: string, ms: number, mood: Mood, x: number, y: number, w: number, h: number, zoom: number, eyesClosed = false, angle?: number) {
+interface StageOpts { eyesClosed?: boolean; angle?: number; night?: boolean; under?: () => void; dy?: number }
+/** Fit haciendo un ejercicio (instante `ms`) dentro del escenario gris de la app (o de noche). */
+function fitStage(id: string, ms: number, mood: Mood, x: number, y: number, w: number, h: number, zoom: number, o: StageOpts = {}) {
   const ex = CATALOG.get(id)!;
   const sc = new MannequinScene(ex.motion);
   r.setSize(w, h, false);
   sc.setAspect(w / h);
-  sc.angleOffset = angle ?? DEFAULT_ANGLES[id] ?? 0;
+  sc.angleOffset = o.angle ?? DEFAULT_ANGLES[id] ?? 0;
   sc.placeCamera();
   sc.mood = mood;
-  if (eyesClosed) (sc as unknown as { blinkOffset: number }).blinkOffset = 4300 - (1000 % 4300) + 20;
+  if (o.eyesClosed) (sc as unknown as { blinkOffset: number }).blinkOffset = 4300 - (1000 % 4300) + 20;
   sc.update(ms, 1000);
   sc.camera.zoom = zoom;
   sc.camera.updateProjectionMatrix();
@@ -65,10 +67,11 @@ function fitStage(id: string, ms: number, mood: Mood, x: number, y: number, w: n
   g.save();
   rr(x, y, w, h, 40);
   const st = g.createLinearGradient(0, y, 0, y + h);
-  st.addColorStop(0, '#485261'); st.addColorStop(1, '#282E37');
+  if (o.night) { st.addColorStop(0, '#1B2546'); st.addColorStop(1, '#0B1022'); } else { st.addColorStop(0, '#485261'); st.addColorStop(1, '#282E37'); }
   g.fillStyle = st; g.fill();
   g.clip();
-  g.drawImage(glc, x, y, w, h);
+  o.under?.();
+  g.drawImage(glc, x, y + (o.dy ?? 0), w, h);
   g.restore();
 }
 /** Etiqueta redonda (pastilla) centrada en x. */
@@ -102,38 +105,120 @@ function drop(x: number, y: number, s: number) {
   g.fillStyle = '#8FC8FF'; g.fill();
 }
 
+/** Despertador (como el del vídeo «Despertador»). */
+function alarm(cx: number, cy: number, sc: number, ringing: boolean, label?: string) {
+  g.save(); g.translate(cx, cy); g.scale(sc, sc); g.rotate(ringing ? -0.12 : 0);
+  g.fillStyle = '#F5C04A';
+  for (const s2 of [-1, 1]) { g.beginPath(); g.arc(s2 * 46, -52, 24, 0, Math.PI * 2); g.fill(); }
+  g.beginPath(); g.arc(0, 0, 70, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#121722'; g.beginPath(); g.arc(0, 0, 56, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#F5C04A'; g.lineWidth = 8; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -38); g.moveTo(0, 0); g.lineTo(26, 0); g.stroke();
+  if (ringing) {
+    g.strokeStyle = 'rgba(245,192,74,.85)'; g.lineWidth = 7;
+    for (const s2 of [-1, 1]) for (const k of [0, 1]) { g.beginPath(); g.arc(0, 0, 96 + k * 24, s2 < 0 ? Math.PI * 0.8 : -Math.PI * 0.2, s2 < 0 ? Math.PI * 1.2 : Math.PI * 0.2); g.stroke(); }
+  }
+  g.restore();
+  if (label) text(label, cx, cy + 70 * sc + 52, '700 40px "Barlow Condensed"', '#F5C04A');
+}
+function sparkle(x: number, y: number, s: number, c = '#F5BE3C') {
+  g.save(); g.translate(x, y); g.fillStyle = c; g.beginPath();
+  for (let k = 0; k < 8; k++) { const a = (k * Math.PI) / 4, rad = k % 2 ? s * 0.28 : s; g.lineTo(Math.cos(a) * rad, Math.sin(a) * rad); }
+  g.closePath(); g.fill(); g.restore();
+}
+function moon(x: number, y: number, s: number) {
+  g.fillStyle = '#F3E6B5'; g.beginPath(); g.arc(x, y, s, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#1B2546'; g.beginPath(); g.arc(x + s * 0.45, y - s * 0.25, s * 0.9, 0, Math.PI * 2); g.fill();
+}
+function stars(x: number, y: number, w: number, h: number) {
+  const pts = [[0.12, 0.1], [0.3, 0.2], [0.5, 0.08], [0.78, 0.16], [0.88, 0.32], [0.2, 0.36], [0.62, 0.3], [0.08, 0.5], [0.92, 0.55]];
+  g.fillStyle = 'rgba(255,255,255,.75)';
+  for (const [a, b] of pts) { g.beginPath(); g.arc(x + a * w, y + b * h, 2.6, 0, Math.PI * 2); g.fill(); }
+}
+/** Franja de texto oscura abajo de un escenario. */
+function caption(x: number, y: number, w: number, big: string, small: string, color = '#FFFFFF') {
+  g.save(); rr(x + 18, y, w - 36, 118, 26); g.fillStyle = 'rgba(8,11,24,.78)'; g.fill(); g.restore();
+  text(big, x + w / 2, y + 52, '700 44px "Barlow Condensed"', color);
+  text(small, x + w / 2, y + 94, '500 27px Barlow', '#DCE2F0');
+}
+/** Bocadillo de lo que piensa Fit. */
+function bubble(x: number, y: number, w: number, lines: string[], tailX: number, tailY: number) {
+  const h = 30 + lines.length * 44;
+  g.fillStyle = '#FFFFFF';
+  rr(x, y, w, h, 26); g.fill();
+  g.beginPath(); g.moveTo(x + w * 0.7, y + h - 2); g.lineTo(tailX, tailY); g.lineTo(x + w * 0.84, y + h - 2); g.closePath(); g.fill();
+  lines.forEach((l, k) => text(l, x + w / 2, y + 54 + k * 44, 'italic 600 34px Barlow', '#121722'));
+}
+/** Barra de arriba del entrenamiento: bloque, «Exercici n de m» y progreso. */
+function workoutBar(x: number, y: number, w: number) {
+  g.font = '700 34px "Barlow Condensed"';
+  const lw = g.measureText('ABDOMINALS').width + 60;
+  rr(x, y, lw, 54, 27); g.fillStyle = '#E9467A'; g.fill();
+  text('ABDOMINALS', x + lw / 2, y + 39, '700 34px "Barlow Condensed"', '#FFFFFF');
+  text('Exercici 4 de 4', x + lw + 22, y + 38, '500 30px Barlow', '#DCE2F0', 'left');
+  const bw = (w - 3 * 14) / 4;
+  for (let k = 0; k < 4; k++) { rr(x + k * (bw + 14), y + 76, bw, 10, 5); g.fillStyle = k < 3 ? '#E9467A' : 'rgba(233,70,122,.45)'; g.fill(); }
+}
+/** Targeta petita amb una xifra. */
+function stat(x: number, y: number, w: number, label: string, value: string, color: string) {
+  rr(x, y, w, 108, 22); g.fillStyle = 'rgba(255,255,255,.07)'; g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 2; rr(x, y, w, 108, 22); g.stroke();
+  text(label, x + 22, y + 38, '600 24px Barlow', '#AEB8D6', 'left');
+  text(value, x + 22, y + 88, '700 48px "Barlow Condensed"', color, 'left');
+}
+
 const v = new URLSearchParams(location.search).get('v') ?? 'dilluns';
 const q = new URLSearchParams(location.search);
 const num = (k: string, d: number) => Number(q.get(k) ?? d);
 
 async function draw() {
-  await Promise.all(['700 86px "Barlow Condensed"', 'italic 800 100px "Barlow Condensed"', '500 32px Barlow'].map((f) => document.fonts.load(f)));
+  await Promise.all(['700 86px "Barlow Condensed"', 'italic 800 100px "Barlow Condensed"', '500 32px Barlow', '600 24px Barlow', 'italic 600 34px Barlow'].map((f) => document.fonts.load(f)));
   await document.fonts.ready;
   await new Promise((res) => (logo.complete ? res(0) : (logo.onload = () => res(0))));
   background();
   if (v === 'dilluns') {
     title('Dilluns', 'Expectativa vs. realitat', 150);
-    const y = 330, h = 800, w = 460, gap = 32, x1 = (W - 2 * w - gap) / 2, x2 = x1 + w + gap;
+    const y = 300, h = 900, w = 470, gap = 28, x1 = (W - 2 * w - gap) / 2, x2 = x1 + w + gap;
     const jj = CATALOG.get('saltos-de-tijera-jumping-jacks')!;
-    fitStage('saltos-de-tijera-jumping-jacks', num('jj', 0.5) * new MannequinScene(jj.motion).motion.total, 'happy', x1, y, w, h, num('z1', 1.0));
-    fitStage(q.get('sleep') ?? 'torsion-lumbar-tumbado', num('sl', 0), 'relaxed', x2, y, w, h, num('z2', 1.0), true);
-    zzz(x2 + w * 0.62, y + h * 0.42);
+    fitStage('saltos-de-tijera-jumping-jacks', num('jj', 0.5) * new MannequinScene(jj.motion).motion.total, 'happy', x1, y, w, h, num('z1', 1.18), {
+      dy: 10,
+      under: () => {
+        const sun = g.createRadialGradient(x1 + w / 2, y + 380, 0, x1 + w / 2, y + 380, 330);
+        sun.addColorStop(0, 'rgba(245,190,60,.35)'); sun.addColorStop(1, 'rgba(245,190,60,0)');
+        g.fillStyle = sun; g.fillRect(x1, y, w, h);
+        for (const [a, b, s2] of [[0.14, 0.3, 22], [0.86, 0.26, 26], [0.1, 0.56, 16], [0.9, 0.5, 18], [0.22, 0.17, 14]]) sparkle(x1 + a * w, y + b * h, s2);
+      },
+    });
+    fitStage(q.get('sleep') ?? 'torsion-lumbar-tumbado', num('sl', 0), 'relaxed', x2, y, w, h, num('z2', 1.35), {
+      eyesClosed: true, night: true, dy: 40,
+      under: () => { stars(x2, y, w, h * 0.6); moon(x2 + w * 0.8, y + 190, 42); },
+    });
+    // despertadores: el de las 6 sonando; el de la realidad, ajornat
+    alarm(x1 + w - 78, y + h - 290, 0.5, true, '06:00');
+    alarm(x2 + 84, y + 150, 0.55, false, '09:47');
+    zzz(x2 + w * 0.6, y + h * 0.46);
     pill('EXPECTATIVA', x1 + w / 2, y + 28, '#3D6BF5');
     pill('REALITAT', x2 + w / 2, y + 28, '#E9467A');
+    caption(x1, y + h - 140, w, '45 MIN DE FORÇA', 'i un batut verd per esmorzar', '#F5BE3C');
+    caption(x2, y + h - 140, w, '«5 MINUTS MÉS»', 'ajornat per quarta vegada', '#FF7FA8');
     brand('Dilluns, aquí estem.');
   } else {
     title('Quan l’app diu', '«Últims 10 segons»', 150);
-    const x = 64, y = 330, w = W - 128, h = 640;
-    fitStage(q.get('ex') ?? 'plancha-frontal', num('ms', 1500), 'effort', x, y, w, h, num('z', 1.0), false, q.get('ang') === null ? undefined : num('ang', 0));
+    const x = 64, w = W - 128;
+    workoutBar(x, 292, w);
+    const y = 410, h = 560;
+    fitStage(q.get('ex') ?? 'plancha-frontal', num('ms', 1500), 'effort', x, y, w, h, num('z', 1.02), { angle: q.get('ang') === null ? undefined : num('ang', 0), dy: 40 });
     // gotas de sudor alrededor de la cabeza
-    for (const [dx, dy, s] of [[0.84, 0.26, 18], [0.92, 0.22, 14], [0.98, 0.34, 12], [0.8, 0.36, 11]]) drop(x + w * dx, y + h * dy, s);
+    for (const [dx, dy, s2] of [[0.8, 0.3, 20], [0.88, 0.24, 16], [0.94, 0.34, 13], [0.76, 0.4, 12]]) drop(x + w * dx, y + h * dy, s2);
+    bubble(x + 34, y + 34, 470, ['«Ja no em noto', 'els braços…»'], x + 470 * 0.95, y + 200);
     // el reloj de la app: 0:10 con el arco casi vacío
-    const cx = 220, cy = 1090, R = 92;
+    const cx = x + 100, cy = 1100, R = 92;
     g.lineWidth = 18; g.strokeStyle = '#1C2333'; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
     g.strokeStyle = '#E9467A'; g.lineCap = 'round'; g.beginPath(); g.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * 0.12); g.stroke();
-    text('0:10', cx, cy + 22, '700 70px "Barlow Condensed"', '#FFFFFF');
-    text('ELS 10 SEGONS', 360, 1078, '700 56px "Barlow Condensed"', '#FFFFFF', 'left');
-    text('MÉS LLARGS DE LA TEVA VIDA', 360, 1136, '700 44px "Barlow Condensed"', '#F5BE3C', 'left');
+    text('0:10', cx, cy + 24, '700 72px "Barlow Condensed"', '#FFFFFF');
+    text('PLANXA FRONTAL', x + 230, 1040, '700 56px "Barlow Condensed"', '#FFFFFF', 'left');
+    stat(x + 230, 1066, 300, 'Temps real', '10 SEGONS', '#FFFFFF');
+    stat(x + 550, 1066, w - 550, 'Temps que notes', '10 MINUTS', '#F5BE3C');
     brand('Aguanta, que tu pots!');
   }
 }
