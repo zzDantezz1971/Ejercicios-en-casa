@@ -91,14 +91,14 @@ function pill(s: string, cx: number, y: number, bg: string, fg = '#FFFFFF', size
 const logo = new Image();
 logo.src = '/icon-512.png';
 /** Abajo: logo pequeño, «KASA FIT» y la frase. */
-function brand(line: string) {
+function brand(line: string, size = 32) {
   const s = 74, x = 64, y = H - 64 - s;
   g.save(); rr(x, y, s, s, 18); g.clip(); g.drawImage(logo, x, y, s, s); g.restore();
   g.font = '700 46px "Barlow Condensed"';
   text('KASA', x + s + 22, y + s - 14, '700 46px "Barlow Condensed"', '#FFFFFF', 'left');
   const kw = g.measureText('KASA ').width;
   text('FIT', x + s + 22 + kw, y + s - 14, '700 46px "Barlow Condensed"', '#F5BE3C', 'left');
-  text(line, W - 64, y + s - 16, '500 32px Barlow', '#DCE2F0', 'right');
+  text(line, W - 64, y + s - 16, `${size > 32 ? 600 : 500} ${size}px Barlow`, size > 32 ? '#FFFFFF' : '#DCE2F0', 'right');
 }
 function title(white: string, blue: string, y: number) {
   text(white.toUpperCase(), W / 2, y, '700 86px "Barlow Condensed"', '#FFFFFF');
@@ -391,7 +391,7 @@ const q = new URLSearchParams(location.search);
 const num = (k: string, d: number) => Number(q.get(k) ?? d);
 
 async function draw() {
-  await Promise.all(['700 86px "Barlow Condensed"', 'italic 800 100px "Barlow Condensed"', '500 32px Barlow', '600 24px Barlow', 'italic 600 34px Barlow', '700 44px Caveat', '600 28px Barlow'].map((f) => document.fonts.load(f)));
+  await Promise.all(['700 86px "Barlow Condensed"', 'italic 800 100px "Barlow Condensed"', '500 32px Barlow', '600 24px Barlow', 'italic 600 34px Barlow', '700 44px Caveat', '600 28px Barlow', '600 48px Barlow'].map((f) => document.fonts.load(f)));
   await document.fonts.ready;
   await new Promise((res) => (logo.complete ? res(0) : (logo.onload = () => res(0))));
   background();
@@ -454,7 +454,7 @@ async function draw() {
     equivCard(cx, 300, cw, 270, () => torro3d(cx + 98, 300 + 140), '1 tros de torró', ['= 80', 'SENTADILLES'], '#F5BE3C');
     equivCard(cx, 595, cw, 270, () => tortell3d(cx + 98, 595 + 140), '1 tros de tortell', ['= 15 MIN', 'DE BURPEES'], '#8FAEFF');
     equivCard(cx, 890, cw, 290, () => canelons3d(cx + 98, 890 + 150), 'Dinar de Sant Esteve', ['MILLOR NO', 'HO CALCULEM'], '#FF7FA8');
-    brand('Bones festes (i bon tiberi)!');
+    brand('Bones festes (i bon tiberi)!', 48);
   } else if (v === 'reis') {
     title('La carta', 'als Reis d’en Fit', 150);
     const x = 600, y = 340, w = 416, h = 840;
