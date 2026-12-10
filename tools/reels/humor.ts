@@ -49,15 +49,18 @@ function background() {
     g.fillStyle = gl; g.fillRect(0, 0, W, H);
   }
 }
-interface StageOpts { eyesClosed?: boolean; angle?: number; night?: boolean; under?: () => void; over?: () => void; clip?: () => void; dy?: number; dx?: number }
+interface StageOpts { eyesClosed?: boolean; angle?: number; night?: boolean; under?: () => void; over?: () => void; clip?: () => void; dy?: number; dx?: number; scale?: number; noMat?: boolean }
 /** Fit haciendo un ejercicio (instante `ms`) dentro del escenario gris de la app (o de noche). */
 function fitStage(id: string, ms: number, mood: Mood, x: number, y: number, w: number, h: number, zoom: number, o: StageOpts = {}) {
   const ex = CATALOG.get(id)!;
   const sc = new MannequinScene(ex.motion);
-  r.setSize(w, h, false);
+  const k = o.scale ?? 1;
+  r.setSize(w * k, h * k, false);
   sc.setAspect(w / h);
   sc.angleOffset = o.angle ?? DEFAULT_ANGLES[id] ?? 0;
   sc.placeCamera();
+  // sin esterilla ni sombra del suelo (p. ej. para meterlo en la cama)
+  if (o.noMat) sc.scene.traverse((m) => { if (m instanceof THREE.Mesh && ((!m.castShadow && m.geometry instanceof THREE.BoxGeometry) || m.material instanceof THREE.ShadowMaterial)) m.visible = false; });
   sc.mood = mood;
   if (o.eyesClosed) (sc as unknown as { blinkOffset: number }).blinkOffset = 4300 - (1000 % 4300) + 20;
   sc.update(ms, 1000);
@@ -72,7 +75,7 @@ function fitStage(id: string, ms: number, mood: Mood, x: number, y: number, w: n
   g.clip();
   o.under?.();
   if (o.clip) { g.save(); o.clip(); g.clip(); }
-  g.drawImage(glc, x + (o.dx ?? 0), y + (o.dy ?? 0), w, h);
+  g.drawImage(glc, x + (o.dx ?? 0), y + (o.dy ?? 0), w * k, h * k);
   if (o.clip) g.restore();
   o.over?.();
   g.restore();
@@ -108,31 +111,14 @@ function drop(x: number, y: number, s: number) {
   g.fillStyle = '#8FC8FF'; g.fill();
 }
 
-/** Cama de lado: cabecero acolchado y almohada (detrás de Fit). */
+/** Cama de lado: la almohada (detrás de Fit). */
 function bedBack(x: number, by: number, w: number) {
-  const hx = x + 6, hw = 64, top = by - 250, bot = by + 150;
-  // marco de madera con remate redondeado
-  const wood = g.createLinearGradient(hx, 0, hx + hw, 0);
-  wood.addColorStop(0, '#6B4430'); wood.addColorStop(0.45, '#A47252'); wood.addColorStop(1, '#5C3A26');
-  g.beginPath(); g.moveTo(hx, bot); g.lineTo(hx, top + 40); g.quadraticCurveTo(hx, top, hx + hw / 2, top); g.quadraticCurveTo(hx + hw, top, hx + hw, top + 40); g.lineTo(hx + hw, bot); g.closePath();
-  g.fillStyle = wood; g.fill();
-  // panel tapizado azul con capitoné
-  const ix = hx + 12, iw = hw - 24, it = top + 26, ib = by + 20;
-  const pad = g.createLinearGradient(ix, 0, ix + iw, 0);
-  pad.addColorStop(0, '#22409E'); pad.addColorStop(0.5, '#3D6BF5'); pad.addColorStop(1, '#22409E');
-  rr(ix, it, iw, ib - it, 18); g.fillStyle = pad; g.fill();
-  g.fillStyle = 'rgba(10,16,48,.55)';
-  for (let yy = it + 34; yy < ib - 20; yy += 46) { g.beginPath(); g.arc(ix + iw / 2, yy, 4, 0, Math.PI * 2); g.fill(); }
-  g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 3;
-  g.beginPath(); g.moveTo(ix + 8, it + 20); g.lineTo(ix + 8, ib - 20); g.stroke();
-  // pomos
-  for (const px of [hx + 6, hx + hw - 6]) { g.beginPath(); g.arc(px, top + 6, 11, 0, Math.PI * 2); g.fillStyle = '#B98361'; g.fill(); }
   // almohada, justo encima del colchón
-  const pcx = x + num('px', 150), pcy = by - num('py', 44);
-  const pg = g.createLinearGradient(0, pcy - 34, 0, pcy + 30); pg.addColorStop(0, '#FFFFFF'); pg.addColorStop(1, '#C3CCE0');
+  const pcx = x + num('px', 150), pcy = by - num('py', 58);
+  const pg = g.createLinearGradient(0, pcy - 34, 0, by); pg.addColorStop(0, '#FFFFFF'); pg.addColorStop(1, '#C3CCE0');
   g.beginPath();
-  g.moveTo(pcx - 92, pcy + 26); g.quadraticCurveTo(pcx - 104, pcy - 30, pcx - 60, pcy - 34);
-  g.quadraticCurveTo(pcx, pcy - 24, pcx + 60, pcy - 34); g.quadraticCurveTo(pcx + 104, pcy - 30, pcx + 92, pcy + 26); g.closePath();
+  g.moveTo(pcx - 92, by + 4); g.quadraticCurveTo(pcx - 104, pcy - 30, pcx - 60, pcy - 34);
+  g.quadraticCurveTo(pcx, pcy - 24, pcx + 60, pcy - 34); g.quadraticCurveTo(pcx + 104, pcy - 30, pcx + 92, by + 4); g.closePath();
   g.fillStyle = pg; g.fill();
 }
 /** Colchón, edredón liso y patas (delante de Fit). `top` = altura del edredón sobre el colchón. */
@@ -254,21 +240,21 @@ async function draw() {
     });
     const by = y + num('by', 540); // altura del colchón
     fitStage(q.get('sleep') ?? 'mariposa-tumbado', num('sl', 0), 'relaxed', x2, y, w, h, num('z2', 1.2), {
-      eyesClosed: true, night: true, dy: num('dy2', 0), dx: num('dx2', 80), angle: q.get('ang2') === null ? undefined : num('ang2', 0),
+      eyesClosed: true, night: true, dy: num('dy2', -112), dx: num('dx2', 50), scale: num('k2', 1.2), noMat: true, angle: q.get('ang2') === null ? undefined : num('ang2', 0),
       under: () => {
         stars(x2, y, w, h * 0.6); moon(x2 + w * 0.8, y + 190, 42);
         bedBack(x2, by, w);
       },
       // de Fit solo se ve lo que queda fuera del edredón y encima de la almohada
       clip: () => {
-        const cx = x2 + num('cx', 242), bottom = by - num('cy', 72), hx = x2 + num('hx', 200), shoulder = by - num('sh', 118);
-        g.beginPath(); g.moveTo(x2, y); g.lineTo(hx, y); g.lineTo(hx - 10, shoulder - 24); g.quadraticCurveTo(hx + 26, shoulder - 6, cx, shoulder + 16); g.lineTo(cx, bottom); g.lineTo(x2, bottom); g.closePath();
+        const cx = x2 + num('cx', 242), bottom = by - num('cy', 72), hx = x2 + num('hx', 215), shoulder = by - num('sh', 128);
+        g.beginPath(); g.moveTo(x2, y); g.lineTo(hx, y); g.lineTo(hx - 10, shoulder - 24); g.quadraticCurveTo(hx + 26, shoulder - 6, cx, shoulder + 16); g.lineTo(cx, bottom); g.lineTo(x2 + num('nx', 100), bottom); g.lineTo(x2 + num('nx', 100) - 30, by - 122); g.lineTo(x2, by - 122); g.closePath();
       },
       over: () => bedFront(x2, by, w, num('dt', 100)),
     });
     // despertadores: el de las 6 sonando; el de la realidad, ajornat
     alarm(x1 + w - 78, y + h - 290, 0.5, true, '06:00');
-    alarm(x2 + 84, y + 150, 0.55, false, '09:47');
+    alarm(x2 + 84, y + 150, 0.55, false, '07:55');
     zzz(x2 + w * 0.36, y + h * 0.4);
     pill('EXPECTATIVA', x1 + w / 2, y + 28, '#3D6BF5');
     pill('REALITAT', x2 + w / 2, y + 28, '#E9467A');
