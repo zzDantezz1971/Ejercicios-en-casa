@@ -1,10 +1,11 @@
 /* Publicaciones de humor para Instagram (1080 × 1350) con Fit, en el estilo azul de los anuncios.
-   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu. window.ready dice cuándo está dibujada. */
+   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis. window.ready dice cuándo está dibujada. */
 import '@fontsource/barlow/latin-500.css';
 import '@fontsource/barlow/latin-600.css';
 import '@fontsource/barlow/latin-600-italic.css';
 import '@fontsource/barlow-condensed/latin-700.css';
 import '@fontsource/barlow-condensed/latin-800-italic.css';
+import '@fontsource/caveat/latin-700.css';
 import * as THREE from 'three';
 import { CATALOG } from '../../src/data/catalog';
 import { MannequinScene, type Mood } from '../../src/figure/Mannequin';
@@ -154,6 +155,126 @@ function bedFront(x: number, by: number, w: number, top: number) {
   g.lineTo(sx + 56, ty + 2); g.bezierCurveTo(sx + 22, ty + 12, sx + 14, by, sx + 26, by + 90); g.closePath();
   g.fillStyle = '#F4F6FB'; g.fill();
 }
+
+/* ---------- Navidad ---------- */
+/** Gorro de Papá Noel centrado en (x, y) = centro de la banda blanca, ancho s, inclinado `rot`. */
+function santaHat(x: number, y: number, s: number, rot: number) {
+  g.save(); g.translate(x, y); g.rotate(rot);
+  const red = g.createLinearGradient(-s / 2, 0, s / 2, 0);
+  red.addColorStop(0, '#B3122E'); red.addColorStop(0.5, '#E5303F'); red.addColorStop(1, '#A10F28');
+  g.beginPath(); g.moveTo(-s * 0.46, 0);
+  g.bezierCurveTo(-s * 0.4, -s * 0.7, s * 0.2, -s * 0.95, s * 0.62, -s * 0.55);
+  g.bezierCurveTo(s * 0.4, -s * 0.5, s * 0.36, -s * 0.3, s * 0.46, 0); g.closePath();
+  g.fillStyle = red; g.fill();
+  const fur = (cx: number, cy: number, rx: number, ry: number) => { g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.fill(); };
+  g.fillStyle = '#F4F6FB';
+  rr(-s * 0.54, -s * 0.1, s * 1.08, s * 0.24, s * 0.12); g.fill();
+  fur(s * 0.64, -s * 0.55, s * 0.13, s * 0.13);
+  g.restore();
+}
+function snowflake(x: number, y: number, s: number, a = 0.8) {
+  g.save(); g.translate(x, y); g.strokeStyle = `rgba(255,255,255,${a})`; g.lineWidth = Math.max(2, s / 7); g.lineCap = 'round';
+  for (let k = 0; k < 3; k++) { g.rotate(Math.PI / 3); g.beginPath(); g.moveTo(-s, 0); g.lineTo(s, 0); g.stroke(); }
+  g.restore();
+}
+/** Guirnalda de luces de colores de x0 a x1. */
+function lights(x0: number, x1: number, y: number, sag: number) {
+  g.strokeStyle = '#1E5B3A'; g.lineWidth = 4;
+  g.beginPath(); g.moveTo(x0, y); g.quadraticCurveTo((x0 + x1) / 2, y + sag * 2, x1, y); g.stroke();
+  const cols = ['#F5BE3C', '#E9467A', '#5B86FF', '#4CD38A'];
+  for (let i = 1; i < 12; i++) {
+    const t = i / 12, lx = x0 + (x1 - x0) * t, ly = (1 - t) * (1 - t) * y + 2 * (1 - t) * t * (y + sag * 2) + t * t * y;
+    const c = cols[i % 4];
+    const gl = g.createRadialGradient(lx, ly + 14, 0, lx, ly + 14, 30); gl.addColorStop(0, c + '88'); gl.addColorStop(1, c + '00');
+    g.fillStyle = gl; g.fillRect(lx - 30, ly - 16, 60, 60);
+    g.beginPath(); g.ellipse(lx, ly + 14, 8, 12, 0, 0, Math.PI * 2); g.fillStyle = c; g.fill();
+  }
+}
+function gift(x: number, y: number, w: number, h: number, box: string, ribbon: string) {
+  rr(x, y, w, h, 8); g.fillStyle = box; g.fill();
+  g.fillStyle = ribbon; g.fillRect(x + w / 2 - 7, y, 14, h); g.fillRect(x, y + h * 0.35, w, 12);
+  g.strokeStyle = ribbon; g.lineWidth = 8;
+  g.beginPath(); g.ellipse(x + w / 2 - 16, y - 8, 16, 10, -0.4, 0, Math.PI * 2); g.stroke();
+  g.beginPath(); g.ellipse(x + w / 2 + 16, y - 8, 16, 10, 0.4, 0, Math.PI * 2); g.stroke();
+}
+/** Torró de Xixona (pastilla con almendras y un mordisco). */
+function torro(cx: number, cy: number, s: number) {
+  const c = document.createElement('canvas'); c.width = c.height = Math.ceil(s * 3);
+  const t = c.getContext('2d')!, o = s * 1.5;
+  t.translate(o, o); t.rotate(-0.12);
+  const box = (x: number, y: number, w: number, h: number, rad: number) => { t.beginPath(); t.roundRect(x, y, w, h, rad); };
+  box(-s, -s * 0.38, s * 2, s * 0.76, s * 0.12); t.fillStyle = '#E9C98B'; t.fill();
+  box(-s, -s * 0.38, s * 2, s * 0.16, s * 0.08); t.fillStyle = '#F6E7C3'; t.fill();
+  t.fillStyle = '#B07A42';
+  for (const [a, b] of [[-0.6, 0.05], [-0.1, 0.18], [0.45, 0], [0.8, 0.2], [-0.35, -0.05], [0.15, -0.02]]) { t.beginPath(); t.ellipse(a * s, b * s, s * 0.13, s * 0.08, 0.4, 0, Math.PI * 2); t.fill(); }
+  t.globalCompositeOperation = 'destination-out';
+  for (const [a, b] of [[1, -0.25], [1.05, 0.05], [0.98, 0.32]]) { t.beginPath(); t.arc(a * s, b * s, s * 0.17, 0, Math.PI * 2); t.fill(); }
+  g.drawImage(c, cx - o, cy - o);
+}
+/** Tortell de Reis (rosco con fruta confitada). */
+function tortell(cx: number, cy: number, s: number) {
+  g.save(); g.translate(cx, cy);
+  g.beginPath(); g.ellipse(0, 0, s, s * 0.6, 0, 0, Math.PI * 2); g.ellipse(0, -s * 0.02, s * 0.4, s * 0.22, 0, 0, Math.PI * 2, true);
+  const d = g.createLinearGradient(0, -s * 0.6, 0, s * 0.6); d.addColorStop(0, '#E2A458'); d.addColorStop(1, '#A8632A');
+  g.fillStyle = d; g.fill('evenodd');
+  g.fillStyle = '#FFFFFF';
+  for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; g.beginPath(); g.arc(Math.cos(a) * s * 0.7, Math.sin(a) * s * 0.42 - 4, 3.5, 0, Math.PI * 2); g.fill(); }
+  for (const [a, c] of [[0.3, '#E5303F'], [1.5, '#4CD38A'], [2.6, '#F5BE3C'], [3.8, '#E5303F'], [5, '#4CD38A']] as const) {
+    g.beginPath(); g.ellipse(Math.cos(a) * s * 0.7, Math.sin(a) * s * 0.42 - 4, s * 0.12, s * 0.07, a, 0, Math.PI * 2); g.fillStyle = c; g.fill();
+  }
+  g.restore();
+}
+/** Plato de canelones de Sant Esteve. */
+function canelons(cx: number, cy: number, s: number) {
+  g.save(); g.translate(cx, cy);
+  g.beginPath(); g.ellipse(0, s * 0.1, s * 1.05, s * 0.5, 0, 0, Math.PI * 2); g.fillStyle = '#E8ECF5'; g.fill();
+  g.beginPath(); g.ellipse(0, s * 0.05, s * 0.85, s * 0.38, 0, 0, Math.PI * 2); g.fillStyle = '#C9D1E3'; g.fill();
+  for (const dx of [-0.42, 0, 0.42]) {
+    rr(dx * s - s * 0.2, -s * 0.28, s * 0.4, s * 0.62, s * 0.18); g.fillStyle = '#F3E3B5'; g.fill();
+    g.beginPath(); g.ellipse(dx * s, -s * 0.2, s * 0.2, s * 0.1, 0, 0, Math.PI * 2); g.fillStyle = '#FFF6DA'; g.fill();
+    g.fillStyle = '#D9822B'; for (const k of [-0.1, 0.05, 0.18]) { g.beginPath(); g.arc(dx * s + k * s * 0.6, -s * 0.12 + k * s, s * 0.04, 0, Math.PI * 2); g.fill(); }
+  }
+  // vapor
+  g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 5; g.lineCap = 'round';
+  for (const dx of [-0.35, 0.05, 0.45]) { g.beginPath(); g.moveTo(dx * s, -s * 0.45); g.bezierCurveTo(dx * s - 14, -s * 0.6, dx * s + 14, -s * 0.75, dx * s, -s * 0.92); g.stroke(); }
+  g.restore();
+}
+/** Tarjeta de equivalencia: dibujo a la izquierda, texto a la derecha. */
+function equivCard(x: number, y: number, w: number, h: number, icon: () => void, label: string, value: string[], color: string) {
+  rr(x, y, w, h, 30); g.fillStyle = 'rgba(8,11,24,.72)'; g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 2; g.stroke();
+  icon();
+  text(label, x + 196, y + 64, '600 28px Barlow', '#AEB8D6', 'left');
+  value.forEach((l, i) => text(l, x + 196, y + 128 + i * 56, '700 58px "Barlow Condensed"', color, 'left'));
+}
+/** Aureola dorada de «m'he portat bé». */
+function halo(cx: number, cy: number, rx: number) {
+  g.save(); g.shadowColor = 'rgba(245,190,60,.9)'; g.shadowBlur = 24;
+  g.strokeStyle = '#FFD46B'; g.lineWidth = 9;
+  g.beginPath(); g.ellipse(cx, cy, rx, rx * 0.26, 0, 0, Math.PI * 2); g.stroke();
+  g.restore();
+}
+function crown(cx: number, cy: number, s: number, c: string) {
+  g.save(); g.translate(cx, cy);
+  g.beginPath(); g.moveTo(-s, s * 0.5); g.lineTo(-s, -s * 0.3); g.lineTo(-s * 0.5, s * 0.1); g.lineTo(0, -s * 0.6); g.lineTo(s * 0.5, s * 0.1); g.lineTo(s, -s * 0.3); g.lineTo(s, s * 0.5); g.closePath();
+  g.fillStyle = c; g.fill();
+  g.fillStyle = '#E9467A'; g.beginPath(); g.arc(0, s * 0.22, s * 0.14, 0, Math.PI * 2); g.fill();
+  for (const dx of [-1, 0, 1]) { g.fillStyle = '#FFF1C2'; g.beginPath(); g.arc(dx * (dx ? s : 0), dx ? -s * 0.34 : -s * 0.64, s * 0.1, 0, Math.PI * 2); g.fill(); }
+  g.restore();
+}
+/** Carta a los Reyes: papel de libreta con letra a mano. */
+function letter(x: number, y: number, w: number, h: number, rot: number, lines: Array<[string, string?]>) {
+  g.save(); g.translate(x + w / 2, y + h / 2); g.rotate(rot); g.translate(-w / 2, -h / 2);
+  g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 40; g.shadowOffsetY = 18;
+  rr(0, 0, w, h, 14); g.fillStyle = '#FBF6E9'; g.fill();
+  g.shadowColor = 'transparent';
+  g.strokeStyle = 'rgba(91,134,255,.28)'; g.lineWidth = 2;
+  for (let ly = 120; ly < h - 20; ly += 58) { g.beginPath(); g.moveTo(26, ly); g.lineTo(w - 26, ly); g.stroke(); }
+  g.strokeStyle = 'rgba(233,70,122,.45)'; g.beginPath(); g.moveTo(76, 0); g.lineTo(76, h); g.stroke();
+  lines.forEach(([t, c], i) => text(t, 92, 110 + i * 58, '700 44px Caveat', c ?? '#1C2A5E', 'left'));
+  g.restore();
+}
+
 /** Despertador (como el del vídeo «Despertador»). */
 function alarm(cx: number, cy: number, sc: number, ringing: boolean, label?: string) {
   g.save(); g.translate(cx, cy); g.scale(sc, sc); g.rotate(ringing ? -0.12 : 0);
@@ -221,7 +342,7 @@ const q = new URLSearchParams(location.search);
 const num = (k: string, d: number) => Number(q.get(k) ?? d);
 
 async function draw() {
-  await Promise.all(['700 86px "Barlow Condensed"', 'italic 800 100px "Barlow Condensed"', '500 32px Barlow', '600 24px Barlow', 'italic 600 34px Barlow'].map((f) => document.fonts.load(f)));
+  await Promise.all(['700 86px "Barlow Condensed"', 'italic 800 100px "Barlow Condensed"', '500 32px Barlow', '600 24px Barlow', 'italic 600 34px Barlow', '700 44px Caveat', '600 28px Barlow'].map((f) => document.fonts.load(f)));
   await document.fonts.ready;
   await new Promise((res) => (logo.complete ? res(0) : (logo.onload = () => res(0))));
   background();
@@ -261,6 +382,65 @@ async function draw() {
     caption(x1, y + h - 140, w, '45 MIN DE FORÇA', 'i un batut verd per esmorzar', '#F5BE3C');
     caption(x2, y + h - 140, w, '«5 MINUTS MÉS»', 'ajornat per quarta vegada', '#FF7FA8');
     brand('Dilluns, aquí estem.');
+  } else if (v === 'torrons') {
+    title('Calories de Nadal', 'en sentadilles', 150);
+    const x = 64, y = 300, w = 430, h = 880;
+    const sq = CATALOG.get(q.get('ex') ?? 'sentadillas-sin-peso')!;
+    fitStage(sq.id, num('t', 0.4) * new MannequinScene(sq.motion).motion.total, 'effort', x, y, w, h, num('z', 1.85), {
+      dy: num('dy', 10), angle: num('ang', 25),
+      under: () => {
+        const glow = g.createRadialGradient(x + w / 2, y + 420, 0, x + w / 2, y + 420, 360);
+        glow.addColorStop(0, 'rgba(229,48,63,.28)'); glow.addColorStop(1, 'rgba(229,48,63,0)');
+        g.fillStyle = glow; g.fillRect(x, y, w, h);
+        for (const [a, b, s2] of [[0.12, 0.2, 14], [0.85, 0.28, 18], [0.2, 0.5, 10], [0.9, 0.55, 12], [0.1, 0.72, 16], [0.75, 0.14, 10]]) snowflake(x + a * w, y + b * h, s2, 0.55);
+      },
+      over: () => {
+        lights(x - 10, x + w + 10, y + 6, 30);
+        gift(x + 30, y + h - 120, 100, 80, '#3D6BF5', '#F5BE3C');
+        gift(x + w - 120, y + h - 100, 80, 64, '#E9467A', '#FFFFFF');
+      },
+    });
+    santaHat(x + num('hx', 214), y + num('hy', 284), num('hs', 128), num('hr', 0.18));
+    const cx = 520, cw = W - 64 - cx;
+    equivCard(cx, 300, cw, 270, () => torro(cx + 98, 300 + 135, 70), '1 tros de torró', ['= 80', 'SENTADILLES'], '#F5BE3C');
+    equivCard(cx, 595, cw, 270, () => tortell(cx + 98, 595 + 135, 74), '1 tros de tortell', ['= 15 MIN', 'DE BURPEES'], '#8FAEFF');
+    equivCard(cx, 890, cw, 290, () => canelons(cx + 98, 890 + 160, 72), 'Dinar de Sant Esteve', ['MILLOR NO', 'HO CALCULEM'], '#FF7FA8');
+    brand('Bones festes (i bon tiberi)!');
+  } else if (v === 'reis') {
+    title('La carta', 'als Reis d’en Fit', 150);
+    const x = 600, y = 340, w = 416, h = 840;
+    const hug = CATALOG.get(q.get('ex') ?? 'abrir-y-cerrar-brazos-abrazos')!;
+    fitStage(hug.id, num('t', 0) * new MannequinScene(hug.motion).motion.total, 'happy', x, y, w, h, num('z', 1.3), {
+      dy: num('dy', 40), angle: q.get('ang') === null ? undefined : num('ang', 0), noMat: true,
+      under: () => {
+        const glow = g.createRadialGradient(x + w / 2, y + 380, 0, x + w / 2, y + 380, 340);
+        glow.addColorStop(0, 'rgba(245,190,60,.3)'); glow.addColorStop(1, 'rgba(245,190,60,0)');
+        g.fillStyle = glow; g.fillRect(x, y, w, h);
+        for (const [a, b, s2] of [[0.15, 0.12, 20], [0.85, 0.2, 16], [0.1, 0.45, 12], [0.9, 0.5, 14]]) sparkle(x + a * w, y + b * h, s2);
+      },
+      over: () => {
+        gift(x + 40, y + h - 130, 110, 90, '#E9467A', '#F5BE3C');
+        gift(x + w - 150, y + h - 110, 96, 70, '#3D6BF5', '#FFFFFF');
+      },
+    });
+    for (const [dx, c] of [[-110, '#F5BE3C'], [0, '#FFD46B'], [110, '#F5BE3C']] as const) crown(x + w / 2 + dx, y + 70 - (dx ? 0 : 14), dx ? 30 : 38, c);
+    halo(x + num('hx', 186), y + num('hy', 184), num('hs', 50));
+    letter(70, 330, 520, 860, -0.035, [
+      ['Estimats Reis d’Orient:'],
+      ['Aquest any m’he portat'],
+      ['molt bé. He fet planxa'],
+      ['(10 segons, però sencers).'],
+      [''],
+      ['Us demano:'],
+      ['• Unes manuelles'],
+      ['• Més ganes de llevar-me'],
+      ['• Que el torró no compti', '#B3122E'],
+      [''],
+      ['Signat: Fit  ♥', '#3D6BF5'],
+      ['P.D.: Si porteu carbó,', '#5A6480'],
+      ['que sigui de xocolata.', '#5A6480'],
+    ]);
+    brand('Bons Reis! (i que el torró no compti)');
   } else {
     title('Quan l’app diu', '«Últims 10 segons»', 150);
     const x = 64, w = W - 128;
