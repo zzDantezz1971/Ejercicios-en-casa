@@ -1,7 +1,10 @@
 package cat.exercicisacasa.app;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
+import androidx.activity.EdgeToEdge;
+import androidx.activity.SystemBarStyle;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -10,9 +13,9 @@ import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
 
 /**
- * La app nunca se dibuja debajo de la barra de estado ni de los botones de Android:
- * el contenido se separa de ellas con un margen (en cualquier versión de Android y del WebView).
- * Las barras quedan del color de fondo de la app; al arrancar, con iconos claros (tema oscuro), y luego la app
+ * De extremo a extremo (como pide Android 15 y Google Play), en todas las versiones de Android: las barras del
+ * sistema son transparentes, pero la app no se dibuja debajo de ellas: el contenido se separa con un margen y detrás
+ * de las barras se ve el fondo de la ventana, del color de la app; al arrancar, con iconos claros (tema oscuro), y luego la app
  * las cambia según el tema elegido (KasaNativePlugin.setBars).
  */
 public class MainActivity extends BridgeActivity {
@@ -23,6 +26,8 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(KasaNativePlugin.class);
         // Health Connect: guardar los entrenamientos y el peso (si el usuario lo activa): ver KasaHealthPlugin
         registerPlugin(KasaHealthPlugin.class);
+        // barras transparentes y sin velo (iconos claros al arrancar; KasaNativePlugin.setBars los cambia luego)
+        EdgeToEdge.enable(this, SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT));
         super.onCreate(savedInstanceState);
 
         // el tamaño de letra de Android no cambia la app: siempre al 100 % (las pantallas están pensadas para ese tamaño)
