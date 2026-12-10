@@ -43,7 +43,7 @@ const ready = Promise.all([document.fonts.ready, img.decode().catch(() => undefi
     // el móvil, con la parte de abajo entera dentro de la imagen (si sobra, se corta por arriba)
     phone.style.top = '0px';
     const box = phone.getBoundingClientRect(), st = stage.getBoundingClientRect();
-    phone.style.top = `${st.bottom - 4 - box.bottom}px`;
+    phone.style.top = `${st.bottom + 14 - box.bottom}px`;
     return;
   }
   const y = t.offsetTop + t.offsetHeight + 14;
