@@ -13,7 +13,8 @@ import { DEFAULT_ANGLES } from '../../src/data/defaultAngles';
 import { setLook } from '../../src/figure/look';
 
 // Fit, el de los vídeos y la app: gafas de sol, barba de tres días, camiseta azul de tirantes, mallas granates y bambas rojas
-setLook({ skin: '#C68B62', shirt: '#2F5BEA', shorts: '#7A1F2B', shoe: '#E5484D', glasses: 'sun', beard: 'stubble', hair: 'none', top: 'tank', bottom: 'leggings' }, () => true);
+const FIT_LOOK = { skin: '#C68B62', shirt: '#2F5BEA', shorts: '#7A1F2B', shoe: '#E5484D', glasses: 'sun', beard: 'stubble', hair: 'none', top: 'tank', bottom: 'leggings' } as const;
+setLook(FIT_LOOK, () => true);
 
 const W = 1080, H = 1350;
 const out = document.getElementById('out') as HTMLCanvasElement;
@@ -50,7 +51,7 @@ function background() {
     g.fillStyle = gl; g.fillRect(0, 0, W, H);
   }
 }
-interface StageOpts { eyesClosed?: boolean; angle?: number; night?: boolean; under?: () => void; over?: () => void; clip?: () => void; dy?: number; dx?: number; scale?: number; noMat?: boolean }
+interface StageOpts { eyesClosed?: boolean; angle?: number; night?: boolean; under?: () => void; over?: () => void; clip?: () => void; dy?: number; dx?: number; scale?: number; noMat?: boolean | 'mat'; bare?: boolean; extra?: (sc: MannequinScene) => void }
 /** Fit haciendo un ejercicio (instante `ms`) dentro del escenario gris de la app (o de noche). */
 function fitStage(id: string, ms: number, mood: Mood, x: number, y: number, w: number, h: number, zoom: number, o: StageOpts = {}) {
   const ex = CATALOG.get(id)!;
@@ -61,10 +62,11 @@ function fitStage(id: string, ms: number, mood: Mood, x: number, y: number, w: n
   sc.angleOffset = o.angle ?? DEFAULT_ANGLES[id] ?? 0;
   sc.placeCamera();
   // sin esterilla ni sombra del suelo (p. ej. para meterlo en la cama)
-  if (o.noMat) sc.scene.traverse((m) => { if (m instanceof THREE.Mesh && ((!m.castShadow && m.geometry instanceof THREE.BoxGeometry) || m.material instanceof THREE.ShadowMaterial)) m.visible = false; });
+  if (o.noMat) sc.scene.traverse((m) => { if (m instanceof THREE.Mesh && ((!m.castShadow && m.geometry instanceof THREE.BoxGeometry) || (o.noMat === true && m.material instanceof THREE.ShadowMaterial))) m.visible = false; });
   sc.mood = mood;
   if (o.eyesClosed) (sc as unknown as { blinkOffset: number }).blinkOffset = 4300 - (1000 % 4300) + 20;
   sc.update(ms, 1000);
+  o.extra?.(sc);
   sc.camera.zoom = zoom;
   sc.camera.updateProjectionMatrix();
   r.render(sc.scene, sc.camera);
@@ -72,7 +74,8 @@ function fitStage(id: string, ms: number, mood: Mood, x: number, y: number, w: n
   rr(x, y, w, h, 40);
   const st = g.createLinearGradient(0, y, 0, y + h);
   if (o.night) { st.addColorStop(0, '#1B2546'); st.addColorStop(1, '#0B1022'); } else { st.addColorStop(0, '#485261'); st.addColorStop(1, '#282E37'); }
-  g.fillStyle = st; g.fill();
+  g.fillStyle = st;
+  if (!o.bare) g.fill();
   g.clip();
   o.under?.();
   if (o.clip) { g.save(); o.clip(); g.clip(); }
@@ -296,32 +299,61 @@ function equivCard(x: number, y: number, w: number, h: number, icon: () => void,
   text(label, x + 196, y + 64, '600 28px Barlow', '#AEB8D6', 'left');
   value.forEach((l, i) => text(l, x + 196, y + 128 + i * 56, '700 58px "Barlow Condensed"', color, 'left'));
 }
-/** Aureola dorada de «m'he portat bé». */
-function halo(cx: number, cy: number, rx: number) {
-  g.save(); g.shadowColor = 'rgba(245,190,60,.9)'; g.shadowBlur = 24;
-  g.strokeStyle = '#FFD46B'; g.lineWidth = 9;
-  g.beginPath(); g.ellipse(cx, cy, rx, rx * 0.26, 0, 0, Math.PI * 2); g.stroke();
-  g.restore();
-}
-function crown(cx: number, cy: number, s: number, c: string) {
-  g.save(); g.translate(cx, cy);
-  g.beginPath(); g.moveTo(-s, s * 0.5); g.lineTo(-s, -s * 0.3); g.lineTo(-s * 0.5, s * 0.1); g.lineTo(0, -s * 0.6); g.lineTo(s * 0.5, s * 0.1); g.lineTo(s, -s * 0.3); g.lineTo(s, s * 0.5); g.closePath();
-  g.fillStyle = c; g.fill();
-  g.fillStyle = '#E9467A'; g.beginPath(); g.arc(0, s * 0.22, s * 0.14, 0, Math.PI * 2); g.fill();
-  for (const dx of [-1, 0, 1]) { g.fillStyle = '#FFF1C2'; g.beginPath(); g.arc(dx * (dx ? s : 0), dx ? -s * 0.34 : -s * 0.64, s * 0.1, 0, Math.PI * 2); g.fill(); }
-  g.restore();
-}
 /** Carta a los Reyes: papel de libreta con letra a mano. */
-function letter(x: number, y: number, w: number, h: number, rot: number, lines: Array<[string, string?]>) {
+function letter(x: number, y: number, w: number, h: number, rot: number, lines: Array<[string, string?]>, size = 44, step = 58) {
   g.save(); g.translate(x + w / 2, y + h / 2); g.rotate(rot); g.translate(-w / 2, -h / 2);
   g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 40; g.shadowOffsetY = 18;
   rr(0, 0, w, h, 14); g.fillStyle = '#FBF6E9'; g.fill();
   g.shadowColor = 'transparent';
   g.strokeStyle = 'rgba(91,134,255,.28)'; g.lineWidth = 2;
-  for (let ly = 120; ly < h - 20; ly += 58) { g.beginPath(); g.moveTo(26, ly); g.lineTo(w - 26, ly); g.stroke(); }
+  for (let ly = 10 + 2 * step - 6; ly < h - 20; ly += step) { g.beginPath(); g.moveTo(26, ly); g.lineTo(w - 26, ly); g.stroke(); }
   g.strokeStyle = 'rgba(233,70,122,.45)'; g.beginPath(); g.moveTo(76, 0); g.lineTo(76, h); g.stroke();
-  lines.forEach(([t, c], i) => text(t, 92, 110 + i * 58, '700 44px Caveat', c ?? '#1C2A5E', 'left'));
+  lines.forEach(([t, c], i) => text(t, 92, 2 * step - 6 + i * step, `700 ${size}px Caveat`, c ?? '#1C2A5E', 'left'));
   g.restore();
+}
+
+
+type Parts = Record<string, THREE.Mesh>;
+const partsOf = (sc: MannequinScene) => (sc as unknown as { parts: Parts }).parts;
+/** Ejes de la cabeza: centro, arriba, lado y cara (en el mundo). */
+function headAxes(sc: MannequinScene) {
+  const h = partsOf(sc).head, m = new THREE.Matrix4().makeRotationFromQuaternion(h.quaternion);
+  const x = new THREE.Vector3(), y = new THREE.Vector3(), z = new THREE.Vector3(); m.extractBasis(x, y, z);
+  return { c: h.position.clone(), up: y, lat: x, face: z };
+}
+/** Aureola 3D dorada sobre la cabeza. */
+function halo3d(sc: MannequinScene) {
+  const { c } = headAxes(sc), up = new THREE.Vector3(0, 1, 0);
+  const m = new THREE.Mesh(new THREE.TorusGeometry(8, 1.1, 12, 48), new THREE.MeshStandardMaterial({ color: '#FFD46B', emissive: '#F5BE3C', emissiveIntensity: 0.9, roughness: 0.3, metalness: 0.4 }));
+  m.position.copy(c).addScaledVector(up, 17);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), up);
+  sc.scene.add(m);
+}
+/** Corona y capa de Rey Mago. */
+function kingProps(sc: MannequinScene, cape: string, gem: string) {
+  const { c, up, face } = headAxes(sc);
+  const gold = new THREE.MeshStandardMaterial({ color: '#F5BE3C', roughness: 0.25, metalness: 0.7 });
+  const crown = new THREE.Group();
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(8.4, 8.0, 5, 32, 1, true), gold); band.material.side = THREE.DoubleSide; crown.add(band);
+  for (let i = 0; i < 7; i++) {
+    const a = (i / 7) * Math.PI * 2, tip = new THREE.Mesh(new THREE.ConeGeometry(1.8, 5, 4), gold);
+    tip.position.set(Math.cos(a) * 8.2, 5, Math.sin(a) * 8.2); crown.add(tip);
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.9, 10, 8), gold); ball.position.set(Math.cos(a) * 8.2, 7.8, Math.sin(a) * 8.2); crown.add(ball);
+  }
+  const jewel = new THREE.Mesh(new THREE.SphereGeometry(1.6, 14, 10), new THREE.MeshStandardMaterial({ color: gem, roughness: 0.15, metalness: 0.2 }));
+  jewel.position.set(0, 0, 8.6); crown.add(jewel);
+  crown.position.copy(c).addScaledVector(up, 8.5);
+  crown.quaternion.copy(partsOf(sc).head.quaternion);
+  sc.scene.add(crown);
+  // capa: cono abierto por delante, desde los hombros hasta el suelo
+  const neck = partsOf(sc).neck.position.clone(), top = neck.y - 2, hgt = top - 1;
+  const capeM = new THREE.MeshStandardMaterial({ color: cape, roughness: 0.7, side: THREE.DoubleSide });
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(12, 24, hgt, 40, 1, true, 1.4, Math.PI * 2 - 2.8), capeM);
+  cone.position.set(neck.x, top - hgt / 2, neck.z);
+  const f = face.clone(); f.y = 0; f.normalize();
+  cone.rotation.y = Math.atan2(f.x, f.z);
+  sc.scene.add(cone);
+  const trim = new THREE.Mesh(new THREE.TorusGeometry(12, 1.6, 10, 40), gold); trim.rotation.x = Math.PI / 2; trim.position.set(neck.x, top, neck.z); sc.scene.add(trim);
 }
 
 /** Despertador (como el del vídeo «Despertador»). */
@@ -391,7 +423,7 @@ const q = new URLSearchParams(location.search);
 const num = (k: string, d: number) => Number(q.get(k) ?? d);
 
 async function draw() {
-  await Promise.all(['700 86px "Barlow Condensed"', 'italic 800 100px "Barlow Condensed"', '500 32px Barlow', '600 24px Barlow', 'italic 600 34px Barlow', '700 44px Caveat', '600 28px Barlow', '600 48px Barlow'].map((f) => document.fonts.load(f)));
+  await Promise.all(['700 86px "Barlow Condensed"', 'italic 800 100px "Barlow Condensed"', '500 32px Barlow', '600 24px Barlow', 'italic 600 34px Barlow', '700 44px Caveat', '600 28px Barlow', '600 48px Barlow', '600 40px Barlow', '700 50px Caveat'].map((f) => document.fonts.load(f)));
   await document.fonts.ready;
   await new Promise((res) => (logo.complete ? res(0) : (logo.onload = () => res(0))));
   background();
@@ -457,24 +489,22 @@ async function draw() {
     brand('Bones festes (i bon tiberi)!', 48);
   } else if (v === 'reis') {
     title('La carta', 'als Reis d’en Fit', 150);
-    const x = 600, y = 340, w = 416, h = 840;
-    const hug = CATALOG.get(q.get('ex') ?? 'abrir-y-cerrar-brazos-abrazos')!;
-    fitStage(hug.id, num('t', 0) * new MannequinScene(hug.motion).motion.total, 'happy', x, y, w, h, num('z', 1.3), {
-      dy: num('dy', 40), angle: q.get('ang') === null ? undefined : num('ang', 0), noMat: true,
-      under: () => {
-        const glow = g.createRadialGradient(x + w / 2, y + 380, 0, x + w / 2, y + 380, 340);
-        glow.addColorStop(0, 'rgba(245,190,60,.3)'); glow.addColorStop(1, 'rgba(245,190,60,0)');
-        g.fillStyle = glow; g.fillRect(x, y, w, h);
-        for (const [a, b, s2] of [[0.15, 0.12, 20], [0.85, 0.2, 16], [0.1, 0.45, 12], [0.9, 0.5, 14]]) sparkle(x + a * w, y + b * h, s2);
-      },
-      over: () => {
-        gift(x + 40, y + h - 130, 110, 90, '#E9467A', '#F5BE3C');
-        gift(x + w - 150, y + h - 110, 96, 70, '#3D6BF5', '#FFFFFF');
-      },
-    });
-    for (const [dx, c] of [[-110, '#F5BE3C'], [0, '#FFD46B'], [110, '#F5BE3C']] as const) crown(x + w / 2 + dx, y + 70 - (dx ? 0 : 14), dx ? 30 : 38, c);
-    halo(x + num('hx', 186), y + num('hy', 184), num('hs', 50));
-    letter(70, 330, 520, 860, -0.035, [
+    // els tres Reis, al fons a la dreta
+    const kings: Array<[Partial<Parameters<typeof setLook>[0]>, string, string, number]> = [
+      [{ skin: '#EBBE9B', hairColor: '#E8E4DC', shirt: '#F2A516', shorts: '#6B5B45', shoe: '#6B5B45' }, '#7A1F2B', '#E5303F', 730],
+      [{ skin: '#E2A983', hairColor: '#6B4A3A', shirt: '#22A06B', shorts: '#2E5E3A', shoe: '#1E2633' }, '#2F5BEA', '#3FAE5A', 860],
+      [{ skin: '#6B4430', hairColor: '#141010', shirt: '#8B5CF6', shorts: '#3A4555', shoe: '#F2A516' }, '#F2A516', '#8B5CF6', 990],
+    ];
+    const ky = num('ky', 300), kw = 180, kh = 520;
+    for (const [look, cape, gem, kx] of kings) {
+      setLook({ ...look, glasses: 'none', beard: 'full', hair: kx === 730 ? 'long' : 'short', top: 'long', bottom: 'leggings', body: 'man', headband: 'none' }, () => true);
+      fitStage(q.get('kex') ?? 'saltos-de-tijera-jumping-jacks', 0, 'happy', kx - kw / 2, ky, kw, kh, num('kz', 2.2), {
+        bare: true, noMat: 'mat', dy: 0, angle: num('kang', 0), extra: (sc) => kingProps(sc, cape, gem),
+      });
+    }
+    setLook(FIT_LOOK, () => true);
+    // la carta, gran
+    letter(40, 300, 600, 900, -0.03, [
       ['Estimats Reis d’Orient:'],
       ['Aquest any m’he portat'],
       ['molt bé. He fet planxa'],
@@ -488,8 +518,12 @@ async function draw() {
       ['Signat: Fit  ♥', '#3D6BF5'],
       ['P.D.: Si porteu carbó,', '#5A6480'],
       ['que sigui de xocolata.', '#5A6480'],
-    ]);
-    brand('Bons Reis! (i que el torró no compti)');
+    ], 50, 64);
+    // Fit fent planxa en diagonal, amb aureola 3D
+    fitStage('plancha-frontal', num('t', 1500), 'happy', num('fx', 520), num('fy', 720), num('fw', 560), num('fh', 460), num('z', 1.12), {
+      bare: true, noMat: 'mat', angle: num('ang', -62), extra: halo3d,
+    });
+    brand('Bons Reis! (i que el torró no compti)', 40);
   } else {
     title('Quan l’app diu', '«Últims 10 segons»', 150);
     const x = 64, w = W - 128;
