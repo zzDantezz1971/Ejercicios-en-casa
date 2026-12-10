@@ -23,6 +23,21 @@
   .phone .scr img { position: absolute; left: 0; width: 100%; }
   .phone::after { content: ""; position: absolute; top: 16px; left: 50%; width: 74px; height: 19px; margin-left: -37px; border-radius: 10px; background: #06080E; }
   .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: linear-gradient(180deg, rgb(8 11 24 / 0), rgb(8 11 24 / .9)); }
+  /* variante con el texto a la izquierda y el móvil centrado a la derecha (?lay=side) */
+  #stage.side { text-align: left; }
+  #stage.side .logo { left: 40px; top: 0; margin: 0; width: 84px; height: 84px; border-radius: 20px; }
+  #stage.side .k { left: 40px; right: auto; top: 0; font-size: 17px; letter-spacing: .16em; }
+  #stage.side .k::before, #stage.side .k::after { display: none; }
+  #stage.side .t { left: 40px; right: auto; width: 250px; top: 0; }
+  #stage.side .t .w { font-size: 46px; }
+  #stage.side .t .b { font-size: 56px; }
+  #stage.side .swoosh { margin: 10px 0 0; width: 190px; }
+  #stage.side .sub { left: 40px; right: auto; width: 230px; font-size: 20px; }
+  #stage.side .spark { display: none; }
+  #stage.side .phone { left: auto; right: 34px; margin: 0; width: 228px; height: 474px; transform: rotate(4deg); }
+  #stage.side .fade { display: none; }
+  #stage.side .phone .scr { background: #0B0F19; }
+  #stage.side .phone .scr img { margin-top: 30px; }
 </style>
 </head>
 <body>
