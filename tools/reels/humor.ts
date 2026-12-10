@@ -49,7 +49,7 @@ function background() {
     g.fillStyle = gl; g.fillRect(0, 0, W, H);
   }
 }
-interface StageOpts { eyesClosed?: boolean; angle?: number; night?: boolean; under?: () => void; dy?: number }
+interface StageOpts { eyesClosed?: boolean; angle?: number; night?: boolean; under?: () => void; over?: () => void; dy?: number; dx?: number }
 /** Fit haciendo un ejercicio (instante `ms`) dentro del escenario gris de la app (o de noche). */
 function fitStage(id: string, ms: number, mood: Mood, x: number, y: number, w: number, h: number, zoom: number, o: StageOpts = {}) {
   const ex = CATALOG.get(id)!;
@@ -71,7 +71,8 @@ function fitStage(id: string, ms: number, mood: Mood, x: number, y: number, w: n
   g.fillStyle = st; g.fill();
   g.clip();
   o.under?.();
-  g.drawImage(glc, x, y + (o.dy ?? 0), w, h);
+  g.drawImage(glc, x + (o.dx ?? 0), y + (o.dy ?? 0), w, h);
+  o.over?.();
   g.restore();
 }
 /** Etiqueta redonda (pastilla) centrada en x. */
@@ -105,6 +106,49 @@ function drop(x: number, y: number, s: number) {
   g.fillStyle = '#8FC8FF'; g.fill();
 }
 
+/** Cama de lado: cabecero y almohada (detrás de Fit). */
+function bedBack(x: number, by: number, w: number) {
+  const wood = g.createLinearGradient(0, by - 200, 0, by + 150);
+  wood.addColorStop(0, '#8A5A3B'); wood.addColorStop(1, '#5C3A26');
+  rr(x + 14, by - 190, 34, 330, 14); g.fillStyle = wood; g.fill();
+  rr(x + 6, by - 206, 50, 30, 12); g.fillStyle = '#9C6A47'; g.fill();
+  // almohada
+  g.save(); g.translate(x + num('px', 105), by - num('py', 34)); g.rotate(-0.06);
+  const pg = g.createLinearGradient(0, -40, 0, 40); pg.addColorStop(0, '#F4F6FB'); pg.addColorStop(1, '#C9D1E3');
+  g.beginPath(); g.ellipse(0, 0, 78, 38, 0, 0, Math.PI * 2); g.fillStyle = pg; g.fill();
+  g.restore();
+}
+/** Colchón, edredón y patas (delante de Fit). `top` = altura del edredón sobre el colchón. */
+function bedFront(x: number, by: number, w: number, top: number) {
+  const x0 = x + 30, x1 = x + w + 20;
+  // colchón y somier
+  rr(x0, by, x1 - x0, 64, 16); g.fillStyle = '#E8ECF5'; g.fill();
+  const wood = g.createLinearGradient(0, by + 56, 0, by + 124);
+  wood.addColorStop(0, '#8A5A3B'); wood.addColorStop(1, '#5C3A26');
+  rr(x0 - 4, by + 56, x1 - x0 + 8, 66, 12); g.fillStyle = wood; g.fill();
+  for (const lx of [x0 + 20, x1 - 70]) { rr(lx, by + 116, 26, 36, 6); g.fillStyle = '#4A2E1E'; g.fill(); }
+  // edredón: desde el pecho hasta los pies, con el bulto de las rodillas
+  const sx = x + num('ex', 150), kx = x + num('kx', 370);
+  g.beginPath();
+  g.moveTo(sx, by + 40);
+  g.bezierCurveTo(sx - 6, by - top * 0.6, sx + 20, by - top, sx + 70, by - top);
+  g.bezierCurveTo(kx - 90, by - top, kx - 60, by - top - num('kh', 110), kx, by - top - num('kh', 110));
+  g.bezierCurveTo(kx + 70, by - top - num('kh', 110), kx + 90, by - top * 0.7, x1, by - top * 0.6);
+  g.lineTo(x1, by + 70); g.lineTo(sx + 10, by + 70); g.closePath();
+  const dv = g.createLinearGradient(0, by - top - 90, 0, by + 70);
+  dv.addColorStop(0, '#E9467A'); dv.addColorStop(1, '#A82556');
+  g.fillStyle = dv; g.fill();
+  // lunares del edredón
+  g.save(); g.clip();
+  g.fillStyle = 'rgba(255,255,255,.18)';
+  for (let i = 0; i < 40; i++) { g.beginPath(); g.arc(sx + (i % 10) * 34 + (Math.floor(i / 10) % 2) * 17, by - top - 80 + Math.floor(i / 10) * 40, 6, 0, Math.PI * 2); g.fill(); }
+  g.restore();
+  // embozo blanco
+  g.beginPath(); g.moveTo(sx, by + 40);
+  g.bezierCurveTo(sx - 6, by - top * 0.6, sx + 20, by - top, sx + 70, by - top);
+  g.lineTo(sx + 92, by - top + 4); g.bezierCurveTo(sx + 44, by - top + 6, sx + 22, by - top * 0.4, sx + 26, by + 40); g.closePath();
+  g.fillStyle = '#F4F6FB'; g.fill();
+}
 /** Despertador (como el del vídeo «Despertador»). */
 function alarm(cx: number, cy: number, sc: number, ringing: boolean, label?: string) {
   g.save(); g.translate(cx, cy); g.scale(sc, sc); g.rotate(ringing ? -0.12 : 0);
@@ -189,14 +233,19 @@ async function draw() {
         for (const [a, b, s2] of [[0.14, 0.3, 22], [0.86, 0.26, 26], [0.1, 0.56, 16], [0.9, 0.5, 18], [0.22, 0.17, 14]]) sparkle(x1 + a * w, y + b * h, s2);
       },
     });
-    fitStage(q.get('sleep') ?? 'torsion-lumbar-tumbado', num('sl', 0), 'relaxed', x2, y, w, h, num('z2', 1.35), {
-      eyesClosed: true, night: true, dy: 40,
-      under: () => { stars(x2, y, w, h * 0.6); moon(x2 + w * 0.8, y + 190, 42); },
+    const by = y + num('by', 520); // altura del colchón
+    fitStage(q.get('sleep') ?? 'mariposa-tumbado', num('sl', 0), 'relaxed', x2, y, w, h, num('z2', 1.2), {
+      eyesClosed: true, night: true, dy: num('dy2', 40), dx: num('dx2', 40), angle: q.get('ang2') === null ? undefined : num('ang2', 0),
+      under: () => {
+        stars(x2, y, w, h * 0.6); moon(x2 + w * 0.8, y + 190, 42);
+        bedBack(x2, by, w);
+      },
+      over: () => bedFront(x2, by, w, num('dt', 60)),
     });
     // despertadores: el de las 6 sonando; el de la realidad, ajornat
     alarm(x1 + w - 78, y + h - 290, 0.5, true, '06:00');
     alarm(x2 + 84, y + 150, 0.55, false, '09:47');
-    zzz(x2 + w * 0.6, y + h * 0.46);
+    zzz(x2 + w * 0.36, y + h * 0.4);
     pill('EXPECTATIVA', x1 + w / 2, y + 28, '#3D6BF5');
     pill('REALITAT', x2 + w / 2, y + 28, '#E9467A');
     caption(x1, y + h - 140, w, '45 MIN DE FORÇA', 'i un batut verd per esmorzar', '#F5BE3C');
