@@ -1,5 +1,5 @@
 /* Publicaciones de humor para Instagram (1080 × 1350) con Fit, en el estilo azul de los anuncios.
-   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis | anynou. window.ready dice cuándo está dibujada. */
+   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis | anynou | fit1…fit6 (presentació d'en Fit). window.ready dice cuándo está dibujada. */
 import '@fontsource/barlow/latin-500.css';
 import '@fontsource/barlow/latin-600.css';
 import '@fontsource/barlow/latin-600-italic.css';
@@ -510,12 +510,63 @@ function stat(x: number, y: number, w: number, label: string, value: string, col
   text(value, x + 22, y + 88, '700 48px "Barlow Condensed"', color, 'left');
 }
 
+/* ---------- Presentació d'en Fit (carrusel) ---------- */
+/** Fit sense quadre, amb resplendor i ombra suau a terra. `t` = fracció del moviment. */
+function fitFree(id: string, t: number, mood: Mood, x: number, y: number, w: number, h: number, zoom: number, o: StageOpts & { glow?: string; shadowY?: number; shadowW?: number } = {}) {
+  const ex = CATALOG.get(id)!;
+  fitStage(id, t * new MannequinScene(ex.motion).motion.total, mood, x, y, w, h, zoom, {
+    bare: true, noMat: true, ...o,
+    under: () => {
+      const cx = x + w / 2, cy = y + h * 0.45, rad = Math.min(w, h) * 0.5;
+      const gl = g.createRadialGradient(cx, cy, 0, cx, cy, rad);
+      gl.addColorStop(0, o.glow ?? 'rgba(91,134,255,.30)'); gl.addColorStop(1, 'rgba(91,134,255,0)');
+      g.fillStyle = gl; g.fillRect(x, y, w, h);
+      if (o.shadowY !== undefined) { g.beginPath(); g.ellipse(cx + (o.dx ?? 0), y + o.shadowY, o.shadowW ?? w * 0.3, (o.shadowW ?? w * 0.3) * 0.15, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(0,0,0,.35)'; g.fill(); }
+      o.under?.();
+    },
+  });
+}
+/** Puntets del carrusel (pàgina i de n). */
+function dots(i: number, n: number, y = 1196) {
+  for (let k = 0; k < n; k++) { g.beginPath(); g.arc(W / 2 + (k - (n - 1) / 2) * 30, y, k === i ? 8 : 6, 0, Math.PI * 2); g.fillStyle = k === i ? '#F5BE3C' : 'rgba(255,255,255,.3)'; g.fill(); }
+}
+/** Bafarada amb punta cap a (tx, ty); `w` d'amplada, una línia. */
+function speech(cx: number, cy: number, label: string, size: number, fill: string, fg: string, tx: number, ty: number) {
+  g.font = `700 ${size}px "Barlow Condensed"`;
+  const w = g.measureText(label).width + size * 1.1, h = size * 1.55;
+  g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 16; g.shadowOffsetY = 6;
+  rr(cx - w / 2, cy - h / 2, w, h, h / 2); g.fillStyle = fill; g.fill();
+  const bx = Math.max(cx - w / 2 + h * 0.6, Math.min(cx + w / 2 - h * 0.6, tx));
+  const by = ty > cy ? cy + h / 2 - 2 : cy - h / 2 + 2;
+  g.beginPath(); g.moveTo(bx - size * 0.32, by); g.lineTo(tx, ty); g.lineTo(bx + size * 0.32, by); g.closePath(); g.fill();
+  g.restore();
+  text(label, cx, cy + size * 0.36, `700 ${size}px "Barlow Condensed"`, fg);
+}
+/** Medalla 3D amb cinta. */
+function medal3d(cx: number, cy: number, size: number, color: string, ribbon: string, num2: string) {
+  // cinta 2D (darrere)
+  g.save(); g.translate(cx, cy - size * 0.32);
+  for (const sgn of [-1, 1]) {
+    g.beginPath(); g.moveTo(sgn * size * 0.06, 0); g.lineTo(sgn * size * 0.34, -size * 0.62); g.lineTo(sgn * size * 0.1, -size * 0.62); g.lineTo(-sgn * size * 0.14, 0); g.closePath();
+    g.fillStyle = ribbon; g.fill(); g.fillStyle = 'rgba(0,0,0,.18)'; if (sgn > 0) g.fill();
+  }
+  g.restore();
+  prop3d((sc) => {
+    const met = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.18, roughness: 0.35, metalness: 0.35 });
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.16, 48), met); disc.rotation.x = Math.PI / 2; sc.add(disc);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(1, 0.09, 12, 48), met); sc.add(rim);
+    const inner = new THREE.Mesh(new THREE.TorusGeometry(0.74, 0.04, 10, 48), met); inner.position.z = 0.09; sc.add(inner);
+    sc.rotation.set(0.12, -0.35, 0);
+  }, cx, cy, size, size, [0, 0, 4.6], [0, 0, 0], 30);
+  text(num2, cx, cy + size * 0.13, `800 italic ${Math.round(size * 0.36)}px "Barlow Condensed"`, 'rgba(70,40,0,.55)');
+}
+
 const v = new URLSearchParams(location.search).get('v') ?? 'dilluns';
 const q = new URLSearchParams(location.search);
 const num = (k: string, d: number) => Number(q.get(k) ?? d);
 
 async function draw() {
-  await Promise.all(['700 86px "Barlow Condensed"', 'italic 800 100px "Barlow Condensed"', '500 32px Barlow', '600 24px Barlow', 'italic 600 34px Barlow', '700 44px Caveat', '600 28px Barlow', '600 48px Barlow', '600 40px Barlow', '700 50px Caveat', '700 58px Caveat', 'italic 800 100px "Barlow Condensed"', 'italic 800 88px "Barlow Condensed"', '700 76px "Barlow Condensed"', '600 24px Barlow', '600 22px Barlow', '700 60px "Barlow Condensed"', '700 52px "Barlow Condensed"', '700 44px "Barlow Condensed"', '700 92px "Barlow Condensed"'].map((f) => document.fonts.load(f)));
+  await Promise.all(['700 86px "Barlow Condensed"', 'italic 800 100px "Barlow Condensed"', '500 32px Barlow', '600 24px Barlow', 'italic 600 34px Barlow', '700 44px Caveat', '600 28px Barlow', '600 48px Barlow', '600 40px Barlow', '700 50px Caveat', '700 58px Caveat', 'italic 800 100px "Barlow Condensed"', 'italic 800 88px "Barlow Condensed"', '700 76px "Barlow Condensed"', '600 24px Barlow', '600 22px Barlow', '700 60px "Barlow Condensed"', '700 52px "Barlow Condensed"', '700 44px "Barlow Condensed"', '700 92px "Barlow Condensed"', 'italic 800 170px "Barlow Condensed"', 'italic 800 130px "Barlow Condensed"', '700 54px "Barlow Condensed"', '600 40px Barlow', '700 46px "Barlow Condensed"', 'italic 800 190px "Barlow Condensed"', '700 34px "Barlow Condensed"', '700 30px "Barlow Condensed"', 'italic 600 30px Barlow', '600 42px Barlow', '500 28px Barlow', '600 34px Barlow', '600 36px Barlow', 'italic 800 100px "Barlow Condensed"', '700 50px "Barlow Condensed"'].map((f) => document.fonts.load(f)));
   await document.fonts.ready;
   await new Promise((res) => (logo.complete ? res(0) : (logo.onload = () => res(0))));
   background();
@@ -631,6 +682,96 @@ async function draw() {
       }, extra: halo3d,
     });
     brand('Bons Reis! (i que el torró no compti)', 40);
+  } else if (v === 'pose') {
+    fitFree(q.get('ex') ?? 'inclinaciones-laterales-de-tronco', num('t', 0.25), 'happy', 140, 100, 800, 1100, num('z', 1.1), { angle: q.get('ang') === null ? undefined : num('ang', 0) });
+  } else if (v === 'fit1') {
+    confetti(40, 5, [0, 0, W, H - 140], [[140, 60, 800, 330]]);
+    text('HOLA!', W / 2, 200, 'italic 800 170px "Barlow Condensed"', '#FFFFFF');
+    text('SOC EN FIT', W / 2, 330, 'italic 800 130px "Barlow Condensed"', '#5B86FF');
+    fitFree(q.get('ex') ?? 'paso-lateral-con-brazos', num('t', 0.25), 'happy', 90, 350, 900, 800, num('z', 1.08), { shadowY: num('shy', 735), shadowW: 170, glow: 'rgba(245,190,60,.30)', angle: q.get('ang') === null ? undefined : num('ang', 0), dy: num('dy', 0) });
+    speech(820, 410, 'Som-hi!', 54, '#F5BE3C', '#141B33', 640, 500);
+    text('El teu entrenador 3D, dins del mòbil', W / 2, 1160, '600 40px Barlow', '#DCE2F0');
+    pill('Llisca  ➜', W - 150, 1210, 'rgba(255,255,255,.12)', '#FFFFFF', 30);
+    brand('');
+  } else if (v === 'fit2') {
+    title('Faig cada exercici', 'amb tu, en 3D', 140);
+    const sq = 'sentadillas-sin-peso', jj = 'saltos-de-tijera-jumping-jacks', pl = 'plancha-frontal';
+    const lab = (s2: string, cx: number, y: number) => pill(s2, cx, y, 'rgba(8,11,24,.75)', '#FFFFFF', 30);
+    fitStage(sq, 0.4 * new MannequinScene(CATALOG.get(sq)!.motion).motion.total, 'effort', 55, 290, 475, 480, num('z1', 1.5), { angle: 25 });
+    lab('Esquats', 55 + 237, 700);
+    fitStage(jj, 0.5 * new MannequinScene(CATALOG.get(jj)!.motion).motion.total, 'happy', 550, 290, 475, 480, num('z2', 1.05), { dy: 20 });
+    lab('Salts de tisora', 550 + 237, 700);
+    fitStage(pl, 1500, 'effort', 55, 790, 970, 250, num('z3', 0.7), { angle: num('ang3', -62), dy: num('dy3', -10) });
+    lab('Planxa', 930, 958);
+    text('269 EXERCICIS', W / 2, 1140, 'italic 800 100px "Barlow Condensed"', '#F5BE3C');
+    brand('Jo te’ls ensenyo, tu només copies', 36);
+  } else if (v === 'fit3') {
+    title('Parlo', 'la teva llengua', 140);
+    fitFree('saltos-de-tijera-jumping-jacks', 0.5, 'happy', 0, 330, 500, 820, num('z', 1.25), { shadowY: num('shy', 760), shadowW: 140, glow: 'rgba(245,190,60,.28)' });
+    const rows: Array<[string, string, boolean]> = [['Català', 'Som-hi!', true], ['Castellano', '¡Vamos!', true], ['English', 'Let’s go!', true], ['Galego', 'Imos!', false], ['Euskara', 'Goazen!', false]];
+    rows.forEach(([name, hi, ok], i) => {
+      const x = 500, y = 320 + i * 150, w = 530, h = 128;
+      rr(x, y, w, h, 28);
+      g.fillStyle = ok ? 'rgba(8,11,24,.85)' : 'rgba(8,11,24,.55)'; g.fill();
+      g.lineWidth = 3; g.strokeStyle = ok ? 'rgba(91,134,255,.55)' : 'rgba(245,190,60,.8)';
+      if (!ok) g.setLineDash([12, 10]); g.stroke(); g.setLineDash([]);
+      text(name, x + 34, y + 62, '700 54px "Barlow Condensed"', '#FFFFFF', 'left');
+      text(`«${hi}»`, x + 34, y + 104, 'italic 600 30px Barlow', '#AEB8D6', 'left');
+      if (ok) {
+        g.beginPath(); g.arc(x + w - 64, y + h / 2, 30, 0, Math.PI * 2); g.fillStyle = '#3D6BF5'; g.fill();
+        g.strokeStyle = '#FFFFFF'; g.lineWidth = 7; g.lineCap = 'round'; g.lineJoin = 'round';
+        g.beginPath(); g.moveTo(x + w - 78, y + h / 2 + 1); g.lineTo(x + w - 68, y + h / 2 + 11); g.lineTo(x + w - 50, y + h / 2 - 9); g.stroke(); g.lineCap = 'butt';
+      } else {
+        g.font = '700 34px "Barlow Condensed"'; const pw = g.measureText('AVIAT').width + 40;
+        rr(x + w - 30 - pw, y + h / 2 - 27, pw, 54, 27); g.fillStyle = '#F5BE3C'; g.fill();
+        text('AVIAT', x + w - 30 - pw / 2, y + h / 2 + 12, '700 34px "Barlow Condensed"', '#141B33');
+      }
+    });
+    speech(250, 330, 'Som-hi!', 50, '#F5BE3C', '#141B33', 230, 420);
+    text('Et dic cada exercici en veu alta', W / 2, 1140, '600 42px Barlow', '#FFFFFF');
+    brand('Avisos de veu mentre entrenes', 34);
+  } else if (v === 'fit4') {
+    title('Fes-me', 'a la teva manera', 140);
+    const looks = [
+      FIT_LOOK,
+      { body: 'woman', skin: '#F6D3BC', hair: 'ponytail', hairColor: '#B5482A', shirt: '#EC4899', shorts: '#1E2633', shoe: '#F3F5F8', top: 'tank', bottom: 'leggings', glasses: 'none', beard: 'none' },
+      { skin: '#EBBE9B', hair: 'short', hairColor: '#3B2A20', beard: 'full', shirt: '#22A06B', shorts: '#3A4555', shoe: '#F2A516', top: 'tee', bottom: 'shorts', glasses: 'normal' },
+      { body: 'woman', skin: '#6B4430', hair: 'bun', hairColor: '#141010', shirt: '#8B5CF6', shorts: '#1E2633', shoe: '#14B8A6', top: 'long', bottom: 'leggings', glasses: 'none', beard: 'none', headband: 'sport' },
+    ] as const;
+    const ts = [0.5, 0.25, 0.5, 0.25];
+    looks.forEach((lk, i) => {
+      setLook(lk as Parameters<typeof setLook>[0], () => true);
+      fitFree('saltos-de-tijera-jumping-jacks', ts[i], 'happy', 30 + i * 255, 300, 255, 760, num('z', 2.2), { shadowY: num('shy', 632), shadowW: 80, glow: ['rgba(91,134,255,.30)', 'rgba(236,72,153,.28)', 'rgba(34,160,107,.28)', 'rgba(139,92,246,.30)'][i] });
+    });
+    setLook(FIT_LOOK, () => true);
+    text('Pell · Cabell · Barba · Ulleres · Roba · Colors', W / 2, 1110, '600 40px Barlow', '#FFFFFF');
+    text('Algunes opcions són prémium', W / 2, 1160, '500 28px Barlow', '#8E9AC0');
+    brand('Tria com vols que sigui', 34);
+  } else if (v === 'fit5') {
+    title('Et motivo', 'cada dia', 140);
+    fitFree('saltos-de-tijera-jumping-jacks', 0.5, 'happy', 560, 300, 500, 860, num('z', 1.22), { shadowY: num('shy', 700), shadowW: 140, glow: 'rgba(245,190,60,.30)' });
+    medal3d(190, 470, 190, '#F5BE3C', '#E9467A', '');
+    medal3d(400, 430, 170, '#D6DCE8', '#3D6BF5', '');
+    medal3d(300, 640, 160, '#D08A4E', '#22A06B', '');
+    text('72', 290, 900, 'italic 800 190px "Barlow Condensed"', '#F5BE3C');
+    text('MEDALLES PER GUANYAR', 290, 960, '700 48px "Barlow Condensed"', '#FFFFFF');
+    rr(80, 1010, 420, 110, 28); g.fillStyle = 'rgba(8,11,24,.85)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 2; g.stroke();
+    flame(140, 1068, 36);
+    text('Ratxa de 12 dies', 190, 1082, '700 46px "Barlow Condensed"', '#FFFFFF', 'left');
+    brand('Cada dia compta', 34);
+  } else if (v === 'fit6') {
+    title('Comença', 'amb mi avui', 140);
+    fitFree('sentadillas-sin-peso', 0.4, 'effort', 0, 300, 520, 860, num('z', 1.6), { angle: 25, shadowY: num('shy', 760), shadowW: 150, glow: 'rgba(91,134,255,.32)' });
+    const items = ['10 minuts al dia', 'A casa, sense material', '7 dies de prova gratis'];
+    items.forEach((it, i) => {
+      const y = 430 + i * 150;
+      g.beginPath(); g.arc(560, y - 18, 34, 0, Math.PI * 2); g.fillStyle = '#3D6BF5'; g.fill();
+      g.strokeStyle = '#FFFFFF'; g.lineWidth = 8; g.lineCap = 'round'; g.lineJoin = 'round';
+      g.beginPath(); g.moveTo(544, y - 17); g.lineTo(555, y - 6); g.lineTo(576, y - 29); g.stroke(); g.lineCap = 'butt';
+      text(it, 615, y, '700 52px "Barlow Condensed"', '#FFFFFF', 'left');
+    });
+    pill('Enllaç a la bio', 780, 900, '#F5BE3C', '#141B33', 50);
+    brand('Al teu mòbil o al web', 34);
   } else if (v === 'anynou') {
     confetti(110, 21, [0, 0, W, H - 120], [[230, 300, 620, 200], [320, 80, 460, 190], [530, 960, 530, 250]]);
     const yg = g.createRadialGradient(W / 2, 170, 0, W / 2, 170, 420); yg.addColorStop(0, 'rgba(245,190,60,.35)'); yg.addColorStop(1, 'rgba(245,190,60,0)'); g.fillStyle = yg; g.fillRect(0, 0, W, 420);
