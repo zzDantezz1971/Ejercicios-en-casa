@@ -10,7 +10,7 @@ type Cover = { /** frase dorada de arriba (si no, «Exercicis en català»; «|�
 const COVERS: Record<string, Cover> = {
   taules: { white: 'Crea la teva', blue: 'taula d’exercicis', sub: 'Personalitzada, fàcil i al teu ritme.', shot: 't-sheet', shotTop: -0.3 },
   entreno: { white: 'Un entrenament', blue: 'per dins', sub: 'Guiat pas a pas i amb veu en català.', shot: 'e-ex', shotTop: 0 },
-  gimnas: { k: 'Exercicis i veus|en català', white: 'El teu gimnàs', blue: 'a casa', sub: 'Gratis, sense anuncis i sense registres.', shot: 'home', shotTop: 0 },
+  gimnas: { k: 'Exercicis i veus|en català', white: 'El teu gimnàs', blue: 'a casa', sub: 'Gratis, sense anuncis i sense registres.', shot: 'e-pes', shotTop: 0 },
   perami: { white: 'Una taula feta', blue: 'per a tu', sub: 'Tria objectiu, zona i temps: la resta, l’app.', shot: 'c-res', shotTop: 0 },
   progres: { white: 'Segueix el teu', whiteSide: 'Segueix|el teu', blue: 'progrés', sub: 'Resum de la setmana, calendari i medalles.', shot: 'h-week', shotTop: 0 },
 };
