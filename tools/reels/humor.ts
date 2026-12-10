@@ -1,5 +1,5 @@
 /* Publicaciones de humor para Instagram (1080 × 1350) con Fit, en el estilo azul de los anuncios.
-   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis. window.ready dice cuándo está dibujada. */
+   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis | anynou. window.ready dice cuándo está dibujada. */
 import '@fontsource/barlow/latin-500.css';
 import '@fontsource/barlow/latin-600.css';
 import '@fontsource/barlow/latin-600-italic.css';
@@ -7,6 +7,9 @@ import '@fontsource/barlow-condensed/latin-700.css';
 import '@fontsource/barlow-condensed/latin-800-italic.css';
 import '@fontsource/caveat/latin-700.css';
 import * as THREE from 'three';
+import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js';
+import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
+import helvetikerBold from 'three/examples/fonts/helvetiker_bold.typeface.json';
 import { CATALOG } from '../../src/data/catalog';
 import { MannequinScene, type Mood } from '../../src/figure/Mannequin';
 import { DEFAULT_ANGLES } from '../../src/data/defaultAngles';
@@ -380,6 +383,71 @@ function kingProps(sc: MannequinScene, cape: string, gem: string) {
   const trim = new THREE.Mesh(new THREE.TorusGeometry(12, 1.6, 10, 40), gold); trim.rotation.x = Math.PI / 2; trim.position.set(neck.x, top, neck.z); sc.scene.add(trim);
 }
 
+/* ---------- Any nou ---------- */
+/** Número del año en 3D, dorado. */
+function year3d(label: string, cx: number, cy: number, w: number, h: number) {
+  const font = new FontLoader().parse(helvetikerBold as unknown as Parameters<FontLoader['parse']>[0]);
+  prop3d((sc) => {
+    const geo = new TextGeometry(label, { font, size: 1, depth: 0.28, curveSegments: 8, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.035, bevelSegments: 3 });
+    geo.center();
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: '#FFD46B', emissive: '#F5A516', emissiveIntensity: 0.6, roughness: 0.25, metalness: 0.5 }));
+    m.rotation.set(-0.12, -0.18, 0.04); sc.add(m);
+  }, cx, cy, w, h, [0, 0.3, 5.0], [0, 0, 0], 26);
+}
+/** Gorrito de fiesta 3D sobre la cabeza. */
+function partyHat(sc: MannequinScene) {
+  const { c, up } = headAxes(sc);
+  const cv = document.createElement('canvas'); cv.width = 64; cv.height = 256;
+  const t = cv.getContext('2d')!;
+  const cols = ['#E9467A', '#F5BE3C', '#3D6BF5', '#4CD38A'];
+  for (let i = 0; i < 8; i++) { t.fillStyle = cols[i % 4]; t.fillRect(0, i * 32, 64, 32); }
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = THREE.RepeatWrapping; tex.repeat.set(3, 1);
+  const hat = new THREE.Mesh(new THREE.ConeGeometry(6.2, 15, 32), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.5 }));
+  hat.position.copy(c).addScaledVector(up, 14.5);
+  hat.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), up);
+  sc.scene.add(hat);
+  const pom = new THREE.Mesh(new THREE.SphereGeometry(2.2, 16, 12), new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.9 }));
+  pom.position.copy(c).addScaledVector(up, 22.5); sc.scene.add(pom);
+}
+/** Confeti de colores repartido por la imagen. */
+function confetti(n: number, seed: number, area: [number, number, number, number], avoid: Array<[number, number, number, number]> = []) {
+  const rn = rnd(seed), cols = ['#E9467A', '#F5BE3C', '#5B86FF', '#4CD38A', '#FFFFFF', '#FF7FA8'];
+  for (let i = 0; i < n; i++) {
+    const x = area[0] + rn() * area[2], y = area[1] + rn() * area[3];
+    if (avoid.some(([ax, ay, aw, ah]) => x > ax && x < ax + aw && y > ay && y < ay + ah)) continue;
+    g.save(); g.translate(x, y); g.rotate(rn() * Math.PI); g.fillStyle = cols[i % cols.length]; g.globalAlpha = 0.55 + rn() * 0.45;
+    if (i % 3 === 0) { g.beginPath(); g.arc(0, 0, 5, 0, Math.PI * 2); g.fill(); } else g.fillRect(-9, -4, 18, 8);
+    g.restore();
+  }
+}
+/** Llama de racha. */
+function flame(cx: number, cy: number, s: number) {
+  const f = g.createLinearGradient(0, cy - s, 0, cy + s * 0.6); f.addColorStop(0, '#F5BE3C'); f.addColorStop(1, '#E9467A');
+  g.beginPath(); g.moveTo(cx, cy - s);
+  g.bezierCurveTo(cx + s * 0.9, cy - s * 0.2, cx + s * 0.7, cy + s * 0.6, cx, cy + s * 0.6);
+  g.bezierCurveTo(cx - s * 0.7, cy + s * 0.6, cx - s * 0.8, cy, cx - s * 0.3, cy - s * 0.4);
+  g.quadraticCurveTo(cx - s * 0.1, cy - s * 0.1, cx, cy - s); g.fillStyle = f; g.fill();
+  g.beginPath(); g.ellipse(cx, cy + s * 0.25, s * 0.25, s * 0.32, 0, 0, Math.PI * 2); g.fillStyle = '#FFE7A0'; g.fill();
+}
+/** Calendario de enero con los primeros días hechos. */
+function januaryCard(x: number, y: number, w: number, h: number, done: number) {
+  rr(x, y, w, h, 30); g.fillStyle = 'rgba(8,11,24,.94)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 2; g.stroke();
+  text('GENER 2027', x + 30, y + 58, '700 44px "Barlow Condensed"', '#FFFFFF', 'left');
+  flame(x + w - 128, y + 40, 24);
+  text(`${done} dies`, x + w - 28, y + 56, '700 34px "Barlow Condensed"', '#F5BE3C', 'right');
+  const days = ['Dl', 'Dt', 'Dc', 'Dj', 'Dv', 'Ds', 'Dg'], cw = (w - 40) / 7, top = y + 104;
+  days.forEach((d, i) => text(d, x + 20 + cw * (i + 0.5), top, '600 22px Barlow', '#AEB8D6'));
+  // l'1 de gener de 2027 és divendres
+  for (let d = 1; d <= 31; d++) {
+    const k = d + 3, col = k % 7, row = Math.floor(k / 7), cx = x + 20 + cw * (col + 0.5), cy = top + 44 + row * 52;
+    if (d <= done) {
+      g.beginPath(); g.arc(cx, cy - 8, 21, 0, Math.PI * 2); g.fillStyle = '#3D6BF5'; g.fill();
+      g.strokeStyle = '#FFFFFF'; g.lineWidth = 4; g.lineCap = 'round'; g.lineJoin = 'round';
+      g.beginPath(); g.moveTo(cx - 9, cy - 8); g.lineTo(cx - 2, cy - 1); g.lineTo(cx + 10, cy - 16); g.stroke();
+    } else text(String(d), cx, cy, `600 24px Barlow`, d === done + 1 ? '#F5BE3C' : '#DCE2F0');
+  }
+}
+
 /** Despertador (como el del vídeo «Despertador»). */
 function alarm(cx: number, cy: number, sc: number, ringing: boolean, label?: string) {
   g.save(); g.translate(cx, cy); g.scale(sc, sc); g.rotate(ringing ? -0.12 : 0);
@@ -447,7 +515,7 @@ const q = new URLSearchParams(location.search);
 const num = (k: string, d: number) => Number(q.get(k) ?? d);
 
 async function draw() {
-  await Promise.all(['700 86px "Barlow Condensed"', 'italic 800 100px "Barlow Condensed"', '500 32px Barlow', '600 24px Barlow', 'italic 600 34px Barlow', '700 44px Caveat', '600 28px Barlow', '600 48px Barlow', '600 40px Barlow', '700 50px Caveat', '700 58px Caveat', 'italic 800 100px "Barlow Condensed"'].map((f) => document.fonts.load(f)));
+  await Promise.all(['700 86px "Barlow Condensed"', 'italic 800 100px "Barlow Condensed"', '500 32px Barlow', '600 24px Barlow', 'italic 600 34px Barlow', '700 44px Caveat', '600 28px Barlow', '600 48px Barlow', '600 40px Barlow', '700 50px Caveat', '700 58px Caveat', 'italic 800 100px "Barlow Condensed"', 'italic 800 88px "Barlow Condensed"', '700 76px "Barlow Condensed"', '600 24px Barlow', '600 22px Barlow', '700 60px "Barlow Condensed"', '700 52px "Barlow Condensed"', '700 44px "Barlow Condensed"'].map((f) => document.fonts.load(f)));
   await document.fonts.ready;
   await new Promise((res) => (logo.complete ? res(0) : (logo.onload = () => res(0))));
   background();
@@ -563,6 +631,32 @@ async function draw() {
       }, extra: halo3d,
     });
     brand('Bons Reis! (i que el torró no compti)', 40);
+  } else if (v === 'anynou') {
+    confetti(110, 21, [0, 0, W, H - 120], [[230, 300, 620, 200], [320, 80, 460, 190]]);
+    const yg = g.createRadialGradient(W / 2, 170, 0, W / 2, 170, 420); yg.addColorStop(0, 'rgba(245,190,60,.35)'); yg.addColorStop(1, 'rgba(245,190,60,0)'); g.fillStyle = yg; g.fillRect(0, 0, W, 420);
+    year3d('2027', W / 2, 172, 900, 300);
+    text('EL PROPÒSIT', W / 2, 382, '700 76px "Barlow Condensed"', '#FFFFFF');
+    text('QUE SÍ COMPLIRÀS', W / 2, 470, 'italic 800 88px "Barlow Condensed"', '#5B86FF');
+    // Fit fent jumping jacks amb barret de festa
+    const jj = CATALOG.get('saltos-de-tijera-jumping-jacks')!;
+    const fx = num('fx', 20), fy = num('fy', 510), fw = num('fw', 520), fh = num('fh', 690);
+    fitStage(jj.id, num('jj', 0.5) * new MannequinScene(jj.motion).motion.total, 'happy', fx, fy, fw, fh, num('z', 1.3), {
+      bare: true, noMat: true, extra: partyHat,
+      under: () => {
+        const glow = g.createRadialGradient(fx + fw / 2, fy + fh * 0.45, 0, fx + fw / 2, fy + fh * 0.45, 250);
+        glow.addColorStop(0, 'rgba(245,190,60,.28)'); glow.addColorStop(1, 'rgba(245,190,60,0)');
+        g.fillStyle = glow; g.fillRect(fx, fy, fw, fh);
+        g.beginPath(); g.ellipse(fx + fw / 2, fy + num('shy', 640), 150, 22, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(0,0,0,.35)'; g.fill();
+      },
+    });
+    for (const [a, b, s2] of [[90, 620, 22], [470, 560, 18], [60, 900, 14], [500, 840, 16]]) sparkle(a, b, s2);
+    januaryCard(560, 530, 460, 420, num('done', 6));
+    // la frase
+    rr(560, 975, 460, 215, 30); g.fillStyle = 'rgba(8,11,24,.94)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 2; g.stroke();
+    text('No cal 1 hora al gimnàs.', 590, 1032, '700 44px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('Amb 10 minuts', 590, 1102, '700 60px "Barlow Condensed"', '#F5BE3C', 'left');
+    text('al dia n’hi ha prou.', 590, 1162, '700 52px "Barlow Condensed"', '#F5BE3C', 'left');
+    brand('Comença l’any amb Kasa Fit!', 40);
   } else {
     title('Quan l’app diu', '«Últims 10 segons»', 150);
     const x = 64, w = W - 128;
