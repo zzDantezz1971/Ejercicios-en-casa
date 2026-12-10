@@ -447,7 +447,7 @@ const q = new URLSearchParams(location.search);
 const num = (k: string, d: number) => Number(q.get(k) ?? d);
 
 async function draw() {
-  await Promise.all(['700 86px "Barlow Condensed"', 'italic 800 100px "Barlow Condensed"', '500 32px Barlow', '600 24px Barlow', 'italic 600 34px Barlow', '700 44px Caveat', '600 28px Barlow', '600 48px Barlow', '600 40px Barlow', '700 50px Caveat'].map((f) => document.fonts.load(f)));
+  await Promise.all(['700 86px "Barlow Condensed"', 'italic 800 100px "Barlow Condensed"', '500 32px Barlow', '600 24px Barlow', 'italic 600 34px Barlow', '700 44px Caveat', '600 28px Barlow', '600 48px Barlow', '600 40px Barlow', '700 50px Caveat', '700 58px Caveat', 'italic 800 100px "Barlow Condensed"'].map((f) => document.fonts.load(f)));
   await document.fonts.ready;
   await new Promise((res) => (logo.complete ? res(0) : (logo.onload = () => res(0))));
   background();
@@ -512,38 +512,32 @@ async function draw() {
     equivCard(cx, 890, cw, 290, () => canelons3d(cx + 98, 890 + 150), 'Dinar de Sant Esteve', ['MILLOR NO', 'HO CALCULEM'], '#FF7FA8');
     brand('Bones festes (i bon tiberi)!', 48);
   } else if (v === 'reis') {
-    title('La carta', 'als Reis d’en Fit', 150);
-    for (const [sx, sy, s2] of [[70, 290, 18], [1010, 300, 14], [660, 330, 12], [1030, 700, 16], [700, 760, 12], [44, 1230, 0], [1000, 1170, 14], [600, 1215, 10], [150, 270, 10], [960, 250, 10]]) if (s2) sparkle(sx, sy, s2);
+    // títol a la columna de la dreta: la carta pot ocupar tota l'alçada
+    const tc = num('tc', 858);
+    text('LA CARTA', tc, 132, '700 86px "Barlow Condensed"', '#FFFFFF');
+    text('ALS REIS', tc, 232, 'italic 800 100px "Barlow Condensed"', '#5B86FF');
+    text('D’EN FIT', tc, 330, 'italic 800 100px "Barlow Condensed"', '#5B86FF');
+    for (const [sx, sy, s2] of [[690, 60, 16], [1030, 80, 12], [1040, 300, 14], [670, 380, 12], [1040, 820, 16], [690, 860, 12], [1010, 1180, 14], [600, 1215, 10], [660, 200, 10]]) sparkle(sx, sy, s2);
     g.fillStyle = 'rgba(255,255,255,.7)';
-    for (const [dx, dy] of [[640, 300], [700, 280], [1050, 380], [1040, 560], [680, 700], [990, 760], [1050, 1120], [560, 1180], [30, 260], [250, 280]]) { g.beginPath(); g.arc(dx, dy, 2.6, 0, Math.PI * 2); g.fill(); }
-    star3d(num('sx', 840), num('sy', 320), num('ss', 90));
-    // els tres Reis, al fons a la dreta
+    for (const [dx, dy] of [[760, 40], [940, 30], [1050, 180], [680, 290], [1055, 560], [660, 700], [990, 880], [1050, 1120], [700, 1180]]) { g.beginPath(); g.arc(dx, dy, 2.6, 0, Math.PI * 2); g.fill(); }
+    star3d(num('sx', 720), num('sy', 410), num('ss', 84));
+    // els tres Reis, a la dreta
     const kings: Array<[Partial<Parameters<typeof setLook>[0]>, string, string, number]> = [
-      [{ skin: '#EBBE9B', hairColor: '#E8E4DC', shirt: '#F2A516', shorts: '#6B5B45', shoe: '#6B5B45' }, '#7A1F2B', '#E5303F', 800],
-      [{ skin: '#E2A983', hairColor: '#6B4A3A', shirt: '#22A06B', shorts: '#2E5E3A', shoe: '#1E2633' }, '#2F5BEA', '#3FAE5A', 900],
-      [{ skin: '#6B4430', hairColor: '#141010', shirt: '#8B5CF6', shorts: '#3A4555', shoe: '#F2A516' }, '#F2A516', '#8B5CF6', 1000],
+      [{ skin: '#EBBE9B', hairColor: '#E8E4DC', shirt: '#F2A516', shorts: '#6B5B45', shoe: '#6B5B45' }, '#7A1F2B', '#E5303F', 745],
+      [{ skin: '#E2A983', hairColor: '#6B4A3A', shirt: '#22A06B', shorts: '#2E5E3A', shoe: '#1E2633' }, '#2F5BEA', '#3FAE5A', 870],
+      [{ skin: '#6B4430', hairColor: '#141010', shirt: '#8B5CF6', shorts: '#3A4555', shoe: '#F2A516' }, '#F2A516', '#8B5CF6', 995],
     ];
-    const ky = num('ky', 390), kw = 120, kh = 440;
+    const ky = num('ky', 390), kw = 150, kh = 470;
     for (const [look, cape, gem, kx] of kings) {
-      setLook({ ...look, glasses: 'none', beard: 'full', hair: kx === 800 ? 'long' : 'short', top: 'long', bottom: 'leggings', body: 'man', headband: 'none' }, () => true);
-      fitStage(q.get('kex') ?? 'saltos-de-tijera-jumping-jacks', 0, 'happy', kx - kw / 2, ky, kw, kh, num('kz', 2.05), {
+      setLook({ ...look, glasses: 'none', beard: 'full', hair: kx === 745 ? 'long' : 'short', top: 'long', bottom: 'leggings', body: 'man', headband: 'none' }, () => true);
+      fitStage(q.get('kex') ?? 'saltos-de-tijera-jumping-jacks', 0, 'happy', kx - kw / 2, ky, kw, kh, num('kz', 2.15), {
         bare: true, noMat: true, dy: 0, angle: num('kang', 0), extra: (sc) => kingProps(sc, cape, gem),
-        under: () => { g.beginPath(); g.ellipse(kx, ky + num('kf', 326), 48, 9, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(0,0,0,.4)'; g.fill(); },
+        under: () => { g.beginPath(); g.ellipse(kx, ky + num('kf', 360), 54, 10, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(0,0,0,.4)'; g.fill(); },
       });
     }
     setLook(FIT_LOOK, () => true);
-    // Fit fent planxa en diagonal, amb aureola 3D
-    fitStage('plancha-frontal', num('t', 1500), 'happy', num('fx', 582), num('fy', 770), num('fw', 480), num('fh', 460), num('z', 1.5), {
-      bare: true, noMat: true, angle: num('ang', 30),
-      // sombra suave dibujada (la del 3D se cortaría en el borde)
-      under: () => {
-        const sx = num('fx', 582) + num('shx', 240), sy = 770 + num('shy', 300), sh = g.createRadialGradient(sx, sy, 0, sx, sy, 260);
-        sh.addColorStop(0, 'rgba(0,0,0,.55)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
-        g.save(); g.translate(sx, sy); g.scale(1, 0.22); g.translate(-sx, -sy); g.fillStyle = sh; g.fillRect(sx - 260, sy - 260, 520, 520); g.restore();
-      }, extra: halo3d,
-    });
-    // la carta, gran
-    letter(num('lx', 24), num('ly', 272), num('lw', 610), num('lh', 930), -0.025, [
+    // la carta, gran i alta
+    letter(num('lx', 24), num('ly', 46), num('lw', 610), num('lh', 1146), -0.022, [
       ['Estimats Reis d’Orient:'],
       ['Aquest any m’he portat'],
       ['molt bé. He fet planxa'],
@@ -557,7 +551,17 @@ async function draw() {
       ['Signat: Fit  ♥', '#3D6BF5'],
       ['P.D.: Si porteu carbó,', '#5A6480'],
       ['que sigui de xocolata.', '#5A6480'],
-    ], num('lf', 56), num('ls', 68));
+    ], num('lf', 58), num('ls', 80));
+    // Fit fent planxa en diagonal, amb els peus damunt la carta i aureola 3D
+    const fx = num('fx', 520), fy = num('fy', 880);
+    fitStage('plancha-frontal', num('t', 1500), 'happy', fx, fy, num('fw', 560), num('fh', 420), num('z', 1.25), {
+      bare: true, noMat: true, angle: num('ang', -62),
+      under: () => {
+        const sx = fx + num('shx', 300), sy = fy + num('shy', 280), sh = g.createRadialGradient(sx, sy, 0, sx, sy, 260);
+        sh.addColorStop(0, 'rgba(0,0,0,.5)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+        g.save(); g.translate(sx, sy); g.scale(1, 0.2); g.translate(-sx, -sy); g.fillStyle = sh; g.fillRect(sx - 260, sy - 260, 520, 520); g.restore();
+      }, extra: halo3d,
+    });
     brand('Bons Reis! (i que el torró no compti)', 40);
   } else {
     title('Quan l’app diu', '«Últims 10 segons»', 150);
