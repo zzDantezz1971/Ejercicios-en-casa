@@ -409,39 +409,6 @@ function partyHat(sc: MannequinScene) {
   const pom = new THREE.Mesh(new THREE.SphereGeometry(2.2, 16, 12), new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.9 }));
   pom.position.copy(c).addScaledVector(up, 22.5); sc.scene.add(pom);
 }
-/** Matasuegras 3D: boquilla, flecos dorados y tubo de papel a rayas que acaba enrollado. */
-function partyHorn(sc: MannequinScene) {
-  const { c, up, lat, face } = headAxes(sc);
-  const mouth = c.clone().addScaledVector(face, num('hf', 7.2)).addScaledVector(up, num('hu', -5.4)).addScaledVector(lat, num('hx', -1.3));
-  const d = face.clone().multiplyScalar(num('hd', 0.55)).addScaledVector(lat, num('hl', 0.8)).addScaledVector(up, num('hv', 0.12)).normalize();
-  const down = new THREE.Vector3().crossVectors(d, new THREE.Vector3().crossVectors(up, d)).normalize().negate();
-  // boquilla blanca
-  const mp = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.45, 5, 20), new THREE.MeshStandardMaterial({ color: '#F4F4F4', roughness: 0.35 }));
-  mp.position.copy(mouth).addScaledVector(d, 2.5); mp.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); sc.scene.add(mp);
-  // flecos dorados
-  const foil = new THREE.MeshStandardMaterial({ color: '#FFD46B', emissive: '#F5A516', emissiveIntensity: 0.25, roughness: 0.25, metalness: 0.75, side: THREE.DoubleSide });
-  for (let i = 0; i < 14; i++) {
-    const a = (i / 14) * Math.PI * 2, rad = new THREE.Vector3().addScaledVector(down, Math.cos(a)).addScaledVector(new THREE.Vector3().crossVectors(d, down), Math.sin(a));
-    const fr = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 5.2), foil);
-    const dir = d.clone().multiplyScalar(-0.35).addScaledVector(rad, 1).normalize();
-    fr.position.copy(mouth).addScaledVector(d, 5).addScaledVector(dir, 2.6);
-    fr.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); fr.rotateY(a); sc.scene.add(fr);
-  }
-  // tubo de papel: tramo recto y punta enrollada en espiral hacia abajo
-  const o = mouth.clone().addScaledVector(d, 4.8), L = num('hlen', 22), pts: THREE.Vector3[] = [];
-  for (let i = 0; i <= 8; i++) pts.push(o.clone().addScaledVector(d, (i / 8) * L));
-  const cc = o.clone().addScaledVector(d, L).addScaledVector(down, 5.6);
-  for (let i = 1; i <= 70; i++) {
-    const t = i / 70, ang = t * Math.PI * 2 * 2.3, r = 5.6 * (1 - 0.8 * t);
-    pts.push(cc.clone().addScaledVector(d, Math.sin(ang) * r).addScaledVector(down, -Math.cos(ang) * r));
-  }
-  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 32;
-  const t2 = cv.getContext('2d')!, cols = ['#E9467A', '#F5BE3C', '#3D6BF5', '#FFFFFF'];
-  for (let i = -2; i < 34; i++) { t2.fillStyle = cols[(i + 4) % 4]; t2.beginPath(); t2.moveTo(i * 16, 0); t2.lineTo(i * 16 + 16, 0); t2.lineTo(i * 16 + 32, 32); t2.lineTo(i * 16 + 16, 32); t2.closePath(); t2.fill(); }
-  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
-  const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 240, 1.9, 18, false), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.45, metalness: 0.15 }));
-  sc.scene.add(tube);
-}
 /** Confeti de colores repartido por la imagen. */
 function confetti(n: number, seed: number, area: [number, number, number, number], avoid: Array<[number, number, number, number]> = []) {
   const rn = rnd(seed), cols = ['#E9467A', '#F5BE3C', '#5B86FF', '#4CD38A', '#FFFFFF', '#FF7FA8'];
@@ -674,7 +641,7 @@ async function draw() {
     const jj = CATALOG.get('saltos-de-tijera-jumping-jacks')!;
     const fx = num('fx', 20), fy = num('fy', 510), fw = num('fw', 520), fh = num('fh', 690);
     fitStage(jj.id, num('jj', 0.5) * new MannequinScene(jj.motion).motion.total, 'happy', fx, fy, fw, fh, num('z', 1.3), {
-      bare: true, noMat: true, extra: (sc) => { partyHat(sc); partyHorn(sc); },
+      bare: true, noMat: true, extra: partyHat,
       under: () => {
         const glow = g.createRadialGradient(fx + fw / 2, fy + fh * 0.45, 0, fx + fw / 2, fy + fh * 0.45, 250);
         glow.addColorStop(0, 'rgba(245,190,60,.28)'); glow.addColorStop(1, 'rgba(245,190,60,0)');
