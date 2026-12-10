@@ -3,6 +3,9 @@
 Recordatorio: **cuando instales la app de prueba** (el APK de GitHub o la prueba interna de Play), repasa esta lista.
 Marca cada punto al probarlo. Si algo falla, haz una captura y cuéntamelo.
 
+## 0g. Para probar en el build 23
+- [ ] Rutina de la setmana (Prèmium): Taules › Nova taula › Taules fetes. A dalt de tot, una targeta amb la vora del color del tema i «RUTINA DE LA SETMANA», amb el nom i la descripció en l'idioma de l'app (prova en català i en castellà). Toca-la: s'obre la taula amb els seus blocs; «Fes servir aquesta taula» la desa amb el seu nom. Sense internet (mode avió) ha de sortir l'última que es va llegir; si no se n'ha llegit mai cap, simplement no surt. Els dilluns canvia sola (la primera, el 14 de desembre).
+
 ## 0f. Para probar en el build 21 (i 22)
 - [ ] Build 22: a dalt, sota la barra d'estat, no ha de sortir la imatge d'arrencada (la peça taronja) ni el títol «Kasa Fit», i la barra d'estat ha de ser del color de fons de l'app (no gris clar) amb les icones visibles.
 - [ ] Barres del sistema (de punta a punta): a dalt (hora, bateria) i a baix (botons o barra de gestos d'Android) han de tenir el color de fons de l'app, sense franja d'un altre color, i el contingut no s'hi ha de ficar a sota. Canvia el tema (clar/fosc i un color): les barres canvien amb l'app i les icones es veuen (fosques en tema clar, clares en fosc). Prova amb el teclat obert (cercador d'exercicis) i, si pots, en un mòbil antic (Android 10–14) i en un d'Android 15 o més.

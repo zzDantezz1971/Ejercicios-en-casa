@@ -42,8 +42,8 @@ export default defineConfig(({ mode }) => ({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,json}'],
-        // las novedades se leen siempre del servidor
-        globIgnores: ['**/novedades.json', '**/privacidad.html', 'descarrega/**'],
+        // las novedades y la rutina de la semana se leen siempre del servidor
+        globIgnores: ['**/novedades.json', '**/rutina-setmana.json', '**/privacidad.html', 'descarrega/**'],
         // la página de descarga (enlace de Instagram) es una página aparte: la app no la intercepta
         navigateFallbackDenylist: [/\/descarrega\//],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,

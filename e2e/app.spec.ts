@@ -184,3 +184,21 @@ test('idioma: pasar a castellano', async ({ page }) => {
   await page.waitForLoadState('load');
   await expect(page.locator('.tab-item').first()).toContainText('Inicio');
 });
+
+test('taules fetes: la rutina de la setmana, arriba, y se puede usar', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-22T10:00:00'));
+  const errors = await open(page);
+  await tab(page, 1);
+  await page.getByRole('button', { name: 'Nova taula' }).click();
+  await page.getByText('Taules fetes', { exact: true }).first().click();
+  const card = page.locator('.maker-weekly');
+  await expect(card).toContainText('Rutina de la setmana');
+  await expect(card).toContainText('Crema els torrons');
+  // la primera de la lista
+  await expect(page.locator('.maker-tpl').first()).toHaveClass(/maker-weekly/);
+  await expectAccessible(page);
+  await card.click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Crema els torrons');
+  await expect(page.getByRole('button', { name: /Fes servir aquesta taula/ })).toBeVisible();
+  expect(errors).toEqual([]);
+});

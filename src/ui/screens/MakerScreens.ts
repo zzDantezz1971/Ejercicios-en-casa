@@ -9,6 +9,7 @@ import { moveInSeriesList, seriesOf, type SeriesTok } from '../../domain/seriesL
 import { generateHiit } from '../../domain/hiit';
 import { blockRuns, emptyRoutine, newSeriesId, SECTION_IDS, sectionOrder, SECTION_TITLES, usesWeight, weightUnit, type ExerciseDef, type FreeNode, type RoutineItem, type SectionId } from '../../domain/types';
 import { tr } from '../../i18n';
+import { asTemplate, loadWeekly } from '../../services/WeeklyRoutine';
 import type { App, Screen } from '../App';
 import { actionSheet, clear, confirmDialog, h, humanDuration, kg, plural, promptDialog, weightDialog, holdScroll } from '../dom';
 import { sortableList, type SortableRow } from '../components/sortable';
@@ -621,32 +622,45 @@ function fromTemplate(t: TableTemplate): GenResult {
   return { routine, rounds: { ...(t.rounds ?? {}) } };
 }
 
-/** Lista de tablas hechas. */
+/** Lista de tablas hechas (arriba, la rutina de la semana, si se puede leer). */
 export class TemplatesScreen implements Screen {
   readonly el = h('main', { class: 'screen maker-screen' });
 
-  constructor(app: App, private readonly fillActive = false) {
+  constructor(private readonly app: App, private readonly fillActive = false) {
     this.el.append(header(app, 'Tablas hechas'));
     const body = h('div', { class: 'maker-body' });
     this.el.append(body);
-    body.append(h('p', { class: 'muted maker-intro' }, 'Tablas ya preparadas por objetivo. Toca una para ver sus ejercicios y su tiempo; si quieres, cambia lo que no te guste y pulsa «Usar esta tabla»: se guarda en tus tablas y ya puedes empezar.'));
-    for (const t of TEMPLATES) {
-      const r = fromTemplate(t);
-      const miss = missingEquip(app, r);
-      const secs = SECTION_IDS.filter((s) => r.routine[s].length).map((s) => {
-        const p = h('span', { class: 'sec-pill' }, icon(SECTION_STYLE[s].icon), String(r.routine[s].length));
-        p.style.setProperty('--sec', SECTION_STYLE[s].color);
-        return p;
-      });
-      body.append(h('button', { class: 'card maker-tpl', onclick: () => app.push(new TemplateScreen(app, t, this.fillActive)) },
-        h('span', { class: 'maker-opt-icon' }, icon(t.icon as IconName)),
-        h('span', { class: 'maker-opt-text' },
-          h('strong', {}, t.name),
-          h('span', { class: 'muted small' }, t.desc),
-          h('span', { class: 'maker-meta small' }, icon('clock'), humanDuration(tableSeconds(r, { catalog: app.catalog, settings: app.store.settings })), h('span', { class: 'pills' }, ...secs)),
-          miss.length ? h('span', { class: 'maker-miss small' }, ...missLine(miss)) : ''),
-        icon('chevron', 'ico chev')));
-    }
+    const intro = h('p', { class: 'muted maker-intro' }, 'Tablas ya preparadas por objetivo. Toca una para ver sus ejercicios y su tiempo; si quieres, cambia lo que no te guste y pulsa «Usar esta tabla»: se guarda en tus tablas y ya puedes empezar.');
+    body.append(intro);
+    for (const t of TEMPLATES) body.append(this.card(t));
+    void loadWeekly().then((e) => {
+      const t = e && asTemplate(e, (id) => !!app.catalog.get(id));
+      if (!t) return;
+      const card = this.card(t, true);
+      intro.after(card);
+    });
+  }
+
+  private card(t: TableTemplate, weekly = false): HTMLElement {
+    const { app } = this;
+    const r = fromTemplate(t);
+    const miss = missingEquip(app, r);
+    const secs = SECTION_IDS.filter((s) => r.routine[s].length).map((s) => {
+      const p = h('span', { class: 'sec-pill' }, icon(SECTION_STYLE[s].icon), String(r.routine[s].length));
+      p.style.setProperty('--sec', SECTION_STYLE[s].color);
+      return p;
+    });
+    // la de la semana ya viene en el idioma de la app: su nombre y su descripción no se traducen
+    const noTr = weekly ? { 'data-no-tr': '' } : {};
+    return h('button', { class: 'card maker-tpl' + (weekly ? ' maker-weekly' : ''), onclick: () => app.push(new TemplateScreen(app, t, this.fillActive, weekly)) },
+      h('span', { class: 'maker-opt-icon' }, icon(t.icon as IconName)),
+      h('span', { class: 'maker-opt-text' },
+        weekly ? h('span', { class: 'maker-weekly-tag small' }, icon('calendar'), 'Rutina de la semana') : '',
+        h('strong', noTr, t.name),
+        h('span', { class: 'muted small', ...noTr }, t.desc),
+        h('span', { class: 'maker-meta small' }, icon('clock'), humanDuration(tableSeconds(r, { catalog: app.catalog, settings: app.store.settings })), h('span', { class: 'pills' }, ...secs)),
+        miss.length ? h('span', { class: 'maker-miss small' }, ...missLine(miss)) : ''),
+      icon('chevron', 'ico chev'));
   }
 }
 
@@ -656,7 +670,7 @@ class TemplateScreen implements Screen {
   private r: GenResult;
   private readonly ask = { remove: true };
 
-  constructor(private readonly app: App, private readonly t: TableTemplate, private readonly fillActive: boolean) {
+  constructor(private readonly app: App, private readonly t: TableTemplate, private readonly fillActive: boolean, private readonly weekly = false) {
     this.r = fromTemplate(t);
     this.render();
   }
@@ -665,16 +679,18 @@ class TemplateScreen implements Screen {
     const { app, t } = this;
     const restore = holdScroll(this.el);
     clear(this.el);
-    this.el.append(header(app, t.name),
+    const head = header(app, t.name);
+    if (this.weekly) head.querySelector('.bar-title')?.setAttribute('data-no-tr', '');
+    this.el.append(head,
       h('div', { class: 'maker-body' },
-        h('p', { class: 'muted maker-intro' }, t.desc),
+        h('p', { class: 'muted maker-intro', ...(this.weekly ? { 'data-no-tr': '' } : {}) }, t.desc),
         preview(app, this.r, {
           set: (r) => { this.r = r; this.render(); },
           ask: this.ask,
           openSection: (s) => app.push(new DraftBlockScreen(app, tr(t.name), s, () => this.r, (r) => { this.r = r; this.render(); }, this.ask)),
         }),
         h('div', { class: 'maker-actions' },
-          ...saveButton(app, this.r, 'Usar esta tabla', () => void saveTable(app, tr(t.name), this.r, this.fillActive)))));
+          ...saveButton(app, this.r, 'Usar esta tabla', () => void saveTable(app, this.weekly ? t.name : tr(t.name), this.r, this.fillActive)))));
     restore();
   }
 }

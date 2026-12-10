@@ -1,0 +1,83 @@
+{
+  "rutines": [
+    {
+      "id": "2026-12-14",
+      "desde": "2026-12-14",
+      "icon": "bolt",
+      "nom": { "ca": "Cos sencer exprés", "es": "Cuerpo entero exprés", "en": "Express full body", "gl": "Corpo enteiro exprés", "eu": "Gorputz osoa, azkar" },
+      "desc": {
+        "ca": "Una mica de tot en uns 15 minuts, sense material: cames, braços, abdominals i estiraments.",
+        "es": "Un poco de todo en unos 15 minutos, sin material: piernas, brazos, abdominales y estiramientos.",
+        "en": "A bit of everything in about 15 minutes, no equipment: legs, arms, abs and stretches.",
+        "gl": "Un pouco de todo en uns 15 minutos, sen material: pernas, brazos, abdominais e estiramentos.",
+        "eu": "Denetarik pixka bat 15 bat minututan, materialik gabe: hankak, besoak, abdominalak eta luzaketak."
+      },
+      "routine": {
+        "calentamiento": [["marcha-en-el-sitio", 30], ["circulos-de-brazos", 30], ["circulos-de-cadera", 30], ["saltos-de-tijera-jumping-jacks", 30]],
+        "pesas": [["sentadilla-sumo-sin-peso", 40], ["flexiones-con-rodillas-apoyadas", 40], ["zancada-atras", 40], ["fondos-de-triceps-en-banco", 40], ["puente-de-gluteos", 40]],
+        "abdominales": [["plancha-frontal", 30], ["bicicleta", 40], ["crunch-inverso", 40]],
+        "estiramientos": [["cuadriceps-de-pie", 30], ["perro-boca-abajo", 30], ["cobra", 30], ["postura-del-nino", 30]]
+      },
+      "rounds": { "pesas": 2 }
+    },
+    {
+      "id": "2026-12-21",
+      "desde": "2026-12-21",
+      "icon": "flame",
+      "nom": { "ca": "Crema els torrons", "es": "Quema los turrones", "en": "Burn off the festive treats", "gl": "Queima os turróns", "eu": "Erre turroiak" },
+      "desc": {
+        "ca": "Cardio de Nadal: salts i cos sencer en dues voltes, per suar abans dels àpats. Sense material.",
+        "es": "Cardio de Navidad: saltos y cuerpo entero en dos vueltas, para sudar antes de las comidas. Sin material.",
+        "en": "Christmas cardio: jumps and full body in two rounds, to sweat before the big meals. No equipment.",
+        "gl": "Cardio de Nadal: saltos e corpo enteiro en dúas voltas, para suar antes das comidas. Sen material.",
+        "eu": "Gabonetako kardioa: jauziak eta gorputz osoa bi txandatan, otordu handien aurretik izerdia botatzeko. Materialik gabe."
+      },
+      "routine": {
+        "calentamiento": [["marcha-en-el-sitio", 30], ["talones-al-gluteo", 30], ["skipping-rodillas-arriba", 30], ["punetazos-al-aire", 30], ["patinador", 30]],
+        "pesas": [["sentadilla-con-salto", 40], ["flexiones-con-rodillas-apoyadas", 40], ["zancada-atras", 40], ["burpees", 30]],
+        "abdominales": [["escaladores", 40], ["plancha-con-rodilla-al-codo", 40], ["bicicleta", 40]],
+        "estiramientos": [["cuadriceps-de-pie", 30], ["isquiotibiales-tumbado", 30], ["postura-de-la-paloma", 30], ["postura-del-nino", 30]]
+      },
+      "rounds": { "pesas": 2, "abdominales": 2 }
+    },
+    {
+      "id": "2026-12-28",
+      "desde": "2026-12-28",
+      "icon": "heart",
+      "nom": { "ca": "Core i esquena forta", "es": "Core y espalda fuerte", "en": "Core and strong back", "gl": "Core e costas fortes", "eu": "Core-a eta bizkar indartsua" },
+      "desc": {
+        "ca": "Abdominals, glutis i esquena sense saltar: ideal per als dies de festa. Sense material.",
+        "es": "Abdominales, glúteos y espalda sin saltar: ideal para los días de fiesta. Sin material.",
+        "en": "Abs, glutes and back with no jumping: ideal for the holidays. No equipment.",
+        "gl": "Abdominais, glúteos e costas sen saltar: ideal para os días de festa. Sen material.",
+        "eu": "Abdominalak, ipurmasailak eta bizkarra jauzirik gabe: jai egunetarako aproposa. Materialik gabe."
+      },
+      "routine": {
+        "calentamiento": [["giros-de-tronco", 30], ["inclinaciones-laterales-de-tronco", 30], ["circulos-de-cadera", 30], ["marcha-en-el-sitio", 30]],
+        "pesas": [["bird-dog-perro-de-caza", 40], ["puente-de-gluteos", 40], ["nadador-suave-superman-alterno", 40], ["patada-de-gluteo-en-cuadrupedia", 40]],
+        "abdominales": [["dead-bug-bicho-muerto", 40], ["plancha-frontal", 40], ["plancha-lateral", 30], ["crunch-abdominal", 40], ["toques-de-talon", 40]],
+        "estiramientos": [["gato-camello", 40], ["postura-del-nino", 40], ["torsion-lumbar-tumbado", 40], ["rodillas-al-pecho-tumbado", 40]]
+      }
+    },
+    {
+      "id": "2027-01-04",
+      "desde": "2027-01-04",
+      "icon": "sun",
+      "nom": { "ca": "Comença l'any amb força", "es": "Empieza el año con fuerza", "en": "Start the year strong", "gl": "Comeza o ano con forza", "eu": "Hasi urtea indarrez" },
+      "desc": {
+        "ca": "El primer pas del teu propòsit: 15 minuts de cos sencer per a tots els nivells. Sense material.",
+        "es": "El primer paso de tu propósito: 15 minutos de cuerpo entero para todos los niveles. Sin material.",
+        "en": "The first step of your resolution: 15 minutes of full body for every level. No equipment.",
+        "gl": "O primeiro paso do teu propósito: 15 minutos de corpo enteiro para todos os niveis. Sen material.",
+        "eu": "Zure asmoaren lehen urratsa: 15 minutu gorputz osorako, maila guztietarako. Materialik gabe."
+      },
+      "routine": {
+        "calentamiento": [["marcha-en-el-sitio", 30], ["circulos-de-brazos", 30], ["circulos-de-rodillas", 30], ["sentadilla-con-brazos-arriba", 30], ["saltos-de-tijera-jumping-jacks", 30]],
+        "pesas": [["sentadilla-sumo-sin-peso", 40], ["flexiones-inclinadas-en-silla", 40], ["zancada-atras", 40], ["puente-de-gluteos", 40], ["fondos-de-triceps-en-banco", 40]],
+        "abdominales": [["plancha-frontal", 30], ["crunch-cruzado-alterno", 40], ["dead-bug-bicho-muerto", 40]],
+        "estiramientos": [["cuadriceps-de-pie", 30], ["isquiotibiales-tumbado", 30], ["pecho-en-el-marco-de-la-puerta", 30], ["postura-del-nino", 30]]
+      },
+      "rounds": { "pesas": 2 }
+    }
+  ]
+}
