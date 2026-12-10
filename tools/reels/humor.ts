@@ -305,10 +305,14 @@ function letter(x: number, y: number, w: number, h: number, rot: number, lines: 
   g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 40; g.shadowOffsetY = 18;
   rr(0, 0, w, h, 14); g.fillStyle = '#FBF6E9'; g.fill();
   g.shadowColor = 'transparent';
+  // el texto, centrado en el papel (a la derecha del margen rojo)
+  g.font = `700 ${size}px Caveat`;
+  const bw = Math.max(...lines.map(([t]) => g.measureText(t).width));
+  const tx = 76 + (w - 76 - bw) / 2, ty = (h - (lines.length - 1) * step) / 2 + size * 0.3;
   g.strokeStyle = 'rgba(91,134,255,.28)'; g.lineWidth = 2;
-  for (let ly = 10 + 2 * step - 6; ly < h - 20; ly += step) { g.beginPath(); g.moveTo(26, ly); g.lineTo(w - 26, ly); g.stroke(); }
+  for (let ly = ty + 12 - Math.floor((ty - 30) / step) * step; ly < h - 20; ly += step) { g.beginPath(); g.moveTo(26, ly); g.lineTo(w - 26, ly); g.stroke(); }
   g.strokeStyle = 'rgba(233,70,122,.45)'; g.beginPath(); g.moveTo(76, 0); g.lineTo(76, h); g.stroke();
-  lines.forEach(([t, c], i) => text(t, 92, 2 * step - 6 + i * step, `700 ${size}px Caveat`, c ?? '#1C2A5E', 'left'));
+  lines.forEach(([t, c], i) => text(t, tx, ty + i * step, `700 ${size}px Caveat`, c ?? '#1C2A5E', 'left'));
   g.restore();
 }
 
@@ -325,9 +329,29 @@ function headAxes(sc: MannequinScene) {
 function halo3d(sc: MannequinScene) {
   const { c } = headAxes(sc), up = new THREE.Vector3(0, 1, 0);
   const m = new THREE.Mesh(new THREE.TorusGeometry(8, 1.1, 12, 48), new THREE.MeshStandardMaterial({ color: '#FFD46B', emissive: '#F5BE3C', emissiveIntensity: 0.9, roughness: 0.3, metalness: 0.4 }));
-  m.position.copy(c).addScaledVector(up, 17);
+  m.position.copy(c).addScaledVector(up, 14);
   m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), up);
   sc.scene.add(m);
+}
+/** Estrella de Oriente en 3D, con cola de cometa. */
+function star3d(cx: number, cy: number, size: number) {
+  // cola
+  const tail = g.createLinearGradient(cx, cy, cx + size * 1.6, cy - size * 0.5);
+  tail.addColorStop(0, 'rgba(255,212,107,.55)'); tail.addColorStop(1, 'rgba(255,212,107,0)');
+  g.beginPath(); g.moveTo(cx, cy - size * 0.12); g.lineTo(cx + size * 1.7, cy - size * 0.62); g.lineTo(cx + size * 1.5, cy - size * 0.2); g.lineTo(cx, cy + size * 0.12); g.closePath();
+  g.fillStyle = tail; g.fill();
+  const glow = g.createRadialGradient(cx, cy, 0, cx, cy, size * 0.9);
+  glow.addColorStop(0, 'rgba(255,212,107,.55)'); glow.addColorStop(1, 'rgba(255,212,107,0)');
+  g.fillStyle = glow; g.fillRect(cx - size, cy - size, size * 2, size * 2);
+  prop3d((sc) => {
+    const sh = new THREE.Shape();
+    for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + (i * Math.PI) / 5, rr2 = i % 2 ? 0.42 : 1; const px = Math.cos(a) * rr2, py = Math.sin(a) * rr2; if (i) sh.lineTo(px, py); else sh.moveTo(px, py); }
+    sh.closePath();
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.25, bevelEnabled: true, bevelThickness: 0.18, bevelSize: 0.12, bevelSegments: 3 });
+    geo.center();
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: '#FFD46B', emissive: '#F5A516', emissiveIntensity: 0.55, roughness: 0.25, metalness: 0.55 }));
+    m.rotation.set(-0.25, 0.45, 0.15); sc.add(m);
+  }, cx, cy, size, size, [0, 0, 5.2], [0, 0, 0], 30);
 }
 /** Corona y capa de Rey Mago. */
 function kingProps(sc: MannequinScene, cape: string, gem: string) {
@@ -489,17 +513,22 @@ async function draw() {
     brand('Bones festes (i bon tiberi)!', 48);
   } else if (v === 'reis') {
     title('La carta', 'als Reis d’en Fit', 150);
+    for (const [sx, sy, s2] of [[70, 290, 18], [1010, 300, 14], [660, 330, 12], [1030, 700, 16], [700, 760, 12], [44, 1230, 0], [1000, 1170, 14], [600, 1215, 10], [150, 270, 10], [960, 250, 10]]) if (s2) sparkle(sx, sy, s2);
+    g.fillStyle = 'rgba(255,255,255,.7)';
+    for (const [dx, dy] of [[640, 300], [700, 280], [1050, 380], [1040, 560], [680, 700], [990, 760], [1050, 1120], [560, 1180], [30, 260], [250, 280]]) { g.beginPath(); g.arc(dx, dy, 2.6, 0, Math.PI * 2); g.fill(); }
+    star3d(num('sx', 700), num('sy', 330), num('ss', 110));
     // els tres Reis, al fons a la dreta
     const kings: Array<[Partial<Parameters<typeof setLook>[0]>, string, string, number]> = [
-      [{ skin: '#EBBE9B', hairColor: '#E8E4DC', shirt: '#F2A516', shorts: '#6B5B45', shoe: '#6B5B45' }, '#7A1F2B', '#E5303F', 730],
-      [{ skin: '#E2A983', hairColor: '#6B4A3A', shirt: '#22A06B', shorts: '#2E5E3A', shoe: '#1E2633' }, '#2F5BEA', '#3FAE5A', 860],
-      [{ skin: '#6B4430', hairColor: '#141010', shirt: '#8B5CF6', shorts: '#3A4555', shoe: '#F2A516' }, '#F2A516', '#8B5CF6', 990],
+      [{ skin: '#EBBE9B', hairColor: '#E8E4DC', shirt: '#F2A516', shorts: '#6B5B45', shoe: '#6B5B45' }, '#7A1F2B', '#E5303F', 750],
+      [{ skin: '#E2A983', hairColor: '#6B4A3A', shirt: '#22A06B', shorts: '#2E5E3A', shoe: '#1E2633' }, '#2F5BEA', '#3FAE5A', 862],
+      [{ skin: '#6B4430', hairColor: '#141010', shirt: '#8B5CF6', shorts: '#3A4555', shoe: '#F2A516' }, '#F2A516', '#8B5CF6', 974],
     ];
-    const ky = num('ky', 300), kw = 180, kh = 520;
+    const ky = num('ky', 330), kw = 160, kh = 460;
     for (const [look, cape, gem, kx] of kings) {
-      setLook({ ...look, glasses: 'none', beard: 'full', hair: kx === 730 ? 'long' : 'short', top: 'long', bottom: 'leggings', body: 'man', headband: 'none' }, () => true);
-      fitStage(q.get('kex') ?? 'saltos-de-tijera-jumping-jacks', 0, 'happy', kx - kw / 2, ky, kw, kh, num('kz', 2.2), {
-        bare: true, noMat: 'mat', dy: 0, angle: num('kang', 0), extra: (sc) => kingProps(sc, cape, gem),
+      setLook({ ...look, glasses: 'none', beard: 'full', hair: kx === 750 ? 'long' : 'short', top: 'long', bottom: 'leggings', body: 'man', headband: 'none' }, () => true);
+      fitStage(q.get('kex') ?? 'saltos-de-tijera-jumping-jacks', 0, 'happy', kx - kw / 2, ky, kw, kh, num('kz', 1.8), {
+        bare: true, noMat: true, dy: 0, angle: num('kang', 0), extra: (sc) => kingProps(sc, cape, gem),
+        under: () => { g.beginPath(); g.ellipse(kx, ky + num('kf', 355), 56, 10, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(0,0,0,.4)'; g.fill(); },
       });
     }
     setLook(FIT_LOOK, () => true);
@@ -520,8 +549,14 @@ async function draw() {
       ['que sigui de xocolata.', '#5A6480'],
     ], 50, 64);
     // Fit fent planxa en diagonal, amb aureola 3D
-    fitStage('plancha-frontal', num('t', 1500), 'happy', num('fx', 520), num('fy', 720), num('fw', 560), num('fh', 460), num('z', 1.12), {
-      bare: true, noMat: 'mat', angle: num('ang', -62), extra: halo3d,
+    fitStage('plancha-frontal', num('t', 1500), 'happy', num('fx', 540), num('fy', 680), num('fw', 540), num('fh', 500), num('z', 1.25), {
+      bare: true, noMat: true, angle: num('ang', -75),
+      // sombra suave dibujada (la del 3D se cortaría en el borde)
+      under: () => {
+        const sx = 540 + 260, sy = 680 + 318, sh = g.createRadialGradient(sx, sy, 0, sx, sy, 260);
+        sh.addColorStop(0, 'rgba(0,0,0,.55)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+        g.save(); g.translate(sx, sy); g.scale(1, 0.22); g.translate(-sx, -sy); g.fillStyle = sh; g.fillRect(sx - 260, sy - 260, 520, 520); g.restore();
+      }, extra: halo3d,
     });
     brand('Bons Reis! (i que el torró no compti)', 40);
   } else {
