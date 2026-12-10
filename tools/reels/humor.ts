@@ -532,8 +532,18 @@ async function draw() {
       });
     }
     setLook(FIT_LOOK, () => true);
+    // Fit fent planxa en diagonal, amb aureola 3D
+    fitStage('plancha-frontal', num('t', 1500), 'happy', num('fx', 582), num('fy', 770), num('fw', 480), num('fh', 460), num('z', 1.5), {
+      bare: true, noMat: true, angle: num('ang', 30),
+      // sombra suave dibujada (la del 3D se cortaría en el borde)
+      under: () => {
+        const sx = num('fx', 582) + num('shx', 240), sy = 770 + num('shy', 300), sh = g.createRadialGradient(sx, sy, 0, sx, sy, 260);
+        sh.addColorStop(0, 'rgba(0,0,0,.55)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+        g.save(); g.translate(sx, sy); g.scale(1, 0.22); g.translate(-sx, -sy); g.fillStyle = sh; g.fillRect(sx - 260, sy - 260, 520, 520); g.restore();
+      }, extra: halo3d,
+    });
     // la carta, gran
-    letter(num('lx', 26), 285, num('lw', 690), 920, -0.025, [
+    letter(num('lx', 24), num('ly', 272), num('lw', 610), num('lh', 930), -0.025, [
       ['Estimats Reis d’Orient:'],
       ['Aquest any m’he portat'],
       ['molt bé. He fet planxa'],
@@ -543,20 +553,11 @@ async function draw() {
       ['• Unes manuelles'],
       ['• Més ganes de llevar-me'],
       ['• Que el torró no compti', '#B3122E'],
+      [''],
       ['Signat: Fit  ♥', '#3D6BF5'],
       ['P.D.: Si porteu carbó,', '#5A6480'],
       ['que sigui de xocolata.', '#5A6480'],
-    ], num('lf', 60), num('ls', 72));
-    // Fit fent planxa en diagonal, amb aureola 3D
-    fitStage('plancha-frontal', num('t', 1500), 'happy', num('fx', 630), num('fy', 800), num('fw', 450), num('fh', 440), num('z', 1.12), {
-      bare: true, noMat: true, angle: num('ang', -62),
-      // sombra suave dibujada (la del 3D se cortaría en el borde)
-      under: () => {
-        const sx = 630 + num('shx', 250), sy = 800 + num('shy', 290), sh = g.createRadialGradient(sx, sy, 0, sx, sy, 260);
-        sh.addColorStop(0, 'rgba(0,0,0,.55)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
-        g.save(); g.translate(sx, sy); g.scale(1, 0.22); g.translate(-sx, -sy); g.fillStyle = sh; g.fillRect(sx - 260, sy - 260, 520, 520); g.restore();
-      }, extra: halo3d,
-    });
+    ], num('lf', 56), num('ls', 68));
     brand('Bons Reis! (i que el torró no compti)', 40);
   } else {
     title('Quan l’app diu', '«Últims 10 segons»', 150);
