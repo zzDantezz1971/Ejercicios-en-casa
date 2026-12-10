@@ -1,6 +1,6 @@
 /*
  * Portada sencilla de las publicaciones de Instagram (todo centrado): logo, «Exercicis en català», el titular, una
- * frase y el móvil con la app asomando por abajo. portada2.html?v=taules | entreno
+ * frase y el móvil con la app asomando por abajo. portada2.html?v=taules | entreno | gimnas | perami | progres
  */
 import '@fontsource/barlow/latin-500.css';
 import '@fontsource/barlow-condensed/latin-700.css';
@@ -10,6 +10,9 @@ type Cover = { white: string; blue: string; sub: string; shot: string; shotTop: 
 const COVERS: Record<string, Cover> = {
   taules: { white: 'Crea la teva', blue: 'taula d’exercicis', sub: 'Personalitzada, fàcil i al teu ritme.', shot: 't-sheet', shotTop: -0.3 },
   entreno: { white: 'Un entrenament', blue: 'per dins', sub: 'Guiat pas a pas i amb veu en català.', shot: 'e-ex', shotTop: 0 },
+  gimnas: { white: 'El teu gimnàs', blue: 'a casa', sub: 'Gratis, sense anuncis i sense registres.', shot: 'home', shotTop: 0 },
+  perami: { white: 'Una taula feta', blue: 'per a tu', sub: 'Tria objectiu, zona i temps: la resta, l’app.', shot: 'c-res', shotTop: 0 },
+  progres: { white: 'Segueix el teu', blue: 'progrés', sub: 'Resum de la setmana, calendari i medalles.', shot: 'h-week', shotTop: 0 },
 };
 const c = COVERS[new URLSearchParams(location.search).get('v') ?? 'taules'];
 const t = document.getElementById('t')!, sub = document.getElementById('sub')!, phone = document.getElementById('phone')!;
