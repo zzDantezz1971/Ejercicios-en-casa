@@ -2,6 +2,13 @@
 
 **Guía paso a paso para publicar (con casillas): `tools/play/pasos-publicar-play-store.md`.**
 
+## Build 23 (anotado 10 dic 2026)
+
+- **Imagen de Instagram de la «Rutina de la setmana»** (estilo azul del anuncio «El teu gimnàs a casa»): hacerla
+  cuando salga el build 23. Texto: «La tens a l'app: Nova taula › Taules fetes › Rutina de la setmana» (Prèmium).
+- **Calendario de Instagram**: retocar la 04 (21 dic, nombra «Taula buida») y cambiar la 14 (20 ene, «Crea una taula
+  buida»), porque el build 21 quita la taula buida.
+
 ## Para más adelante (anotado 29 nov 2026)
 
 - **Ficha de Google Play en gallego y euskera** (para la versión 21, que trae los dos idiomas): traducir a gl y eu la
