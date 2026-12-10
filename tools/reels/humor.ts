@@ -516,24 +516,24 @@ async function draw() {
     for (const [sx, sy, s2] of [[70, 290, 18], [1010, 300, 14], [660, 330, 12], [1030, 700, 16], [700, 760, 12], [44, 1230, 0], [1000, 1170, 14], [600, 1215, 10], [150, 270, 10], [960, 250, 10]]) if (s2) sparkle(sx, sy, s2);
     g.fillStyle = 'rgba(255,255,255,.7)';
     for (const [dx, dy] of [[640, 300], [700, 280], [1050, 380], [1040, 560], [680, 700], [990, 760], [1050, 1120], [560, 1180], [30, 260], [250, 280]]) { g.beginPath(); g.arc(dx, dy, 2.6, 0, Math.PI * 2); g.fill(); }
-    star3d(num('sx', 700), num('sy', 330), num('ss', 110));
+    star3d(num('sx', 840), num('sy', 320), num('ss', 90));
     // els tres Reis, al fons a la dreta
     const kings: Array<[Partial<Parameters<typeof setLook>[0]>, string, string, number]> = [
-      [{ skin: '#EBBE9B', hairColor: '#E8E4DC', shirt: '#F2A516', shorts: '#6B5B45', shoe: '#6B5B45' }, '#7A1F2B', '#E5303F', 750],
-      [{ skin: '#E2A983', hairColor: '#6B4A3A', shirt: '#22A06B', shorts: '#2E5E3A', shoe: '#1E2633' }, '#2F5BEA', '#3FAE5A', 862],
-      [{ skin: '#6B4430', hairColor: '#141010', shirt: '#8B5CF6', shorts: '#3A4555', shoe: '#F2A516' }, '#F2A516', '#8B5CF6', 974],
+      [{ skin: '#EBBE9B', hairColor: '#E8E4DC', shirt: '#F2A516', shorts: '#6B5B45', shoe: '#6B5B45' }, '#7A1F2B', '#E5303F', 800],
+      [{ skin: '#E2A983', hairColor: '#6B4A3A', shirt: '#22A06B', shorts: '#2E5E3A', shoe: '#1E2633' }, '#2F5BEA', '#3FAE5A', 900],
+      [{ skin: '#6B4430', hairColor: '#141010', shirt: '#8B5CF6', shorts: '#3A4555', shoe: '#F2A516' }, '#F2A516', '#8B5CF6', 1000],
     ];
-    const ky = num('ky', 330), kw = 160, kh = 460;
+    const ky = num('ky', 390), kw = 120, kh = 440;
     for (const [look, cape, gem, kx] of kings) {
-      setLook({ ...look, glasses: 'none', beard: 'full', hair: kx === 750 ? 'long' : 'short', top: 'long', bottom: 'leggings', body: 'man', headband: 'none' }, () => true);
-      fitStage(q.get('kex') ?? 'saltos-de-tijera-jumping-jacks', 0, 'happy', kx - kw / 2, ky, kw, kh, num('kz', 1.8), {
+      setLook({ ...look, glasses: 'none', beard: 'full', hair: kx === 800 ? 'long' : 'short', top: 'long', bottom: 'leggings', body: 'man', headband: 'none' }, () => true);
+      fitStage(q.get('kex') ?? 'saltos-de-tijera-jumping-jacks', 0, 'happy', kx - kw / 2, ky, kw, kh, num('kz', 2.05), {
         bare: true, noMat: true, dy: 0, angle: num('kang', 0), extra: (sc) => kingProps(sc, cape, gem),
-        under: () => { g.beginPath(); g.ellipse(kx, ky + num('kf', 355), 56, 10, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(0,0,0,.4)'; g.fill(); },
+        under: () => { g.beginPath(); g.ellipse(kx, ky + num('kf', 326), 48, 9, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(0,0,0,.4)'; g.fill(); },
       });
     }
     setLook(FIT_LOOK, () => true);
     // la carta, gran
-    letter(40, 300, 600, 900, -0.03, [
+    letter(num('lx', 26), 285, num('lw', 690), 920, -0.025, [
       ['Estimats Reis d’Orient:'],
       ['Aquest any m’he portat'],
       ['molt bé. He fet planxa'],
@@ -543,17 +543,16 @@ async function draw() {
       ['• Unes manuelles'],
       ['• Més ganes de llevar-me'],
       ['• Que el torró no compti', '#B3122E'],
-      [''],
       ['Signat: Fit  ♥', '#3D6BF5'],
       ['P.D.: Si porteu carbó,', '#5A6480'],
       ['que sigui de xocolata.', '#5A6480'],
-    ], 50, 64);
+    ], num('lf', 60), num('ls', 72));
     // Fit fent planxa en diagonal, amb aureola 3D
-    fitStage('plancha-frontal', num('t', 1500), 'happy', num('fx', 540), num('fy', 680), num('fw', 540), num('fh', 500), num('z', 1.25), {
-      bare: true, noMat: true, angle: num('ang', -75),
+    fitStage('plancha-frontal', num('t', 1500), 'happy', num('fx', 630), num('fy', 800), num('fw', 450), num('fh', 440), num('z', 1.12), {
+      bare: true, noMat: true, angle: num('ang', -62),
       // sombra suave dibujada (la del 3D se cortaría en el borde)
       under: () => {
-        const sx = 540 + 260, sy = 680 + 318, sh = g.createRadialGradient(sx, sy, 0, sx, sy, 260);
+        const sx = 630 + num('shx', 250), sy = 800 + num('shy', 290), sh = g.createRadialGradient(sx, sy, 0, sx, sy, 260);
         sh.addColorStop(0, 'rgba(0,0,0,.55)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
         g.save(); g.translate(sx, sy); g.scale(1, 0.22); g.translate(-sx, -sy); g.fillStyle = sh; g.fillRect(sx - 260, sy - 260, 520, 520); g.restore();
       }, extra: halo3d,
