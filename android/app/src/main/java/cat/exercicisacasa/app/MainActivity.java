@@ -26,9 +26,11 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(KasaNativePlugin.class);
         // Health Connect: guardar los entrenamientos y el peso (si el usuario lo activa): ver KasaHealthPlugin
         registerPlugin(KasaHealthPlugin.class);
-        // barras transparentes y sin velo (iconos claros al arrancar; KasaNativePlugin.setBars los cambia luego)
-        EdgeToEdge.enable(this, SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT));
         super.onCreate(savedInstanceState);
+        // barras transparentes y sin velo (iconos claros al arrancar; KasaNativePlugin.setBars los cambia luego).
+        // Después de super.onCreate: antes, la ventana se crearía con el tema del arranque (el de la imagen de
+        // bienvenida) y esa imagen se vería detrás de la barra de estado.
+        EdgeToEdge.enable(this, SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT));
 
         // el tamaño de letra de Android no cambia la app: siempre al 100 % (las pantallas están pensadas para ese tamaño)
         if (getBridge() != null && getBridge().getWebView() != null) getBridge().getWebView().getSettings().setTextZoom(100);
