@@ -23,27 +23,29 @@
   .phone .scr img { position: absolute; left: 0; width: 100%; }
   .phone::after { content: ""; position: absolute; top: 16px; left: 50%; width: 74px; height: 19px; margin-left: -37px; border-radius: 10px; background: #06080E; }
   .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: linear-gradient(180deg, rgb(8 11 24 / 0), rgb(8 11 24 / .9)); }
-  /* variante con el texto a la izquierda y el móvil centrado a la derecha (?lay=side) */
+  /* variante con el texto a la izquierda y el móvil a la derecha, cortado por el borde (?lay=side) */
   #stage.side { text-align: left; }
-  #stage.side .logo { left: 40px; top: 0; margin: 0; width: 84px; height: 84px; border-radius: 20px; }
-  #stage.side .k { left: 40px; right: auto; top: 0; font-size: 17px; letter-spacing: .16em; }
+  #stage.side .logo { left: 36px; top: 0; margin: 0; width: 84px; height: 84px; border-radius: 20px; }
+  #stage.side .brand { display: block; position: absolute; left: 134px; font: 800 38px/.9 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .02em; }
+  #stage.side .brand span { color: #F5BE3C; }
+  #stage.side .k { left: 36px; right: auto; width: 300px; top: 0; font-size: 20px; line-height: 1.15; letter-spacing: .12em; }
   #stage.side .k::before, #stage.side .k::after { display: none; }
-  #stage.side .t { left: 40px; right: auto; width: 250px; top: 0; }
-  #stage.side .t .w { font-size: 46px; }
-  #stage.side .t .b { font-size: 56px; }
-  #stage.side .swoosh { margin: 10px 0 0; width: 190px; }
-  #stage.side .sub { left: 40px; right: auto; width: 230px; font-size: 20px; }
+  #stage.side .t { left: 36px; right: auto; width: 320px; top: 0; }
+  #stage.side .t .w { font-size: 60px; }
+  #stage.side .t .b { font-size: 74px; }
+  #stage.side .swoosh { margin: 12px 0 0; width: 230px; }
+  #stage.side .sub { left: 36px; right: auto; width: 290px; font-size: 25px; line-height: 1.25; }
   #stage.side .spark { display: none; }
-  #stage.side .phone { left: auto; right: 34px; margin: 0; width: 228px; height: 474px; transform: rotate(4deg); }
+  #stage.side .phone { left: auto; right: -78px; margin: 0; width: 250px; height: 520px; transform: rotate(4deg); }
   #stage.side .fade { display: none; }
-  #stage.side .phone .scr { background: #0B0F19; }
   #stage.side .phone .scr img { margin-top: 30px; }
 </style>
 </head>
 <body>
 <div id="stage">
   <img class="logo" src="/icon-512.png" alt="" />
-  <div class="k">Exercicis en català</div>
+  <div class="brand" hidden>Kasa <span>Fit</span></div>
+  <div class="k" id="k">Exercicis en català</div>
   <div class="t" id="t"></div>
   <div class="sub" id="sub"></div>
   <svg class="spark" style="left:150px;top:62px;transform:scaleX(-1)" viewBox="0 0 56 52" fill="none" stroke="#F5BE3C" stroke-width="6" stroke-linecap="round"><path d="M8 8 L12 26" /><path d="M36 4 L24 28" /><path d="M50 22 L32 34" /></svg>

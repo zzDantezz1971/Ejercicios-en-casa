@@ -6,11 +6,11 @@ import '@fontsource/barlow/latin-500.css';
 import '@fontsource/barlow-condensed/latin-700.css';
 import '@fontsource/barlow-condensed/latin-800-italic.css';
 
-type Cover = { white: string; /** con el texto a un lado: dónde parte la línea blanca («|») */ whiteSide?: string; blue: string; sub: string; shot: string; shotTop: number };
+type Cover = { /** frase dorada de arriba (si no, «Exercicis en català») */ k?: string; white: string; /** con el texto a un lado: dónde parte la línea blanca («|») */ whiteSide?: string; blue: string; sub: string; shot: string; shotTop: number };
 const COVERS: Record<string, Cover> = {
   taules: { white: 'Crea la teva', blue: 'taula d’exercicis', sub: 'Personalitzada, fàcil i al teu ritme.', shot: 't-sheet', shotTop: -0.3 },
   entreno: { white: 'Un entrenament', blue: 'per dins', sub: 'Guiat pas a pas i amb veu en català.', shot: 'e-ex', shotTop: 0 },
-  gimnas: { white: 'El teu gimnàs', blue: 'a casa', sub: 'Gratis, sense anuncis i sense registres.', shot: 'home', shotTop: 0 },
+  gimnas: { k: 'Exercicis i veus en català', white: 'El teu gimnàs', blue: 'a casa', sub: 'Gratis, sense anuncis i sense registres.', shot: 'home', shotTop: 0 },
   perami: { white: 'Una taula feta', blue: 'per a tu', sub: 'Tria objectiu, zona i temps: la resta, l’app.', shot: 'c-res', shotTop: 0 },
   progres: { white: 'Segueix el teu', whiteSide: 'Segueix|el teu', blue: 'progrés', sub: 'Resum de la setmana, calendari i medalles.', shot: 'h-week', shotTop: 0 },
 };
@@ -20,6 +20,7 @@ const side = new URLSearchParams(location.search).get('lay') === 'side';
 t.innerHTML = `<div class="w">${side ? (c.whiteSide ?? c.white.replace(/ (\S+)$/, '|$1')).replace('|', '<br>') : c.white}</div><div class="b">${c.blue}</div>`
   + '<svg class="swoosh" viewBox="0 0 230 18" fill="none" stroke="#F5BE3C" stroke-width="5" stroke-linecap="round"><path d="M6 12 C 70 4, 150 3, 224 7" /><path d="M80 15 C 120 10, 170 9, 205 10" stroke-width="3" /></svg>';
 sub.textContent = c.sub;
+if (c.k) document.getElementById('k')!.textContent = c.k;
 const img = document.getElementById('shot') as HTMLImageElement;
 img.src = new URL(`./assets/app-${c.shot}.jpg`, import.meta.url).href;
 img.style.top = `${c.shotTop * 100}%`;
@@ -29,9 +30,13 @@ const ready = Promise.all([document.fonts.ready, img.decode().catch(() => undefi
   if (side) {
     // texto a la izquierda (centrado en vertical) y el móvil entero, centrado, a la derecha
     const logo = stage.querySelector('.logo') as HTMLElement, k = stage.querySelector('.k') as HTMLElement;
+    const brand = stage.querySelector('.brand') as HTMLElement;
+    brand.hidden = false;
     const h = 84 + 22 + k.offsetHeight + 20 + t.offsetHeight + 16 + sub.offsetHeight;
     let y = (stage.offsetHeight - h) / 2;
-    logo.style.top = `${y}px`; y += 84 + 22;
+    logo.style.top = `${y}px`;
+    brand.style.top = `${y + (84 - brand.offsetHeight) / 2}px`;
+    y += 84 + 22;
     k.style.top = `${y}px`; y += k.offsetHeight + 20;
     t.style.top = `${y}px`; y += t.offsetHeight + 16;
     sub.style.top = `${y}px`;
