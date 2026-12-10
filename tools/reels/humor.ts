@@ -537,7 +537,7 @@ async function draw() {
       ['Estimats Reis d’Orient:'],
       ['Aquest any m’he portat'],
       ['molt bé. He fet planxa'],
-      ['(10 segons, però sencers).'],
+      ['(60 segons, però sencers).'],
       [''],
       ['Us demano:'],
       ['• Unes manuelles'],
