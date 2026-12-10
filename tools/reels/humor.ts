@@ -157,19 +157,34 @@ function bedFront(x: number, by: number, w: number, top: number) {
 }
 
 /* ---------- Navidad ---------- */
-/** Gorro de Papá Noel centrado en (x, y) = centro de la banda blanca, ancho s, inclinado `rot`. */
+/** Gorro de Papá Noel puesto: (x, y) = centro de la banda blanca, ancho s, inclinado `rot`. La punta cae hacia la derecha. */
 function santaHat(x: number, y: number, s: number, rot: number) {
   g.save(); g.translate(x, y); g.rotate(rot);
-  const red = g.createLinearGradient(-s / 2, 0, s / 2, 0);
-  red.addColorStop(0, '#B3122E'); red.addColorStop(0.5, '#E5303F'); red.addColorStop(1, '#A10F28');
-  g.beginPath(); g.moveTo(-s * 0.46, 0);
-  g.bezierCurveTo(-s * 0.4, -s * 0.7, s * 0.2, -s * 0.95, s * 0.62, -s * 0.55);
-  g.bezierCurveTo(s * 0.4, -s * 0.5, s * 0.36, -s * 0.3, s * 0.46, 0); g.closePath();
-  g.fillStyle = red; g.fill();
-  const fur = (cx: number, cy: number, rx: number, ry: number) => { g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.fill(); };
-  g.fillStyle = '#F4F6FB';
-  rr(-s * 0.54, -s * 0.1, s * 1.08, s * 0.24, s * 0.12); g.fill();
-  fur(s * 0.64, -s * 0.55, s * 0.13, s * 0.13);
+  const red = g.createLinearGradient(-s / 2, -s, s / 2, 0);
+  red.addColorStop(0, '#E5303F'); red.addColorStop(0.6, '#C41A32'); red.addColorStop(1, '#8E0C22');
+  // cuerpo: sube desde la banda y la punta se dobla hacia la derecha
+  g.beginPath(); g.moveTo(-s * 0.46, -s * 0.04);
+  g.bezierCurveTo(-s * 0.42, -s * 0.6, s * 0.1, -s * 0.78, s * 0.42, -s * 0.5);
+  g.quadraticCurveTo(s * 0.62, -s * 0.32, s * 0.7, -s * 0.06);
+  g.quadraticCurveTo(s * 0.56, -s * 0.22, s * 0.4, -s * 0.24);
+  g.quadraticCurveTo(s * 0.46, -s * 0.12, s * 0.46, -s * 0.04);
+  g.closePath(); g.fillStyle = red; g.fill();
+  // pliegue de la doblez
+  g.strokeStyle = 'rgba(80,0,20,.45)'; g.lineWidth = s * 0.025;
+  g.beginPath(); g.moveTo(s * 0.1, -s * 0.5); g.quadraticCurveTo(s * 0.3, -s * 0.44, s * 0.4, -s * 0.26); g.stroke();
+  // banda de pelo, curvada como la cabeza
+  const fur = g.createLinearGradient(0, -s * 0.16, 0, s * 0.18);
+  fur.addColorStop(0, '#FFFFFF'); fur.addColorStop(1, '#C9D1E3');
+  g.beginPath(); g.moveTo(-s * 0.52, -s * 0.02);
+  g.quadraticCurveTo(0, -s * 0.2, s * 0.52, -s * 0.02);
+  g.quadraticCurveTo(s * 0.58, s * 0.08, s * 0.5, s * 0.14);
+  g.quadraticCurveTo(0, s * 0.0, -s * 0.5, s * 0.14);
+  g.quadraticCurveTo(-s * 0.58, s * 0.08, -s * 0.52, -s * 0.02);
+  g.closePath(); g.fillStyle = fur; g.fill();
+  // borla
+  const pom = g.createRadialGradient(s * 0.68, -s * 0.03, 0, s * 0.7, 0, s * 0.12);
+  pom.addColorStop(0, '#FFFFFF'); pom.addColorStop(1, '#D3DAEA');
+  g.beginPath(); g.arc(s * 0.72, 0, s * 0.11, 0, Math.PI * 2); g.fillStyle = pom; g.fill();
   g.restore();
 }
 function snowflake(x: number, y: number, s: number, a = 0.8) {
@@ -197,47 +212,81 @@ function gift(x: number, y: number, w: number, h: number, box: string, ribbon: s
   g.beginPath(); g.ellipse(x + w / 2 - 16, y - 8, 16, 10, -0.4, 0, Math.PI * 2); g.stroke();
   g.beginPath(); g.ellipse(x + w / 2 + 16, y - 8, 16, 10, 0.4, 0, Math.PI * 2); g.stroke();
 }
-/** Torró de Xixona (pastilla con almendras y un mordisco). */
-function torro(cx: number, cy: number, s: number) {
-  const c = document.createElement('canvas'); c.width = c.height = Math.ceil(s * 3);
-  const t = c.getContext('2d')!, o = s * 1.5;
-  t.translate(o, o); t.rotate(-0.12);
-  const box = (x: number, y: number, w: number, h: number, rad: number) => { t.beginPath(); t.roundRect(x, y, w, h, rad); };
-  box(-s, -s * 0.38, s * 2, s * 0.76, s * 0.12); t.fillStyle = '#E9C98B'; t.fill();
-  box(-s, -s * 0.38, s * 2, s * 0.16, s * 0.08); t.fillStyle = '#F6E7C3'; t.fill();
-  t.fillStyle = '#B07A42';
-  for (const [a, b] of [[-0.6, 0.05], [-0.1, 0.18], [0.45, 0], [0.8, 0.2], [-0.35, -0.05], [0.15, -0.02]]) { t.beginPath(); t.ellipse(a * s, b * s, s * 0.13, s * 0.08, 0.4, 0, Math.PI * 2); t.fill(); }
-  t.globalCompositeOperation = 'destination-out';
-  for (const [a, b] of [[1, -0.25], [1.05, 0.05], [0.98, 0.32]]) { t.beginPath(); t.arc(a * s, b * s, s * 0.17, 0, Math.PI * 2); t.fill(); }
-  g.drawImage(c, cx - o, cy - o);
+/** Dibuja un objeto 3D (con el mismo renderer que Fit) centrado en (cx, cy), w × h. */
+function prop3d(build: (sc: THREE.Scene) => void, cx: number, cy: number, w: number, h: number, cam: [number, number, number], look: [number, number, number] = [0, 0, 0], fov = 28) {
+  const sc = new THREE.Scene();
+  sc.add(new THREE.HemisphereLight(0xffffff, 0x4a5270, 1.0));
+  const sun = new THREE.DirectionalLight(0xfff4e0, 2.4); sun.position.set(3, 7, 5); sc.add(sun);
+  const rim = new THREE.DirectionalLight(0xb8c8ff, 0.8); rim.position.set(-5, 3, -4); sc.add(rim);
+  build(sc);
+  const c = new THREE.PerspectiveCamera(fov, w / h, 0.1, 100);
+  c.position.set(...cam); c.lookAt(...look);
+  r.setSize(w * 2, h * 2, false);
+  r.render(sc, c);
+  g.drawImage(glc, cx - w / 2, cy - h / 2, w, h);
 }
-/** Tortell de Reis (rosco con fruta confitada). */
-function tortell(cx: number, cy: number, s: number) {
-  g.save(); g.translate(cx, cy);
-  g.beginPath(); g.ellipse(0, 0, s, s * 0.6, 0, 0, Math.PI * 2); g.ellipse(0, -s * 0.02, s * 0.4, s * 0.22, 0, 0, Math.PI * 2, true);
-  const d = g.createLinearGradient(0, -s * 0.6, 0, s * 0.6); d.addColorStop(0, '#E2A458'); d.addColorStop(1, '#A8632A');
-  g.fillStyle = d; g.fill('evenodd');
-  g.fillStyle = '#FFFFFF';
-  for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; g.beginPath(); g.arc(Math.cos(a) * s * 0.7, Math.sin(a) * s * 0.42 - 4, 3.5, 0, Math.PI * 2); g.fill(); }
-  for (const [a, c] of [[0.3, '#E5303F'], [1.5, '#4CD38A'], [2.6, '#F5BE3C'], [3.8, '#E5303F'], [5, '#4CD38A']] as const) {
-    g.beginPath(); g.ellipse(Math.cos(a) * s * 0.7, Math.sin(a) * s * 0.42 - 4, s * 0.12, s * 0.07, a, 0, Math.PI * 2); g.fillStyle = c; g.fill();
-  }
-  g.restore();
+const std = (color: string, rough = 0.6, metal = 0) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
+/** Pseudoaleatorio fijo, para que la imagen salga siempre igual. */
+function rnd(seed: number) { let x = seed; return () => ((x = (x * 16807) % 2147483647) / 2147483647); }
+function mesh(sc: THREE.Scene, geo: THREE.BufferGeometry, m: THREE.Material, p: [number, number, number], sc3: [number, number, number] = [1, 1, 1], rot: [number, number, number] = [0, 0, 0]) {
+  const x = new THREE.Mesh(geo, m); x.position.set(...p); x.scale.set(...sc3); x.rotation.set(...rot); sc.add(x); return x;
 }
-/** Plato de canelones de Sant Esteve. */
-function canelons(cx: number, cy: number, s: number) {
-  g.save(); g.translate(cx, cy);
-  g.beginPath(); g.ellipse(0, s * 0.1, s * 1.05, s * 0.5, 0, 0, Math.PI * 2); g.fillStyle = '#E8ECF5'; g.fill();
-  g.beginPath(); g.ellipse(0, s * 0.05, s * 0.85, s * 0.38, 0, 0, Math.PI * 2); g.fillStyle = '#C9D1E3'; g.fill();
-  for (const dx of [-0.42, 0, 0.42]) {
-    rr(dx * s - s * 0.2, -s * 0.28, s * 0.4, s * 0.62, s * 0.18); g.fillStyle = '#F3E3B5'; g.fill();
-    g.beginPath(); g.ellipse(dx * s, -s * 0.2, s * 0.2, s * 0.1, 0, 0, Math.PI * 2); g.fillStyle = '#FFF6DA'; g.fill();
-    g.fillStyle = '#D9822B'; for (const k of [-0.1, 0.05, 0.18]) { g.beginPath(); g.arc(dx * s + k * s * 0.6, -s * 0.12 + k * s, s * 0.04, 0, Math.PI * 2); g.fill(); }
-  }
-  // vapor
-  g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 5; g.lineCap = 'round';
-  for (const dx of [-0.35, 0.05, 0.45]) { g.beginPath(); g.moveTo(dx * s, -s * 0.45); g.bezierCurveTo(dx * s - 14, -s * 0.6, dx * s + 14, -s * 0.75, dx * s, -s * 0.92); g.stroke(); }
-  g.restore();
+/** Torró d'Alacant: barra de miel y almendras enteras, con la oblea blanca arriba y abajo, y un trozo cortado. */
+function torro3d(cx: number, cy: number) {
+  prop3d((sc) => {
+    const honey = std('#D29A4C', 0.35), wafer = std('#FFFDF6', 0.95), almond = std('#7A4320', 0.45), inside = std('#F3E2B8', 0.6);
+    const box = new THREE.BoxGeometry(1, 1, 1), egg = new THREE.SphereGeometry(1, 18, 12);
+    const bar = (x0: number, len: number) => {
+      mesh(sc, box, honey, [x0, 0, 0], [len, 0.62, 1]);
+      mesh(sc, box, wafer, [x0, 0.325, 0], [len + 0.02, 0.03, 1.02]);
+      mesh(sc, box, wafer, [x0, -0.325, 0], [len + 0.02, 0.03, 1.02]);
+      const rn = rnd(7 + len * 10);
+      // almendras que asoman por delante y por el lado
+      for (let i = 0; i < len * 9; i++) mesh(sc, egg, almond, [x0 - len / 2 + 0.1 + rn() * (len - 0.2), -0.22 + rn() * 0.44, 0.49], [0.15, 0.09, 0.06], [0, 0, rn() * 3]);
+      for (let i = 0; i < len * 6; i++) mesh(sc, egg, almond, [x0 - len / 2 + 0.1 + rn() * (len - 0.2), 0.3, -0.4 + rn() * 0.8], [0.14, 0.04, 0.08], [0, rn() * 3, 0]);
+    };
+    bar(-0.45, 1.8);
+    // el trozo cortado, girado: se ve la cara de corte con almendras partidas
+    const g2 = new THREE.Group(); sc.add(g2); g2.position.set(1.15, -0.0, 0.35); g2.rotation.y = -0.5;
+    const piece = new THREE.Mesh(box, honey); piece.scale.set(0.42, 0.62, 1); g2.add(piece);
+    for (const yy of [0.325, -0.325]) { const wf = new THREE.Mesh(box, wafer); wf.scale.set(0.44, 0.03, 1.02); wf.position.y = yy; g2.add(wf); }
+    const rn = rnd(3);
+    for (let i = 0; i < 9; i++) { const al = new THREE.Mesh(egg, i % 2 ? almond : inside); al.scale.set(0.02, 0.08, 0.13); al.position.set(0.21, -0.22 + rn() * 0.44, -0.4 + rn() * 0.8); g2.add(al); }
+  }, cx, cy, 186, 190, [1.1, 3.0, 6.1], [0.32, -0.05, 0], 30);
+}
+/** Tortell de Reis: rosco esponjoso con azúcar, almendra laminada y fruta confitada. */
+function tortell3d(cx: number, cy: number) {
+  prop3d((sc) => {
+    const ring = mesh(sc, new THREE.TorusGeometry(1, 0.42, 28, 64), std('#B8682A', 0.35), [0, 0, 0], [1, 1, 0.8], [-Math.PI / 2, 0, 0]);
+    void ring;
+    const rn = rnd(11), sugar = std('#FFFFFF', 0.9), slice = std('#F2DDB0', 0.6), egg = new THREE.SphereGeometry(1, 14, 10);
+    const fruits = [std('#D61F35', 0.25), std('#3FAE5A', 0.25), std('#F2A516', 0.25)];
+    const onTop = (a: number, d: number, lift = 0) => { const R = 1 + d; return [Math.cos(a) * R, 0.33 + lift - d * d * 1.2, Math.sin(a) * R] as [number, number, number]; };
+    for (let i = 0; i < 320; i++) mesh(sc, egg, sugar, onTop(rn() * Math.PI * 2, (rn() - 0.5) * 0.55, 0.02), [0.03, 0.025, 0.03]);
+    for (let i = 0; i < 40; i++) { const a = rn() * Math.PI * 2; mesh(sc, egg, slice, onTop(a, (rn() - 0.5) * 0.45, 0.03), [0.13, 0.02, 0.08], [rn() * 0.6, a, 0]); }
+    for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2 + rn() * 0.2; mesh(sc, egg, fruits[i % 3], onTop(a, (rn() - 0.5) * 0.12, 0.07), [0.22, 0.08, 0.1], [0, -a, 0]); }
+  }, cx, cy, 186, 190, [0, 4.0, 4.9], [0, -0.15, 0], 32);
+}
+/** Canelons de Sant Esteve: tres canelones con bechamel gratinada en una fuente. */
+function canelons3d(cx: number, cy: number) {
+  prop3d((sc) => {
+    const dish = std('#F4F6FB', 0.3), pasta = std('#F1DDA2', 0.55), meat = std('#7A3E22', 0.8), bech = std('#FBF3DE', 0.5), brown = std('#C9782C', 0.7);
+    const box = new THREE.BoxGeometry(1, 1, 1), cyl = new THREE.CylinderGeometry(1, 1, 1, 28), egg = new THREE.SphereGeometry(1, 16, 12);
+    // fuente: base y bordes
+    mesh(sc, box, dish, [0, -0.32, 0], [2.6, 0.12, 1.7]);
+    for (const [x, z, sx, sz] of [[0, 0.82, 2.6, 0.08], [0, -0.82, 2.6, 0.08], [1.27, 0, 0.08, 1.7], [-1.27, 0, 0.08, 1.7]]) mesh(sc, box, dish, [x, -0.22, z], [sx, 0.2, sz]);
+    for (const z of [-0.48, 0, 0.48]) {
+      mesh(sc, cyl, pasta, [0, 0, z], [0.22, 2.2, 0.22], [0, 0, Math.PI / 2]);
+      // relleno visible por la punta
+      mesh(sc, cyl, meat, [1.105, 0, z], [0.17, 0.02, 0.17], [0, 0, Math.PI / 2]);
+    }
+    // bechamel por encima y puntos gratinados
+    const rn = rnd(5);
+    for (const z of [-0.48, 0, 0.48]) {
+      for (let i = 0; i < 7; i++) mesh(sc, egg, bech, [-0.8 + i * 0.27 + rn() * 0.05, 0.2, z + (rn() - 0.5) * 0.06], [0.2, 0.06, 0.13]);
+      for (let i = 0; i < 6; i++) mesh(sc, egg, brown, [-0.8 + rn() * 1.6, 0.25, z + (rn() - 0.5) * 0.12], [0.05 + rn() * 0.04, 0.02, 0.04 + rn() * 0.03]);
+    }
+  }, cx, cy, 186, 190, [2.3, 3.0, 4.8], [0.1, -0.1, 0], 32);
 }
 /** Tarjeta de equivalencia: dibujo a la izquierda, texto a la derecha. */
 function equivCard(x: number, y: number, w: number, h: number, icon: () => void, label: string, value: string[], color: string) {
@@ -400,11 +449,11 @@ async function draw() {
         gift(x + w - 120, y + h - 100, 80, 64, '#E9467A', '#FFFFFF');
       },
     });
-    santaHat(x + num('hx', 214), y + num('hy', 284), num('hs', 128), num('hr', 0.18));
+    santaHat(x + num('hx', 218), y + num('hy', 304), num('hs', 96), num('hr', 0.2));
     const cx = 520, cw = W - 64 - cx;
-    equivCard(cx, 300, cw, 270, () => torro(cx + 98, 300 + 135, 70), '1 tros de torró', ['= 80', 'SENTADILLES'], '#F5BE3C');
-    equivCard(cx, 595, cw, 270, () => tortell(cx + 98, 595 + 135, 74), '1 tros de tortell', ['= 15 MIN', 'DE BURPEES'], '#8FAEFF');
-    equivCard(cx, 890, cw, 290, () => canelons(cx + 98, 890 + 160, 72), 'Dinar de Sant Esteve', ['MILLOR NO', 'HO CALCULEM'], '#FF7FA8');
+    equivCard(cx, 300, cw, 270, () => torro3d(cx + 98, 300 + 140), '1 tros de torró', ['= 80', 'SENTADILLES'], '#F5BE3C');
+    equivCard(cx, 595, cw, 270, () => tortell3d(cx + 98, 595 + 140), '1 tros de tortell', ['= 15 MIN', 'DE BURPEES'], '#8FAEFF');
+    equivCard(cx, 890, cw, 290, () => canelons3d(cx + 98, 890 + 150), 'Dinar de Sant Esteve', ['MILLOR NO', 'HO CALCULEM'], '#FF7FA8');
     brand('Bones festes (i bon tiberi)!');
   } else if (v === 'reis') {
     title('La carta', 'als Reis d’en Fit', 150);
