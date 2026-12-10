@@ -130,11 +130,11 @@ function bedFront(x: number, by: number, w: number, top: number) {
   rr(x0 - 4, by + 56, x1 - x0 + 8, 66, 12); g.fillStyle = wood; g.fill();
   for (const lx of [x0 + 20, x1 - 70]) { rr(lx, by + 116, 26, 36, 6); g.fillStyle = '#4A2E1E'; g.fill(); }
   // edredón: desde el pecho hasta los pies, plano, con una caída por delante
-  const sx = x + num('ex', 225), ty = by - top;
+  const sx = x + num('ex', 170), ty = by - top;
   const shape = () => {
     g.beginPath(); g.moveTo(sx, by + 90);
     g.bezierCurveTo(sx - 14, by, sx - 10, ty + 6, sx + 30, ty);
-    g.bezierCurveTo(sx + 110, ty - 10, x1 - 120, ty + 6, x1, ty - 4);
+    g.bezierCurveTo(sx + 110, ty - 6, x1 - 140, ty + 20, x1, ty + 34);
     g.lineTo(x1, by + 90); g.closePath();
   };
   shape();
@@ -247,10 +247,10 @@ async function draw() {
       },
       // de Fit solo se ve lo que queda fuera del edredón y encima de la almohada
       clip: () => {
-        const cx = x2 + num('cx', 242), bottom = by - num('cy', 72), hx = x2 + num('hx', 215), shoulder = by - num('sh', 128);
+        const cx = x2 + num('cx', 172), bottom = by - num('cy', 72), hx = x2 + num('hx', 170), shoulder = by - num('sh', 150);
         g.beginPath(); g.moveTo(x2, y); g.lineTo(hx, y); g.lineTo(hx - 10, shoulder - 24); g.quadraticCurveTo(hx + 26, shoulder - 6, cx, shoulder + 16); g.lineTo(cx, bottom); g.lineTo(x2 + num('nx', 100), bottom); g.lineTo(x2 + num('nx', 100) - 30, by - 122); g.lineTo(x2, by - 122); g.closePath();
       },
-      over: () => bedFront(x2, by, w, num('dt', 100)),
+      over: () => bedFront(x2, by, w, num('dt', 130)),
     });
     // despertadores: el de las 6 sonando; el de la realidad, ajornat
     alarm(x1 + w - 78, y + h - 290, 0.5, true, '06:00');
