@@ -45,8 +45,10 @@ android {
         }
         release {
             if (System.getenv("ANDROID_KEYSTORE_FILE")) signingConfig signingConfigs.release
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            // R8: reduce y ofusca el código Java/Kotlin (Google Play avisa si la «optimización de código DEX» es baja).
+            // Los recursos no se recortan (shrinkResources): algunos plugins los buscan por nombre.
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 }

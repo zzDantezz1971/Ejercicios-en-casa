@@ -1,21 +1,9 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Reglas de R8 para la versión de Google Play (minifyEnabled en build.gradle).
+# Capacitor y sus plugins ya traen las suyas (mantienen las clases de los plugins y sus métodos @PluginMethod).
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Nuestros plugins nativos (KasaNative, KasaHealth) y las pantallas: se llaman desde la web o desde el manifiesto.
+-keep class cat.exercicisacasa.app.** { *; }
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
-
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Números de línea en los informes de errores de Play Console (el archivo de desofuscación va dentro del .aab).
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
