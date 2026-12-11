@@ -785,14 +785,14 @@ async function draw() {
     const sq = 'sentadillas-sin-peso', cu = 'curl-de-biceps', fl = 'flexiones';
     const tot = (id: string) => new MannequinScene(CATALOG.get(id)!.motion).motion.total;
     const lab = (s2: string, x: number, y: number, al: CanvasTextAlign = 'center') => text(s2, x, y, '700 46px "Barlow Condensed"', '#FFFFFF', al);
-    fitStage(sq, 0.4 * tot(sq), 'effort', 55, 280, 475, 440, num('z1', 1.3), { angle: 25, dy: num('dy1', -10) });
+    fitStage(sq, 0.4 * tot(sq), 'effort', 55, 280, 475, 440, num('z1', 1.3), { angle: 25, dy: num('dy1', -45) });
     lab('Esquats', 55 + 237, 775);
     fitStage(cu, num('tc', 0.5) * tot(cu), 'effort', 550, 280, 475, 440, num('z2', 1.12), { dy: num('dy2', 35) });
     lab('Curl de bíceps', 550 + 237, 775);
-    fitStage(fl, num('tf', 0.3) * tot(fl), 'effort', 55, 810, 970, 270, num('z3', 1.0), { angle: num('ang3', 75), noMat: 'mat', dy: num('dy3', -45) });
-    lab('Flexions', 100, 960, 'left');
-    text('269 EXERCICIS', W / 2, 1170, 'italic 800 96px "Barlow Condensed"', '#F5BE3C');
-    brand('Jo te’ls ensenyo, tu només copies', 36);
+    fitStage(fl, num('tf', 0.3) * tot(fl), 'effort', 55, 810, 970, 250, num('z3', 1.1), { angle: num('ang3', 0), noMat: 'mat', dy: num('dy3', -10), dx: num('dx3', 70) });
+    lab('Flexions', 100, 950, 'left');
+    text('269 EXERCICIS', W / 2, 1160, 'italic 800 80px "Barlow Condensed"', '#F5BE3C');
+    brand('Jo te’ls ensenyo, tu només copies', 42);
   } else if (v === 'fit4') {
     title('Fes-me', 'a la teva manera', 140);
     const looks = [
