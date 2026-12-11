@@ -11,10 +11,11 @@ import { IS_NATIVE } from '../platform/native';
 export type Lang = 'ca' | 'es' | 'en' | 'gl' | 'eu';
 
 /**
- * Gallego y euskera: en la web, ya; en la app de Android, desde la versión 21 (el build 20 se publica sin ellos).
+ * Gallego y euskera: en la web, ya; en la app de Android, todavía no (llegarán a principios de 2027).
+ * Para activarlos en el móvil, poner NATIVE_GL_EU a true.
  */
-const BUILD = typeof __APP_BUILD__ !== 'undefined' ? Number(__APP_BUILD__) || 0 : 0;
-export const NEW_LANGS = typeof window === 'undefined' || !IS_NATIVE || BUILD >= 21;
+const NATIVE_GL_EU = false;
+export const NEW_LANGS = typeof window === 'undefined' || !IS_NATIVE || NATIVE_GL_EU;
 
 export const LANGS: Array<{ id: Lang; name: string }> = [
   { id: 'ca', name: 'Català' },
