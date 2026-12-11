@@ -559,7 +559,7 @@ function phone3d(cx: number, cy: number, w: number, h: number) {
     const scr = new THREE.Mesh(new THREE.PlaneGeometry(pw - 0.08, ph - 0.08), new THREE.MeshBasicMaterial({ map: tex }));
     scr.position.z = 0.115;
     const grp = new THREE.Group(); grp.add(body); grp.add(scr);
-    grp.rotation.set(-Math.PI / 2, 0, num('prz', 1.68)); sc.add(grp);
+    grp.rotation.set(-Math.PI / 2, 0, num('prz', 1.6)); sc.add(grp);
   }, cx, cy, w, h, [0, num('pcy', 2.3), num('pcz', 2.6)], [0, 0, 0], 34);
 }
 /** Rajos de llum de colors que surten d'un punt. */
@@ -747,14 +747,21 @@ async function draw() {
     for (const [x, y, rad, c] of [[120, 1150, 620, '233,70,122'], [980, 260, 560, '139,92,246']] as const) {
       const gl = g.createRadialGradient(x, y, 0, x, y, rad); gl.addColorStop(0, `rgba(${c},.30)`); gl.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gl; g.fillRect(0, 0, W, H);
     }
-    const fx = num('fx', 330), fy = num('fy', 470), fw = num('fw', 780), fh = num('fh', 1300);
-    rays(num('rx', 760), num('ry', 740), 760, 18);
-    confetti(46, 5, [0, 0, W, H - 140], [[40, 60, 560, 340], [40, 780, 600, 300]]);
-    text('HOLA!', 64, 230, 'italic 800 190px "Barlow Condensed"', '#FFFFFF', 'left');
-    text('SOC EN FIT', 64, 360, 'italic 800 128px "Barlow Condensed"', '#5B86FF', 'left');
+    const fx = num('fx', 150), fy = num('fy', 370), fw = num('fw', 780), fh = num('fh', 1300);
+    rays(num('rx', 540), num('ry', 700), 820, 18);
+    confetti(46, 5, [0, 0, W, H - 140], [[30, 40, 1020, 230]]);
+    // títol en una línia i, a sota, la frase
+    g.font = 'italic 800 128px "Barlow Condensed"';
+    const hw = g.measureText('HOLA! ').width, tw = hw + g.measureText('SOC EN FIT').width;
+    text('HOLA!', (W - tw) / 2, num('t1', 150), 'italic 800 128px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('SOC EN FIT', (W - tw) / 2 + hw, num('t1', 150), 'italic 800 128px "Barlow Condensed"', '#5B86FF', 'left');
+    g.font = '700 60px "Barlow Condensed"';
+    const s1 = 'El teu entrenador 3D, ', sw = g.measureText(s1).width, stw = sw + g.measureText('dins del mòbil').width;
+    text(s1, (W - stw) / 2, num('t2', 232), '700 60px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('dins del mòbil', (W - stw) / 2 + sw, num('t2', 232), '700 60px "Barlow Condensed"', '#F5BE3C', 'left');
     // el mòbil gegant a terra; en Fit en surt de mig cos cap amunt per un portal de llum
-    const pcx = num('pcx', 770), pcy = num('pcy2', 1090);
-    phone3d(pcx, pcy, num('pw', 1150), num('ph', 640));
+    const pcx = num('pcx', 540), pcy = num('pcy2', 1020);
+    phone3d(pcx, pcy, num('pw', 1450), num('ph', 800));
     let fsc: MannequinScene | undefined;
     let waist: readonly [number, number] = [0, 0];
     const toPx = (v3: THREE.Vector3) => { const p2 = v3.clone().project(fsc!.camera); return [fx + num('dx', 0) + (p2.x + 1) / 2 * fw, fy + num('dy', 0) + (1 - p2.y) / 2 * fh] as const; };
@@ -787,9 +794,7 @@ async function draw() {
     for (const [a2, b2, s2] of [[hand[0] - 40, hand[1] - 110, 18], [hand[0] + 150, hand[1] + 40, 14], [980, 560, 22], [520, 1080, 16]]) sparkle(a2, b2, s2);
     const { c, up, face } = headAxes(fsc!);
     const [mx, my] = toPx(c.clone().addScaledVector(face, 7.2).addScaledVector(up, num('mu', -7)));
-    speech(mx + num('bx', 120), my - num('by', 210), 'Som-hi!', 60, '#F5BE3C', '#141B33', mx + num('tx2', 75), my - num('ty2', 40));
-    text('El teu entrenador 3D,', 64, num('ty', 930), '700 62px "Barlow Condensed"', '#FFFFFF', 'left');
-    text('dins del mòbil', 64, num('ty', 930) + 72, '700 62px "Barlow Condensed"', '#F5BE3C', 'left');
+    speech(mx + num('bx', 260), my - num('by', 150), 'Som-hi!', 60, '#F5BE3C', '#141B33', mx + num('tx2', 105), my - num('ty2', 60));
     brand('');
   } else if (v === 'fit2') {
     title('Faig cada exercici', 'amb tu, en 3D', 140);
