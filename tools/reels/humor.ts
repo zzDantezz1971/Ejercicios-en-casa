@@ -900,8 +900,8 @@ async function draw() {
     confetti(120, 41, [0, 0, W, H - 140], [[60, 20, 960, 230], [30, 1050, 1020, 150]]);
     title('Et motivo', 'cada dia', 110);
     // en Fit, saltant d'alegria (a l'aire: l'ombra queda més avall i petita)
-    fitFree('sentadilla-con-salto', num('t', 0.5), 'happy', 20, 130, 560, 1000, num('z', 1.45), { pre: tuck, scale: num('k', 1.15), angle: num('ang', 40), glow: 'rgba(245,190,60,.25)', dx: num('dx', -42), dy: num('dy', 40) });
-    g.beginPath(); g.ellipse(285, num('shy', 1048), 110, 15, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(0,0,0,.3)'; g.fill();
+    fitFree('sentadilla-con-salto', num('t', 0.5), 'happy', 20, 130, 560, 1000, num('z', 1.45), { pre: tuck, scale: num('k', 1.15), angle: num('ang', 40), glow: 'rgba(245,190,60,.25)', dx: num('dx', -75), dy: num('dy', 40) });
+    g.beginPath(); g.ellipse(252, num('shy', 1048), 110, 15, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(0,0,0,.3)'; g.fill();
     for (const [a2, b2, s2] of [[120, 420, 24], [520, 330, 18], [90, 820, 16], [600, 980, 20], [1010, 300, 18]]) sparkle(a2, b2, s2);
     medalReal(num('gx', 810), num('gy', 490), 330, 'gold', ['#E9467A', '#FFFFFF', '#E9467A'], -0.25, 0.08);
     medalReal(num('sx', 680), num('sy', 830), 230, 'silver', ['#3D6BF5', '#FFFFFF', '#3D6BF5'], 0.3, -0.12);
