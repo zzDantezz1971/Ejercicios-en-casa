@@ -1600,6 +1600,21 @@ label.sort-row:focus-within, label.rem-hour:focus-within { outline: none; }
 .maker-weekly { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent); }
 .maker-weekly-tag { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
 .maker-weekly-tag .ico { width: 14px; height: 14px; }
+
+/* Rutinas de la semana: bloque destacado arriba de «Tablas hechas» */
+.weekly-box { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 22px; background: linear-gradient(140deg, var(--hero-1), var(--hero-2) 55%, var(--hero-3)); box-shadow: var(--hero-glow); }
+.weekly-head { display: flex; align-items: center; gap: 10px; color: #fff; padding: 2px 2px 4px; }
+.weekly-ico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: rgba(255,255,255,.18); flex: none; }
+.weekly-ico .ico { width: 20px; height: 20px; }
+.weekly-title { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.2; }
+.weekly-title strong { font-size: 1.08rem; }
+.weekly-title .small { opacity: .85; }
+.weekly-new { background: rgba(255,255,255,.2); border-radius: 999px; padding: 4px 10px; font-weight: 700; white-space: nowrap; }
+.weekly-box .maker-weekly { border-color: transparent; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+.maker-weekly-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.weekly-foryou { display: inline-flex; align-items: center; gap: 3px; background: color-mix(in srgb, var(--ok, #2FA36B) 16%, transparent); color: var(--ok, #2FA36B); border-radius: 999px; padding: 2px 8px; font-weight: 700; }
+.weekly-foryou .ico { width: 13px; height: 13px; }
+.maker-sub { margin: 14px 2px -4px; font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .maker-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--muted); margin-top: 2px; }
 .maker-meta .ico { width: 15px; height: 15px; }
 .miss-note { align-items: center; flex-wrap: wrap; gap: 6px 12px; }

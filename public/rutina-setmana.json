@@ -4,7 +4,13 @@
       "id": "2026-12-14",
       "desde": "2026-12-14",
       "icon": "bolt",
-      "nom": { "ca": "Cos sencer exprés", "es": "Cuerpo entero exprés", "en": "Express full body", "gl": "Corpo enteiro exprés", "eu": "Gorputz osoa, azkar" },
+      "nom": {
+        "ca": "Cos sencer exprés",
+        "es": "Cuerpo entero exprés",
+        "en": "Express full body",
+        "gl": "Corpo enteiro exprés",
+        "eu": "Gorputz osoa, azkar"
+      },
       "desc": {
         "ca": "Una mica de tot en uns 15 minuts, sense material: cames, braços, abdominals i estiraments.",
         "es": "Un poco de todo en unos 15 minutos, sin material: piernas, brazos, abdominales y estiramientos.",
@@ -13,18 +19,192 @@
         "eu": "Denetarik pixka bat 15 bat minututan, materialik gabe: hankak, besoak, abdominalak eta luzaketak."
       },
       "routine": {
-        "calentamiento": [["marcha-en-el-sitio", 30], ["circulos-de-brazos", 30], ["circulos-de-cadera", 30], ["saltos-de-tijera-jumping-jacks", 30]],
-        "pesas": [["sentadilla-sumo-sin-peso", 40], ["flexiones-con-rodillas-apoyadas", 40], ["zancada-atras", 40], ["fondos-de-triceps-en-banco", 40], ["puente-de-gluteos", 40]],
-        "abdominales": [["plancha-frontal", 30], ["bicicleta", 40], ["crunch-inverso", 40]],
-        "estiramientos": [["cuadriceps-de-pie", 30], ["perro-boca-abajo", 30], ["cobra", 30], ["postura-del-nino", 30]]
+        "calentamiento": [
+          [
+            "marcha-en-el-sitio",
+            30
+          ],
+          [
+            "circulos-de-brazos",
+            30
+          ],
+          [
+            "circulos-de-cadera",
+            30
+          ],
+          [
+            "saltos-de-tijera-jumping-jacks",
+            30
+          ]
+        ],
+        "pesas": [
+          [
+            "sentadilla-sumo-sin-peso",
+            40
+          ],
+          [
+            "flexiones-con-rodillas-apoyadas",
+            40
+          ],
+          [
+            "zancada-atras",
+            40
+          ],
+          [
+            "fondos-de-triceps-en-banco",
+            40
+          ],
+          [
+            "puente-de-gluteos",
+            40
+          ]
+        ],
+        "abdominales": [
+          [
+            "plancha-frontal",
+            30
+          ],
+          [
+            "bicicleta",
+            40
+          ],
+          [
+            "crunch-inverso",
+            40
+          ]
+        ],
+        "estiramientos": [
+          [
+            "cuadriceps-de-pie",
+            30
+          ],
+          [
+            "perro-boca-abajo",
+            30
+          ],
+          [
+            "cobra",
+            30
+          ],
+          [
+            "postura-del-nino",
+            30
+          ]
+        ]
       },
-      "rounds": { "pesas": 2 }
+      "rounds": {
+        "pesas": 2
+      },
+      "amb": {
+        "id": "2026-12-14-manuelles",
+        "icon": "dumbbell",
+        "equip": [
+          "mancuernas"
+        ],
+        "nom": {
+          "ca": "Manuelles: cos sencer",
+          "es": "Mancuernas: cuerpo entero",
+          "en": "Dumbbells: full body",
+          "gl": "Mancuernas: corpo enteiro",
+          "eu": "Mankuernak: gorputz osoa"
+        },
+        "desc": {
+          "ca": "Cames, pit, esquena, espatlles i braços amb un parell de manuelles, en dues voltes.",
+          "es": "Piernas, pecho, espalda, hombros y brazos con un par de mancuernas, en dos vueltas.",
+          "en": "Legs, chest, back, shoulders and arms with a pair of dumbbells, in two rounds.",
+          "gl": "Pernas, peito, costas, ombros e brazos cun par de mancuernas, en dúas voltas.",
+          "eu": "Hankak, bularra, bizkarra, sorbaldak eta besoak mankuerna pare batekin, bi txandatan."
+        },
+        "routine": {
+          "calentamiento": [
+            [
+              "marcha-en-el-sitio",
+              30
+            ],
+            [
+              "circulos-de-brazos",
+              30
+            ],
+            [
+              "circulos-de-cadera",
+              30
+            ],
+            [
+              "saltos-de-tijera-jumping-jacks",
+              30
+            ]
+          ],
+          "pesas": [
+            [
+              "sentadilla-con-mancuernas-a-los-hombros",
+              40
+            ],
+            [
+              "press-de-suelo-con-mancuernas",
+              40
+            ],
+            [
+              "remo-inclinado-con-mancuernas",
+              40
+            ],
+            [
+              "zancadas-hacia-delante-con-mancuernas",
+              40
+            ],
+            [
+              "press-de-hombros-sentado",
+              40
+            ],
+            [
+              "curl-de-biceps",
+              40
+            ]
+          ],
+          "abdominales": [
+            [
+              "giro-ruso-con-mancuerna",
+              40
+            ],
+            [
+              "crunch-con-mancuerna",
+              40
+            ]
+          ],
+          "estiramientos": [
+            [
+              "cuadriceps-de-pie",
+              30
+            ],
+            [
+              "perro-boca-abajo",
+              30
+            ],
+            [
+              "cobra",
+              30
+            ],
+            [
+              "postura-del-nino",
+              30
+            ]
+          ]
+        },
+        "rounds": {
+          "pesas": 2
+        }
+      }
     },
     {
       "id": "2026-12-21",
       "desde": "2026-12-21",
       "icon": "flame",
-      "nom": { "ca": "Crema els torrons", "es": "Quema los turrones", "en": "Burn off the festive treats", "gl": "Queima os turróns", "eu": "Erre turroiak" },
+      "nom": {
+        "ca": "Crema els torrons",
+        "es": "Quema los turrones",
+        "en": "Burn off the festive treats",
+        "gl": "Queima os turróns",
+        "eu": "Erre turroiak"
+      },
       "desc": {
         "ca": "Cardio de Nadal: salts i cos sencer en dues voltes, per suar abans dels àpats. Sense material.",
         "es": "Cardio de Navidad: saltos y cuerpo entero en dos vueltas, para sudar antes de las comidas. Sin material.",
@@ -33,18 +213,204 @@
         "eu": "Gabonetako kardioa: jauziak eta gorputz osoa bi txandatan, otordu handien aurretik izerdia botatzeko. Materialik gabe."
       },
       "routine": {
-        "calentamiento": [["marcha-en-el-sitio", 30], ["talones-al-gluteo", 30], ["skipping-rodillas-arriba", 30], ["punetazos-al-aire", 30], ["patinador", 30]],
-        "pesas": [["sentadilla-con-salto", 40], ["flexiones-con-rodillas-apoyadas", 40], ["zancada-atras", 40], ["burpees", 30]],
-        "abdominales": [["escaladores", 40], ["plancha-con-rodilla-al-codo", 40], ["bicicleta", 40]],
-        "estiramientos": [["cuadriceps-de-pie", 30], ["isquiotibiales-tumbado", 30], ["postura-de-la-paloma", 30], ["postura-del-nino", 30]]
+        "calentamiento": [
+          [
+            "marcha-en-el-sitio",
+            30
+          ],
+          [
+            "talones-al-gluteo",
+            30
+          ],
+          [
+            "skipping-rodillas-arriba",
+            30
+          ],
+          [
+            "punetazos-al-aire",
+            30
+          ],
+          [
+            "patinador",
+            30
+          ]
+        ],
+        "pesas": [
+          [
+            "sentadilla-con-salto",
+            40
+          ],
+          [
+            "flexiones-con-rodillas-apoyadas",
+            40
+          ],
+          [
+            "zancada-atras",
+            40
+          ],
+          [
+            "burpees",
+            30
+          ]
+        ],
+        "abdominales": [
+          [
+            "escaladores",
+            40
+          ],
+          [
+            "plancha-con-rodilla-al-codo",
+            40
+          ],
+          [
+            "bicicleta",
+            40
+          ]
+        ],
+        "estiramientos": [
+          [
+            "cuadriceps-de-pie",
+            30
+          ],
+          [
+            "isquiotibiales-tumbado",
+            30
+          ],
+          [
+            "postura-de-la-paloma",
+            30
+          ],
+          [
+            "postura-del-nino",
+            30
+          ]
+        ]
       },
-      "rounds": { "pesas": 2, "abdominales": 2 }
+      "rounds": {
+        "pesas": 2,
+        "abdominales": 2
+      },
+      "tag": {
+        "ca": "Especial Nadal",
+        "es": "Especial Navidad",
+        "en": "Christmas special",
+        "gl": "Especial Nadal",
+        "eu": "Gabonetako berezia"
+      },
+      "amb": {
+        "id": "2026-12-21-pesa-russa",
+        "icon": "kettlebell",
+        "equip": [
+          "kettlebell"
+        ],
+        "nom": {
+          "ca": "Pesa russa: crema els torrons",
+          "es": "Pesa rusa: quema los turrones",
+          "en": "Kettlebell: burn off the treats",
+          "gl": "Pesa rusa: queima os turróns",
+          "eu": "Kettlebell-a: erre turroiak"
+        },
+        "desc": {
+          "ca": "Swings, esquats i rems amb la pesa russa, en dues voltes, per cremar de valent abans dels àpats.",
+          "es": "Swings, sentadillas y remos con la pesa rusa, en dos vueltas, para quemar de lo lindo antes de las comidas.",
+          "en": "Swings, squats and rows with the kettlebell, in two rounds, to burn hard before the big meals.",
+          "gl": "Swings, sentadillas e remadas coa pesa rusa, en dúas voltas, para queimar ben antes das comidas.",
+          "eu": "Swing-ak, kokorikoak eta arraunak kettlebell-arekin, bi txandatan, otordu handien aurretik ondo erretzeko."
+        },
+        "routine": {
+          "calentamiento": [
+            [
+              "marcha-en-el-sitio",
+              30
+            ],
+            [
+              "talones-al-gluteo",
+              30
+            ],
+            [
+              "skipping-rodillas-arriba",
+              30
+            ],
+            [
+              "punetazos-al-aire",
+              30
+            ],
+            [
+              "patinador",
+              30
+            ]
+          ],
+          "pesas": [
+            [
+              "swing-con-pesa-rusa",
+              40
+            ],
+            [
+              "sentadilla-goblet-con-pesa-rusa",
+              40
+            ],
+            [
+              "remo-con-pesa-rusa",
+              40
+            ],
+            [
+              "press-de-hombro-con-pesa-rusa",
+              40
+            ],
+            [
+              "peso-muerto-con-pesa-rusa",
+              40
+            ],
+            [
+              "zancada-atras-con-pesa-rusa",
+              40
+            ]
+          ],
+          "abdominales": [
+            [
+              "giro-ruso-con-pesa-rusa",
+              40
+            ],
+            [
+              "ocho-con-pesa-rusa",
+              40
+            ]
+          ],
+          "estiramientos": [
+            [
+              "cuadriceps-de-pie",
+              30
+            ],
+            [
+              "isquiotibiales-tumbado",
+              30
+            ],
+            [
+              "postura-de-la-paloma",
+              30
+            ],
+            [
+              "postura-del-nino",
+              30
+            ]
+          ]
+        },
+        "rounds": {
+          "pesas": 2
+        }
+      }
     },
     {
       "id": "2026-12-28",
       "desde": "2026-12-28",
       "icon": "heart",
-      "nom": { "ca": "Core i esquena forta", "es": "Core y espalda fuerte", "en": "Core and strong back", "gl": "Core e costas fortes", "eu": "Core-a eta bizkar indartsua" },
+      "nom": {
+        "ca": "Core i esquena forta",
+        "es": "Core y espalda fuerte",
+        "en": "Core and strong back",
+        "gl": "Core e costas fortes",
+        "eu": "Core-a eta bizkar indartsua"
+      },
       "desc": {
         "ca": "Abdominals, glutis i esquena sense saltar: ideal per als dies de festa. Sense material.",
         "es": "Abdominales, glúteos y espalda sin saltar: ideal para los días de fiesta. Sin material.",
@@ -53,17 +419,193 @@
         "eu": "Abdominalak, ipurmasailak eta bizkarra jauzirik gabe: jai egunetarako aproposa. Materialik gabe."
       },
       "routine": {
-        "calentamiento": [["giros-de-tronco", 30], ["inclinaciones-laterales-de-tronco", 30], ["circulos-de-cadera", 30], ["marcha-en-el-sitio", 30]],
-        "pesas": [["bird-dog-perro-de-caza", 40], ["puente-de-gluteos", 40], ["nadador-suave-superman-alterno", 40], ["patada-de-gluteo-en-cuadrupedia", 40]],
-        "abdominales": [["dead-bug-bicho-muerto", 40], ["plancha-frontal", 40], ["plancha-lateral", 30], ["crunch-abdominal", 40], ["toques-de-talon", 40]],
-        "estiramientos": [["gato-camello", 40], ["postura-del-nino", 40], ["torsion-lumbar-tumbado", 40], ["rodillas-al-pecho-tumbado", 40]]
+        "calentamiento": [
+          [
+            "giros-de-tronco",
+            30
+          ],
+          [
+            "inclinaciones-laterales-de-tronco",
+            30
+          ],
+          [
+            "circulos-de-cadera",
+            30
+          ],
+          [
+            "marcha-en-el-sitio",
+            30
+          ]
+        ],
+        "pesas": [
+          [
+            "bird-dog-perro-de-caza",
+            40
+          ],
+          [
+            "puente-de-gluteos",
+            40
+          ],
+          [
+            "nadador-suave-superman-alterno",
+            40
+          ],
+          [
+            "patada-de-gluteo-en-cuadrupedia",
+            40
+          ]
+        ],
+        "abdominales": [
+          [
+            "dead-bug-bicho-muerto",
+            40
+          ],
+          [
+            "plancha-frontal",
+            40
+          ],
+          [
+            "plancha-lateral",
+            30
+          ],
+          [
+            "crunch-abdominal",
+            40
+          ],
+          [
+            "toques-de-talon",
+            40
+          ]
+        ],
+        "estiramientos": [
+          [
+            "gato-camello",
+            40
+          ],
+          [
+            "postura-del-nino",
+            40
+          ],
+          [
+            "torsion-lumbar-tumbado",
+            40
+          ],
+          [
+            "rodillas-al-pecho-tumbado",
+            40
+          ]
+        ]
+      },
+      "amb": {
+        "id": "2026-12-28-bandes",
+        "icon": "band",
+        "equip": [
+          "bandas"
+        ],
+        "nom": {
+          "ca": "Bandes: esquena i glutis",
+          "es": "Bandas: espalda y glúteos",
+          "en": "Bands: back and glutes",
+          "gl": "Bandas: costas e glúteos",
+          "eu": "Bandak: bizkarra eta ipurmasailak"
+        },
+        "desc": {
+          "ca": "Rems, estirades i glutis amb una banda elàstica: suau per a les articulacions i molt complet.",
+          "es": "Remos, jalones y glúteos con una banda elástica: suave para las articulaciones y muy completo.",
+          "en": "Rows, pulldowns and glutes with a resistance band: easy on the joints and very complete.",
+          "gl": "Remadas, tiróns e glúteos cunha banda elástica: suave para as articulacións e moi completo.",
+          "eu": "Arraunak, tirakadak eta ipurmasailak banda elastiko batekin: artikulazioentzat leuna eta oso osoa."
+        },
+        "routine": {
+          "calentamiento": [
+            [
+              "giros-de-tronco",
+              30
+            ],
+            [
+              "inclinaciones-laterales-de-tronco",
+              30
+            ],
+            [
+              "circulos-de-cadera",
+              30
+            ],
+            [
+              "marcha-en-el-sitio",
+              30
+            ]
+          ],
+          "pesas": [
+            [
+              "remo-con-banda",
+              40
+            ],
+            [
+              "jalon-con-banda",
+              40
+            ],
+            [
+              "face-pull-con-banda",
+              40
+            ],
+            [
+              "puente-de-gluteos-con-banda",
+              40
+            ],
+            [
+              "abduccion-de-cadera-con-banda",
+              40
+            ],
+            [
+              "patada-de-gluteo-con-banda",
+              40
+            ]
+          ],
+          "abdominales": [
+            [
+              "press-pallof-con-banda",
+              40
+            ],
+            [
+              "lenador-con-banda",
+              40
+            ]
+          ],
+          "estiramientos": [
+            [
+              "gato-camello",
+              40
+            ],
+            [
+              "postura-del-nino",
+              40
+            ],
+            [
+              "torsion-lumbar-tumbado",
+              40
+            ],
+            [
+              "rodillas-al-pecho-tumbado",
+              40
+            ]
+          ]
+        },
+        "rounds": {
+          "pesas": 2
+        }
       }
     },
     {
       "id": "2027-01-04",
       "desde": "2027-01-04",
       "icon": "sun",
-      "nom": { "ca": "Comença l'any amb força", "es": "Empieza el año con fuerza", "en": "Start the year strong", "gl": "Comeza o ano con forza", "eu": "Hasi urtea indarrez" },
+      "nom": {
+        "ca": "Comença l'any amb força",
+        "es": "Empieza el año con fuerza",
+        "en": "Start the year strong",
+        "gl": "Comeza o ano con forza",
+        "eu": "Hasi urtea indarrez"
+      },
       "desc": {
         "ca": "El primer pas del teu propòsit: 15 minuts de cos sencer per a tots els nivells. Sense material.",
         "es": "El primer paso de tu propósito: 15 minutos de cuerpo entero para todos los niveles. Sin material.",
@@ -72,12 +614,195 @@
         "eu": "Zure asmoaren lehen urratsa: 15 minutu gorputz osorako, maila guztietarako. Materialik gabe."
       },
       "routine": {
-        "calentamiento": [["marcha-en-el-sitio", 30], ["circulos-de-brazos", 30], ["circulos-de-rodillas", 30], ["sentadilla-con-brazos-arriba", 30], ["saltos-de-tijera-jumping-jacks", 30]],
-        "pesas": [["sentadilla-sumo-sin-peso", 40], ["flexiones-inclinadas-en-silla", 40], ["zancada-atras", 40], ["puente-de-gluteos", 40], ["fondos-de-triceps-en-banco", 40]],
-        "abdominales": [["plancha-frontal", 30], ["crunch-cruzado-alterno", 40], ["dead-bug-bicho-muerto", 40]],
-        "estiramientos": [["cuadriceps-de-pie", 30], ["isquiotibiales-tumbado", 30], ["pecho-en-el-marco-de-la-puerta", 30], ["postura-del-nino", 30]]
+        "calentamiento": [
+          [
+            "marcha-en-el-sitio",
+            30
+          ],
+          [
+            "circulos-de-brazos",
+            30
+          ],
+          [
+            "circulos-de-rodillas",
+            30
+          ],
+          [
+            "sentadilla-con-brazos-arriba",
+            30
+          ],
+          [
+            "saltos-de-tijera-jumping-jacks",
+            30
+          ]
+        ],
+        "pesas": [
+          [
+            "sentadilla-sumo-sin-peso",
+            40
+          ],
+          [
+            "flexiones-inclinadas-en-silla",
+            40
+          ],
+          [
+            "zancada-atras",
+            40
+          ],
+          [
+            "puente-de-gluteos",
+            40
+          ],
+          [
+            "fondos-de-triceps-en-banco",
+            40
+          ]
+        ],
+        "abdominales": [
+          [
+            "plancha-frontal",
+            30
+          ],
+          [
+            "crunch-cruzado-alterno",
+            40
+          ],
+          [
+            "dead-bug-bicho-muerto",
+            40
+          ]
+        ],
+        "estiramientos": [
+          [
+            "cuadriceps-de-pie",
+            30
+          ],
+          [
+            "isquiotibiales-tumbado",
+            30
+          ],
+          [
+            "pecho-en-el-marco-de-la-puerta",
+            30
+          ],
+          [
+            "postura-del-nino",
+            30
+          ]
+        ]
       },
-      "rounds": { "pesas": 2 }
+      "rounds": {
+        "pesas": 2
+      },
+      "tag": {
+        "ca": "Especial Any Nou",
+        "es": "Especial Año Nuevo",
+        "en": "New Year special",
+        "gl": "Especial Aninovo",
+        "eu": "Urte Berriko berezia"
+      },
+      "amb": {
+        "id": "2027-01-04-manuelles",
+        "icon": "dumbbell",
+        "equip": [
+          "mancuernas"
+        ],
+        "nom": {
+          "ca": "Manuelles: força per a l'any nou",
+          "es": "Mancuernas: fuerza para el año nuevo",
+          "en": "Dumbbells: strength for the new year",
+          "gl": "Mancuernas: forza para o ano novo",
+          "eu": "Mankuernak: indarra urte berrirako"
+        },
+        "desc": {
+          "ca": "Pes mort, thrusters i rems amb manuelles, en dues voltes, per començar l'any amb força de veritat.",
+          "es": "Peso muerto, thrusters y remos con mancuernas, en dos vueltas, para empezar el año con fuerza de verdad.",
+          "en": "Deadlifts, thrusters and rows with dumbbells, in two rounds, to start the year really strong.",
+          "gl": "Peso morto, thrusters e remadas con mancuernas, en dúas voltas, para comezar o ano con forza de verdade.",
+          "eu": "Pisu hila, thruster-ak eta arraunak mankuernekin, bi txandatan, urtea benetako indarrez hasteko."
+        },
+        "routine": {
+          "calentamiento": [
+            [
+              "marcha-en-el-sitio",
+              30
+            ],
+            [
+              "circulos-de-brazos",
+              30
+            ],
+            [
+              "circulos-de-rodillas",
+              30
+            ],
+            [
+              "sentadilla-con-brazos-arriba",
+              30
+            ],
+            [
+              "saltos-de-tijera-jumping-jacks",
+              30
+            ]
+          ],
+          "pesas": [
+            [
+              "peso-muerto-con-mancuernas",
+              40
+            ],
+            [
+              "thruster-con-mancuernas",
+              40
+            ],
+            [
+              "remo-ancho-con-mancuernas",
+              40
+            ],
+            [
+              "sentadilla-sumo-con-mancuerna",
+              40
+            ],
+            [
+              "elevaciones-laterales",
+              40
+            ],
+            [
+              "curl-martillo",
+              40
+            ]
+          ],
+          "abdominales": [
+            [
+              "lenador-con-mancuerna",
+              40
+            ],
+            [
+              "crunch-con-mancuerna",
+              40
+            ]
+          ],
+          "estiramientos": [
+            [
+              "cuadriceps-de-pie",
+              30
+            ],
+            [
+              "isquiotibiales-tumbado",
+              30
+            ],
+            [
+              "pecho-en-el-marco-de-la-puerta",
+              30
+            ],
+            [
+              "postura-del-nino",
+              30
+            ]
+          ]
+        },
+        "rounds": {
+          "pesas": 2
+        }
+      }
     }
   ]
 }

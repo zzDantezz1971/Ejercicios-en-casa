@@ -1367,4 +1367,8 @@ export const UI_EU: Record<string, string> = {
   "Circuito (HIIT)": "Zirkuitua (HIIT)",
   "Ejercicios intensos con descansos cortos, en vueltas.": "Ariketa biziak atseden laburrekin, txandaka.",
   "Rutina de la semana": "Asteko errutina",
+  "Rutinas de la semana": "Asteko errutinak",
+  "Nueva cada lunes": "Berria astelehenero",
+  "Para ti": "Zuretzat",
+  "Todas las tablas": "Taula guztiak",
 };

@@ -8,8 +8,8 @@ import { clampRounds, MAX_ROUNDS, WorkoutPlan } from '../../domain/WorkoutPlan';
 import { moveInSeriesList, seriesOf, type SeriesTok } from '../../domain/seriesList';
 import { generateHiit } from '../../domain/hiit';
 import { blockRuns, emptyRoutine, newSeriesId, SECTION_IDS, sectionOrder, SECTION_TITLES, usesWeight, weightUnit, type ExerciseDef, type FreeNode, type RoutineItem, type SectionId } from '../../domain/types';
-import { tr } from '../../i18n';
-import { asTemplate, loadWeekly } from '../../services/WeeklyRoutine';
+import { LOCALE, tr } from '../../i18n';
+import { asTemplate, loadWeekly, pick, weekRange, type WeeklyEntry } from '../../services/WeeklyRoutine';
 import type { App, Screen } from '../App';
 import { actionSheet, clear, confirmDialog, h, humanDuration, kg, plural, promptDialog, weightDialog, holdScroll } from '../dom';
 import { sortableList, type SortableRow } from '../components/sortable';
@@ -633,15 +633,37 @@ export class TemplatesScreen implements Screen {
     const intro = h('p', { class: 'muted maker-intro' }, 'Tablas ya preparadas por objetivo. Toca una para ver sus ejercicios y su tiempo; si quieres, cambia lo que no te guste y pulsa «Usar esta tabla»: se guarda en tus tablas y ya puedes empezar.');
     body.append(intro);
     for (const t of TEMPLATES) body.append(this.card(t));
-    void loadWeekly().then((e) => {
-      const t = e && asTemplate(e, (id) => !!app.catalog.get(id));
-      if (!t) return;
-      const card = this.card(t, true);
-      intro.after(card);
-    });
+    void loadWeekly().then((e) => { if (e) this.weekly(e, intro); });
   }
 
-  private card(t: TableTemplate, weekly = false): HTMLElement {
+  /** Arriba del todo, destacadas: las rutinas de esta semana (sin material y con material); si la de material encaja con lo que tiene, primero y «Para ti». */
+  private weekly(e: WeeklyEntry, intro: HTMLElement): void {
+    const { app } = this;
+    const has = (id: string): boolean => !!app.catalog.get(id);
+    const main = asTemplate(e, has);
+    if (!main) return;
+    const cards: HTMLElement[] = [this.card(main, e.tag ? { text: pick(e.tag) } : { text: 'Sin material', tr: true })];
+    const amb = e.amb && asTemplate(e.amb, has);
+    if (e.amb && amb) {
+      const eq = e.amb.equip.filter((q) => q in EQUIP_INFO);
+      const forYou = !missingEquip(app, fromTemplate(amb)).length;
+      const c = this.card(amb, { text: eq.map((q) => tr(EQUIP_INFO[q].name)).join(' · '), icon: eq[0] && (EQUIP_INFO[eq[0]].icon as IconName), forYou });
+      if (forYou) cards.unshift(c);
+      else cards.push(c);
+    }
+    intro.before(
+      h('section', { class: 'weekly-box' },
+        h('div', { class: 'weekly-head' },
+          h('span', { class: 'weekly-ico' }, icon('calendar')),
+          h('span', { class: 'weekly-title' },
+            h('strong', {}, 'Rutinas de la semana'),
+            h('span', { class: 'small', 'data-no-tr': '' }, weekRange(e.desde, LOCALE))),
+          h('span', { class: 'weekly-new small' }, 'Nueva cada lunes')),
+        ...cards),
+      h('h3', { class: 'maker-sub' }, 'Todas las tablas'));
+  }
+
+  private card(t: TableTemplate, weekly?: { text: string; tr?: boolean; icon?: IconName; forYou?: boolean }): HTMLElement {
     const { app } = this;
     const r = fromTemplate(t);
     const miss = missingEquip(app, r);
@@ -652,10 +674,12 @@ export class TemplatesScreen implements Screen {
     });
     // la de la semana ya viene en el idioma de la app: su nombre y su descripción no se traducen
     const noTr = weekly ? { 'data-no-tr': '' } : {};
-    return h('button', { class: 'card maker-tpl' + (weekly ? ' maker-weekly' : ''), onclick: () => app.push(new TemplateScreen(app, t, this.fillActive, weekly)) },
+    return h('button', { class: 'card maker-tpl' + (weekly ? ' maker-weekly' : ''), onclick: () => app.push(new TemplateScreen(app, t, this.fillActive, !!weekly)) },
       h('span', { class: 'maker-opt-icon' }, icon(t.icon as IconName)),
       h('span', { class: 'maker-opt-text' },
-        weekly ? h('span', { class: 'maker-weekly-tag small' }, icon('calendar'), 'Rutina de la semana') : '',
+        weekly ? h('span', { class: 'maker-weekly-row' },
+          h('span', { class: 'maker-weekly-tag small', ...(weekly.tr ? {} : { 'data-no-tr': '' }) }, icon(weekly.icon ?? 'calendar'), weekly.text),
+          weekly.forYou ? h('span', { class: 'weekly-foryou small' }, icon('check'), 'Para ti') : '') : '',
         h('strong', noTr, t.name),
         h('span', { class: 'muted small', ...noTr }, t.desc),
         h('span', { class: 'maker-meta small' }, icon('clock'), humanDuration(tableSeconds(r, { catalog: app.catalog, settings: app.store.settings })), h('span', { class: 'pills' }, ...secs)),

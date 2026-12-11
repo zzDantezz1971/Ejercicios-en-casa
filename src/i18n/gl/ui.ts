@@ -1367,4 +1367,8 @@ export const UI_GL: Record<string, string> = {
   "Circuito (HIIT)": "Circuíto (HIIT)",
   "Ejercicios intensos con descansos cortos, en vueltas.": "Exercicios intensos con descansos curtos, en voltas.",
   "Rutina de la semana": "Rutina da semana",
+  "Rutinas de la semana": "Rutinas da semana",
+  "Nueva cada lunes": "Nova cada luns",
+  "Para ti": "Para ti",
+  "Todas las tablas": "Todas as táboas",
 };
