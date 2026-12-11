@@ -271,7 +271,8 @@ function render(ms: number): void {
   // entrada: logo y «Entrena a casa, en català»
   if (ms < INTRO_MS) {
     phone.hidden = true; head.hidden = true; intro.hidden = false;
-    const k = smooth(ms / 450), out = smooth((ms - (INTRO_MS - 350)) / 350);
+    // sense fos d'entrada: el primer fotograma ja és la portada (Instagram el fa servir de miniatura)
+    const k = 1, out = smooth((ms - (INTRO_MS - 350)) / 350);
     intro.style.opacity = String(k * (1 - out));
     intro.style.transform = `scale(${0.92 + 0.08 * k + 0.05 * out})`;
     brand.hidden = true;
