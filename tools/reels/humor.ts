@@ -9,6 +9,7 @@ import '@fontsource/caveat/latin-700.css';
 import * as THREE from 'three';
 import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js';
 import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import helvetikerBold from 'three/examples/fonts/helvetiker_bold.typeface.json';
 import { CATALOG } from '../../src/data/catalog';
 import { MannequinScene, type Mood } from '../../src/figure/Mannequin';
@@ -586,6 +587,51 @@ function streamer(x: number, y: number, len: number, ang: number, color: string,
   g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,.35)'; g.beginPath(); pts.forEach(([px, py], i) => (i ? g.lineTo(px - 2, py - 2) : g.moveTo(px - 2, py - 2))); g.stroke();
   g.restore();
 }
+/** Entorn d'estudi per als reflexos dels metalls (es crea un cop). */
+let envTex: THREE.Texture | undefined;
+function studioEnv() {
+  if (!envTex) { const pm = new THREE.PMREMGenerator(r); envTex = pm.fromScene(new RoomEnvironment(), 0.04).texture; }
+  return envTex;
+}
+/** Medalla realista: disc amb vora alçada, corona de llorer i estrella en relleu, anella i cinta de roba a ratlles. */
+function medalReal(cx: number, cy: number, size: number, metal: 'gold' | 'silver' | 'bronze', stripes: string[], rotY = 0, rotZ = 0) {
+  const col = { gold: '#F2C04E', silver: '#DCE1E8', bronze: '#C9824F' }[metal];
+  prop3d((sc) => {
+    sc.environment = studioEnv();
+    const met = new THREE.MeshStandardMaterial({ color: col, metalness: 1, roughness: 0.22, envMapIntensity: 1.3 });
+    const satin = new THREE.MeshStandardMaterial({ color: col, metalness: 1, roughness: 0.5, envMapIntensity: 1.1 });
+    const grp = new THREE.Group(); sc.add(grp);
+    // disc amb perfil: camp interior, vora alçada i cantell arrodonit
+    const prof = [[0, -0.1], [0.98, -0.1], [1.02, -0.05], [1.02, 0.07], [0.97, 0.15], [0.86, 0.15], [0.8, 0.09], [0.78, 0.06], [0, 0.06]].map(([x, y]) => new THREE.Vector2(x, y));
+    const disc = new THREE.Mesh(new THREE.LatheGeometry(prof, 96), met); disc.rotation.x = Math.PI / 2; grp.add(disc);
+    const field = new THREE.Mesh(new THREE.CircleGeometry(0.78, 64), satin); field.position.z = 0.061; grp.add(field);
+    // corona de llorer: fulles a banda i banda
+    const leafG = new THREE.SphereGeometry(1, 12, 8);
+    for (const side of [-1, 1]) for (let i = 0; i < 9; i++) {
+      const a = Math.PI * (-0.42 + i * 0.1), rr2 = 0.62;
+      const lf = new THREE.Mesh(leafG, met);
+      lf.position.set(side * Math.cos(a) * rr2, Math.sin(a) * rr2, 0.09);
+      lf.scale.set(0.1, 0.045, 0.035); lf.rotation.z = side * (a + Math.PI / 2) + side * 0.5; grp.add(lf);
+    }
+    // estrella en relleu
+    const st = new THREE.Shape();
+    for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + (i * Math.PI) / 5, rr2 = i % 2 ? 0.17 : 0.4; const px = Math.cos(a) * rr2, py = Math.sin(a) * rr2; if (i) st.lineTo(px, py); else st.moveTo(px, py); }
+    const star = new THREE.Mesh(new THREE.ExtrudeGeometry(st, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.03, bevelSegments: 3 }), met);
+    star.position.z = 0.06; grp.add(star);
+    // anella de dalt
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.04, 12, 32), met); ring.position.set(0, 1.12, 0); grp.add(ring);
+    // cinta de roba a ratlles, en V
+    const cv = document.createElement('canvas'); cv.width = 128; cv.height = 8; const t = cv.getContext('2d')!;
+    stripes.forEach((c, i) => { t.fillStyle = c; t.fillRect((i * 128) / stripes.length, 0, 128 / stripes.length + 1, 8); });
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+    const cloth = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide });
+    for (const sd of [-1, 1]) {
+      const rb = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 1.9), cloth);
+      rb.position.set(sd * 0.34, 2.0, -0.05 - (sd > 0 ? 0.02 : 0)); rb.rotation.set(0, sd * 0.35, -sd * 0.33); grp.add(rb);
+    }
+    grp.rotation.set(0.05, rotY, rotZ);
+  }, cx, cy, size, size * 1.6, [0, 1.15, 8.2], [0, 1.15, 0], 30);
+}
 /** Puntets del carrusel (pàgina i de n). */
 function dots(i: number, n: number, y = 1196) {
   for (let k = 0; k < n; k++) { g.beginPath(); g.arc(W / 2 + (k - (n - 1) / 2) * 30, y, k === i ? 8 : 6, 0, Math.PI * 2); g.fillStyle = k === i ? '#F5BE3C' : 'rgba(255,255,255,.3)'; g.fill(); }
@@ -829,17 +875,28 @@ async function draw() {
     text('Algunes opcions són prémium', W / 2, 1160, '500 36px Barlow', '#AEB8D6');
     brand('Tria com vols que sigui', 48);
   } else if (v === 'fit5') {
-    title('Et motivo', 'cada dia', 140);
-    fitFree('saltos-de-tijera-jumping-jacks', 0.5, 'happy', 560, 300, 500, 860, num('z', 1.22), { shadowY: num('shy', 700), shadowW: 140, glow: 'rgba(245,190,60,.30)' });
-    medal3d(190, 470, 190, '#F5BE3C', '#E9467A', '');
-    medal3d(400, 430, 170, '#D6DCE8', '#3D6BF5', '');
-    medal3d(300, 640, 160, '#D08A4E', '#22A06B', '');
-    text('72', 290, 900, 'italic 800 190px "Barlow Condensed"', '#F5BE3C');
-    text('MEDALLES PER GUANYAR', 290, 960, '700 48px "Barlow Condensed"', '#FFFFFF');
-    rr(80, 1010, 420, 110, 28); g.fillStyle = 'rgba(8,11,24,.85)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 2; g.stroke();
-    flame(140, 1068, 36);
-    text('Ratxa de 12 dies', 190, 1082, '700 46px "Barlow Condensed"', '#FFFFFF', 'left');
-    brand('Cada dia compta', 34);
+    for (const [x, y, rad, c] of [[300, 600, 560, '245,190,60'], [900, 500, 520, '233,70,122'], [540, 1250, 600, '139,92,246']] as const) {
+      const gl = g.createRadialGradient(x, y, 0, x, y, rad); gl.addColorStop(0, `rgba(${c},.26)`); gl.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gl; g.fillRect(0, 0, W, H);
+    }
+    rays(300, 620, 700, 18);
+    confetti(120, 41, [0, 0, W, H - 140], [[60, 20, 960, 230], [30, 1050, 1020, 150]]);
+    title('Et motivo', 'cada dia', 110);
+    // en Fit, saltant d'alegria (a l'aire: l'ombra queda més avall i petita)
+    fitFree('sentadilla-con-salto', num('t', 0.5), 'happy', 20, 150, 560, 940, num('z', 1.3), { angle: num('ang', 40), glow: 'rgba(245,190,60,.25)', dy: num('dy', 0) });
+    g.beginPath(); g.ellipse(285, num('shy', 1035), 110, 16, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(0,0,0,.3)'; g.fill();
+    for (const [a2, b2, s2] of [[120, 420, 24], [520, 330, 18], [90, 820, 16], [600, 980, 20], [1010, 300, 18]]) sparkle(a2, b2, s2);
+    medalReal(num('gx', 810), num('gy', 490), 330, 'gold', ['#E9467A', '#FFFFFF', '#E9467A'], -0.25, 0.08);
+    medalReal(num('sx', 680), num('sy', 830), 230, 'silver', ['#3D6BF5', '#FFFFFF', '#3D6BF5'], 0.3, -0.12);
+    medalReal(num('bx', 940), num('by', 850), 230, 'bronze', ['#22A06B', '#F5BE3C', '#22A06B'], -0.35, 0.14);
+    // a baix: 72 medalles i la ratxa
+    g.font = 'italic 800 150px "Barlow Condensed"'; const w72 = g.measureText('72').width;
+    text('72', 64, 1178, 'italic 800 150px "Barlow Condensed"', '#F5BE3C', 'left');
+    text('MEDALLES', 64 + w72 + 18, 1118, '700 52px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('PER GUANYAR', 64 + w72 + 18, 1172, '700 52px "Barlow Condensed"', '#FFFFFF', 'left');
+    rr(600, 1066, 416, 116, 30); g.fillStyle = 'rgba(8,11,24,.88)'; g.fill(); g.strokeStyle = 'rgba(245,190,60,.6)'; g.lineWidth = 3; g.stroke();
+    flame(660, 1126, 38);
+    text('Ratxa de 12 dies', 712, 1142, '700 50px "Barlow Condensed"', '#FFFFFF', 'left');
+    brand('Cada dia compta', 44);
   } else if (v === 'fit6') {
     title('Comença', 'amb mi avui', 140);
     fitFree('sentadillas-sin-peso', 0.4, 'effort', 0, 300, 520, 860, num('z', 1.6), { angle: 25, shadowY: num('shy', 760), shadowW: 150, glow: 'rgba(91,134,255,.32)' });
