@@ -555,6 +555,12 @@ function phone3d(cx: number, cy: number, w: number, h: number) {
     t.fillStyle = gr; t.fillRect(0, 0, 256, 520);
     t.fillStyle = 'rgba(255,255,255,.18)'; t.fillRect(24, 26, 90, 10); t.fillRect(170, 26, 62, 10);
     t.fillStyle = '#0A0E1C'; t.beginPath(); t.arc(128, 18, 7, 0, Math.PI * 2); t.fill();
+    // fons de pantalla: el logo de Kasa Fit, dret (el mòbil està girat) i a la banda que no tapa en Fit
+    t.save(); t.translate(128, num('ly', 92)); t.rotate(num('lr', 1) * Math.PI / 2);
+    const ls = num('ls', 132);
+    t.shadowColor = 'rgba(0,0,0,.35)'; t.shadowBlur = 14;
+    t.beginPath(); t.roundRect(-ls / 2, -ls / 2, ls, ls, ls * 0.22); t.clip(); t.drawImage(logo, -ls / 2, -ls / 2, ls, ls);
+    t.restore();
     const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
     const scr = new THREE.Mesh(new THREE.PlaneGeometry(pw - 0.08, ph - 0.08), new THREE.MeshBasicMaterial({ map: tex }));
     scr.position.z = 0.115;
