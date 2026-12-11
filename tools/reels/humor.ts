@@ -710,10 +710,9 @@ async function draw() {
     const { c, up, face } = headAxes(fsc!);
     const mp = c.clone().addScaledVector(face, 7.2).addScaledVector(up, num('mu', -7)).project(fsc!.camera);
     const mx = fx + num('dx', 0) + (mp.x + 1) / 2 * fw, my = fy + num('dy', 0) + (1 - mp.y) / 2 * fh;
-    speech(mx + num('bx', 150), my - num('by', 120), 'Som-hi!', 60, '#F5BE3C', '#141B33', mx + num('tx2', 30), my - 4);
+    speech(mx + num('bx', 150), my - num('by', 210), 'Som-hi!', 60, '#F5BE3C', '#141B33', mx + num('tx2', 75), my - num('ty2', 40));
     text('El teu entrenador 3D,', 64, num('ty', 900), '700 70px "Barlow Condensed"', '#FFFFFF', 'left');
     text('dins del mòbil', 64, num('ty', 900) + 78, '700 70px "Barlow Condensed"', '#F5BE3C', 'left');
-    pill('Llisca  ➜', 150, num('ty', 900) + 120, 'rgba(255,255,255,.12)', '#FFFFFF', 30);
     brand('');
   } else if (v === 'fit2') {
     title('Faig cada exercici', 'amb tu, en 3D', 140);
