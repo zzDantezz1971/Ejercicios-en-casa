@@ -800,6 +800,30 @@ function bottle3d(sc: MannequinScene, ms: number, at: THREE.Vector3, color: stri
   sc.scene.add(grp);
   return { grp, ms };
 }
+/** Tires de confeti petites i arrissades (serpentines curtes), repartides per la imatge. */
+function curls(n: number, seed: number, area: [number, number, number, number], avoid: Array<[number, number, number, number]> = []) {
+  const rn = rnd(seed), cols = ['#E9467A', '#F5BE3C', '#5B86FF', '#4CD38A', '#FFFFFF', '#FF7FA8', '#8B5CF6'];
+  for (let i = 0; i < n; i++) {
+    const x = area[0] + rn() * area[2], y = area[1] + rn() * area[3];
+    if (avoid.some(([ax, ay, aw, ah]) => x > ax && x < ax + aw && y > ay && y < ay + ah)) { rn(); rn(); rn(); continue; }
+    const len = 26 + rn() * 34, ang = rn() * Math.PI * 2, amp = 3 + rn() * 4, wv = 1.2 + rn() * 1.3;
+    g.save(); g.translate(x, y); g.rotate(ang); g.globalAlpha = 0.6 + rn() * 0.4;
+    g.lineCap = 'round'; g.lineWidth = 3.4; g.strokeStyle = cols[i % cols.length];
+    g.beginPath();
+    for (let k = 0; k <= 24; k++) { const t = k / 24, px = (t - 0.5) * len, py = Math.sin(t * Math.PI * 2 * wv) * amp; if (k) g.lineTo(px, py); else g.moveTo(px, py); }
+    g.stroke(); g.restore();
+  }
+}
+/** Gota de suor transparent, amb reflex. */
+function sweat(x: number, y: number, s: number) {
+  g.save();
+  g.beginPath(); g.moveTo(x, y - s); g.quadraticCurveTo(x + s * 0.85, y + s * 0.15, x, y + s * 0.75); g.quadraticCurveTo(x - s * 0.85, y + s * 0.15, x, y - s); g.closePath();
+  const gr = g.createRadialGradient(x - s * 0.2, y + s * 0.1, 0, x, y + s * 0.2, s);
+  gr.addColorStop(0, 'rgba(225,242,255,.95)'); gr.addColorStop(0.7, 'rgba(140,200,255,.85)'); gr.addColorStop(1, 'rgba(90,160,240,.9)');
+  g.fillStyle = gr; g.shadowColor = 'rgba(0,0,0,.25)'; g.shadowBlur = 4; g.fill();
+  g.shadowBlur = 0; g.beginPath(); g.ellipse(x - s * 0.22, y + s * 0.05, s * 0.13, s * 0.28, -0.3, 0, Math.PI * 2); g.fillStyle = 'rgba(255,255,255,.9)'; g.fill();
+  g.restore();
+}
 /** Puntets del carrusel (pàgina i de n). */
 function dots(i: number, n: number, y = 1196) {
   for (let k = 0; k < n; k++) { g.beginPath(); g.arc(W / 2 + (k - (n - 1) / 2) * 30, y, k === i ? 8 : 6, 0, Math.PI * 2); g.fillStyle = k === i ? '#F5BE3C' : 'rgba(255,255,255,.3)'; g.fill(); }
@@ -1067,9 +1091,18 @@ async function draw() {
     brand('Cada dia compta', 44);
   } else if (v === 'fit6') {
     confetti(num('cn', 260), 61, [0, 0, W, H - 140], [[150, 40, 780, 220], [540, 250, 500, 110], [370, 1095, 340, 95]], num('ck', 0.5));
+    curls(num('sn', 70), 63, [0, 0, W, H - 140], [[150, 40, 780, 220], [540, 250, 500, 110], [370, 1095, 340, 95]]);
     title('Jo ja he', 'entrenat!', 130);
     const t6 = 0;
-    fitFree('mesa-invertida', t6, 'happy', num('fx', 0), num('fy', 260), W, num('fh', 860), num('z', 1.1), { angle: num('ang', 30), pre: restPose, dx: num('dx', 40), dy: num('dy', -25), noMat: 'mat', extra: (sc) => {
+    let fsc: MannequinScene | undefined;
+    fitFree('mesa-invertida', t6, 'happy', num('fx', 0), num('fy', 260), W, num('fh', 860), num('z', 1.1), { angle: num('ang', 30), pre: restPose, over: () => {
+      // gotes de suor: dues al front i a la galta, i dues que cauen de la barbeta
+      const cam = fsc!.camera, hd = partsOf(fsc!).head.position;
+      const px = (p: THREE.Vector3): [number, number] => { const v = p.clone().project(cam); return [num('fx', 0) + num('dx', 40) + (v.x + 1) / 2 * W, num('fy', 260) + num('dy', -25) + (1 - v.y) / 2 * num('fh', 860)]; };
+      const [hx, hy] = px(hd);
+      for (const [ox, oy, sz] of [[num('s1x', 22), num('s1y', -46), 20], [num('s2x', -40), num('s2y', -4), 17], [num('s3x', 72), num('s3y', 66), 16], [num('s4x', 92), num('s4y', 128), 13]] as const) sweat(hx + ox, hy + oy, sz);
+    }, dx: num('dx', 40), dy: num('dy', -25), noMat: 'mat', extra: (sc) => {
+      fsc = sc;
       towel3d(sc, t6);
       // les mans, sense ombra pròpia a terra (si no semblen surar)
       const pa = partsOf(sc) as unknown as Record<string, THREE.Object3D>;
