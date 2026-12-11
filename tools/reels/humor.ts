@@ -412,13 +412,13 @@ function partyHat(sc: MannequinScene) {
   pom.position.copy(c).addScaledVector(up, 22.5); sc.scene.add(pom);
 }
 /** Confeti de colores repartido por la imagen. */
-function confetti(n: number, seed: number, area: [number, number, number, number], avoid: Array<[number, number, number, number]> = []) {
+function confetti(n: number, seed: number, area: [number, number, number, number], avoid: Array<[number, number, number, number]> = [], k = 1) {
   const rn = rnd(seed), cols = ['#E9467A', '#F5BE3C', '#5B86FF', '#4CD38A', '#FFFFFF', '#FF7FA8'];
   for (let i = 0; i < n; i++) {
     const x = area[0] + rn() * area[2], y = area[1] + rn() * area[3];
     if (avoid.some(([ax, ay, aw, ah]) => x > ax && x < ax + aw && y > ay && y < ay + ah)) continue;
     g.save(); g.translate(x, y); g.rotate(rn() * Math.PI); g.fillStyle = cols[i % cols.length]; g.globalAlpha = 0.55 + rn() * 0.45;
-    if (i % 3 === 0) { g.beginPath(); g.arc(0, 0, 5, 0, Math.PI * 2); g.fill(); } else g.fillRect(-9, -4, 18, 8);
+    if (i % 3 === 0) { g.beginPath(); g.arc(0, 0, 5 * k, 0, Math.PI * 2); g.fill(); } else g.fillRect(-9 * k, -4 * k, 18 * k, 8 * k);
     g.restore();
   }
 }
@@ -653,7 +653,6 @@ function tuck(sc: MannequinScene) {
 /** En Fit assegut a terra descansant: tronc enrere, cap mirant endavant i mans a terra darrere. */
 function restPose(sc: MannequinScene) {
   const m = sc.motion as unknown as { poseAt: (ms: number) => Record<string, number>; jointsAt: (ms: number) => { J: Record<string, [number, number]> } };
-  (sc.motion.spec as { fingersToFeet?: boolean }).fingersToFeet = true;
   const op = m.poseAt.bind(m);
   m.poseAt = (ms) => ({ ...op(ms), tl: num('tl', -122), tu: num('tu', -108), hd: num('hd', -86), th: num('th', -32), sn: num('sn', 62) });
   const oj = m.jointsAt.bind(m);
@@ -1067,10 +1066,14 @@ async function draw() {
     text('Ratxa de 12 dies', 712, 1142, '700 50px "Barlow Condensed"', '#FFFFFF', 'left');
     brand('Cada dia compta', 44);
   } else if (v === 'fit6') {
+    confetti(num('cn', 260), 61, [0, 0, W, H - 140], [[150, 40, 780, 220], [540, 250, 500, 110], [370, 1095, 340, 95]], num('ck', 0.5));
     title('Jo ja he', 'entrenat!', 130);
     const t6 = 0;
     fitFree('mesa-invertida', t6, 'happy', num('fx', 0), num('fy', 260), W, num('fh', 860), num('z', 1.1), { angle: num('ang', 30), pre: restPose, dx: num('dx', 40), dy: num('dy', -25), noMat: 'mat', extra: (sc) => {
       towel3d(sc, t6);
+      // les mans, sense ombra pròpia a terra (si no semblen surar)
+      const pa = partsOf(sc) as unknown as Record<string, THREE.Object3D>;
+      for (const k of Object.keys(pa)) if (/^(palm|fing\d|thumb|wrist)[LR]$/.test(k)) pa[k].castShadow = false;
       const J = joints3d(sc, t6);
       bottle3d(sc, t6, new THREE.Vector3(J.pel.x + num('bx', 8), 0, J.pel.z + num('bz', 44)), q.get('bc') ?? '#E9467A');
     } });
