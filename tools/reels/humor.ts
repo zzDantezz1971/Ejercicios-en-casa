@@ -632,6 +632,24 @@ function medalReal(cx: number, cy: number, size: number, metal: 'gold' | 'silver
     grp.rotation.set(0.05, rotY, rotZ);
   }, cx, cy, size, size * 1.6, [0, 1.15, 8.2], [0, 1.15, 0], 30);
 }
+/** Salt amb els genolls doblegats: en vista de perfil, la cuixa va endavant i la tíbia enrere. */
+function tuck(sc: MannequinScene) {
+  const m = sc.motion as unknown as { jointsAt: (ms: number) => { J: Record<string, [number, number]> } };
+  const orig = m.jointsAt.bind(m);
+  m.jointsAt = (ms) => {
+    const res = orig(ms), J = res.J;
+    for (const s of ['L', 'R']) {
+      const hip = J['hip' + s], kn = J['kn' + s], an = J['an' + s], ti = J['ti' + s];
+      const th = Math.hypot(kn[0] - hip[0], kn[1] - hip[1]), sh = Math.hypot(an[0] - kn[0], an[1] - kn[1]);
+      const fwd = Math.sign(ti[0] - an[0]) || 1, a1 = num('k1', 38) * Math.PI / 180, a2 = num('k2', 48) * Math.PI / 180;
+      const k2: [number, number] = [hip[0] + fwd * th * Math.sin(a1), hip[1] + th * Math.cos(a1)];
+      const a3: [number, number] = [k2[0] - fwd * sh * Math.sin(a2), k2[1] + sh * Math.cos(a2)];
+      J['ti' + s] = [a3[0] + (ti[0] - an[0]), a3[1] + (ti[1] - an[1])];
+      J['kn' + s] = k2; J['an' + s] = a3;
+    }
+    return res;
+  };
+}
 /** Puntets del carrusel (pàgina i de n). */
 function dots(i: number, n: number, y = 1196) {
   for (let k = 0; k < n; k++) { g.beginPath(); g.arc(W / 2 + (k - (n - 1) / 2) * 30, y, k === i ? 8 : 6, 0, Math.PI * 2); g.fillStyle = k === i ? '#F5BE3C' : 'rgba(255,255,255,.3)'; g.fill(); }
@@ -882,8 +900,8 @@ async function draw() {
     confetti(120, 41, [0, 0, W, H - 140], [[60, 20, 960, 230], [30, 1050, 1020, 150]]);
     title('Et motivo', 'cada dia', 110);
     // en Fit, saltant d'alegria (a l'aire: l'ombra queda més avall i petita)
-    fitFree('sentadilla-con-salto', num('t', 0.5), 'happy', 20, 150, 560, 940, num('z', 1.3), { angle: num('ang', 40), glow: 'rgba(245,190,60,.25)', dy: num('dy', 0) });
-    g.beginPath(); g.ellipse(285, num('shy', 1035), 110, 16, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(0,0,0,.3)'; g.fill();
+    fitFree('sentadilla-con-salto', num('t', 0.5), 'happy', 20, 130, 560, 1000, num('z', 1.45), { pre: tuck, scale: num('k', 1.15), angle: num('ang', 40), glow: 'rgba(245,190,60,.25)', dx: num('dx', -42), dy: num('dy', 40) });
+    g.beginPath(); g.ellipse(285, num('shy', 1048), 110, 15, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(0,0,0,.3)'; g.fill();
     for (const [a2, b2, s2] of [[120, 420, 24], [520, 330, 18], [90, 820, 16], [600, 980, 20], [1010, 300, 18]]) sparkle(a2, b2, s2);
     medalReal(num('gx', 810), num('gy', 490), 330, 'gold', ['#E9467A', '#FFFFFF', '#E9467A'], -0.25, 0.08);
     medalReal(num('sx', 680), num('sy', 830), 230, 'silver', ['#3D6BF5', '#FFFFFF', '#3D6BF5'], 0.3, -0.12);
