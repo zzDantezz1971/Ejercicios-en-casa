@@ -1096,11 +1096,11 @@ async function draw() {
     const t6 = 0;
     let fsc: MannequinScene | undefined;
     fitFree('mesa-invertida', t6, 'happy', num('fx', 0), num('fy', 260), W, num('fh', 860), num('z', 1.1), { angle: num('ang', 30), pre: restPose, over: () => {
-      // gotes de suor: dues al front i a la galta, i dues que cauen de la barbeta
+      // tres gotes de suor: front, templa i galta
       const cam = fsc!.camera, hd = partsOf(fsc!).head.position;
       const px = (p: THREE.Vector3): [number, number] => { const v = p.clone().project(cam); return [num('fx', 0) + num('dx', 40) + (v.x + 1) / 2 * W, num('fy', 260) + num('dy', -25) + (1 - v.y) / 2 * num('fh', 860)]; };
       const [hx, hy] = px(hd);
-      for (const [ox, oy, sz] of [[num('s1x', 22), num('s1y', -46), 20], [num('s2x', -40), num('s2y', -4), 17], [num('s3x', 72), num('s3y', 66), 16], [num('s4x', 92), num('s4y', 128), 13]] as const) sweat(hx + ox, hy + oy, sz);
+      for (const [ox, oy, sz] of [[num('s1x', 24), num('s1y', -41), 18], [num('s2x', -22), num('s2y', -24), 17], [num('s3x', 7), num('s3y', 25), 15]] as const) sweat(hx + ox, hy + oy, sz);
     }, dx: num('dx', 40), dy: num('dy', -25), noMat: 'mat', extra: (sc) => {
       fsc = sc;
       towel3d(sc, t6);
