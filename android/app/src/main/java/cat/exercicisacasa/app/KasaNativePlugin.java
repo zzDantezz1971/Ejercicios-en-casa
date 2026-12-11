@@ -153,7 +153,7 @@ public class KasaNativePlugin extends Plugin {
             Window w = getActivity().getWindow();
             // las barras son transparentes (de extremo a extremo, MainActivity) y el contenido va separado de ellas con un
             // margen: lo que se ve detrás de ellas es el fondo de la ventana, del color de la app
-            w.getDecorView().setBackgroundColor(color);
+            MainActivity.paintBehindBars(getActivity(), color);
             WindowInsetsControllerCompat bars = WindowCompat.getInsetsController(w, w.getDecorView());
             bars.setAppearanceLightStatusBars(light);
             bars.setAppearanceLightNavigationBars(light);
