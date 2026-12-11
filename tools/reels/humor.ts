@@ -782,41 +782,17 @@ async function draw() {
     brand('');
   } else if (v === 'fit3') {
     title('Faig cada exercici', 'amb tu, en 3D', 140);
-    const sq = 'sentadillas-sin-peso', jj = 'saltos-de-tijera-jumping-jacks', pl = 'plancha-frontal';
-    const lab = (s2: string, cx: number, y: number) => pill(s2, cx, y, 'rgba(8,11,24,.75)', '#FFFFFF', 30);
-    fitStage(sq, 0.4 * new MannequinScene(CATALOG.get(sq)!.motion).motion.total, 'effort', 55, 290, 475, 480, num('z1', 1.5), { angle: 25 });
-    lab('Esquats', 55 + 237, 700);
-    fitStage(jj, 0.5 * new MannequinScene(CATALOG.get(jj)!.motion).motion.total, 'happy', 550, 290, 475, 480, num('z2', 1.05), { dy: 20 });
-    lab('Salts de tisora', 550 + 237, 700);
-    fitStage(pl, 1500, 'effort', 55, 790, 970, 250, num('z3', 0.7), { angle: num('ang3', -62), dy: num('dy3', -10) });
-    lab('Planxa', 930, 958);
-    text('269 EXERCICIS', W / 2, 1140, 'italic 800 100px "Barlow Condensed"', '#F5BE3C');
+    const sq = 'sentadillas-sin-peso', cu = 'curl-de-biceps', fl = 'flexiones';
+    const tot = (id: string) => new MannequinScene(CATALOG.get(id)!.motion).motion.total;
+    const lab = (s2: string, x: number, y: number, al: CanvasTextAlign = 'center') => text(s2, x, y, '700 46px "Barlow Condensed"', '#FFFFFF', al);
+    fitStage(sq, 0.4 * tot(sq), 'effort', 55, 280, 475, 440, num('z1', 1.3), { angle: 25, dy: num('dy1', -10) });
+    lab('Esquats', 55 + 237, 775);
+    fitStage(cu, num('tc', 0.5) * tot(cu), 'effort', 550, 280, 475, 440, num('z2', 1.12), { dy: num('dy2', 35) });
+    lab('Curl de bíceps', 550 + 237, 775);
+    fitStage(fl, num('tf', 0.3) * tot(fl), 'effort', 55, 810, 970, 270, num('z3', 1.0), { angle: num('ang3', 75), noMat: 'mat', dy: num('dy3', -45) });
+    lab('Flexions', 100, 960, 'left');
+    text('269 EXERCICIS', W / 2, 1170, 'italic 800 96px "Barlow Condensed"', '#F5BE3C');
     brand('Jo te’ls ensenyo, tu només copies', 36);
-  } else if (v === 'fit2') {
-    title('Parlo', 'la teva llengua', 110);
-    fitFree('saltos-de-tijera-jumping-jacks', 0.5, 'happy', 0, 300, 500, 860, num('z', 1.5), { shadowY: num('shy', 745), shadowW: 140, glow: 'rgba(245,190,60,.28)' });
-    const rows: Array<[string, string, boolean]> = [['Català', 'Som-hi!', true], ['Galego', 'Imos!', false], ['Euskara', 'Goazen!', false]];
-    rows.forEach(([name, hi, ok], i) => {
-      const x = 500, y = 360 + i * 215, w = 530, h = 175;
-      rr(x, y, w, h, 28);
-      g.fillStyle = ok ? 'rgba(8,11,24,.85)' : 'rgba(8,11,24,.55)'; g.fill();
-      g.lineWidth = 3; g.strokeStyle = ok ? 'rgba(91,134,255,.55)' : 'rgba(245,190,60,.8)';
-      if (!ok) g.setLineDash([12, 10]); g.stroke(); g.setLineDash([]);
-      text(name, x + 40, y + 88, '700 72px "Barlow Condensed"', '#FFFFFF', 'left');
-      text(`«${hi}»`, x + 40, y + 140, 'italic 600 36px Barlow', '#AEB8D6', 'left');
-      if (ok) {
-        g.beginPath(); g.arc(x + w - 70, y + h / 2, 38, 0, Math.PI * 2); g.fillStyle = '#3D6BF5'; g.fill();
-        g.strokeStyle = '#FFFFFF'; g.lineWidth = 7; g.lineCap = 'round'; g.lineJoin = 'round';
-        g.lineWidth = 9; g.beginPath(); g.moveTo(x + w - 88, y + h / 2 + 1); g.lineTo(x + w - 75, y + h / 2 + 14); g.lineTo(x + w - 52, y + h / 2 - 12); g.stroke(); g.lineCap = 'butt';
-      } else {
-        g.font = '700 42px "Barlow Condensed"'; const pw = g.measureText('AVIAT').width + 48;
-        rr(x + w - 30 - pw, y + h / 2 - 33, pw, 66, 33); g.fillStyle = '#F5BE3C'; g.fill();
-        text('AVIAT', x + w - 30 - pw / 2, y + h / 2 + 15, '700 42px "Barlow Condensed"', '#141B33');
-      }
-    });
-    speech(250, num('sy', 300), 'Som-hi!', 54, '#F5BE3C', '#141B33', 240, num('sy', 300) + 85);
-    text('Et dic cada exercici en veu alta', W / 2, 1150, '700 62px "Barlow Condensed"', '#FFFFFF');
-    brand('Avisos de veu mentre entrenes', 40);
   } else if (v === 'fit4') {
     title('Fes-me', 'a la teva manera', 140);
     const looks = [
