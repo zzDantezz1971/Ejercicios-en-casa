@@ -1,5 +1,5 @@
 /* Publicaciones de humor para Instagram (1080 × 1350) con Fit, en el estilo azul de los anuncios.
-   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis | anynou | fit1…fit6 (presentació d'en Fit). window.ready dice cuándo está dibujada. */
+   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis | anynou | fit1…fit6 (presentació d'en Fit: 1 portada, 2 idiomes, 3 exercicis en 3D…). window.ready dice cuándo está dibujada. */
 import '@fontsource/barlow/latin-500.css';
 import '@fontsource/barlow/latin-600.css';
 import '@fontsource/barlow/latin-600-italic.css';
@@ -780,7 +780,7 @@ async function draw() {
     text('El teu entrenador 3D,', 64, num('ty', 930), '700 62px "Barlow Condensed"', '#FFFFFF', 'left');
     text('dins del mòbil', 64, num('ty', 930) + 72, '700 62px "Barlow Condensed"', '#F5BE3C', 'left');
     brand('');
-  } else if (v === 'fit2') {
+  } else if (v === 'fit3') {
     title('Faig cada exercici', 'amb tu, en 3D', 140);
     const sq = 'sentadillas-sin-peso', jj = 'saltos-de-tijera-jumping-jacks', pl = 'plancha-frontal';
     const lab = (s2: string, cx: number, y: number) => pill(s2, cx, y, 'rgba(8,11,24,.75)', '#FFFFFF', 30);
@@ -792,26 +792,26 @@ async function draw() {
     lab('Planxa', 930, 958);
     text('269 EXERCICIS', W / 2, 1140, 'italic 800 100px "Barlow Condensed"', '#F5BE3C');
     brand('Jo te’ls ensenyo, tu només copies', 36);
-  } else if (v === 'fit3') {
+  } else if (v === 'fit2') {
     title('Parlo', 'la teva llengua', 140);
-    fitFree('saltos-de-tijera-jumping-jacks', 0.5, 'happy', 0, 330, 500, 820, num('z', 1.25), { shadowY: num('shy', 760), shadowW: 140, glow: 'rgba(245,190,60,.28)' });
-    const rows: Array<[string, string, boolean]> = [['Català', 'Som-hi!', true], ['Castellano', '¡Vamos!', true], ['English', 'Let’s go!', true], ['Galego', 'Imos!', false], ['Euskara', 'Goazen!', false]];
+    fitFree('saltos-de-tijera-jumping-jacks', 0.5, 'happy', 0, 330, 500, 820, num('z', 1.25), { shadowY: num('shy', 682), shadowW: 140, glow: 'rgba(245,190,60,.28)' });
+    const rows: Array<[string, string, boolean]> = [['Català', 'Som-hi!', true], ['Galego', 'Imos!', false], ['Euskara', 'Goazen!', false]];
     rows.forEach(([name, hi, ok], i) => {
-      const x = 500, y = 320 + i * 150, w = 530, h = 128;
+      const x = 500, y = 360 + i * 215, w = 530, h = 175;
       rr(x, y, w, h, 28);
       g.fillStyle = ok ? 'rgba(8,11,24,.85)' : 'rgba(8,11,24,.55)'; g.fill();
       g.lineWidth = 3; g.strokeStyle = ok ? 'rgba(91,134,255,.55)' : 'rgba(245,190,60,.8)';
       if (!ok) g.setLineDash([12, 10]); g.stroke(); g.setLineDash([]);
-      text(name, x + 34, y + 62, '700 54px "Barlow Condensed"', '#FFFFFF', 'left');
-      text(`«${hi}»`, x + 34, y + 104, 'italic 600 30px Barlow', '#AEB8D6', 'left');
+      text(name, x + 40, y + 88, '700 72px "Barlow Condensed"', '#FFFFFF', 'left');
+      text(`«${hi}»`, x + 40, y + 140, 'italic 600 36px Barlow', '#AEB8D6', 'left');
       if (ok) {
-        g.beginPath(); g.arc(x + w - 64, y + h / 2, 30, 0, Math.PI * 2); g.fillStyle = '#3D6BF5'; g.fill();
+        g.beginPath(); g.arc(x + w - 70, y + h / 2, 38, 0, Math.PI * 2); g.fillStyle = '#3D6BF5'; g.fill();
         g.strokeStyle = '#FFFFFF'; g.lineWidth = 7; g.lineCap = 'round'; g.lineJoin = 'round';
-        g.beginPath(); g.moveTo(x + w - 78, y + h / 2 + 1); g.lineTo(x + w - 68, y + h / 2 + 11); g.lineTo(x + w - 50, y + h / 2 - 9); g.stroke(); g.lineCap = 'butt';
+        g.lineWidth = 9; g.beginPath(); g.moveTo(x + w - 88, y + h / 2 + 1); g.lineTo(x + w - 75, y + h / 2 + 14); g.lineTo(x + w - 52, y + h / 2 - 12); g.stroke(); g.lineCap = 'butt';
       } else {
-        g.font = '700 34px "Barlow Condensed"'; const pw = g.measureText('AVIAT').width + 40;
-        rr(x + w - 30 - pw, y + h / 2 - 27, pw, 54, 27); g.fillStyle = '#F5BE3C'; g.fill();
-        text('AVIAT', x + w - 30 - pw / 2, y + h / 2 + 12, '700 34px "Barlow Condensed"', '#141B33');
+        g.font = '700 42px "Barlow Condensed"'; const pw = g.measureText('AVIAT').width + 48;
+        rr(x + w - 30 - pw, y + h / 2 - 33, pw, 66, 33); g.fillStyle = '#F5BE3C'; g.fill();
+        text('AVIAT', x + w - 30 - pw / 2, y + h / 2 + 15, '700 42px "Barlow Condensed"', '#141B33');
       }
     });
     speech(250, 330, 'Som-hi!', 50, '#F5BE3C', '#141B33', 230, 420);
