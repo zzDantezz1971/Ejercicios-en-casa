@@ -574,6 +574,18 @@ function rays(cx: number, cy: number, rad: number, n: number) {
   }
   g.restore();
 }
+/** Serpentina: cinta de paper ondulada que es recargola. */
+function streamer(x: number, y: number, len: number, ang: number, color: string, amp = 22, waves = 3.5) {
+  const dx = Math.cos(ang), dy = Math.sin(ang), nx = -dy, ny = dx, pts: Array<[number, number]> = [];
+  for (let i = 0; i <= 80; i++) { const t = i / 80, w = Math.sin(t * Math.PI * 2 * waves) * amp * (0.6 + 0.4 * t); pts.push([x + dx * len * t + nx * w, y + dy * len * t + ny * w]); }
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+  for (const [lw, col, off] of [[11, 'rgba(0,0,0,.25)', 3], [9, color, 0]] as const) {
+    g.lineWidth = lw; g.strokeStyle = col; g.beginPath();
+    pts.forEach(([px, py], i) => (i ? g.lineTo(px + off, py + off) : g.moveTo(px + off, py + off))); g.stroke();
+  }
+  g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,.35)'; g.beginPath(); pts.forEach(([px, py], i) => (i ? g.lineTo(px - 2, py - 2) : g.moveTo(px - 2, py - 2))); g.stroke();
+  g.restore();
+}
 /** Puntets del carrusel (pàgina i de n). */
 function dots(i: number, n: number, y = 1196) {
   for (let k = 0; k < n; k++) { g.beginPath(); g.arc(W / 2 + (k - (n - 1) / 2) * 30, y, k === i ? 8 : 6, 0, Math.PI * 2); g.fillStyle = k === i ? '#F5BE3C' : 'rgba(255,255,255,.3)'; g.fill(); }
@@ -794,6 +806,12 @@ async function draw() {
     text('269 EXERCICIS', W / 2, 1170, 'italic 800 76px "Barlow Condensed"', '#F5BE3C');
     brand('Jo te’ls ensenyo, tu només copies', 42);
   } else if (v === 'fit4') {
+    // fons més alegre: tocs rosa, verd i lila
+    for (const [x, y, rad, c] of [[100, 300, 520, '236,72,153'], [1000, 500, 520, '34,160,107'], [540, 1200, 600, '139,92,246'], [980, 80, 400, '245,190,60']] as const) {
+      const gl = g.createRadialGradient(x, y, 0, x, y, rad); gl.addColorStop(0, `rgba(${c},.30)`); gl.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gl; g.fillRect(0, 0, W, H);
+    }
+    confetti(150, 31, [0, 0, W, H - 130], [[60, 40, 960, 230], [40, 1060, 1000, 140]]);
+    for (const [x, y, len, ang, col] of [[-20, 120, 190, 0.3, '#E9467A'], [1100, 330, 210, 3.35, '#F5BE3C'], [-20, 1010, 200, -0.15, '#4CD38A'], [900, 1015, 200, 3.3, '#5B86FF'], [330, 18, 180, 0.08, '#8B5CF6'], [600, 22, 160, -0.1, '#FF7FA8']] as const) streamer(x, y, len, ang, col);
     title('Fes-me', 'a la teva manera', 140);
     const looks = [
       FIT_LOOK,
@@ -804,12 +822,12 @@ async function draw() {
     const ts = [0.5, 0.25, 0.5, 0.25];
     looks.forEach((lk, i) => {
       setLook(lk as Parameters<typeof setLook>[0], () => true);
-      fitFree('saltos-de-tijera-jumping-jacks', ts[i], 'happy', 30 + i * 255, 300, 255, 760, num('z', 2.2), { shadowY: num('shy', 632), shadowW: 80, glow: ['rgba(91,134,255,.30)', 'rgba(236,72,153,.28)', 'rgba(34,160,107,.28)', 'rgba(139,92,246,.30)'][i] });
+      fitFree('saltos-de-tijera-jumping-jacks', ts[i], 'happy', 5 + i * 250, 290, 320, 780, num('z', 1.48), { shadowY: num('shy', 590), shadowW: 80, glow: ['rgba(91,134,255,.30)', 'rgba(236,72,153,.28)', 'rgba(34,160,107,.28)', 'rgba(139,92,246,.30)'][i] });
     });
     setLook(FIT_LOOK, () => true);
-    text('Pell · Cabell · Barba · Ulleres · Roba · Colors', W / 2, 1110, '600 40px Barlow', '#FFFFFF');
-    text('Algunes opcions són prémium', W / 2, 1160, '500 28px Barlow', '#8E9AC0');
-    brand('Tria com vols que sigui', 34);
+    text('Pell · Cabell · Barba · Ulleres · Roba · Colors', W / 2, 1110, '600 46px Barlow', '#FFFFFF');
+    text('Algunes opcions són prémium', W / 2, 1162, '500 30px Barlow', '#AEB8D6');
+    brand('Tria com vols que sigui', 40);
   } else if (v === 'fit5') {
     title('Et motivo', 'cada dia', 140);
     fitFree('saltos-de-tijera-jumping-jacks', 0.5, 'happy', 560, 300, 500, 860, num('z', 1.22), { shadowY: num('shy', 700), shadowW: 140, glow: 'rgba(245,190,60,.30)' });
