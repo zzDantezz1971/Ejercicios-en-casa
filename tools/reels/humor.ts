@@ -549,43 +549,17 @@ function phone3d(cx: number, cy: number, w: number, h: number) {
     sh.lineTo(pw / 2, ph / 2 - rad); sh.quadraticCurveTo(pw / 2, ph / 2, pw / 2 - rad, ph / 2); sh.lineTo(-pw / 2 + rad, ph / 2);
     sh.quadraticCurveTo(-pw / 2, ph / 2, -pw / 2, ph / 2 - rad); sh.lineTo(-pw / 2, -ph / 2 + rad); sh.quadraticCurveTo(-pw / 2, -ph / 2, -pw / 2 + rad, -ph / 2);
     const body = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.08, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 4 }), new THREE.MeshStandardMaterial({ color: '#1B2030', roughness: 0.3, metalness: 0.7 }));
-    // la pantalla, en horitzontal: fons de pantalla amb el logo de Kasa Fit, barra d'estat i llum
-    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 1040;
+    const cv = document.createElement('canvas'); cv.width = 256; cv.height = 520;
     const t = cv.getContext('2d')!;
-    t.translate(256, 520); t.rotate(Math.PI / 2);
-    const SW = 1040, SH = 512;
-    t.fillStyle = '#0B0C12'; t.fillRect(-SW / 2, -SH / 2, SW, SH);
-    if (num('wp', 1) === 2) {
-      const bg = t.createLinearGradient(-SW / 2, 0, SW / 2, 0); bg.addColorStop(0, '#1A2A6C'); bg.addColorStop(1, '#3D6BF5');
-      t.fillStyle = bg; t.fillRect(-SW / 2, -SH / 2, SW, SH);
-      const ts = 104;
-      for (let r = -3; r <= 3; r++) for (let c = -6; c <= 6; c++) {
-        const x = c * 150 + (r % 2 ? 75 : 0), y = r * 150;
-        t.save(); t.translate(x, y); t.rotate(-0.12); t.globalAlpha = 0.95;
-        t.beginPath(); t.roundRect(-ts / 2, -ts / 2, ts, ts, ts * 0.22); t.clip(); t.drawImage(logo, -ts / 2, -ts / 2, ts, ts); t.restore();
-      }
-    } else {
-      const ls = SH * num('lsc', 1.6);
-      t.drawImage(logo, -ls / 2, -ls / 2, ls, ls);
-      // vora suau perquè el quadrat del logo es fongui amb el fons
-      const vg = t.createRadialGradient(0, 0, ls * 0.35, 0, 0, SW * 0.6); vg.addColorStop(0, 'rgba(11,12,18,0)'); vg.addColorStop(1, 'rgba(30,50,140,.55)');
-      t.fillStyle = vg; t.fillRect(-SW / 2, -SH / 2, SW, SH);
-      // llum blava del portal, al mig
-      const pg = t.createRadialGradient(0, 0, 0, 0, 0, 330); pg.addColorStop(0, 'rgba(140,175,255,.55)'); pg.addColorStop(1, 'rgba(140,175,255,0)');
-      t.fillStyle = pg; t.fillRect(-SW / 2, -SH / 2, SW, SH);
-    }
-    // barra d'estat: hora, cobertura i bateria
-    t.fillStyle = '#FFFFFF'; t.font = '600 30px Barlow'; t.textAlign = 'left'; t.fillText('9:41', -SW / 2 + 60, -SH / 2 + 46);
-    for (let i = 0; i < 4; i++) t.fillRect(SW / 2 - 170 + i * 12, -SH / 2 + 42 - (i + 1) * 6, 8, (i + 1) * 6);
-    t.strokeStyle = '#FFFFFF'; t.lineWidth = 3; t.strokeRect(SW / 2 - 100, -SH / 2 + 22, 46, 22); t.fillRect(SW / 2 - 97, -SH / 2 + 25, 32, 16); t.fillRect(SW / 2 - 52, -SH / 2 + 28, 4, 10);
-    // reflex de vidre
-    const gl = t.createLinearGradient(-SW / 2, -SH / 2, SW / 2, SH / 2); gl.addColorStop(0, 'rgba(255,255,255,.10)'); gl.addColorStop(0.5, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(255,255,255,.05)');
-    t.fillStyle = gl; t.fillRect(-SW / 2, -SH / 2, SW, SH);
+    const gr = t.createRadialGradient(128, 260, 10, 128, 260, 300); gr.addColorStop(0, '#C9D7FF'); gr.addColorStop(0.4, '#5B86FF'); gr.addColorStop(1, '#141E52');
+    t.fillStyle = gr; t.fillRect(0, 0, 256, 520);
+    t.fillStyle = 'rgba(255,255,255,.18)'; t.fillRect(24, 26, 90, 10); t.fillRect(170, 26, 62, 10);
+    t.fillStyle = '#0A0E1C'; t.beginPath(); t.arc(128, 18, 7, 0, Math.PI * 2); t.fill();
     const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
     const scr = new THREE.Mesh(new THREE.PlaneGeometry(pw - 0.08, ph - 0.08), new THREE.MeshBasicMaterial({ map: tex }));
     scr.position.z = 0.115;
     const grp = new THREE.Group(); grp.add(body); grp.add(scr);
-    grp.rotation.set(-Math.PI / 2, 0, num('prz', 1.6)); sc.add(grp);
+    grp.rotation.set(-Math.PI / 2, 0, num('prz', 1.68)); sc.add(grp);
   }, cx, cy, w, h, [0, num('pcy', 2.3), num('pcz', 2.6)], [0, 0, 0], 34);
 }
 /** Rajos de llum de colors que surten d'un punt. */
@@ -597,16 +571,6 @@ function rays(cx: number, cy: number, rad: number, n: number) {
     const c = i % 2 ? '245,190,60' : '91,134,255';
     gr.addColorStop(0, `rgba(${c},.32)`); gr.addColorStop(1, `rgba(${c},0)`);
     g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, rad, a - da, a + da); g.closePath(); g.fillStyle = gr; g.fill();
-  }
-  g.restore();
-}
-/** Línies de moviment al voltant d'una mà que saluda. */
-function waveLines(hx: number, hy: number) {
-  g.save(); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineCap = 'round';
-  for (const [r2, lw] of [[52, 7], [76, 6], [100, 5]] as const) {
-    g.lineWidth = lw;
-    g.beginPath(); g.arc(hx, hy, r2, Math.PI * 0.88, Math.PI * 1.14); g.stroke();
-    g.beginPath(); g.arc(hx, hy, r2, Math.PI * 1.86, Math.PI * 2.12); g.stroke();
   }
   g.restore();
 }
@@ -773,21 +737,14 @@ async function draw() {
     for (const [x, y, rad, c] of [[120, 1150, 620, '233,70,122'], [980, 260, 560, '139,92,246']] as const) {
       const gl = g.createRadialGradient(x, y, 0, x, y, rad); gl.addColorStop(0, `rgba(${c},.30)`); gl.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gl; g.fillRect(0, 0, W, H);
     }
-    const fx = num('fx', 150), fy = num('fy', 370), fw = num('fw', 780), fh = num('fh', 1300);
-    rays(num('rx', 540), num('ry', 700), 820, 18);
-    confetti(46, 5, [0, 0, W, H - 140], [[30, 40, 1020, 230]]);
-    // títol en una línia i, a sota, la frase
-    g.font = 'italic 800 128px "Barlow Condensed"';
-    const hw = g.measureText('HOLA! ').width, tw = hw + g.measureText('SOC EN FIT').width;
-    text('HOLA!', (W - tw) / 2, num('t1', 150), 'italic 800 128px "Barlow Condensed"', '#FFFFFF', 'left');
-    text('SOC EN FIT', (W - tw) / 2 + hw, num('t1', 150), 'italic 800 128px "Barlow Condensed"', '#5B86FF', 'left');
-    g.font = '700 60px "Barlow Condensed"';
-    const s1 = 'El teu entrenador 3D, ', sw = g.measureText(s1).width, stw = sw + g.measureText('dins del mòbil').width;
-    text(s1, (W - stw) / 2, num('t2', 232), '700 60px "Barlow Condensed"', '#FFFFFF', 'left');
-    text('dins del mòbil', (W - stw) / 2 + sw, num('t2', 232), '700 60px "Barlow Condensed"', '#F5BE3C', 'left');
+    const fx = num('fx', 315), fy = num('fy', 430), fw = num('fw', 780), fh = num('fh', 1300);
+    rays(num('rx', 760), num('ry', 740), 760, 18);
+    confetti(46, 5, [0, 0, W, H - 140], [[40, 60, 560, 340], [40, 780, 600, 300]]);
+    text('HOLA!', 64, 230, 'italic 800 190px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('SOC EN FIT', 64, 360, 'italic 800 128px "Barlow Condensed"', '#5B86FF', 'left');
     // el mòbil gegant a terra; en Fit en surt de mig cos cap amunt per un portal de llum
-    const pcx = num('pcx', 540), pcy = num('pcy2', 1020);
-    phone3d(pcx, pcy, num('pw', 1450), num('ph', 800));
+    const pcx = num('pcx', 700), pcy = num('pcy2', 1060);
+    phone3d(pcx, pcy, num('pw', 980), num('ph', 545));
     let fsc: MannequinScene | undefined;
     let waist: readonly [number, number] = [0, 0];
     const toPx = (v3: THREE.Vector3) => { const p2 = v3.clone().project(fsc!.camera); return [fx + num('dx', 0) + (p2.x + 1) / 2 * fw, fy + num('dy', 0) + (1 - p2.y) / 2 * fh] as const; };
@@ -816,11 +773,12 @@ async function draw() {
     });
     portal(true);
     const pa = partsOf(fsc!), hand = [toPx(pa.palmL.position), toPx(pa.palmR.position)].sort((p1, p2) => p1[0] - p2[0])[0];
-    waveLines(hand[0], hand[1] - 10);
-    for (const [a2, b2, s2] of [[hand[0] - 40, hand[1] - 110, 18], [hand[0] + 150, hand[1] + 40, 14], [980, 560, 22], [90, 820, 16]]) sparkle(a2, b2, s2);
+    for (const [a2, b2, s2] of [[hand[0] - 40, hand[1] - 110, 18], [hand[0] + 150, hand[1] + 40, 14], [980, 560, 22], [90, 1110, 16]]) sparkle(a2, b2, s2);
     const { c, up, face } = headAxes(fsc!);
     const [mx, my] = toPx(c.clone().addScaledVector(face, 7.2).addScaledVector(up, num('mu', -7)));
-    speech(mx + num('bx', 260), my - num('by', 150), 'Som-hi!', 60, '#F5BE3C', '#141B33', mx + num('tx2', 105), my - num('ty2', 60));
+    speech(mx + num('bx', 120), my - num('by', 210), 'Som-hi!', 60, '#F5BE3C', '#141B33', mx + num('tx2', 75), my - num('ty2', 40));
+    text('El teu entrenador 3D,', 64, num('ty', 930), '700 62px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('dins del mòbil', 64, num('ty', 930) + 72, '700 62px "Barlow Condensed"', '#F5BE3C', 'left');
     brand('');
   } else if (v === 'fit2') {
     title('Faig cada exercici', 'amb tu, en 3D', 140);
