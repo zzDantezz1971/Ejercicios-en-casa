@@ -793,7 +793,7 @@ async function draw() {
     text('269 EXERCICIS', W / 2, 1140, 'italic 800 100px "Barlow Condensed"', '#F5BE3C');
     brand('Jo te’ls ensenyo, tu només copies', 36);
   } else if (v === 'fit2') {
-    title('Parlo', 'la teva llengua', 140);
+    title('Parlo', 'la teva llengua', 110);
     fitFree('saltos-de-tijera-jumping-jacks', 0.5, 'happy', 0, 300, 500, 860, num('z', 1.5), { shadowY: num('shy', 745), shadowW: 140, glow: 'rgba(245,190,60,.28)' });
     const rows: Array<[string, string, boolean]> = [['Català', 'Som-hi!', true], ['Galego', 'Imos!', false], ['Euskara', 'Goazen!', false]];
     rows.forEach(([name, hi, ok], i) => {
