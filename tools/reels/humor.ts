@@ -794,7 +794,7 @@ async function draw() {
     brand('Jo te’ls ensenyo, tu només copies', 36);
   } else if (v === 'fit2') {
     title('Parlo', 'la teva llengua', 140);
-    fitFree('saltos-de-tijera-jumping-jacks', 0.5, 'happy', 0, 330, 500, 820, num('z', 1.25), { shadowY: num('shy', 682), shadowW: 140, glow: 'rgba(245,190,60,.28)' });
+    fitFree('saltos-de-tijera-jumping-jacks', 0.5, 'happy', 0, 300, 500, 860, num('z', 1.5), { shadowY: num('shy', 745), shadowW: 140, glow: 'rgba(245,190,60,.28)' });
     const rows: Array<[string, string, boolean]> = [['Català', 'Som-hi!', true], ['Galego', 'Imos!', false], ['Euskara', 'Goazen!', false]];
     rows.forEach(([name, hi, ok], i) => {
       const x = 500, y = 360 + i * 215, w = 530, h = 175;
@@ -814,9 +814,9 @@ async function draw() {
         text('AVIAT', x + w - 30 - pw / 2, y + h / 2 + 15, '700 42px "Barlow Condensed"', '#141B33');
       }
     });
-    speech(250, 330, 'Som-hi!', 50, '#F5BE3C', '#141B33', 230, 420);
-    text('Et dic cada exercici en veu alta', W / 2, 1140, '600 42px Barlow', '#FFFFFF');
-    brand('Avisos de veu mentre entrenes', 34);
+    speech(250, num('sy', 300), 'Som-hi!', 54, '#F5BE3C', '#141B33', 240, num('sy', 300) + 85);
+    text('Et dic cada exercici en veu alta', W / 2, 1150, '700 62px "Barlow Condensed"', '#FFFFFF');
+    brand('Avisos de veu mentre entrenes', 40);
   } else if (v === 'fit4') {
     title('Fes-me', 'a la teva manera', 140);
     const looks = [
