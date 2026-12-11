@@ -54,7 +54,7 @@ function background() {
     g.fillStyle = gl; g.fillRect(0, 0, W, H);
   }
 }
-interface StageOpts { eyesClosed?: boolean; angle?: number; night?: boolean; under?: () => void; over?: () => void; clip?: () => void; dy?: number; dx?: number; scale?: number; noMat?: boolean | 'mat'; bare?: boolean; extra?: (sc: MannequinScene) => void }
+interface StageOpts { eyesClosed?: boolean; angle?: number; night?: boolean; under?: () => void; over?: () => void; clip?: () => void; dy?: number; dx?: number; scale?: number; noMat?: boolean | 'mat'; bare?: boolean; extra?: (sc: MannequinScene) => void; pre?: (sc: MannequinScene) => void }
 /** Fit haciendo un ejercicio (instante `ms`) dentro del escenario gris de la app (o de noche). */
 function fitStage(id: string, ms: number, mood: Mood, x: number, y: number, w: number, h: number, zoom: number, o: StageOpts = {}) {
   const ex = CATALOG.get(id)!;
@@ -66,6 +66,7 @@ function fitStage(id: string, ms: number, mood: Mood, x: number, y: number, w: n
   sc.placeCamera();
   // sin esterilla ni sombra del suelo (p. ej. para meterlo en la cama)
   if (o.noMat) sc.scene.traverse((m) => { if (m instanceof THREE.Mesh && ((!m.castShadow && m.geometry instanceof THREE.BoxGeometry) || (o.noMat === true && m.material instanceof THREE.ShadowMaterial))) m.visible = false; });
+  o.pre?.(sc);
   sc.mood = mood;
   if (o.eyesClosed) (sc as unknown as { blinkOffset: number }).blinkOffset = 4300 - (1000 % 4300) + 20;
   sc.update(ms, 1000);
@@ -526,6 +527,20 @@ function fitFree(id: string, t: number, mood: Mood, x: number, y: number, w: num
     },
   });
 }
+/** Fit saluda amb la mà dreta (la que queda a l'esquerra de la imatge): braç obert i avantbraç amunt. */
+function wave(sc: MannequinScene) {
+  const m = sc.motion as unknown as { jointsAt: (ms: number) => { J: Record<string, [number, number]> } };
+  const orig = m.jointsAt.bind(m);
+  m.jointsAt = (ms) => {
+    const res = orig(ms), J = res.J;
+    const s = J.shoL[0] < J.shoR[0] ? 'L' : 'R', sho = J['sho' + s];
+    const ua = Math.hypot(J['el' + s][0] - sho[0], J['el' + s][1] - sho[1]), fa = Math.hypot(J['ha' + s][0] - J['el' + s][0], J['ha' + s][1] - J['el' + s][1]);
+    const a = num('wa', 8) * Math.PI / 180, b = num('wb', 12) * Math.PI / 180;
+    const el: [number, number] = [sho[0] - ua * Math.cos(a), sho[1] - ua * Math.sin(a)];
+    J['el' + s] = el; J['ha' + s] = [el[0] - fa * Math.sin(b), el[1] - fa * Math.cos(b)];
+    return res;
+  };
+}
 /** Puntets del carrusel (pàgina i de n). */
 function dots(i: number, n: number, y = 1196) {
   for (let k = 0; k < n; k++) { g.beginPath(); g.arc(W / 2 + (k - (n - 1) / 2) * 30, y, k === i ? 8 : 6, 0, Math.PI * 2); g.fillStyle = k === i ? '#F5BE3C' : 'rgba(255,255,255,.3)'; g.fill(); }
@@ -566,7 +581,7 @@ const q = new URLSearchParams(location.search);
 const num = (k: string, d: number) => Number(q.get(k) ?? d);
 
 async function draw() {
-  await Promise.all(['700 86px "Barlow Condensed"', 'italic 800 100px "Barlow Condensed"', '500 32px Barlow', '600 24px Barlow', 'italic 600 34px Barlow', '700 44px Caveat', '600 28px Barlow', '600 48px Barlow', '600 40px Barlow', '700 50px Caveat', '700 58px Caveat', 'italic 800 100px "Barlow Condensed"', 'italic 800 88px "Barlow Condensed"', '700 76px "Barlow Condensed"', '600 24px Barlow', '600 22px Barlow', '700 60px "Barlow Condensed"', '700 52px "Barlow Condensed"', '700 44px "Barlow Condensed"', '700 92px "Barlow Condensed"', 'italic 800 170px "Barlow Condensed"', 'italic 800 130px "Barlow Condensed"', '700 54px "Barlow Condensed"', '600 40px Barlow', '700 46px "Barlow Condensed"', 'italic 800 190px "Barlow Condensed"', '700 34px "Barlow Condensed"', '700 30px "Barlow Condensed"', 'italic 600 30px Barlow', '600 42px Barlow', '500 28px Barlow', '600 34px Barlow', '600 36px Barlow', 'italic 800 100px "Barlow Condensed"', '700 50px "Barlow Condensed"'].map((f) => document.fonts.load(f)));
+  await Promise.all(['700 86px "Barlow Condensed"', 'italic 800 100px "Barlow Condensed"', '500 32px Barlow', '600 24px Barlow', 'italic 600 34px Barlow', '700 44px Caveat', '600 28px Barlow', '600 48px Barlow', '600 40px Barlow', '700 50px Caveat', '700 58px Caveat', 'italic 800 100px "Barlow Condensed"', 'italic 800 88px "Barlow Condensed"', '700 76px "Barlow Condensed"', '600 24px Barlow', '600 22px Barlow', '700 60px "Barlow Condensed"', '700 52px "Barlow Condensed"', '700 44px "Barlow Condensed"', '700 92px "Barlow Condensed"', 'italic 800 170px "Barlow Condensed"', 'italic 800 115px "Barlow Condensed"', 'italic 800 150px "Barlow Condensed"', '700 54px "Barlow Condensed"', '600 40px Barlow', '700 46px "Barlow Condensed"', 'italic 800 190px "Barlow Condensed"', '700 34px "Barlow Condensed"', '700 30px "Barlow Condensed"', 'italic 600 30px Barlow', '600 42px Barlow', '500 28px Barlow', '600 34px Barlow', '600 36px Barlow', 'italic 800 100px "Barlow Condensed"', '700 50px "Barlow Condensed"', '700 66px "Barlow Condensed"', '700 58px "Barlow Condensed"'].map((f) => document.fonts.load(f)));
   await document.fonts.ready;
   await new Promise((res) => (logo.complete ? res(0) : (logo.onload = () => res(0))));
   background();
@@ -685,13 +700,14 @@ async function draw() {
   } else if (v === 'pose') {
     fitFree(q.get('ex') ?? 'inclinaciones-laterales-de-tronco', num('t', 0.25), 'happy', 140, 100, 800, 1100, num('z', 1.1), { angle: q.get('ang') === null ? undefined : num('ang', 0) });
   } else if (v === 'fit1') {
-    confetti(40, 5, [0, 0, W, H - 140], [[140, 60, 800, 330]]);
-    text('HOLA!', W / 2, 200, 'italic 800 170px "Barlow Condensed"', '#FFFFFF');
-    text('SOC EN FIT', W / 2, 330, 'italic 800 130px "Barlow Condensed"', '#5B86FF');
-    fitFree(q.get('ex') ?? 'paso-lateral-con-brazos', num('t', 0.25), 'happy', 90, 350, 900, 800, num('z', 1.08), { shadowY: num('shy', 735), shadowW: 170, glow: 'rgba(245,190,60,.30)', angle: q.get('ang') === null ? undefined : num('ang', 0), dy: num('dy', 0) });
-    speech(820, 410, 'Som-hi!', 54, '#F5BE3C', '#141B33', 640, 500);
-    text('El teu entrenador 3D, dins del mòbil', W / 2, 1160, '600 40px Barlow', '#DCE2F0');
-    pill('Llisca  ➜', W - 150, 1210, 'rgba(255,255,255,.12)', '#FFFFFF', 30);
+    confetti(40, 5, [0, 0, W, H - 140], [[140, 40, 800, 280], [120, 1040, 840, 170]]);
+    text('HOLA!', W / 2, 180, 'italic 800 150px "Barlow Condensed"', '#FFFFFF');
+    text('SOC EN FIT', W / 2, 295, 'italic 800 115px "Barlow Condensed"', '#5B86FF');
+    fitFree(q.get('ex') ?? 'saltos-de-tijera-jumping-jacks', num('t', 0), 'happy', 90, 300, 900, 770, num('z', 1.26), { pre: wave, shadowY: num('shy', 747), shadowW: 150, glow: 'rgba(245,190,60,.30)', dy: num('dy', 12) });
+    speech(num('bx', 770), num('by', 360), 'Som-hi!', 58, '#F5BE3C', '#141B33', num('btx', 610), num('bty', 440));
+    text('El teu entrenador 3D,', W / 2, 1106, '700 66px "Barlow Condensed"', '#FFFFFF');
+    text('dins del mòbil', W / 2, 1176, '700 66px "Barlow Condensed"', '#F5BE3C');
+    pill('Llisca  ➜', W - 150, 1222, 'rgba(255,255,255,.12)', '#FFFFFF', 30);
     brand('');
   } else if (v === 'fit2') {
     title('Faig cada exercici', 'amb tu, en 3D', 140);
