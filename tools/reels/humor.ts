@@ -789,7 +789,7 @@ async function draw() {
     lab('Esquats', 55 + 237, 775);
     fitStage(cu, num('tc', 0) * tot(cu), 'effort', 550, 280, 475, 440, num('z2', 1.25), { angle: q.get('ang2') === null ? undefined : num('ang2', 0), dy: num('dy2', 0), dx: num('dx2', 0) });
     lab('Press de banca', 550 + 237, 775);
-    fitStage(fl, num('tf', 0.3) * tot(fl), 'effort', 55, 795, 970, 275, num('z3', 0.88), { angle: num('ang3', 0), noMat: 'mat', dy: num('dy3', 0), dx: num('dx3', 70) });
+    fitStage(fl, num('tf', 0.3) * tot(fl), 'effort', 55, 795, 970, 275, num('z3', 0.88), { angle: num('ang3', 0), noMat: 'mat', scale: num('k3', 1.5), dy: num('dy3', -150), dx: num('dx3', -215) });
     lab('Flexions', 100, 950, 'left');
     text('269 EXERCICIS', W / 2, 1170, 'italic 800 76px "Barlow Condensed"', '#F5BE3C');
     brand('Jo te’ls ensenyo, tu només copies', 42);
