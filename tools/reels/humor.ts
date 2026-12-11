@@ -624,7 +624,7 @@ const q = new URLSearchParams(location.search);
 const num = (k: string, d: number) => Number(q.get(k) ?? d);
 
 async function draw() {
-  await Promise.all(['700 86px "Barlow Condensed"', 'italic 800 100px "Barlow Condensed"', '500 32px Barlow', '600 24px Barlow', 'italic 600 34px Barlow', '700 44px Caveat', '600 28px Barlow', '600 48px Barlow', '600 40px Barlow', '700 50px Caveat', '700 58px Caveat', 'italic 800 100px "Barlow Condensed"', 'italic 800 88px "Barlow Condensed"', '700 76px "Barlow Condensed"', '600 24px Barlow', '600 22px Barlow', '700 60px "Barlow Condensed"', '700 52px "Barlow Condensed"', '700 44px "Barlow Condensed"', '700 92px "Barlow Condensed"', 'italic 800 170px "Barlow Condensed"', 'italic 800 115px "Barlow Condensed"', 'italic 800 150px "Barlow Condensed"', 'italic 800 190px "Barlow Condensed"', 'italic 800 128px "Barlow Condensed"', '700 70px "Barlow Condensed"', '700 60px "Barlow Condensed"', '700 54px "Barlow Condensed"', '600 40px Barlow', '700 46px "Barlow Condensed"', 'italic 800 190px "Barlow Condensed"', '700 34px "Barlow Condensed"', '700 30px "Barlow Condensed"', 'italic 600 30px Barlow', '600 42px Barlow', '500 28px Barlow', '600 34px Barlow', '600 36px Barlow', 'italic 800 100px "Barlow Condensed"', '700 50px "Barlow Condensed"', '700 66px "Barlow Condensed"', '700 58px "Barlow Condensed"'].map((f) => document.fonts.load(f)));
+  await Promise.all(['700 86px "Barlow Condensed"', 'italic 800 100px "Barlow Condensed"', '500 32px Barlow', '600 24px Barlow', 'italic 600 34px Barlow', '700 44px Caveat', '600 28px Barlow', '600 48px Barlow', '600 40px Barlow', '700 50px Caveat', '700 58px Caveat', 'italic 800 100px "Barlow Condensed"', 'italic 800 88px "Barlow Condensed"', '700 76px "Barlow Condensed"', '600 24px Barlow', '600 22px Barlow', '700 60px "Barlow Condensed"', '700 52px "Barlow Condensed"', '700 44px "Barlow Condensed"', '700 92px "Barlow Condensed"', 'italic 800 170px "Barlow Condensed"', 'italic 800 115px "Barlow Condensed"', 'italic 800 150px "Barlow Condensed"', 'italic 800 190px "Barlow Condensed"', 'italic 800 128px "Barlow Condensed"', '700 70px "Barlow Condensed"', '700 62px "Barlow Condensed"', '700 60px "Barlow Condensed"', '700 54px "Barlow Condensed"', '600 40px Barlow', '700 46px "Barlow Condensed"', 'italic 800 190px "Barlow Condensed"', '700 34px "Barlow Condensed"', '700 30px "Barlow Condensed"', 'italic 600 30px Barlow', '600 42px Barlow', '500 28px Barlow', '600 34px Barlow', '600 36px Barlow', 'italic 800 100px "Barlow Condensed"', '700 50px "Barlow Condensed"', '700 66px "Barlow Condensed"', '700 58px "Barlow Condensed"'].map((f) => document.fonts.load(f)));
   await document.fonts.ready;
   await new Promise((res) => (logo.complete ? res(0) : (logo.onload = () => res(0))));
   background();
@@ -747,7 +747,7 @@ async function draw() {
     for (const [x, y, rad, c] of [[120, 1150, 620, '233,70,122'], [980, 260, 560, '139,92,246']] as const) {
       const gl = g.createRadialGradient(x, y, 0, x, y, rad); gl.addColorStop(0, `rgba(${c},.30)`); gl.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gl; g.fillRect(0, 0, W, H);
     }
-    const fx = num('fx', 350), fy = num('fy', 330), fw = num('fw', 780), fh = num('fh', 1300);
+    const fx = num('fx', 330), fy = num('fy', 470), fw = num('fw', 780), fh = num('fh', 1300);
     rays(num('rx', 760), num('ry', 740), 760, 18);
     confetti(46, 5, [0, 0, W, H - 140], [[40, 60, 560, 340], [40, 780, 600, 300]]);
     text('HOLA!', 64, 230, 'italic 800 190px "Barlow Condensed"', '#FFFFFF', 'left');
@@ -788,8 +788,8 @@ async function draw() {
     const { c, up, face } = headAxes(fsc!);
     const [mx, my] = toPx(c.clone().addScaledVector(face, 7.2).addScaledVector(up, num('mu', -7)));
     speech(mx + num('bx', 120), my - num('by', 210), 'Som-hi!', 60, '#F5BE3C', '#141B33', mx + num('tx2', 75), my - num('ty2', 40));
-    text('El teu entrenador 3D,', 64, num('ty', 900), '700 70px "Barlow Condensed"', '#FFFFFF', 'left');
-    text('dins del mòbil', 64, num('ty', 900) + 78, '700 70px "Barlow Condensed"', '#F5BE3C', 'left');
+    text('El teu entrenador 3D,', 64, num('ty', 930), '700 62px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('dins del mòbil', 64, num('ty', 930) + 72, '700 62px "Barlow Condensed"', '#F5BE3C', 'left');
     brand('');
   } else if (v === 'fit2') {
     title('Faig cada exercici', 'amb tu, en 3D', 140);
