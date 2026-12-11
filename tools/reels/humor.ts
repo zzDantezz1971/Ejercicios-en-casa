@@ -825,9 +825,9 @@ async function draw() {
       fitFree('saltos-de-tijera-jumping-jacks', ts[i], 'happy', 5 + i * 250, 290, 320, 780, num('z', 1.48), { shadowY: num('shy', 590), shadowW: 80, glow: ['rgba(91,134,255,.30)', 'rgba(236,72,153,.28)', 'rgba(34,160,107,.28)', 'rgba(139,92,246,.30)'][i] });
     });
     setLook(FIT_LOOK, () => true);
-    text('Pell · Cabell · Barba · Ulleres · Roba · Colors', W / 2, 1110, '600 46px Barlow', '#FFFFFF');
-    text('Algunes opcions són prémium', W / 2, 1162, '500 30px Barlow', '#AEB8D6');
-    brand('Tria com vols que sigui', 40);
+    text('Pell · Cabell · Barba · Ulleres · Roba · Colors', W / 2, 1100, '600 54px Barlow', '#FFFFFF');
+    text('Algunes opcions són prémium', W / 2, 1160, '500 36px Barlow', '#AEB8D6');
+    brand('Tria com vols que sigui', 48);
   } else if (v === 'fit5') {
     title('Et motivo', 'cada dia', 140);
     fitFree('saltos-de-tijera-jumping-jacks', 0.5, 'happy', 560, 300, 500, 860, num('z', 1.22), { shadowY: num('shy', 700), shadowW: 140, glow: 'rgba(245,190,60,.30)' });
