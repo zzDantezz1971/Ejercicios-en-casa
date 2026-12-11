@@ -1090,8 +1090,8 @@ async function draw() {
     text('Ratxa de 12 dies', 712, 1142, '700 50px "Barlow Condensed"', '#FFFFFF', 'left');
     brand('Cada dia compta', 44);
   } else if (v === 'fit6') {
-    confetti(num('cn', 260), 61, [0, 0, W, H - 140], [[150, 40, 780, 220], [540, 250, 500, 110], [370, 1095, 340, 95]], num('ck', 0.5));
-    curls(num('sn', 70), 63, [0, 0, W, H - 140], [[150, 40, 780, 220], [540, 250, 500, 110], [370, 1095, 340, 95]]);
+    confetti(num('cn', 260), 61, [0, 0, W, H - 140], [[150, 40, 780, 220], [540, 250, 500, 110], [370, 1095, 340, 95], [num('ax0', 330), num('ay0', 300), num('aw0', 330), num('ah0', 330)]], num('ck', 0.5));
+    curls(num('sn', 70), 63, [0, 0, W, H - 140], [[150, 40, 780, 220], [540, 250, 500, 110], [370, 1095, 340, 95], [num('ax0', 330), num('ay0', 300), num('aw0', 330), num('ah0', 330)]]);
     title('Jo ja he', 'entrenat!', 130);
     const t6 = 0;
     let fsc: MannequinScene | undefined;
@@ -1112,7 +1112,7 @@ async function draw() {
     } });
     speech(num('sbx', 800), num('sby', 310), 'I tu, quan comences?', 54, '#FFFFFF', '#141B33', num('stx', 620), num('sty', 400));
     pill('Enllaç a la bio', W / 2, 1110, '#F5BE3C', '#141B33', 50);
-    brand('Al teu mòbil o al web', 40);
+    brand('Descarrega-la a Google Play', 40);
   } else if (v === 'anynou') {
     confetti(110, 21, [0, 0, W, H - 120], [[230, 300, 620, 200], [320, 80, 460, 190], [530, 960, 530, 250]]);
     const yg = g.createRadialGradient(W / 2, 170, 0, W / 2, 170, 420); yg.addColorStop(0, 'rgba(245,190,60,.35)'); yg.addColorStop(1, 'rgba(245,190,60,0)'); g.fillStyle = yg; g.fillRect(0, 0, W, 420);
