@@ -12,7 +12,7 @@ import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import helvetikerBold from 'three/examples/fonts/helvetiker_bold.typeface.json';
 import { CATALOG } from '../../src/data/catalog';
-import { MannequinScene, type Mood } from '../../src/figure/Mannequin';
+import { MannequinScene, to3D, type Mood } from '../../src/figure/Mannequin';
 import { DEFAULT_ANGLES } from '../../src/data/defaultAngles';
 import { setLook } from '../../src/figure/look';
 
@@ -650,6 +650,220 @@ function tuck(sc: MannequinScene) {
     return res;
   };
 }
+/** En Fit assegut a terra descansant: tronc enrere, cap mirant endavant i mans a terra darrere. */
+function restPose(sc: MannequinScene) {
+  const m = sc.motion as unknown as { poseAt: (ms: number) => Record<string, number>; jointsAt: (ms: number) => { J: Record<string, [number, number]> } };
+  const op = m.poseAt.bind(m);
+  m.poseAt = (ms) => ({ ...op(ms), tl: num('tl', -122), tu: num('tu', -108), hd: num('hd', -86), th: num('th', -32), sn: num('sn', 62) });
+  const oj = m.jointsAt.bind(m);
+  m.jointsAt = (ms) => {
+    const res = oj(ms), J = res.J;
+    for (const s of ['L', 'R']) {
+      const S = J['sho' + s], a = 21 * 0.95, b = 20.5 * 0.95;
+      const T: [number, number] = [S[0] - num('hx', 17), -1.5];
+      const dx = T[0] - S[0], dy = T[1] - S[1], d = Math.min(Math.hypot(dx, dy), a + b - 0.01), ux = dx / Math.hypot(dx, dy), uy = dy / Math.hypot(dx, dy);
+      const al = (a * a - b * b + d * d) / (2 * d), h = Math.sqrt(Math.max(0, a * a - al * al));
+      // colze lleugerament doblegat cap enrere
+      J['el' + s] = [S[0] + ux * al + uy * h, S[1] + uy * al - ux * h];
+      J['ha' + s] = [S[0] + ux * d, S[1] + uy * d];
+    }
+    return res;
+  };
+}
+/** Articulacions 3D d'en Fit a l'instant `ms` (les mateixes que fa servir el maniquí). */
+function joints3d(sc: MannequinScene, ms: number) {
+  const m = sc.motion as unknown as { spec: Parameters<typeof to3D>[0]; view: string; jointsAt: (ms: number) => { pose: Record<string, number>; J: Record<string, [number, number]> } };
+  const { pose, J } = m.jointsAt(ms);
+  return to3D(m.spec, m.view, J, pose);
+}
+/** Textura de tovallola de rís: fils blancs irregulars i dues franges de color a prop de les puntes. */
+function terryTex(base: string, stripe: string) {
+  const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 128; const t = cv.getContext('2d')!;
+  t.fillStyle = base; t.fillRect(0, 0, 1024, 128);
+  for (const u of [0.06, 0.1, 0.9, 0.94]) { t.fillStyle = stripe; t.fillRect(u * 1024 - 14, 0, 28, 128); }
+  const rn = rnd(77);
+  for (let i = 0; i < 26000; i++) {
+    const x = rn() * 1024, y = rn() * 128, l = 0.5 + rn() * 0.9;
+    t.fillStyle = `rgba(${rn() < 0.5 ? '0,0,0' : '255,255,255'},${0.05 + rn() * 0.09})`;
+    t.beginPath(); t.arc(x, y, l, 0, Math.PI * 2); t.fill();
+  }
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const bc = document.createElement('canvas'); bc.width = 512; bc.height = 64; const b = bc.getContext('2d')!;
+  b.fillStyle = '#808080'; b.fillRect(0, 0, 512, 64);
+  const rb = rnd(91);
+  for (let i = 0; i < 9000; i++) { b.fillStyle = rb() < 0.5 ? '#FFFFFF' : '#000000'; b.globalAlpha = 0.35; b.fillRect(rb() * 512, rb() * 64, 1.5, 1.5); }
+  const bump = new THREE.CanvasTexture(bc);
+  return { tex, bump };
+}
+/** Tovallola penjada del coll: passa per darrere el clatell i les dues puntes cauen pel pit. */
+function towel3d(sc: MannequinScene, ms: number) {
+  const J = joints3d(sc, ms);
+  const N = J.neck.clone(), up = J.neck.clone().sub(J.mid).normalize();
+  const lat = J.shoR.clone().sub(J.shoL); lat.sub(up.clone().multiplyScalar(lat.dot(up))).normalize();
+  const fwd = new THREE.Vector3().crossVectors(up, lat).normalize();
+  // que "endavant" sigui cap al pit (cap als genolls)
+  if (fwd.dot(J.knL.clone().add(J.knR).multiplyScalar(0.5).sub(J.pel)) < 0) fwd.multiplyScalar(-1);
+  const gdn = new THREE.Vector3(0, -1, 0);
+  const P = (l: number, f: number, u: number) => N.clone().addScaledVector(lat, l).addScaledVector(fwd, f).addScaledVector(up, u);
+  // cada punta baixa per damunt del pit, seguint el tronc
+  const side = (sg: number) => {
+    const fd = num('tf', 9.5), dn = num('td', 26);
+    const hang = (k: number) => P(sg * (5.4 - 0.6 * k), fd + 0.8 * k, -4.5 - dn * k);
+    return [hang(1.0), hang(0.75), hang(0.5), hang(0.25), hang(0), P(sg * 7.4, 4.2, -2.4), P(sg * 7.0, -1.4, -0.8), P(sg * 3.8, -4.8, 0.2)];
+  };
+  const pts = [...side(-1), P(0, -5.8, 0.4), ...side(1).reverse()];
+  const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.4);
+  const NS = 220, NJ = 28, hw = num('tw', 4.6), ht = 0.95;
+  const pos: number[] = [], uv: number[] = [], idx: number[] = [];
+  for (let i = 0; i <= NS; i++) {
+    const u = i / NS, c = curve.getPointAt(u), tg = curve.getTangentAt(u);
+    // normal cap enfora del cos (radial respecte de l'eix del coll), i amplada perpendicular
+    const ax = N.clone().addScaledVector(up, c.clone().sub(N).dot(up));
+    let nrm = c.clone().sub(ax); nrm.sub(tg.clone().multiplyScalar(nrm.dot(tg)));
+    if (nrm.lengthSq() < 1e-4) nrm = fwd.clone(); nrm.normalize();
+    const wv = new THREE.Vector3().crossVectors(tg, nrm).normalize();
+    for (let j = 0; j <= NJ; j++) {
+      const a = (j / NJ) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+      // secció de "superel·lipse" una mica arrugada (plecs suaus al llarg de la tovallola)
+      const cx2 = Math.sign(ca) * Math.pow(Math.abs(ca), 0.45) * hw;
+      const fold = Math.sin(u * 40 + ca * 2.5) * 0.35 + Math.sin(u * 13) * 0.25;
+      const cy2 = Math.sign(sa) * Math.pow(Math.abs(sa), 0.6) * ht + fold;
+      const p = c.clone().addScaledVector(wv, cx2).addScaledVector(nrm, cy2);
+      pos.push(p.x, p.y, p.z); uv.push(u, j / NJ);
+    }
+  }
+  for (let i = 0; i < NS; i++) for (let j = 0; j < NJ; j++) {
+    const a = i * (NJ + 1) + j, b = a + NJ + 1;
+    idx.push(a, b, a + 1, b, b + 1, a + 1);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
+  geo.computeVertexNormals();
+  const { tex, bump } = terryTex(q.get('tc') ?? '#F4F0E8', q.get('ts') ?? '#F5BE3C');
+  bump.wrapS = bump.wrapT = THREE.RepeatWrapping; bump.repeat.set(8, 2);
+  const mat = new THREE.MeshStandardMaterial({ map: tex, bumpMap: bump, bumpScale: 1.2, roughness: 1, metalness: 0, side: THREE.DoubleSide });
+  const mm = new THREE.Mesh(geo, mat); mm.castShadow = true; mm.receiveShadow = true;
+  sc.scene.add(mm);
+  // vores de les puntes: serrell curt
+  for (const u of [0, 1]) {
+    const c = curve.getPointAt(u), tg = curve.getTangentAt(u).multiplyScalar(u ? 1 : -1);
+    const ax = N.clone().addScaledVector(up, c.clone().sub(N).dot(up)); const nrm = c.clone().sub(ax).normalize();
+    const wv = new THREE.Vector3().crossVectors(tg, nrm).normalize();
+    for (let k = 0; k < 14; k++) {
+      const f = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.12, 1.6, 5), mat);
+      f.position.copy(c).addScaledVector(wv, -hw + (k + 0.5) * (2 * hw / 14)).addScaledVector(tg, 0.8);
+      f.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tg); sc.scene.add(f);
+    }
+  }
+}
+/** Ampolla d'aigua d'acer amb pintura mat, franja d'acer raspallat i tap negre amb nansa. */
+function bottle3d(sc: MannequinScene, ms: number, at: THREE.Vector3, color: string) {
+  const env = studioEnv();
+  const paint = new THREE.MeshPhysicalMaterial({ color, roughness: 0.5, metalness: 0.1, clearcoat: 0.5, clearcoatRoughness: 0.35, envMap: env, envMapIntensity: 0.9 });
+  const steel = new THREE.MeshStandardMaterial({ color: '#D9DDE3', roughness: 0.22, metalness: 1, envMap: env, envMapIntensity: 1.2 });
+  const cap = new THREE.MeshStandardMaterial({ color: '#1B1E24', roughness: 0.45, metalness: 0.1, envMap: env, envMapIntensity: 0.6 });
+  const R = 3.7, grp = new THREE.Group();
+  // cos: perfil arrodonit a baix, espatlles i coll
+  const prof = [[0, 0], [R - 0.6, 0], [R - 0.15, 0.15], [R, 0.6], [R, 16.4], [R - 0.3, 17.6], [R - 1.0, 18.4], [2.2, 18.9], [2.2, 19.3], [0, 19.3]].map(([x, y]) => new THREE.Vector2(x, y));
+  const body = new THREE.Mesh(new THREE.LatheGeometry(prof, 72), paint); grp.add(body);
+  const ring = new THREE.Mesh(new THREE.LatheGeometry([[2.15, 18.75], [2.35, 18.8], [2.4, 19.4], [2.3, 19.6], [0, 19.6]].map(([x, y]) => new THREE.Vector2(x, y)), 64), steel); grp.add(ring);
+  // tap amb estries
+  const capG = new THREE.CylinderGeometry(2.55, 2.55, 3.0, 64, 1);
+  const cp = capG.attributes.position;
+  for (let i = 0; i < cp.count; i++) { const x = cp.getX(i), z = cp.getZ(i), a = Math.atan2(z, x), k = 1 + 0.025 * Math.cos(a * 40); cp.setX(i, x * k); cp.setZ(i, z * k); }
+  capG.computeVertexNormals();
+  const capM = new THREE.Mesh(capG, cap); capM.position.y = 21.1; grp.add(capM);
+  const top = new THREE.Mesh(new THREE.SphereGeometry(2.55, 48, 16, 0, Math.PI * 2, 0, Math.PI / 2), cap); top.scale.y = 0.25; top.position.y = 22.6; grp.add(top);
+  const loop = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.42, 16, 40, Math.PI), cap); loop.position.y = 23.0; grp.add(loop);
+  // logo petit: rectangle clar
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128; const t = cv.getContext('2d')!;
+  t.clearRect(0, 0, 256, 128); t.fillStyle = 'rgba(255,255,255,.92)'; t.font = '800 italic 64px "Barlow Condensed"'; t.textAlign = 'center'; t.fillText('KASA FIT', 128, 86);
+  const lt = new THREE.CanvasTexture(cv); lt.colorSpace = THREE.SRGBColorSpace;
+  const logo = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.02, R + 0.02, 3.4, 64, 1, true, -0.75, 1.5), new THREE.MeshStandardMaterial({ map: lt, transparent: true, roughness: 0.5 }));
+  logo.position.y = 9; grp.add(logo);
+  grp.position.copy(at); grp.rotation.y = num('bry', 0.9);
+  grp.traverse((o) => { if (o instanceof THREE.Mesh) { o.castShadow = true; o.receiveShadow = true; } });
+  sc.scene.add(grp);
+  return { grp, ms };
+}
+/** Habitació al capvespre: paret càlida, finestra amb el cel encès, terra de parquet i la llum del sol entrant en diagonal. */
+function room6(hz: number) {
+  // paret
+  const wg = g.createLinearGradient(0, 0, 0, hz);
+  wg.addColorStop(0, '#2A2350'); wg.addColorStop(0.55, '#5A3A68'); wg.addColorStop(1, '#8C4F62');
+  g.fillStyle = wg; g.fillRect(0, 0, W, hz);
+  // finestra
+  const wx = num('wx', 70), wy = num('wy', 300), ww = num('ww', 330), wh = num('wh', 400);
+  const sky = g.createLinearGradient(0, wy, 0, wy + wh);
+  sky.addColorStop(0, '#3B3F8F'); sky.addColorStop(0.45, '#E9678A'); sky.addColorStop(0.8, '#FFB35C'); sky.addColorStop(1, '#FFD98A');
+  g.save(); g.shadowColor = 'rgba(255,160,90,.55)'; g.shadowBlur = 80; g.fillStyle = sky; g.fillRect(wx, wy, ww, wh); g.restore();
+  // sol que es pon i teulades llunyanes
+  const sun = g.createRadialGradient(wx + ww * 0.62, wy + wh * 0.8, 0, wx + ww * 0.62, wy + wh * 0.8, 90);
+  sun.addColorStop(0, 'rgba(255,244,200,1)'); sun.addColorStop(0.35, 'rgba(255,214,130,.85)'); sun.addColorStop(1, 'rgba(255,180,100,0)');
+  g.save(); g.beginPath(); g.rect(wx, wy, ww, wh); g.clip();
+  g.fillStyle = sun; g.fillRect(wx, wy, ww, wh);
+  g.fillStyle = 'rgba(70,40,80,.85)';
+  const rn = rnd(5); let x0 = wx;
+  g.beginPath(); g.moveTo(wx, wy + wh);
+  while (x0 < wx + ww) { const bw = 30 + rn() * 50, bh = 30 + rn() * 70; g.lineTo(x0, wy + wh - bh); g.lineTo(x0 + bw, wy + wh - bh); x0 += bw; }
+  g.lineTo(wx + ww, wy + wh); g.closePath(); g.fill();
+  g.restore();
+  // marc i travessers
+  g.strokeStyle = '#F3E6D8'; g.lineWidth = 16; g.strokeRect(wx, wy, ww, wh);
+  g.lineWidth = 10; g.beginPath(); g.moveTo(wx + ww / 2, wy); g.lineTo(wx + ww / 2, wy + wh); g.moveTo(wx, wy + wh * 0.42); g.lineTo(wx + ww, wy + wh * 0.42); g.stroke();
+  g.fillStyle = '#F3E6D8'; g.fillRect(wx - 26, wy + wh + 6, ww + 52, 18);
+  // sòcol
+  g.fillStyle = '#3A2A40'; g.fillRect(0, hz - 22, W, 22);
+  // terra de parquet en perspectiva
+  const fg = g.createLinearGradient(0, hz, 0, H);
+  fg.addColorStop(0, '#6E4434'); fg.addColorStop(1, '#2B1A1E');
+  g.fillStyle = fg; g.fillRect(0, hz, W, H - hz);
+  // lames llargues cap al fons, cadascuna d'un to una mica diferent, amb juntes esglaonades
+  const vx = W * 0.5, vy = hz - 900, pw = 96, rj = rnd(12);
+  const X = (xb: number, y: number) => vx + (xb - vx) * ((y - vy) / (H - vy));
+  for (let i = -40; i <= 40; i++) {
+    const x0 = W / 2 + i * pw, x1 = x0 + pw;
+    let y0 = hz;
+    while (y0 < H) {
+      const y1 = Math.min(H, y0 + 60 + rj() * 260 * ((y0 - vy) / (H - vy)));
+      const l = rj();
+      g.beginPath(); g.moveTo(X(x0, y0), y0); g.lineTo(X(x1, y0), y0); g.lineTo(X(x1, y1), y1); g.lineTo(X(x0, y1), y1); g.closePath();
+      g.fillStyle = `rgba(${l < 0.5 ? '255,220,190' : '20,8,10'},${0.03 + Math.abs(l - 0.5) * 0.12})`; g.fill();
+      g.strokeStyle = 'rgba(20,10,12,.32)'; g.lineWidth = 1.5; g.stroke();
+      y0 = y1;
+    }
+  }
+  // brillantor del sol a terra: la finestra projectada en diagonal, amb els travessers
+  const lx = num('lx', 300), ly = hz + 10;
+  g.save(); g.globalCompositeOperation = 'lighter'; g.filter = 'blur(10px)';
+  const quad = (a: number, b: number, c: number, d: number, col: string) => {
+    const sk = num('sk', 330), len = num('ll', 520);
+    const P = (u: number, v2: number): [number, number] => [lx + u * ww * 1.1 + v2 * sk, ly + v2 * len * 0.92 + u * 30];
+    g.beginPath(); g.moveTo(...P(a, c)); g.lineTo(...P(b, c)); g.lineTo(...P(b, d)); g.lineTo(...P(a, d)); g.closePath(); g.fillStyle = col; g.fill();
+  };
+  const lc = 'rgba(255,170,90,.42)';
+  quad(0, 0.47, 0, 0.4, lc); quad(0.53, 1, 0, 0.4, lc); quad(0, 0.47, 0.45, 1, lc); quad(0.53, 1, 0.45, 1, lc);
+  g.restore();
+  // feix de llum a l'aire, de la finestra cap a terra
+  g.save(); g.globalCompositeOperation = 'lighter';
+  const bm = g.createLinearGradient(wx + ww, wy, lx + 400, hz + 300);
+  bm.addColorStop(0, 'rgba(255,190,120,.20)'); bm.addColorStop(1, 'rgba(255,190,120,0)');
+  g.beginPath(); g.moveTo(wx + ww * 0.1, wy + 20); g.lineTo(wx + ww, wy); g.lineTo(lx + ww * 1.1 + 330, ly + 480); g.lineTo(lx + 120, ly + 480); g.closePath();
+  g.filter = 'blur(18px)'; g.fillStyle = bm; g.fill(); g.filter = 'none';
+  // pols surant dins del feix
+  const rp = rnd(33);
+  for (let i = 0; i < 70; i++) {
+    const t = rp(), u = rp();
+    const x = wx + ww * 0.3 + t * 520 + u * 260, y = wy + 60 + t * 600 + (u - 0.5) * 120;
+    const r0 = 1 + rp() * 2.6; g.globalAlpha = 0.25 + rp() * 0.5;
+    g.beginPath(); g.arc(x, y, r0, 0, Math.PI * 2); g.fillStyle = '#FFE2B0'; g.fill();
+  }
+  g.restore();
+  // vinyeta suau
+  const vg = g.createRadialGradient(W / 2, H * 0.55, 300, W / 2, H * 0.55, 900);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(10,5,20,.5)');
+  g.fillStyle = vg; g.fillRect(0, 0, W, H);
+}
 /** Puntets del carrusel (pàgina i de n). */
 function dots(i: number, n: number, y = 1196) {
   for (let k = 0; k < n; k++) { g.beginPath(); g.arc(W / 2 + (k - (n - 1) / 2) * 30, y, k === i ? 8 : 6, 0, Math.PI * 2); g.fillStyle = k === i ? '#F5BE3C' : 'rgba(255,255,255,.3)'; g.fill(); }
@@ -916,18 +1130,28 @@ async function draw() {
     text('Ratxa de 12 dies', 712, 1142, '700 50px "Barlow Condensed"', '#FFFFFF', 'left');
     brand('Cada dia compta', 44);
   } else if (v === 'fit6') {
-    title('Comença', 'amb mi avui', 140);
-    fitFree('sentadillas-sin-peso', 0.4, 'effort', 0, 300, 520, 860, num('z', 1.6), { angle: 25, shadowY: num('shy', 760), shadowW: 150, glow: 'rgba(91,134,255,.32)' });
-    const items = ['10 minuts al dia', 'A casa, sense material', '7 dies de prova gratis'];
-    items.forEach((it, i) => {
-      const y = 430 + i * 150;
-      g.beginPath(); g.arc(560, y - 18, 34, 0, Math.PI * 2); g.fillStyle = '#3D6BF5'; g.fill();
-      g.strokeStyle = '#FFFFFF'; g.lineWidth = 8; g.lineCap = 'round'; g.lineJoin = 'round';
-      g.beginPath(); g.moveTo(544, y - 17); g.lineTo(555, y - 6); g.lineTo(576, y - 29); g.stroke(); g.lineCap = 'butt';
-      text(it, 615, y, '700 52px "Barlow Condensed"', '#FFFFFF', 'left');
-    });
-    pill('Enllaç a la bio', 780, 900, '#F5BE3C', '#141B33', 50);
-    brand('Al teu mòbil o al web', 34);
+    room6(num('hz', 760));
+    const t6 = 0;
+    fitStage('mesa-invertida', t6, 'happy', num('fx', 40), num('fy', 110), W, H, num('z', 1.2), { bare: true, noMat: 'mat', angle: num('ang', 30), pre: restPose, extra: (sc) => {
+      towel3d(sc, t6);
+      const J = joints3d(sc, t6);
+      // llum de capvespre que entra per la finestra (a l'esquerra i una mica per darrere)
+      const cam = sc.camera, fw = new THREE.Vector3(); cam.getWorldDirection(fw);
+      const rt = new THREE.Vector3().crossVectors(fw, new THREE.Vector3(0, 1, 0)).normalize();
+      sc.scene.traverse((o) => {
+        if (o instanceof THREE.DirectionalLight && o.castShadow) {
+          o.position.copy(J.pel).addScaledVector(rt, -num('lr', 260)).addScaledVector(fw, num('lf', 120)).add(new THREE.Vector3(0, num('lu', 150), 0));
+          o.target.position.copy(J.pel); o.target.updateMatrixWorld(); o.color.set('#FFD2A0'); o.intensity = num('li', 2.6);
+        } else if (o instanceof THREE.DirectionalLight) { o.color.set('#B9A8FF'); o.intensity = 0.5; }
+        else if (o instanceof THREE.HemisphereLight) { o.color.set('#E8DCFF'); o.groundColor.set('#6A4A50'); o.intensity = num('hi', 1.6); }
+      });
+      bottle3d(sc, t6, J.pel.clone().add(new THREE.Vector3(num('bx', -12), 0, num('bz', 31))), q.get('bc') ?? '#E9467A');
+    } });
+    text('JO JA HE', num('tx', 700), 210, '700 96px "Barlow Condensed"', '#FFFFFF');
+    text('ENTRENAT!', num('tx', 700), 310, 'italic 800 110px "Barlow Condensed"', '#F5BE3C');
+    speech(num('sbx', 815), num('sby', 480), 'I tu, quan comences?', 54, '#FFFFFF', '#141B33', num('stx', 620), num('sty', 545));
+    pill('Enllaç a la bio', W / 2, 1110, '#F5BE3C', '#141B33', 50);
+    brand('Al teu mòbil o al web', 40);
   } else if (v === 'anynou') {
     confetti(110, 21, [0, 0, W, H - 120], [[230, 300, 620, 200], [320, 80, 460, 190], [530, 960, 530, 250]]);
     const yg = g.createRadialGradient(W / 2, 170, 0, W / 2, 170, 420); yg.addColorStop(0, 'rgba(245,190,60,.35)'); yg.addColorStop(1, 'rgba(245,190,60,0)'); g.fillStyle = yg; g.fillRect(0, 0, W, 420);
