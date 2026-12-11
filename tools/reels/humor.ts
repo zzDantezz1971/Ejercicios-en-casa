@@ -581,7 +581,7 @@ const q = new URLSearchParams(location.search);
 const num = (k: string, d: number) => Number(q.get(k) ?? d);
 
 async function draw() {
-  await Promise.all(['700 86px "Barlow Condensed"', 'italic 800 100px "Barlow Condensed"', '500 32px Barlow', '600 24px Barlow', 'italic 600 34px Barlow', '700 44px Caveat', '600 28px Barlow', '600 48px Barlow', '600 40px Barlow', '700 50px Caveat', '700 58px Caveat', 'italic 800 100px "Barlow Condensed"', 'italic 800 88px "Barlow Condensed"', '700 76px "Barlow Condensed"', '600 24px Barlow', '600 22px Barlow', '700 60px "Barlow Condensed"', '700 52px "Barlow Condensed"', '700 44px "Barlow Condensed"', '700 92px "Barlow Condensed"', 'italic 800 170px "Barlow Condensed"', 'italic 800 115px "Barlow Condensed"', 'italic 800 150px "Barlow Condensed"', '700 54px "Barlow Condensed"', '600 40px Barlow', '700 46px "Barlow Condensed"', 'italic 800 190px "Barlow Condensed"', '700 34px "Barlow Condensed"', '700 30px "Barlow Condensed"', 'italic 600 30px Barlow', '600 42px Barlow', '500 28px Barlow', '600 34px Barlow', '600 36px Barlow', 'italic 800 100px "Barlow Condensed"', '700 50px "Barlow Condensed"', '700 66px "Barlow Condensed"', '700 58px "Barlow Condensed"'].map((f) => document.fonts.load(f)));
+  await Promise.all(['700 86px "Barlow Condensed"', 'italic 800 100px "Barlow Condensed"', '500 32px Barlow', '600 24px Barlow', 'italic 600 34px Barlow', '700 44px Caveat', '600 28px Barlow', '600 48px Barlow', '600 40px Barlow', '700 50px Caveat', '700 58px Caveat', 'italic 800 100px "Barlow Condensed"', 'italic 800 88px "Barlow Condensed"', '700 76px "Barlow Condensed"', '600 24px Barlow', '600 22px Barlow', '700 60px "Barlow Condensed"', '700 52px "Barlow Condensed"', '700 44px "Barlow Condensed"', '700 92px "Barlow Condensed"', 'italic 800 170px "Barlow Condensed"', 'italic 800 115px "Barlow Condensed"', 'italic 800 150px "Barlow Condensed"', 'italic 800 190px "Barlow Condensed"', 'italic 800 128px "Barlow Condensed"', '700 70px "Barlow Condensed"', '700 60px "Barlow Condensed"', '700 54px "Barlow Condensed"', '600 40px Barlow', '700 46px "Barlow Condensed"', 'italic 800 190px "Barlow Condensed"', '700 34px "Barlow Condensed"', '700 30px "Barlow Condensed"', 'italic 600 30px Barlow', '600 42px Barlow', '500 28px Barlow', '600 34px Barlow', '600 36px Barlow', 'italic 800 100px "Barlow Condensed"', '700 50px "Barlow Condensed"', '700 66px "Barlow Condensed"', '700 58px "Barlow Condensed"'].map((f) => document.fonts.load(f)));
   await document.fonts.ready;
   await new Promise((res) => (logo.complete ? res(0) : (logo.onload = () => res(0))));
   background();
@@ -700,14 +700,20 @@ async function draw() {
   } else if (v === 'pose') {
     fitFree(q.get('ex') ?? 'inclinaciones-laterales-de-tronco', num('t', 0.25), 'happy', 140, 100, 800, 1100, num('z', 1.1), { angle: q.get('ang') === null ? undefined : num('ang', 0) });
   } else if (v === 'fit1') {
-    confetti(40, 5, [0, 0, W, H - 140], [[140, 40, 800, 280], [120, 1040, 840, 170]]);
-    text('HOLA!', W / 2, 180, 'italic 800 150px "Barlow Condensed"', '#FFFFFF');
-    text('SOC EN FIT', W / 2, 295, 'italic 800 115px "Barlow Condensed"', '#5B86FF');
-    fitFree(q.get('ex') ?? 'saltos-de-tijera-jumping-jacks', num('t', 0), 'happy', 90, 300, 900, 770, num('z', 1.26), { pre: wave, shadowY: num('shy', 747), shadowW: 150, glow: 'rgba(245,190,60,.30)', dy: num('dy', 12) });
-    speech(num('bx', 770), num('by', 360), 'Som-hi!', 58, '#F5BE3C', '#141B33', num('btx', 610), num('bty', 440));
-    text('El teu entrenador 3D,', W / 2, 1106, '700 66px "Barlow Condensed"', '#FFFFFF');
-    text('dins del mòbil', W / 2, 1176, '700 66px "Barlow Condensed"', '#F5BE3C');
-    pill('Llisca  ➜', W - 150, 1222, 'rgba(255,255,255,.12)', '#FFFFFF', 30);
+    confetti(46, 5, [0, 0, W, H - 140], [[40, 60, 560, 340], [40, 780, 600, 300]]);
+    text('HOLA!', 64, 230, 'italic 800 190px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('SOC EN FIT', 64, 360, 'italic 800 128px "Barlow Condensed"', '#5B86FF', 'left');
+    // Fit a la dreta, de cos sencer; guardem l'escena per saber on té la boca
+    const fx = num('fx', 430), fy = num('fy', 360), fw = num('fw', 650), fh = num('fh', 900);
+    let fsc: MannequinScene | undefined;
+    fitFree('saltos-de-tijera-jumping-jacks', 0, 'happy', fx, fy, fw, fh, num('z', 1.45), { pre: wave, extra: (sc) => { fsc = sc; }, angle: num('ang', -18), shadowY: num('shy', 850), shadowW: 150, glow: 'rgba(245,190,60,.30)', dx: num('dx', 0), dy: num('dy', 0) });
+    const { c, up, face } = headAxes(fsc!);
+    const mp = c.clone().addScaledVector(face, 7.2).addScaledVector(up, num('mu', -7)).project(fsc!.camera);
+    const mx = fx + num('dx', 0) + (mp.x + 1) / 2 * fw, my = fy + num('dy', 0) + (1 - mp.y) / 2 * fh;
+    speech(mx + num('bx', 150), my - num('by', 120), 'Som-hi!', 60, '#F5BE3C', '#141B33', mx + num('tx2', 30), my - 4);
+    text('El teu entrenador 3D,', 64, num('ty', 900), '700 70px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('dins del mòbil', 64, num('ty', 900) + 78, '700 70px "Barlow Condensed"', '#F5BE3C', 'left');
+    pill('Llisca  ➜', 150, num('ty', 900) + 120, 'rgba(255,255,255,.12)', '#FFFFFF', 30);
     brand('');
   } else if (v === 'fit2') {
     title('Faig cada exercici', 'amb tu, en 3D', 140);
