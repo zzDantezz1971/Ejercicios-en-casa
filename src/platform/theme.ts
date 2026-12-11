@@ -20,11 +20,11 @@ export const COLOR_INFO: Record<ColorTheme, { name: string; swatch: [string, str
 };
 
 /** Color de entrada (instalaciones nuevas) y el que se ve sin Prémium si el elegido es de pago. */
-export const DEFAULT_COLOR: ColorTheme = 'or';
+export const DEFAULT_COLOR: ColorTheme = 'blau';
 /** Temas gratis; los demás, con Prémium (sin él se ve el oro). */
 export const FREE_COLORS: ReadonlySet<ColorTheme> = new Set<ColorTheme>(['or', 'blau']);
 
-let pref: ThemePref = 'dark';
+let pref: ThemePref = 'light';
 let color: ColorTheme = DEFAULT_COLOR;
 /** ¿Tiene Prémium? (lo conecta la app; al arrancar, antes de saberlo, se deja ver el tema guardado). */
 let premium: () => boolean = () => true;
@@ -67,11 +67,11 @@ export function applySavedTheme(): void {
   try {
     const s = JSON.parse(localStorage.getItem('ejercicios-en-casa') ?? '{}')?.settings;
     const t = s?.theme;
-    // de entrada, oscuro y oro; quien ya usaba la app sigue con lo que tenía (antes era claro y azul)
-    pref = t === 'dark' || t === 'auto' || t === 'light' ? t : s ? 'light' : 'dark';
-    applyColor(s?.colorTheme ?? (s ? 'blau' : DEFAULT_COLOR));
+    // de entrada, claro y azul; quien ya usaba la app sigue con lo que tenía
+    pref = t === 'dark' || t === 'auto' || t === 'light' ? t : 'light';
+    applyColor(s?.colorTheme ?? DEFAULT_COLOR);
   } catch {
-    pref = 'dark';
+    pref = 'light';
     applyColor(DEFAULT_COLOR);
   }
 }

@@ -825,10 +825,9 @@ export class Store {
     // antes eran frases propias; ahora solo se elige si se muestran
     settings.phrases = typeof known.phrases === 'boolean' ? known.phrases : true;
     if (!['ca', 'es', 'en', 'gl', 'eu'].includes(settings.lang)) settings.lang = 'ca';
-    // de entrada, oscuro y oro; quien ya usaba la app (antes era claro y azul) sigue igual si no lo había cambiado
-    const before = input.settings != null;
-    if (!['dark', 'light', 'auto'].includes(known.theme as string)) settings.theme = before ? 'light' : 'dark';
-    if (typeof known.colorTheme !== 'string') settings.colorTheme = before ? 'blau' : 'or';
+    // de entrada, claro y azul; quien ya usaba la app sigue con lo que tenía
+    if (!['dark', 'light', 'auto'].includes(known.theme as string)) settings.theme = 'light';
+    if (typeof known.colorTheme !== 'string') settings.colorTheme = 'blau';
     // el tamaño de la letra se quitó (solo hay uno)
     delete (settings as { fontSize?: unknown }).fontSize;
     if (typeof settings.askMusic !== 'boolean') settings.askMusic = true;

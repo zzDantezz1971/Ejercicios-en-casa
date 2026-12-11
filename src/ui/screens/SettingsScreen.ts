@@ -489,10 +489,7 @@ export class SettingsScreen implements Screen {
       toggle('voice', 'voice', 'Avisos por voz', 'Dice el nombre del ejercicio, el siguiente y cuándo cambiar de lado.'),
       s.voice ? toggle('voiceCount', 'hourglass', 'Cuenta atrás por voz', 'Dice "tres, dos, uno" al final de cada ejercicio, descanso y cuenta atrás.') : null,
       s.voice && this.app.voice.available ? this.voiceCard() : null,
-      IS_NATIVE ? this.musicCard(s) : null,
-      h('section', { class: 'card setting' }, h('label', { class: 'switch-row', for: 'set-askMusic' },
-        h('span', { class: 'set-text' }, h('strong', {}, 'Preguntar por la música'), h('span', { class: 'muted block small' }, 'Antes de cada entrenamiento, «¿Quieres música?» para abrir Spotify o tu app de música.')),
-        h('input', { type: 'checkbox', id: 'set-askMusic', class: 'switch', checked: s.askMusic, onchange: (e: Event) => this.update({ askMusic: (e.target as HTMLInputElement).checked }) }))),
+      // justo debajo de la voz, para probarla después de elegirla
       h('button', {
         class: 'btn ghost block',
         onclick: () => {
@@ -508,6 +505,10 @@ export class SettingsScreen implements Screen {
           }[this.app.voice.lang]);
         },
       }, icon('volume'), 'Probar sonido y voz'),
+      IS_NATIVE ? this.musicCard(s) : null,
+      h('section', { class: 'card setting' }, h('label', { class: 'switch-row', for: 'set-askMusic' },
+        h('span', { class: 'set-text' }, h('strong', {}, 'Preguntar por la música'), h('span', { class: 'muted block small' }, 'Antes de cada entrenamiento, «¿Quieres música?» para abrir Spotify o tu app de música.')),
+        h('input', { type: 'checkbox', id: 'set-askMusic', class: 'switch', checked: s.askMusic, onchange: (e: Event) => this.update({ askMusic: (e.target as HTMLInputElement).checked }) }))),
       h('h2', { 'data-h': '3',  class: 'block-title' }, 'Motivación'),
       toggle('phrases', 'bolt', 'Frases motivadoras', 'Una frase distinta cada día en Inicio.'),
       h('h2', { 'data-h': '3',  class: 'block-title' }, 'Recordatorios'),
