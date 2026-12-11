@@ -559,7 +559,7 @@ function phone3d(cx: number, cy: number, w: number, h: number) {
     const scr = new THREE.Mesh(new THREE.PlaneGeometry(pw - 0.08, ph - 0.08), new THREE.MeshBasicMaterial({ map: tex }));
     scr.position.z = 0.115;
     const grp = new THREE.Group(); grp.add(body); grp.add(scr);
-    grp.rotation.set(-Math.PI / 2, 0, num('prz', 1.35)); sc.add(grp);
+    grp.rotation.set(-Math.PI / 2, 0, num('prz', 1.68)); sc.add(grp);
   }, cx, cy, w, h, [0, num('pcy', 2.3), num('pcz', 2.6)], [0, 0, 0], 34);
 }
 /** Rajos de llum de colors que surten d'un punt. */
@@ -747,28 +747,47 @@ async function draw() {
     for (const [x, y, rad, c] of [[120, 1150, 620, '233,70,122'], [980, 260, 560, '139,92,246']] as const) {
       const gl = g.createRadialGradient(x, y, 0, x, y, rad); gl.addColorStop(0, `rgba(${c},.30)`); gl.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gl; g.fillRect(0, 0, W, H);
     }
-    const fx = num('fx', 430), fy = num('fy', 380), fw = num('fw', 650), fh = num('fh', 880);
+    const fx = num('fx', 350), fy = num('fy', 330), fw = num('fw', 780), fh = num('fh', 1300);
     rays(num('rx', 760), num('ry', 740), 760, 18);
     confetti(46, 5, [0, 0, W, H - 140], [[40, 60, 560, 340], [40, 780, 600, 300]]);
     text('HOLA!', 64, 230, 'italic 800 190px "Barlow Condensed"', '#FFFFFF', 'left');
     text('SOC EN FIT', 64, 360, 'italic 800 128px "Barlow Condensed"', '#5B86FF', 'left');
-    // el mòbil a terra i el feix de llum de la pantalla
-    const pcx = num('pcx', 760), pcy = num('pcy2', 1180);
-    const beam = g.createLinearGradient(0, pcy, 0, fy + 40);
-    beam.addColorStop(0, 'rgba(140,175,255,.55)'); beam.addColorStop(1, 'rgba(140,175,255,0)');
-    phone3d(pcx, pcy, num('pw', 700), num('ph', 370));
-    g.save(); g.filter = 'blur(26px)';
-    g.beginPath(); g.moveTo(pcx - 230, pcy - 10); g.lineTo(pcx + 230, pcy - 10); g.lineTo(pcx + 190, fy + 60); g.lineTo(pcx - 190, fy + 60); g.closePath(); g.fillStyle = beam; g.fill(); g.restore();
-    // en Fit, sortint de la pantalla
+    // el mòbil gegant a terra; en Fit en surt de mig cos cap amunt per un portal de llum
+    const pcx = num('pcx', 770), pcy = num('pcy2', 1090);
+    phone3d(pcx, pcy, num('pw', 1150), num('ph', 640));
     let fsc: MannequinScene | undefined;
-    fitFree('saltos-de-tijera-jumping-jacks', 0, 'happy', fx, fy, fw, fh, num('z', 1.45), { pre: wave, extra: (sc) => { fsc = sc; }, angle: num('ang', -18), glow: 'rgba(245,190,60,.22)', dx: num('dx', 0), dy: num('dy', 0) });
+    let waist: readonly [number, number] = [0, 0];
     const toPx = (v3: THREE.Vector3) => { const p2 = v3.clone().project(fsc!.camera); return [fx + num('dx', 0) + (p2.x + 1) / 2 * fw, fy + num('dy', 0) + (1 - p2.y) / 2 * fh] as const; };
+    const prx = num('prx', 150), pry = num('pry', 42);
+    const portal = (front: boolean) => {
+      g.save(); g.lineCap = 'round';
+      for (const [lw, al] of [[26, 0.25], [12, 0.6], [5, 1]] as const) {
+        g.lineWidth = lw; g.strokeStyle = `rgba(200,220,255,${al})`;
+        g.beginPath(); g.ellipse(waist[0], waist[1], prx, pry, 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2); g.stroke();
+      }
+      g.restore();
+    };
+    fitFree('saltos-de-tijera-jumping-jacks', 0, 'happy', fx, fy, fw, fh, num('z', 1.7), {
+      pre: wave, extra: (sc) => { fsc = sc; }, angle: num('ang', -18), glow: 'rgba(245,190,60,.0)', dx: num('dx', 0), dy: num('dy', 0),
+      clip: () => {
+        const pa0 = partsOf(fsc!), mid = pa0.thL.position.clone().add(pa0.thR.position).multiplyScalar(0.5);
+        waist = toPx(mid.addScaledVector(new THREE.Vector3(0, 1, 0), num('wu', 13)));
+        // llum que puja del portal i la meitat de darrere de l'anell
+        g.restore(); g.save();
+        const beam = g.createLinearGradient(0, waist[1], 0, waist[1] - 520);
+        beam.addColorStop(0, 'rgba(160,190,255,.5)'); beam.addColorStop(1, 'rgba(160,190,255,0)');
+        g.save(); g.filter = 'blur(24px)'; g.beginPath(); g.moveTo(waist[0] - prx, waist[1]); g.lineTo(waist[0] + prx, waist[1]); g.lineTo(waist[0] + prx * 1.2, waist[1] - 520); g.lineTo(waist[0] - prx * 1.2, waist[1] - 520); g.closePath(); g.fillStyle = beam; g.fill(); g.restore();
+        portal(false);
+        g.beginPath(); g.rect(0, 0, W, waist[1]); g.ellipse(waist[0], waist[1], prx, pry, 0, 0, Math.PI);
+      },
+    });
+    portal(true);
     const pa = partsOf(fsc!), hand = [toPx(pa.palmL.position), toPx(pa.palmR.position)].sort((p1, p2) => p1[0] - p2[0])[0];
     waveLines(hand[0], hand[1] - 10);
     for (const [a2, b2, s2] of [[hand[0] - 40, hand[1] - 110, 18], [hand[0] + 150, hand[1] + 40, 14], [980, 560, 22], [520, 1080, 16]]) sparkle(a2, b2, s2);
     const { c, up, face } = headAxes(fsc!);
     const [mx, my] = toPx(c.clone().addScaledVector(face, 7.2).addScaledVector(up, num('mu', -7)));
-    speech(mx + num('bx', 150), my - num('by', 210), 'Som-hi!', 60, '#F5BE3C', '#141B33', mx + num('tx2', 75), my - num('ty2', 40));
+    speech(mx + num('bx', 120), my - num('by', 210), 'Som-hi!', 60, '#F5BE3C', '#141B33', mx + num('tx2', 75), my - num('ty2', 40));
     text('El teu entrenador 3D,', 64, num('ty', 900), '700 70px "Barlow Condensed"', '#FFFFFF', 'left');
     text('dins del mòbil', 64, num('ty', 900) + 78, '700 70px "Barlow Condensed"', '#F5BE3C', 'left');
     brand('');
