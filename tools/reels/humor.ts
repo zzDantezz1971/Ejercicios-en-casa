@@ -549,18 +549,38 @@ function phone3d(cx: number, cy: number, w: number, h: number) {
     sh.lineTo(pw / 2, ph / 2 - rad); sh.quadraticCurveTo(pw / 2, ph / 2, pw / 2 - rad, ph / 2); sh.lineTo(-pw / 2 + rad, ph / 2);
     sh.quadraticCurveTo(-pw / 2, ph / 2, -pw / 2, ph / 2 - rad); sh.lineTo(-pw / 2, -ph / 2 + rad); sh.quadraticCurveTo(-pw / 2, -ph / 2, -pw / 2 + rad, -ph / 2);
     const body = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.08, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 4 }), new THREE.MeshStandardMaterial({ color: '#1B2030', roughness: 0.3, metalness: 0.7 }));
-    const cv = document.createElement('canvas'); cv.width = 256; cv.height = 520;
+    // la pantalla, en horitzontal: fons de pantalla amb el logo de Kasa Fit, barra d'estat i llum
+    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 1040;
     const t = cv.getContext('2d')!;
-    const gr = t.createRadialGradient(128, 260, 10, 128, 260, 300); gr.addColorStop(0, '#C9D7FF'); gr.addColorStop(0.4, '#5B86FF'); gr.addColorStop(1, '#141E52');
-    t.fillStyle = gr; t.fillRect(0, 0, 256, 520);
-    t.fillStyle = 'rgba(255,255,255,.18)'; t.fillRect(24, 26, 90, 10); t.fillRect(170, 26, 62, 10);
-    t.fillStyle = '#0A0E1C'; t.beginPath(); t.arc(128, 18, 7, 0, Math.PI * 2); t.fill();
-    // fons de pantalla: el logo de Kasa Fit, dret (el mòbil està girat) i a la banda que no tapa en Fit
-    t.save(); t.translate(128, num('ly', 92)); t.rotate(num('lr', 1) * Math.PI / 2);
-    const ls = num('ls', 132);
-    t.shadowColor = 'rgba(0,0,0,.35)'; t.shadowBlur = 14;
-    t.beginPath(); t.roundRect(-ls / 2, -ls / 2, ls, ls, ls * 0.22); t.clip(); t.drawImage(logo, -ls / 2, -ls / 2, ls, ls);
-    t.restore();
+    t.translate(256, 520); t.rotate(Math.PI / 2);
+    const SW = 1040, SH = 512;
+    t.fillStyle = '#0B0C12'; t.fillRect(-SW / 2, -SH / 2, SW, SH);
+    if (num('wp', 1) === 2) {
+      const bg = t.createLinearGradient(-SW / 2, 0, SW / 2, 0); bg.addColorStop(0, '#1A2A6C'); bg.addColorStop(1, '#3D6BF5');
+      t.fillStyle = bg; t.fillRect(-SW / 2, -SH / 2, SW, SH);
+      const ts = 104;
+      for (let r = -3; r <= 3; r++) for (let c = -6; c <= 6; c++) {
+        const x = c * 150 + (r % 2 ? 75 : 0), y = r * 150;
+        t.save(); t.translate(x, y); t.rotate(-0.12); t.globalAlpha = 0.95;
+        t.beginPath(); t.roundRect(-ts / 2, -ts / 2, ts, ts, ts * 0.22); t.clip(); t.drawImage(logo, -ts / 2, -ts / 2, ts, ts); t.restore();
+      }
+    } else {
+      const ls = SH * num('lsc', 1.6);
+      t.drawImage(logo, -ls / 2, -ls / 2, ls, ls);
+      // vora suau perquè el quadrat del logo es fongui amb el fons
+      const vg = t.createRadialGradient(0, 0, ls * 0.35, 0, 0, SW * 0.6); vg.addColorStop(0, 'rgba(11,12,18,0)'); vg.addColorStop(1, 'rgba(30,50,140,.55)');
+      t.fillStyle = vg; t.fillRect(-SW / 2, -SH / 2, SW, SH);
+      // llum blava del portal, al mig
+      const pg = t.createRadialGradient(0, 0, 0, 0, 0, 330); pg.addColorStop(0, 'rgba(140,175,255,.55)'); pg.addColorStop(1, 'rgba(140,175,255,0)');
+      t.fillStyle = pg; t.fillRect(-SW / 2, -SH / 2, SW, SH);
+    }
+    // barra d'estat: hora, cobertura i bateria
+    t.fillStyle = '#FFFFFF'; t.font = '600 30px Barlow'; t.textAlign = 'left'; t.fillText('9:41', -SW / 2 + 60, -SH / 2 + 46);
+    for (let i = 0; i < 4; i++) t.fillRect(SW / 2 - 170 + i * 12, -SH / 2 + 42 - (i + 1) * 6, 8, (i + 1) * 6);
+    t.strokeStyle = '#FFFFFF'; t.lineWidth = 3; t.strokeRect(SW / 2 - 100, -SH / 2 + 22, 46, 22); t.fillRect(SW / 2 - 97, -SH / 2 + 25, 32, 16); t.fillRect(SW / 2 - 52, -SH / 2 + 28, 4, 10);
+    // reflex de vidre
+    const gl = t.createLinearGradient(-SW / 2, -SH / 2, SW / 2, SH / 2); gl.addColorStop(0, 'rgba(255,255,255,.10)'); gl.addColorStop(0.5, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(255,255,255,.05)');
+    t.fillStyle = gl; t.fillRect(-SW / 2, -SH / 2, SW, SH);
     const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
     const scr = new THREE.Mesh(new THREE.PlaneGeometry(pw - 0.08, ph - 0.08), new THREE.MeshBasicMaterial({ map: tex }));
     scr.position.z = 0.115;
@@ -797,7 +817,7 @@ async function draw() {
     portal(true);
     const pa = partsOf(fsc!), hand = [toPx(pa.palmL.position), toPx(pa.palmR.position)].sort((p1, p2) => p1[0] - p2[0])[0];
     waveLines(hand[0], hand[1] - 10);
-    for (const [a2, b2, s2] of [[hand[0] - 40, hand[1] - 110, 18], [hand[0] + 150, hand[1] + 40, 14], [980, 560, 22], [520, 1080, 16]]) sparkle(a2, b2, s2);
+    for (const [a2, b2, s2] of [[hand[0] - 40, hand[1] - 110, 18], [hand[0] + 150, hand[1] + 40, 14], [980, 560, 22], [90, 820, 16]]) sparkle(a2, b2, s2);
     const { c, up, face } = headAxes(fsc!);
     const [mx, my] = toPx(c.clone().addScaledVector(face, 7.2).addScaledVector(up, num('mu', -7)));
     speech(mx + num('bx', 260), my - num('by', 150), 'Som-hi!', 60, '#F5BE3C', '#141B33', mx + num('tx2', 105), my - num('ty2', 60));
