@@ -69,13 +69,13 @@ En català, castellà i anglès.
 
 ---
 
-## Castellano (preparado, NO subir todavía)
+## Castellano (es-ES) — se sube el 12 dic 2026 para que Play no use la traducción automática
 
 **Nombre de la app** (máx. 30)
-Kasa Fit: Ejercicios en casa
+Kasa Fitness: Gimnasio en casa
 
 **Descripción breve** (máx. 80)
-Entrena en casa, acceso en segundos y sin registros. Sencillo y sin anuncios.
+Tu gimnasio en casa: rutinas, pilates, estiramientos y más. Sin anuncios.
 
 **Descripción completa**
 Entrena en casa con rutinas hechas a tu medida: calentamiento, pesas, abdominales, pilates y estiramientos.
@@ -109,7 +109,7 @@ TUS DATOS SON TUYOS
 • Puedes hacer y recuperar copias de seguridad cuando quieras.
 
 GRATIS Y PRÉMIUM
-Gratis: todos los ejercicios, una tabla y el historial de la semana. Con Prémium (mensual o anual) lo tienes todo: «Créala por mí», tablas hechas, plan semanal, resúmenes, objetivo de peso, temas y más. Se paga y se cancela en Google Play.
+Gratis: todos los ejercicios, una tabla y el historial de la semana. Con Prémium (mensual o anual) lo tienes todo: «Créala por mí», tablas hechas, plan semanal, resúmenes, objetivo de peso, temas y más. Pruébalo 7 días gratis: si lo cancelas antes, no pagas nada. Se paga y se cancela en Google Play.
 
 En catalán, castellano e inglés.
 
