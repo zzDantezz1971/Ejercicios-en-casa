@@ -711,9 +711,9 @@ export const EXTRA_MOTIONS: Record<string, M> = {
   // ── Calentamiento de pilates ──
   // sentado sobre los talones, manos delante de las costillas bajas con las puntas de los dedos casi tocándose y los codos
   // abiertos hacia fuera: al coger aire, las costillas empujan las manos (se separan un poco) y los codos se abren
-  'respiracion-lateral': { mat: 1, f: [
-    [{ th: 8, sn: 182, ft: 180, tl: -90, tu: -90, hd: -90, ua: 126, fa: -14, zEL: -15, zER: 15, zHL: 5.5, zHR: -5.5 }, 300, 2200],
-    [{ th: 8, sn: 182, ft: 180, tl: -90, tu: -94, hd: -92, ua: 126, fa: -12, zEL: -19, zER: 19, zHL: 4, zHR: -4 }, 300, 2600]] },
+  'respiracion-lateral': { mat: 1, palmsToBody: true, f: [
+    [{ th: 8, sn: 182, ft: 180, tl: -90, tu: -90, hd: -90, ua: 105, fa: -25, sfL: 0.55, sfR: 0.55, zEL: -15, zER: 15, zHL: 5.5, zHR: -5.5 }, 300, 2200],
+    [{ th: 8, sn: 182, ft: 180, tl: -90, tu: -94, hd: -92, ua: 105, fa: -23, sfL: 0.55, sfR: 0.55, zEL: -19, zER: 19, zHL: 4, zHR: -4 }, 300, 2600]] },
   // brazos del techo a por encima de la cabeza (hasta casi el suelo) y vuelta
   'arcos-de-brazos-tumbado': { mat: 1, feetDown: true, f: [
     [{ ...SUP, ...KNEES, ua: -90, fa: -90 }, 300, 1600],

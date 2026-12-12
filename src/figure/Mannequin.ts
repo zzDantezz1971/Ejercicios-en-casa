@@ -691,6 +691,12 @@ export class MannequinScene {
           if (toOther.lengthSq() > 4 && lying > 0.5) thumbSign = Math.sign(ortho(across, hu).dot(toOther)) || sg;
         }
       }
+      // manos sobre el cuerpo: la palma, hacia el tronco (a la altura de la mano)
+      if (spec.palmsToBody && support === 0) {
+        const c = J.pel.clone().lerp(J.neck, 0.45);
+        const n = c.sub(ha); n.y = 0;
+        if (n.lengthSq() > 1e-4) across = hu.clone().cross(n.normalize());
+      }
       const acrossO = ortho(across, hu);
       const palmN = acrossO.clone().cross(hu).normalize();
       const fist = this.grips;
