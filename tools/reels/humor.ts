@@ -1164,7 +1164,7 @@ async function draw() {
     confetti(40, 81, [0, 0, W, H - 140], [[40, 40, 1000, 280], [40, 300, 620, 920]], 0.6);
     text('RUTINES DE', 64, 130, '700 86px "Barlow Condensed"', '#FFFFFF', 'left');
     text('LA SETMANA', 64, 226, 'italic 800 100px "Barlow Condensed"', '#5B86FF', 'left');
-    pill(q.get('dates') ?? '14–20 DE DESEMBRE', num('px', 840), num('py', 150), '#F5BE3C', '#141B33', 40);
+    pill(q.get('dates') ?? '14–20 DE DESEMBRE', num('px', 840), num('py', 200), '#F5BE3C', '#141B33', 40);
     const cw = num('cw', 560);
     const h1 = card('setmana-1', 64, 290, cw, -1.5);
     card('setmana-0', 64, 290 + h1 + num('gap', 30), cw, 1.5);
@@ -1173,7 +1173,7 @@ async function draw() {
     // crida a fer-se Prèmium (les rutines de la setmana són Prèmium)
     pill('★ FES-TE PRÈMIUM', num('prx', 860), num('pry', 1075), '#F5BE3C', '#141B33', 44);
     text('7 dies de prova gratis', num('prx', 860), num('pry', 1075) + 112, 'italic 600 30px Barlow', '#DCE2F0');
-    text('Nova cada dilluns', num('px', 840), num('ny', 268), 'italic 700 52px "Barlow Condensed"', '#FFFFFF');
+    text('Nova cada dilluns', num('px', 840), num('ny', 172), 'italic 700 66px "Barlow Condensed"', '#FFFFFF');
     brand('', 36);
   } else if (v === 'anynou') {
     confetti(110, 21, [0, 0, W, H - 120], [[230, 300, 620, 200], [320, 80, 460, 190], [530, 960, 530, 250]]);
