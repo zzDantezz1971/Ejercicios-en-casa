@@ -1159,6 +1159,18 @@ async function draw() {
     card('setmana-0', 64, 320, 660, 2);
     fitFree(q.get('ex') ?? 'curl-de-biceps', num('t', 0.5), 'happy', num('fx', 640), num('fy', 520), num('fw', 440), num('fh', 690), num('z', 1.35), { noMat: 'mat' });
     brand('Descarrega-la a Google Play', 40);
+  } else if (v === 'setw') {
+    // Rutines de la setmana en una sola imatge: les dues targetes de l'app i en Fit al costat
+    confetti(40, 81, [0, 0, W, H - 140], [[40, 40, 1000, 280], [40, 300, 620, 920]], 0.6);
+    text('RUTINES DE', 64, 130, '700 86px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('LA SETMANA', 64, 226, 'italic 800 100px "Barlow Condensed"', '#5B86FF', 'left');
+    pill(q.get('dates') ?? '14–20 DE DESEMBRE', num('px', 840), num('py', 150), '#F5BE3C', '#141B33', 40);
+    const cw = num('cw', 560);
+    const h1 = card('setmana-1', 64, 290, cw, -1.5);
+    card('setmana-0', 64, 290 + h1 + num('gap', 30), cw, 1.5);
+    fitFree(q.get('ex') ?? 'saltos-de-tijera-jumping-jacks', num('t', 0.5), 'happy', num('fx', 640), num('fy', 420), num('fw', 440), num('fh', 760), num('z', 1.15), { noMat: 'mat', angle: q.get('ang') === null ? undefined : num('ang', 0) });
+    speech(num('bx', 860), num('by', 380), 'Tria la teva!', 46, '#FFFFFF', '#141B33', num('btx', 850), num('bty', 470));
+    brand('Nova cada dilluns', 36);
   } else if (v === 'anynou') {
     confetti(110, 21, [0, 0, W, H - 120], [[230, 300, 620, 200], [320, 80, 460, 190], [530, 960, 530, 250]]);
     const yg = g.createRadialGradient(W / 2, 170, 0, W / 2, 170, 420); yg.addColorStop(0, 'rgba(245,190,60,.35)'); yg.addColorStop(1, 'rgba(245,190,60,0)'); g.fillStyle = yg; g.fillRect(0, 0, W, 420);
