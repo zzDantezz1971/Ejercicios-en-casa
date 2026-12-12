@@ -1150,7 +1150,7 @@ async function draw() {
     text('SENSE MATERIAL', 64, 170, 'italic 800 120px "Barlow Condensed"', '#FFFFFF', 'left');
     text('Cos sencer en 15 minuts', 64, 240, '600 48px Barlow', '#F5BE3C', 'left');
     card('setmana-1', 180, 290, 720, -2);
-    fitFree(q.get('ex') ?? 'zancada-atras', num('t', 0.75), 'happy', 0, num('fy', 840), W, num('fh', 370), num('z', 1.4), { noMat: 'mat', angle: q.get('ang') === null ? undefined : num('ang', 0), dx: num('dx', 0) });
+    fitFree(q.get('ex') ?? 'zancada-atras', num('t', 0.75), 'happy', 0, num('fy', 830), W, num('fh', 380), num('z', 1.25), { noMat: 'mat', angle: num('ang', -30), dx: num('dx', 0), dy: num('dy', -35) });
     brand('Taules › Taules fetes');
   } else if (v === 'set3') {
     // 3/3: la de manuelles
