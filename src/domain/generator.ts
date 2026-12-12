@@ -155,6 +155,8 @@ export function weightOf(ex: ExerciseDef, section: SectionId, o: GenOptions, wor
     if (o.goal === 'espalda' && /pulsaciones/i.test(g)) w = 0.3;
     if ((o.goal === 'flexibilidad' || o.goal === 'espalda' || o.goal === 'pilates' || o.level === 'suave') && /comba/i.test(g)) w = 0.2;
     if (o.goal === 'pilates' && /pulsaciones/i.test(g)) w = 0.3;
+    // los calentamientos propios de pilates (respiración, arcos de brazos…): sobre todo en pilates; en lo demás, casi nunca
+    if (ex.pilates) w = o.goal === 'pilates' ? 6 : 0.15;
     w *= 1 + Math.min(2, zoneScore(ex, zone, section)) * 0.3;
   } else if (section === 'estiramientos') {
     // estirar lo que se ha trabajado (y la zona elegida)

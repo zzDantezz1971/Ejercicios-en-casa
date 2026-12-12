@@ -708,6 +708,29 @@ export const EXTRA_MOTIONS: Record<string, M> = {
     [{ ...SUP, ...SHB, thL: -18, snL: 76.5, thR: -88, snR: -88 }, 250, 800],
     [{ ...SUP, ...SHB, thL: -18, snL: 76.5, thR: -22, snR: -22 }, 250, 800],
     [{ ...SUP, ...SHB, thL: -18, snL: 76.5, thR: -88, snR: -88 }, 250, 800]] },
+  // ── Calentamiento de pilates ──
+  // sentado sobre los talones, manos en las costillas: al coger aire, los codos se abren y el pecho crece un poco
+  'respiracion-lateral': { mat: 1, f: [
+    [{ th: 8, sn: 182, ft: 180, tl: -90, tu: -90, hd: -90, ua: 128, fa: 12, zEL: 10, zER: -10 }, 300, 2200],
+    [{ th: 8, sn: 182, ft: 180, tl: -90, tu: -94, hd: -92, ua: 132, fa: 8, zEL: 20, zER: -20 }, 300, 2600]] },
+  // brazos del techo a por encima de la cabeza (hasta casi el suelo) y vuelta
+  'arcos-de-brazos-tumbado': { mat: 1, feetDown: true, f: [
+    [{ ...SUP, ...KNEES, ua: -90, fa: -90 }, 300, 1600],
+    [{ ...SUP, ...KNEES, ua: -168, fa: -168 }, 300, 1600]] },
+  // un pie se desliza por el suelo hasta estirar la pierna y vuelve; luego el otro
+  'deslizar-la-pierna-tumbado': { mat: 1, anchor: { j: 'pel', y: -12.1 }, f: [
+    [{ ...SUP, ...KNEES }, 150, 1100], [{ ...SUP, thL: -60, snL: 60, thR: -1, snR: -1 }, 250, 1100],
+    [{ ...SUP, ...KNEES }, 150, 1100], [{ ...SUP, thR: -56, snR: 62, thL: -1, snL: -1 }, 250, 1100]] },
+  // una pierna sube en mesa (muslo vertical, espinilla horizontal) y baja a tocar el suelo con la punta; luego la otra
+  'toques-de-pie-en-mesa': { mat: 1, feetDown: true, f: [
+    [{ ...SUP, ...KNEES }, 100, 900], [{ ...SUP, thL: -60, snL: 60, thR: -90, snR: 0 }, 200, 900],
+    [{ ...SUP, ...KNEES }, 100, 900], [{ ...SUP, thR: -56, snR: 62, thL: -90, snL: 0 }, 200, 900]] },
+  // de pie: la cabeza baja primero y la espalda se enrolla hasta colgar los brazos; sube desenrollándose
+  'rodar-la-columna-de-pie': { plant: 'anR', f: [
+    [{ ua: 92, fa: 92 }, 400, 1300],
+    [{ tl: -78, tu: -45, hd: 0, ua: 96, fa: 96, th: 89, sn: 92 }, 0, 1300],
+    [{ tl: 22, tu: 62, hd: 88, ua: 92, fa: 92, th: 80, sn: 100 }, 700, 1500],
+    [{ tl: -78, tu: -45, hd: 0, ua: 96, fa: 96, th: 89, sn: 92 }, 0, 1300]] },
 };
 
 /** Ejercicios de antes (rawExercises.ts) con movimiento nuevo: sustituyen al de allí. */

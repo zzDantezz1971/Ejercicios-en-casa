@@ -195,7 +195,7 @@ const RETIRED = new Set(['peso-muerto-rumano-con-mancuernas', 'curl-alterno-de-b
   'halo-con-pesa-rusa', 'press-de-pecho-con-banda', 'plancha-con-toques-de-hombro',
   // eliminados desde la app (copia del 13-11-2026, 22:46)
   'retroversion-pelvica']);
-/** Ejercicios de pilates: los 9 de data/extra/pilates.ts y los que ya había y son de pilates (25 en total). */
+/** Ejercicios de pilates: los 9 de data/extra/pilates.ts y los que ya había y son de pilates (33 en total). */
 export const PILATES_IDS = new Set([
   'el-cien', 'enrollarse', 'estiramiento-de-una-pierna', 'estiramiento-de-dos-piernas', 'circulos-de-pierna-tumbado',
   'rodar-como-una-pelota', 'estiramiento-de-columna-sentado', 'patada-de-una-pierna-boca-abajo', 'puente-de-hombros-con-patada',
@@ -203,6 +203,8 @@ export const PILATES_IDS = new Set([
   'plancha-frontal', 'plancha-lateral', 'tijeras', 'elevaciones-de-piernas', 'barquita-hollow-hold', 'abdominal-en-v',
   'bicicleta', 'abduccion-de-cadera-tumbado-de-lado', 'postura-del-nino', 'bird-dog-perro-de-caza', 'cobra',
   'natacion', 'plancha-invertida-con-patada', 'elevacion-de-dos-piernas-de-lado',
+  // calentamiento de pilates (diciembre de 2026)
+  'respiracion-lateral', 'arcos-de-brazos-tumbado', 'deslizar-la-pierna-tumbado', 'toques-de-pie-en-mesa', 'rodar-la-columna-de-pie',
 ]);
 function markPilates(sections: SectionInfo[]): SectionInfo[] {
   for (const s of sections) for (const e of s.exercises) if (PILATES_IDS.has(e.id)) {
