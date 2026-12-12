@@ -863,10 +863,31 @@ const v = new URLSearchParams(location.search).get('v') ?? 'dilluns';
 const q = new URLSearchParams(location.search);
 const num = (k: string, d: number) => Number(q.get(k) ?? d);
 
+/** Captura d'una targeta de l'app (tools/reels/assets), amb les cantonades arrodonides i ombra. */
+const shots: Record<string, HTMLImageElement> = {};
+function shot(name: string): HTMLImageElement {
+  if (!shots[name]) { shots[name] = new Image(); shots[name].src = `/tools/reels/assets/${name}.png`; }
+  return shots[name];
+}
+function card(name: string, x: number, y: number, w: number, rot = 0) {
+  const im = shot(name), h = w * im.height / im.width, rad = w * 0.06;
+  g.save();
+  g.translate(x + w / 2, y + h / 2); g.rotate((rot * Math.PI) / 180); g.translate(-w / 2, -h / 2);
+  g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 40; g.shadowOffsetY = 16;
+  rr(0, 0, w, h, rad); g.fillStyle = '#FFFFFF'; g.fill();
+  g.shadowColor = 'transparent';
+  rr(0, 0, w, h, rad); g.clip();
+  // la captura porta una mica del fons blau a les vores: es retalla
+  const m = im.width * 0.012;
+  g.drawImage(im, m, m, im.width - 2 * m, im.height - 2 * m, 0, 0, w, h);
+  g.restore();
+  return h;
+}
 async function draw() {
   await Promise.all(['700 86px "Barlow Condensed"', 'italic 800 100px "Barlow Condensed"', '500 32px Barlow', '600 24px Barlow', 'italic 600 34px Barlow', '700 44px Caveat', '600 28px Barlow', '600 48px Barlow', '600 40px Barlow', '700 50px Caveat', '700 58px Caveat', 'italic 800 100px "Barlow Condensed"', 'italic 800 88px "Barlow Condensed"', '700 76px "Barlow Condensed"', '600 24px Barlow', '600 22px Barlow', '700 60px "Barlow Condensed"', '700 52px "Barlow Condensed"', '700 44px "Barlow Condensed"', '700 92px "Barlow Condensed"', 'italic 800 170px "Barlow Condensed"', 'italic 800 115px "Barlow Condensed"', 'italic 800 150px "Barlow Condensed"', 'italic 800 190px "Barlow Condensed"', 'italic 800 128px "Barlow Condensed"', '700 70px "Barlow Condensed"', '700 62px "Barlow Condensed"', '700 60px "Barlow Condensed"', '700 54px "Barlow Condensed"', '600 40px Barlow', '700 46px "Barlow Condensed"', 'italic 800 190px "Barlow Condensed"', '700 34px "Barlow Condensed"', '700 30px "Barlow Condensed"', 'italic 600 30px Barlow', '600 42px Barlow', '500 28px Barlow', '600 34px Barlow', '600 36px Barlow', 'italic 800 100px "Barlow Condensed"', '700 50px "Barlow Condensed"', '700 66px "Barlow Condensed"', '700 58px "Barlow Condensed"'].map((f) => document.fonts.load(f)));
   await document.fonts.ready;
   await new Promise((res) => (logo.complete ? res(0) : (logo.onload = () => res(0))));
+  if (v.startsWith('set')) await Promise.all(['setmana-0', 'setmana-1'].map((n) => { const im = shot(n); return im.complete ? 0 : new Promise((res) => (im.onload = res)); }));
   background();
   if (v === 'dilluns') {
     title('Dilluns', 'Expectativa vs. realitat', 150);
@@ -1112,6 +1133,31 @@ async function draw() {
     } });
     speech(num('sbx', 800), num('sby', 310), 'I tu, quan comences?', 54, '#FFFFFF', '#141B33', num('stx', 620), num('sty', 400));
     pill('Enllaç a la bio', W / 2, 1110, '#F5BE3C', '#141B33', 50);
+    brand('Descarrega-la a Google Play', 40);
+  } else if (v === 'set1') {
+    // Rutines de la setmana (14-20 de desembre), 1/3: portada
+    confetti(60, 71, [0, 0, W, H - 140], [[100, 40, 880, 420], [200, 470, 680, 120]], 0.6);
+    title('Rutines de', 'la setmana', 170);
+    pill('14–20 DE DESEMBRE', W / 2, 330, '#F5BE3C', '#141B33', 46);
+    fitFree('sentadilla-sumo-sin-peso', num('t', 0.5), 'happy', 0, num('fy', 420), W, num('fh', 640), num('z', 1.0), { shadowY: num('sy', 565), shadowW: 200 });
+    speech(num('bx', 230), num('by', 560), 'Sense material', 44, '#FFFFFF', '#141B33', num('btx', 360), num('bty', 640));
+    speech(num('cx', 830), num('cy', 640), 'Amb manuelles', 44, '#5B86FF', '#FFFFFF', num('ctx', 720), num('cty', 720));
+    text('DUES RUTINES NOVES', W / 2, 1110, '700 62px "Barlow Condensed"', '#FFFFFF');
+    text('cada dilluns', W / 2, 1168, 'italic 600 44px Barlow', '#F5BE3C');
+    brand('Kasa Fit · Prèmium');
+  } else if (v === 'set2') {
+    // 2/3: la de sense material
+    text('SENSE MATERIAL', 64, 170, 'italic 800 120px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('Cos sencer en 15 minuts', 64, 240, '600 48px Barlow', '#F5BE3C', 'left');
+    card('setmana-1', 150, 300, 780, -2);
+    fitFree('puente-de-gluteos', num('t', 0.5), 'happy', 0, num('fy', 860), W, num('fh', 340), num('z', 0.95), { angle: num('ang', -60), dx: num('dx', 70), shadowY: num('sy', 290), shadowW: 280 });
+    brand('Taules › Taules fetes');
+  } else if (v === 'set3') {
+    // 3/3: la de manuelles
+    text('AMB MANUELLES', 64, 170, 'italic 800 120px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('Si en tens, l’app te la marca «Per a tu»', 64, 240, '600 44px Barlow', '#F5BE3C', 'left');
+    card('setmana-0', 64, 320, 660, 2);
+    fitFree(q.get('ex') ?? 'curl-de-biceps', num('t', 0.5), 'happy', num('fx', 640), num('fy', 520), num('fw', 440), num('fh', 690), num('z', 1.35), { shadowY: num('sy', 560), shadowW: 120 });
     brand('Descarrega-la a Google Play', 40);
   } else if (v === 'anynou') {
     confetti(110, 21, [0, 0, W, H - 120], [[230, 300, 620, 200], [320, 80, 460, 190], [530, 960, 530, 250]]);
