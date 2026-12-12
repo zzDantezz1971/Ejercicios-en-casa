@@ -191,8 +191,10 @@ test('taules fetes: la rutina de la setmana, arriba, y se puede usar', async ({ 
   await tab(page, 1);
   await page.getByRole('button', { name: 'Nova taula' }).click();
   await page.getByText('Taules fetes', { exact: true }).first().click();
-  const card = page.locator('.maker-weekly');
-  await expect(card).toContainText('Rutina de la setmana');
+  // ara són dues: la sense material i la de material (sense material marcat, la primera és la sense material)
+  await expect(page.locator('.weekly-box')).toContainText('Rutines de la setmana');
+  await expect(page.locator('.maker-weekly')).toHaveCount(2);
+  const card = page.locator('.maker-weekly').first();
   await expect(card).toContainText('Crema els torrons');
   // la primera de la lista
   await expect(page.locator('.maker-tpl').first()).toHaveClass(/maker-weekly/);

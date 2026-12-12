@@ -660,7 +660,7 @@ export class TemplatesScreen implements Screen {
             h('span', { class: 'small', 'data-no-tr': '' }, weekRange(e.desde, LOCALE))),
           h('span', { class: 'weekly-new small' }, 'Nueva cada lunes')),
         ...cards),
-      h('h3', { class: 'maker-sub' }, 'Todas las tablas'));
+      h('h2', { class: 'maker-sub' }, 'Todas las tablas'));
   }
 
   private card(t: TableTemplate, weekly?: { text: string; tr?: boolean; icon?: IconName; forYou?: boolean }): HTMLElement {
