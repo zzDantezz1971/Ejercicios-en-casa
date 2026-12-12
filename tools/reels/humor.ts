@@ -1173,7 +1173,8 @@ async function draw() {
     // crida a fer-se Prèmium (les rutines de la setmana són Prèmium)
     pill('★ FES-TE PRÈMIUM', num('prx', 860), num('pry', 1075), '#F5BE3C', '#141B33', 44);
     text('7 dies de prova gratis', num('prx', 860), num('pry', 1075) + 112, 'italic 600 30px Barlow', '#DCE2F0');
-    brand('Nova cada dilluns', 36);
+    text('Nova cada dilluns', num('px', 840), num('ny', 268), 'italic 700 52px "Barlow Condensed"', '#FFFFFF');
+    brand('', 36);
   } else if (v === 'anynou') {
     confetti(110, 21, [0, 0, W, H - 120], [[230, 300, 620, 200], [320, 80, 460, 190], [530, 960, 530, 250]]);
     const yg = g.createRadialGradient(W / 2, 170, 0, W / 2, 170, 420); yg.addColorStop(0, 'rgba(245,190,60,.35)'); yg.addColorStop(1, 'rgba(245,190,60,0)'); g.fillStyle = yg; g.fillRect(0, 0, W, 420);
