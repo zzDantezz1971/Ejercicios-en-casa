@@ -1139,7 +1139,7 @@ async function draw() {
     confetti(60, 71, [0, 0, W, H - 140], [[100, 40, 880, 420], [200, 470, 680, 120]], 0.6);
     title('Rutines de', 'la setmana', 170);
     pill('14–20 DE DESEMBRE', W / 2, 330, '#F5BE3C', '#141B33', 46);
-    fitFree('sentadilla-sumo-sin-peso', num('t', 0.5), 'happy', 0, num('fy', 420), W, num('fh', 640), num('z', 1.0), { shadowY: num('sy', 565), shadowW: 200 });
+    fitFree(q.get('ex') ?? 'saltos-de-tijera-jumping-jacks', num('t', 0.5), 'happy', 0, num('fy', 420), W, num('fh', 640), num('z', 1.0), { noMat: 'mat', angle: q.get('ang') === null ? undefined : num('ang', 0) });
     speech(num('bx', 230), num('by', 560), 'Sense material', 44, '#FFFFFF', '#141B33', num('btx', 360), num('bty', 640));
     speech(num('cx', 830), num('cy', 640), 'Amb manuelles', 44, '#5B86FF', '#FFFFFF', num('ctx', 720), num('cty', 720));
     text('DUES RUTINES NOVES', W / 2, 1110, '700 62px "Barlow Condensed"', '#FFFFFF');
@@ -1149,15 +1149,15 @@ async function draw() {
     // 2/3: la de sense material
     text('SENSE MATERIAL', 64, 170, 'italic 800 120px "Barlow Condensed"', '#FFFFFF', 'left');
     text('Cos sencer en 15 minuts', 64, 240, '600 48px Barlow', '#F5BE3C', 'left');
-    card('setmana-1', 150, 300, 780, -2);
-    fitFree('puente-de-gluteos', num('t', 0.5), 'happy', 0, num('fy', 860), W, num('fh', 340), num('z', 0.95), { angle: num('ang', -60), dx: num('dx', 70), shadowY: num('sy', 290), shadowW: 280 });
+    card('setmana-1', 180, 290, 720, -2);
+    fitFree(q.get('ex') ?? 'zancada-atras', num('t', 0.75), 'happy', 0, num('fy', 840), W, num('fh', 370), num('z', 1.4), { noMat: 'mat', angle: q.get('ang') === null ? undefined : num('ang', 0), dx: num('dx', 0) });
     brand('Taules › Taules fetes');
   } else if (v === 'set3') {
     // 3/3: la de manuelles
     text('AMB MANUELLES', 64, 170, 'italic 800 120px "Barlow Condensed"', '#FFFFFF', 'left');
     text('Si en tens, l’app te la marca «Per a tu»', 64, 240, '600 44px Barlow', '#F5BE3C', 'left');
     card('setmana-0', 64, 320, 660, 2);
-    fitFree(q.get('ex') ?? 'curl-de-biceps', num('t', 0.5), 'happy', num('fx', 640), num('fy', 520), num('fw', 440), num('fh', 690), num('z', 1.35), { shadowY: num('sy', 560), shadowW: 120 });
+    fitFree(q.get('ex') ?? 'curl-de-biceps', num('t', 0.5), 'happy', num('fx', 640), num('fy', 520), num('fw', 440), num('fh', 690), num('z', 1.35), { noMat: 'mat' });
     brand('Descarrega-la a Google Play', 40);
   } else if (v === 'anynou') {
     confetti(110, 21, [0, 0, W, H - 120], [[230, 300, 620, 200], [320, 80, 460, 190], [530, 960, 530, 250]]);
