@@ -1170,6 +1170,9 @@ async function draw() {
     card('setmana-0', 64, 290 + h1 + num('gap', 30), cw, 1.5);
     fitFree(q.get('ex') ?? 'saltos-de-tijera-jumping-jacks', num('t', 0.5), 'happy', num('fx', 640), num('fy', 420), num('fw', 440), num('fh', 760), num('z', 1.15), { noMat: 'mat', angle: q.get('ang') === null ? undefined : num('ang', 0) });
     speech(num('bx', 860), num('by', 380), 'Tria la teva!', 46, '#FFFFFF', '#141B33', num('btx', 850), num('bty', 470));
+    // crida a fer-se Prèmium (les rutines de la setmana són Prèmium)
+    pill('★ FES-TE PRÈMIUM', num('prx', 860), num('pry', 1075), '#F5BE3C', '#141B33', 44);
+    text('7 dies de prova gratis', num('prx', 860), num('pry', 1075) + 112, 'italic 600 30px Barlow', '#DCE2F0');
     brand('Nova cada dilluns', 36);
   } else if (v === 'anynou') {
     confetti(110, 21, [0, 0, W, H - 120], [[230, 300, 620, 200], [320, 80, 460, 190], [530, 960, 530, 250]]);
