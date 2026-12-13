@@ -1164,7 +1164,7 @@ async function draw() {
     confetti(40, 81, [0, 0, W, H - 140], [[40, 40, 1000, 280], [40, 300, 620, 920]], 0.6);
     text('RUTINES DE', 64, 130, '700 86px "Barlow Condensed"', '#FFFFFF', 'left');
     text('LA SETMANA', 64, 226, 'italic 800 100px "Barlow Condensed"', '#5B86FF', 'left');
-    pill(q.get('dates') ?? '14–20 DE DESEMBRE', num('px', 840), num('py', 200), '#F5BE3C', '#141B33', 40);
+    pill(q.get('dates') ?? '14–20 DE DESEMBRE', num('px', 830), num('py', 200), '#F5BE3C', '#141B33', num('ds', 50));
     // si les targetes són altes, s'encongeixen perquè no toquin el logo (de y 290 a y ~1175)
     const ratio = (n: string) => shot(n).height / shot(n).width;
     const cw = Math.min(num('cw', 560), (885 - num('gap', 30)) / (ratio('setmana-0') + ratio('setmana-1')));

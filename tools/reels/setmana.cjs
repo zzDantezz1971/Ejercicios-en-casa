@@ -47,6 +47,15 @@ function rang(d) {
   await p.locator('nav button').nth(1).click({ force: true }); await p.waitForTimeout(800);
   await p.getByLabel(/Nova taula/).click({ force: true }); await p.waitForTimeout(800);
   await p.getByText(/Taules fetes/).first().click({ force: true }); await p.waitForTimeout(2500);
+  // només per a la imatge: l'etiqueta i el nom de cada taula, més grans perquè es llegeixin a Instagram
+  await p.addStyleTag({ content: `
+    .weekly-box .maker-weekly-tag { font-size: 1.05rem; letter-spacing: .04em; }
+    .weekly-box .maker-weekly-row { flex-wrap: nowrap; }
+    .weekly-box .maker-weekly-tag, .weekly-box .weekly-foryou { white-space: nowrap; flex: none; }
+    .weekly-box .weekly-foryou { font-size: .9rem; }
+    .weekly-box .maker-weekly-tag .ico { width: 19px; height: 19px; }
+    .weekly-box .maker-weekly strong { font-size: 1.4rem; line-height: 1.15; display: block; margin: 2px 0 4px; }` });
+  await p.waitForTimeout(300);
   const cards = p.locator('.weekly-box .maker-weekly');
   // setmana-0: la de material («Per a tu», surt primer); setmana-1: la sense material
   await cards.nth(0).screenshot({ path: path.join(assets, 'setmana-0.png') });
