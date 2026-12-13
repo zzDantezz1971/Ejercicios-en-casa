@@ -1165,7 +1165,9 @@ async function draw() {
     text('RUTINES DE', 64, 130, '700 86px "Barlow Condensed"', '#FFFFFF', 'left');
     text('LA SETMANA', 64, 226, 'italic 800 100px "Barlow Condensed"', '#5B86FF', 'left');
     pill(q.get('dates') ?? '14–20 DE DESEMBRE', num('px', 840), num('py', 200), '#F5BE3C', '#141B33', 40);
-    const cw = num('cw', 560);
+    // si les targetes són altes, s'encongeixen perquè no toquin el logo (de y 290 a y ~1175)
+    const ratio = (n: string) => shot(n).height / shot(n).width;
+    const cw = Math.min(num('cw', 560), (885 - num('gap', 30)) / (ratio('setmana-0') + ratio('setmana-1')));
     const h1 = card('setmana-1', 64, 290, cw, -1.5);
     card('setmana-0', 64, 290 + h1 + num('gap', 30), cw, 1.5);
     fitFree(q.get('ex') ?? 'saltos-de-tijera-jumping-jacks', num('t', 0.5), 'happy', num('fx', 640), num('fy', 420), num('fw', 440), num('fh', 760), num('z', 1.15), { noMat: 'mat', angle: q.get('ang') === null ? undefined : num('ang', 0) });
