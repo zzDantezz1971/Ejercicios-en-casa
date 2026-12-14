@@ -170,7 +170,7 @@ const ROWS: Row[] = [
   ['Cuádriceps', 'Quàdriceps', 'Quadriceps'],
   ['Isquiotibiales', 'Isquiotibials', 'Hamstrings'],
   ['Aductores', 'Adductors', 'Adductors'],
-  ['Gemelos', 'Bessons', 'Calves'],
+  ['Gemelos', 'Panxells', 'Calves'],
   ['Cuello', 'Coll', 'Neck'],
 
   // ── Inicio ──
@@ -869,8 +869,8 @@ const ROWS: Row[] = [
   ['Barra con discos', 'Barra amb discs', 'Barbell with plates'],
   ['Banco', 'Banc', 'Bench'],
   ['Bandas elásticas', 'Bandes elàstiques', 'Resistance bands'],
-  ['Step', 'Step', 'Step'],
-  ['Fitball', 'Fitball', 'Exercise ball'],
+  ['Step', 'Plataforma', 'Step'],
+  ['Fitball', 'Pilota suïssa', 'Exercise ball'],
   ['Barra de dominadas', 'Barra de dominades', 'Pull-up bar'],
   ['Comba', 'Corda de saltar', 'Skipping rope'],
   ['Rueda abdominal', 'Roda abdominal', 'Ab wheel'],
@@ -961,7 +961,7 @@ const ROWS: Row[] = [
   ['Brazos, tronco y piernas.', 'Braços, tronc i cames.', 'Arms, torso and legs.'],
   ['Pecho, espalda, hombros y brazos.', 'Pit, esquena, espatlles i braços.', 'Chest, back, shoulders and arms.'],
   ['Piernas y glúteos', 'Cames i glutis', 'Legs and glutes'],
-  ['Cuádriceps, glúteos, isquios y gemelos.', 'Quàdriceps, glutis, isquiotibials i bessons.', 'Quads, glutes, hamstrings and calves.'],
+  ['Cuádriceps, glúteos, isquios y gemelos.', 'Quàdriceps, glutis, isquiotibials i panxells.', 'Quads, glutes, hamstrings and calves.'],
   ['Abdominales, oblicuos y zona lumbar.', 'Abdominals, oblics i zona lumbar.', 'Abs, obliques and lower back.'],
   ['Suave', 'Suau', 'Gentle'],
   ['Normal', 'Normal', 'Normal'],

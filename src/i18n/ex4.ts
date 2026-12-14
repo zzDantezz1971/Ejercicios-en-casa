@@ -11,7 +11,7 @@ export const EX4: Record<string, { ca: ExT; en: ExT }> = {
     en: ['Crossed-leg spinal twist', 'Spine and lower back', 'Lie on your back with your arms out to the sides, palms on the floor, knees bent. Cross one leg over the other, knees together.', 'Slowly lower your crossed legs to one side, keeping your shoulders down, and return to the centre; repeat to that side. Halfway through, swap the leg on top and go to the other side.', 'The twist comes from the whole spine and your abs. Use each exhale to rotate a little further. Shoulders and palms always down.', 'Lifting your shoulders, letting your knees separate or dropping your legs.', 'Use a shorter range or don’t cross your legs. If your neck bothers you, put a cushion under it.'],
   },
   'bird-dog-perro-de-caza': {
-    ca: ['Bird dog (gos de caça)', 'Zona lumbar i core', 'A quatre grapes, esquena recta.', 'Estira un braç endavant i la cama contrària enrere. Aguanta un parell de segons, torna i canvia.', 'Esquena quieta com una taula. Un dels millors per enfortir la zona lumbar.', 'Girar el maluc o pujar massa la cama.', 'Mou només la cama o només el braç.'],
+    ca: ['Gos de caça', 'Zona lumbar i core', 'A quatre grapes, esquena recta.', 'Estira un braç endavant i la cama contrària enrere. Aguanta un parell de segons, torna i canvia.', 'Esquena quieta com una taula. Un dels millors per enfortir la zona lumbar.', 'Girar el maluc o pujar massa la cama.', 'Mou només la cama o només el braç.'],
     en: ['Bird dog', 'Lower back and core', 'On all fours with your back flat.', 'Reach one arm forward and the opposite leg back. Hold for a couple of seconds, return and switch.', 'Keep your back as still as a table. One of the best exercises to strengthen the lower back.', 'Rotating your hips or lifting your leg too high.', 'Move only the leg or only the arm.'],
   },
   'puente-de-gluteos': {
@@ -23,7 +23,7 @@ export const EX4: Record<string, { ca: ExT; en: ExT }> = {
     en: ['Single-leg glute bridge', 'Glutes and lower back', 'Lie on your back with one foot flat and the other leg straight.', 'Lift your hips using the planted leg, keeping the other in line. Lower slowly. Halfway through, switch.', 'Hips level, not dropping to one side.', 'Rotating your hips.', 'Do the regular bridge.'],
   },
   'nadador-suave-superman-alterno': {
-    ca: ['Nedador suau (superman altern)', 'Zona lumbar i esquena', 'Bocaterrosa, braços estirats endavant.', 'Desenganxa una mica un braç i la cama contrària de terra. Baixa i canvia de costat.', 'Fes-ho suau: només uns centímetres, sense tirar el cap enrere.', 'Pujar molt o amb impuls.', 'Mou només les cames o només els braços.'],
+    ca: ['Nedador suau', 'Zona lumbar i esquena', 'Bocaterrosa, braços estirats endavant.', 'Desenganxa una mica un braç i la cama contrària de terra. Baixa i canvia de costat.', 'Fes-ho suau: només uns centímetres, sense tirar el cap enrere.', 'Pujar molt o amb impuls.', 'Mou només les cames o només els braços.'],
     en: ['Gentle swimmers (alternating superman)', 'Lower back and back', 'Lie face down with your arms stretched out in front.', 'Lift one arm and the opposite leg slightly off the floor. Lower and switch sides.', 'Keep it gentle: just a few centimetres, without throwing your head back.', 'Lifting too high or using momentum.', 'Move only your legs or only your arms.'],
   },
   'retroversion-pelvica': {
@@ -83,7 +83,7 @@ export const EX4: Record<string, { ca: ExT; en: ExT }> = {
     en: ['Standing quad stretch', 'Front of the thigh', 'Stand, holding on to a wall or chair if needed.', 'Bend one knee and hold your foot, bringing your heel towards your glutes. Hold. Halfway through, switch.', 'Knees together and hips slightly forward.', 'Arching your lower back.', 'Do it lying on your side.'],
   },
   'gemelos-contra-la-pared': {
-    ca: ['Bessons amb la punta aixecada', 'Bessons', 'Dempeus, mans a la cintura. Fes un pas endavant i recolza només el taló d’aquest peu, amb la punta aixecada; l’altra cama enrere, una mica doblegada.', 'Amb el genoll de davant estirat, inclina el tronc endavant amb l’esquena recta fins a notar l’estirament al bessó. Aguanta. A la meitat del temps canvia de cama.', 'Com més aixequis la punta del peu, més estira.', 'Doblegar el genoll de davant o corbar l’esquena.', 'Inclina’t menys.'],
+    ca: ['Panxells amb la punta aixecada', 'Panxells', 'Dempeus, mans a la cintura. Fes un pas endavant i recolza només el taló d’aquest peu, amb la punta aixecada; l’altra cama enrere, una mica doblegada.', 'Amb el genoll de davant estirat, inclina el tronc endavant amb l’esquena recta fins a notar l’estirament al panxell. Aguanta. A la meitat del temps canvia de cama.', 'Com més aixequis la punta del peu, més estira.', 'Doblegar el genoll de davant o corbar l’esquena.', 'Inclina’t menys.'],
     en: ['Toes-up calf stretch', 'Calves', 'Stand with your hands on your hips. Step forward and rest only the heel of that foot on the floor, toes up; the other leg behind, slightly bent.', 'Keeping your front knee straight, lean your upper body forward with a straight back until you feel the stretch in your calf. Hold. Halfway through, switch legs.', 'The higher you lift your toes, the bigger the stretch.', 'Bending your front knee or rounding your back.', 'Lean less.'],
   },
 };
@@ -97,7 +97,7 @@ export const GROUPS: Record<string, { ca: string; en: string }> = {
   'Movilidad articular': { ca: 'Mobilitat articular', en: 'Joint mobility' },
   'Subir pulsaciones': { ca: 'Pujar pulsacions', en: 'Raise your heart rate' },
   'Activación dinámica': { ca: 'Activació dinàmica', en: 'Dynamic activation' },
-  'Con comba y step': { ca: 'Amb corda i step', en: 'With rope and step' },
+  'Con comba y step': { ca: 'Amb corda i plataforma', en: 'With rope and step' },
   'Cuello y trapecio': { ca: 'Coll i trapezi', en: 'Neck and traps' },
   'Hombros': { ca: 'Espatlles', en: 'Shoulders' },
   'Pecho': { ca: 'Pit', en: 'Chest' },

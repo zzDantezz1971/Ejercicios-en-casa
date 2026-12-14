@@ -8,7 +8,7 @@ export const EX1: Record<string, { ca: ExT; en: ExT }> = {
     en: ['Marching on the spot', 'Full body', 'Stand with your feet hip-width apart and arms relaxed.', 'Lift one knee to hip height and lower it, then the other. Swing the opposite arm, as when walking.', 'Keep your torso upright and land softly.', 'Leaning back as you lift the knee.', 'Lift your knees only halfway.'],
   },
   'saltos-de-tijera-jumping-jacks': {
-    ca: ['Salts de tisora (jumping jacks)', 'Cos sencer', 'Dempeus, peus junts i braços als costats.', 'Salta obrint les cames i pujant els braços per sobre del cap. Torna a tancar amb un altre salt.', 'Cau sobre la part davantera del peu, amb els genolls una mica flexionats.', 'Caure amb les cames rígides o sobre els talons.', 'Sense saltar: obre una cama cada vegada cap al costat mentre puges els braços.'],
+    ca: ['Salts de tisora', 'Cos sencer', 'Dempeus, peus junts i braços als costats.', 'Salta obrint les cames i pujant els braços per sobre del cap. Torna a tancar amb un altre salt.', 'Cau sobre la part davantera del peu, amb els genolls una mica flexionats.', 'Caure amb les cames rígides o sobre els talons.', 'Sense saltar: obre una cama cada vegada cap al costat mentre puges els braços.'],
     en: ['Jumping jacks', 'Full body', 'Stand with your feet together and arms by your sides.', 'Jump your legs apart while raising your arms overhead. Jump back to the start.', 'Land on the balls of your feet with your knees slightly bent.', 'Landing stiff-legged or on your heels.', 'No jumping: step one leg out to the side at a time as you raise your arms.'],
   },
   'circulos-de-brazos': {

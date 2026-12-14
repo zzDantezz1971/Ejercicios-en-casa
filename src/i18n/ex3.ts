@@ -3,7 +3,7 @@ import type { ExT } from './ex1';
 
 export const EX3: Record<string, { ca: ExT; en: ExT }> = {
   'crunch-inverso': {
-    ca: ['Crunch invers', 'Abdomen inferior', 'Estirat de panxa enlaire, braços al costat del cos i cames doblegades enlaire.', 'Porta els genolls cap al pit desenganxant una mica el maluc de terra. Baixa a poc a poc.', 'Deixa anar l’aire en pujar. El moviment és curt i controlat.', 'Balancejar les cames per agafar impuls.', 'Sense desenganxar el maluc.'],
+    ca: ['Encongiment abdominal invers', 'Abdomen inferior', 'Estirat de panxa enlaire, braços al costat del cos i cames doblegades enlaire.', 'Porta els genolls cap al pit desenganxant una mica el maluc de terra. Baixa a poc a poc.', 'Deixa anar l’aire en pujar. El moviment és curt i controlat.', 'Balancejar les cames per agafar impuls.', 'Sense desenganxar el maluc.'],
     en: ['Reverse crunch', 'Lower abs', 'Lie on your back, arms by your sides and legs bent in the air.', 'Bring your knees towards your chest, lifting your hips slightly off the floor. Lower slowly.', 'Breathe out as you lift. The movement is short and controlled.', 'Swinging your legs for momentum.', 'Without lifting your hips.'],
   },
   'tijeras': {
