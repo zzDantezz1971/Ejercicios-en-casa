@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js';
 import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import helvetikerBold from 'three/examples/fonts/helvetiker_bold.typeface.json';
+import helvetikerBold from './assets/fonts/helvetiker_bold.typeface.json'; // three ja no porta les fonts (des de la 0.18x): còpia de three 0.170
 import { CATALOG } from '../../src/data/catalog';
 import { MannequinScene, to3D, type Mood } from '../../src/figure/Mannequin';
 import { DEFAULT_ANGLES } from '../../src/data/defaultAngles';
@@ -888,6 +888,11 @@ async function draw() {
   await document.fonts.ready;
   await new Promise((res) => (logo.complete ? res(0) : (logo.onload = () => res(0))));
   if (v.startsWith('set')) await Promise.all(['setmana-0', 'setmana-1'].map((n) => { const im = shot(n); return im.complete ? 0 : new Promise((res) => (im.onload = res)); }));
+  if (v === 'fit') {
+    // només en Fit, fons transparent (per a cartells i altres muntatges)
+    fitFree(q.get('ex') ?? 'saltos-de-tijera-jumping-jacks', num('t', 0.5), 'happy', 0, 0, W, H, num('z', 1.15), { noMat: 'mat', glow: 'rgba(0,0,0,0)' });
+    return;
+  }
   background();
   if (v === 'dilluns') {
     title('Dilluns', 'Expectativa vs. realitat', 150);

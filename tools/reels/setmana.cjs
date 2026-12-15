@@ -28,7 +28,7 @@ function rang(d) {
   const [y, m, d] = dia.split('-').map(Number);
   const assets = path.join(ROOT, 'tools/reels/assets');
 
-  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const b = await chromium.launch({ ...(require('fs').existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {}), args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   // 1) captures de les dues targetes de «Taules fetes», amb la data simulada i el material marcat
   const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
   await p.addInitScript((t) => {

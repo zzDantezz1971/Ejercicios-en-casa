@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>Cartell Kasa Fit</title>
+<!-- Cartell A4 per penjar (biblioteca, centre cívic, casal…). Es treu en PDF i PNG amb tools/reels/cartell.cjs -->
+<script type="module">
+  import '@fontsource/barlow/latin-500.css';
+  import '@fontsource/barlow/latin-600.css';
+  import '@fontsource/barlow-condensed/latin-700.css';
+  import '@fontsource/barlow-condensed/latin-700-italic.css';
+  document.fonts.ready.then(() => Promise.all([...document.images].map((i) => i.decode()))).then(() => (window.ready = true));
+</script>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 210mm; height: 297mm; }
+  body { font-family: Barlow, sans-serif; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { position: relative; width: 210mm; height: 297mm; overflow: hidden;
+    background: radial-gradient(120mm 120mm at 75% 40%, rgba(91,134,255,.35), transparent 70%), linear-gradient(160deg, #1B2550 0%, #141B33 55%, #0E1428 100%); }
+  .brand { position: absolute; top: 14mm; left: 14mm; display: flex; align-items: center; gap: 4mm; }
+  .brand img { width: 16mm; height: 16mm; border-radius: 4mm; }
+  .brand b { font: 700 11mm/1 "Barlow Condensed"; letter-spacing: .02em; }
+  .brand b span { color: #F5BE3C; }
+  h1 { position: absolute; top: 40mm; left: 14mm; font: 700 23mm/0.92 "Barlow Condensed"; text-transform: uppercase; }
+  h1 em { display: block; color: #5B86FF; font-style: italic; }
+  .fit { position: absolute; top: 72mm; right: -6mm; width: 112mm; }
+  ul { position: absolute; top: 96mm; left: 14mm; width: 96mm; list-style: none; padding: 0; display: grid; gap: 5mm; }
+  li { display: flex; gap: 3.5mm; align-items: flex-start; font: 600 5.8mm/1.2 Barlow; }
+  li i { flex: none; width: 8mm; height: 8mm; border-radius: 50%; background: #F5BE3C; color: #141B33; font: 700 5.4mm/8mm "Barlow Condensed"; text-align: center; font-style: normal; margin-top: -.5mm; }
+  .free { position: absolute; top: 189mm; left: 14mm; display: inline-block; background: #F5BE3C; color: #141B33; font: 700 8mm/1 "Barlow Condensed"; text-transform: uppercase; padding: 3mm 6mm; border-radius: 99px; }
+  .card { position: absolute; left: 14mm; right: 14mm; bottom: 22mm; height: 66mm; background: #fff; color: #141B33; border-radius: 8mm; display: flex; align-items: center; gap: 8mm; padding: 7mm; box-shadow: 0 4mm 12mm rgba(0,0,0,.35); }
+  .card img { width: 54mm; height: 54mm; flex: none; }
+  .card h2 { font: 700 12mm/1 "Barlow Condensed"; text-transform: uppercase; }
+  .card p { font: 500 5.2mm/1.35 Barlow; margin-top: 3mm; color: #3A4466; }
+  .card .gp { margin-top: 4mm; font: 600 5mm/1 Barlow; color: #2F5BEA; }
+  .foot { position: absolute; left: 0; right: 0; bottom: 9mm; text-align: center; font: 500 5mm/1 Barlow; color: #C9D3F0; }
+  .foot b { color: #fff; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="brand"><img src="/icon-512.png" alt=""><b>KASA <span>FIT</span></b></div>
+  <h1>Entrena a casa<em>en català</em></h1>
+  <img class="fit" src="/tools/reels/assets/fit-cartell.png" alt="">
+  <ul>
+    <li><i>✓</i>Més de 200 exercicis guiats, amb un ninot que et mostra com es fan</li>
+    <li><i>✓</i>Avisos per veu en català mentre entrenes</li>
+    <li><i>✓</i>Rutines noves cada setmana, amb material o sense</li>
+    <li><i>✓</i>Sense anuncis i sense registre</li>
+  </ul>
+  <div class="free">Descàrrega gratuïta</div>
+  <div class="card">
+    <img src="/tools/reels/assets/qr-play.png" alt="Codi QR per descarregar Kasa Fit a Google Play">
+    <div>
+      <h2>Escaneja’m!</h2>
+      <p>Apunta-hi la càmera del mòbil i descarrega l’app.</p>
+      <div class="gp">Google Play · Android</div>
+    </div>
+  </div>
+  <div class="foot">Una app feta a <b>Sitges</b>, pensada en català des del primer dia</div>
+</div>
+</body>
+</html>
