@@ -9,6 +9,7 @@
   import '@fontsource/barlow/latin-600.css';
   import '@fontsource/barlow-condensed/latin-700.css';
   import '@fontsource/barlow-condensed/latin-700-italic.css';
+  if (new URLSearchParams(location.search).has('clar')) document.body.classList.add('clar');
   document.fonts.ready.then(() => Promise.all([...document.images].map((i) => i.decode()))).then(() => (window.ready = true));
 </script>
 <style>
@@ -36,6 +37,17 @@
   .card .gp { margin-top: 4mm; font: 600 5mm/1 Barlow; color: #2F5BEA; }
   .foot { position: absolute; left: 0; right: 0; bottom: 9mm; text-align: center; font: 500 5mm/1 Barlow; color: #C9D3F0; }
   .foot b { color: #fff; }
+  /* Versió clara (?clar): fons blanc i color només als detalls, per gastar menys tinta */
+  .clar { color: #141B33; }
+  .clar .page { background: #fff; border-top: 6mm solid #141B33; }
+  .clar .brand { top: 12mm; }
+  .clar h1 em { color: #2F5BEA; }
+  .clar .fit { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%); mask-image: linear-gradient(to right, transparent 0, #000 18%); } /* l'ombra del terra quedava tallada a l'esquerra */
+  .clar .free { top: 184mm; }
+  .clar .card { background: #F3F6FF; border: .6mm solid #2F5BEA; box-shadow: none; }
+  .clar .card img { background: #fff; border-radius: 3mm; padding: 2mm; }
+  .clar .foot { color: #3A4466; }
+  .clar .foot b { color: #141B33; }
 </style>
 </head>
 <body>
