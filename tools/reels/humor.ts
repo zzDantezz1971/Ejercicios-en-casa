@@ -1577,15 +1577,61 @@ async function draw() {
     lab('Planxa lateral', 550 + 237, 1740);
     brand('Jo te’ls ensenyo, tu només copies', 40);
   } else if (v === 'vrel') {
-    for (const [x, y, rad, c] of [[820, 900, 560, '233,70,122'], [200, 1500, 600, '61,107,245']] as const) { const gl = g.createRadialGradient(x, y, 0, x, y, rad); gl.addColorStop(0, `rgba(${c},.22)`); gl.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gl; g.fillRect(0, 0, W, H); }
+    for (const [x, y, rad, c] of [[820, 1250, 560, '233,70,122'], [200, 700, 600, '61,107,245']] as const) { const gl = g.createRadialGradient(x, y, 0, x, y, rad); gl.addColorStop(0, `rgba(${c},.18)`); gl.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gl; g.fillRect(0, 0, W, H); }
     kicker('Rellotge i pulsòmetre', 110);
     titleL('Connecta el teu', 'rellotge', 210);
-    text('Veus el pols mentre entrenes', 64, 420, '700 52px Barlow', '#FFFFFF', 'left');
-    card('app-cf-watch.jpg', 56, 510, 470, -4);
-    watch(num('wx', 785), num('wy', 1000), 1.22, '142');
-    chips(['Bluetooth', 'Rellotges'], 1650, 48);
-    chips(['Pulsòmetres de pit'], 1760, 48);
     logoTR();
+    // en Fit escalfant a l'habitació, amb el pols en directe
+    const jj = 'saltos-de-tijera-jumping-jacks', jex = CATALOG.get(jj)!;
+    const tx = 55, ty = 370, tw = 970, th = 640;
+    fitStage(jj, 0.5 * new MannequinScene(jex.motion).motion.total, 'effort', tx, ty, tw, th, 1.0, { room: 0, angle: 20 });
+    // píndola de pols, com a l'app
+    rr(tx + 28, ty + 28, 262, 84, 42); g.fillStyle = 'rgba(8,11,20,.78)'; g.fill();
+    { const hx = tx + 82, hy = ty + 72, hs = 18; g.fillStyle = '#E9467A'; g.beginPath(); g.moveTo(hx, hy + hs * 0.9); g.bezierCurveTo(hx - hs * 1.6, hy - hs * 0.2, hx - hs * 0.6, hy - hs * 1.3, hx, hy - hs * 0.4); g.bezierCurveTo(hx + hs * 0.6, hy - hs * 1.3, hx + hs * 1.6, hy - hs * 0.2, hx, hy + hs * 0.9); g.fill(); }
+    text('128', tx + 118, ty + 90, 'italic 800 56px "Barlow Condensed"', '#FFFFFF', 'left');
+    g.font = 'italic 800 56px "Barlow Condensed"'; text('bpm', tx + 118 + g.measureText('128').width + 12, ty + 88, '600 30px Barlow', '#AEB8D6', 'left');
+    rr(tx + tw - 250, ty + 34, 222, 64, 32); g.fillStyle = 'rgba(245,190,60,.95)'; g.fill();
+    text('ESCALFAMENT', tx + tw - 139, ty + 77, '700 32px "Barlow Condensed"', '#1A1A1A');
+    // rellotge
+    watch(230, 1345, 0.8, '128');
+    // gràfica de pulsacions
+    const cx0 = 455, cy0 = 1050, cw = 570, ch = 590;
+    rr(cx0, cy0, cw, ch, 36); g.fillStyle = 'rgba(255,255,255,.06)'; g.fill(); g.strokeStyle = 'rgba(143,174,255,.28)'; g.lineWidth = 2; g.stroke();
+    text('PULSACIONS', cx0 + 32, cy0 + 60, '700 36px "Barlow Condensed"', '#F5BE3C', 'left');
+    text('Entrenament d’avui · 30 min', cx0 + 32, cy0 + 100, '500 26px Barlow', '#AEB8D6', 'left');
+    const px = cx0 + 32, pw = cw - 64, py = cy0 + 130, ph = 260, lo = 80, hi = 170;
+    const Y = (b: number) => py + ph - ((b - lo) / (hi - lo)) * ph;
+    // zones
+    for (const [a2, b2, col] of [[80, 115, '61,107,245'], [115, 135, '46,190,120'], [135, 155, '245,190,60'], [155, 170, '233,70,122']] as const) { g.fillStyle = `rgba(${col},.13)`; g.fillRect(px, Y(b2), pw, Y(a2) - Y(b2)); }
+    // dades: escalfament (puja), força (intervals), estiraments (baixa)
+    const N = 90, rn = rnd(11), data: number[] = [];
+    for (let i = 0; i < N; i++) {
+      const f = i / (N - 1); let b2: number;
+      if (f < 0.25) b2 = 88 + (f / 0.25) * 40;
+      else if (f < 0.75) { const k = (f - 0.25) / 0.5; b2 = 132 + 18 * Math.sin(k * Math.PI * 8) * (0.7 + 0.3 * Math.sin(k * 3)) + k * 6; }
+      else b2 = 138 - ((f - 0.75) / 0.25) * 38;
+      data.push(b2 + (rn() - 0.5) * 5);
+    }
+    const X = (i: number) => px + (i / (N - 1)) * pw;
+    const fillG = g.createLinearGradient(0, py, 0, py + ph); fillG.addColorStop(0, 'rgba(233,70,122,.45)'); fillG.addColorStop(1, 'rgba(233,70,122,0)');
+    g.beginPath(); data.forEach((b2, i) => (i ? g.lineTo(X(i), Y(b2)) : g.moveTo(X(i), Y(b2)))); g.lineTo(X(N - 1), py + ph); g.lineTo(X(0), py + ph); g.closePath(); g.fillStyle = fillG; g.fill();
+    g.beginPath(); data.forEach((b2, i) => (i ? g.lineTo(X(i), Y(b2)) : g.moveTo(X(i), Y(b2)))); g.strokeStyle = '#FF5C8E'; g.lineWidth = 5; g.lineJoin = 'round'; g.stroke();
+    // fases
+    g.setLineDash([8, 8]); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 2;
+    for (const f of [0.25, 0.75]) { g.beginPath(); g.moveTo(px + f * pw, py); g.lineTo(px + f * pw, py + ph); g.stroke(); }
+    g.setLineDash([]);
+    text('Escalfament', px + 0.125 * pw, py + ph + 38, '600 24px Barlow', '#DCE2F0');
+    text('Força', px + 0.5 * pw, py + ph + 38, '600 24px Barlow', '#DCE2F0');
+    text('Estiraments', px + 0.875 * pw, py + ph + 38, '600 24px Barlow', '#DCE2F0');
+    // resum
+    const avg = Math.round(data.reduce((a2, b2) => a2 + b2, 0) / N), mx = Math.round(Math.max(...data));
+    for (const [k2, val, xx] of [['MITJANA', `${avg}`, px], ['MÀXIM', `${mx}`, px + pw / 2]] as const) {
+      text(k2, xx, cy0 + ch - 66, '700 24px "Barlow Condensed"', '#AEB8D6', 'left');
+      g.font = 'italic 800 46px "Barlow Condensed"'; const vw = g.measureText(val).width;
+      text(val, xx, cy0 + ch - 22, 'italic 800 46px "Barlow Condensed"', '#FFFFFF', 'left');
+      text('bpm', xx + vw + 10, cy0 + ch - 24, '600 24px Barlow', '#AEB8D6', 'left');
+    }
+    chips(['Bluetooth', 'Rellotges', 'Pulsòmetres'], 1715, 48);
   } else if (v === 'vhist') {
     kicker('Historial', 150);
     titleL('Cada dia', 'compta', 250);
