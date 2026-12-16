@@ -113,7 +113,7 @@
 .intro-chips { display: flex; gap: 8px; margin: 10px 0 0; }
 .intro-chips span { font: 600 16px/1 "Barlow", sans-serif; color: #DCE2F0; padding: 8px 12px; border-radius: 999px; background: rgb(255 255 255 / .07); border: 1px solid rgb(143 174 255 / .3); white-space: nowrap; }
 .intro-fan { position: absolute; left: 0; right: 0; bottom: 0; height: 400px; z-index: 1; }
-.intro-fan::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(10 14 32 / 0) 0%, rgb(8 11 24 / .55) 70%, rgb(8 11 24 / .9) 100%); }
+.intro-fan::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(10 14 32 / 0) 0%, rgb(8 11 24 / .25) 70%, rgb(8 11 24 / .75) 100%); }
 .mini { position: absolute; bottom: -150px; left: 50%; width: 190px; height: 410px; margin-left: -95px; border-radius: 30px; background: #05070C center 24px / 100% auto no-repeat; border: 8px solid #05070C; box-shadow: 0 0 0 2px #2A3554, 0 24px 60px rgb(0 0 0 / .6), 0 0 60px rgb(61 107 245 / .25); }
 .mini.l { transform: translate(-150px, 40px) rotate(-14deg); opacity: .8; }
 .mini.r { transform: translate(150px, 40px) rotate(14deg); opacity: .8; }
