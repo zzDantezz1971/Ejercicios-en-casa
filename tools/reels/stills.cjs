@@ -7,7 +7,7 @@ const feed = process.argv[4] === 'feed';
 const out = path.join(process.argv[3] || path.join(__dirname, 'out'), name + (feed ? '-feed' : '-imatges'));
 (async () => {
   fs.mkdirSync(out, { recursive: true });
-  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
+  const b = await chromium.launch({ ...(fs.existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {}), args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
   const p = await b.newPage({ viewport: { width: 540, height: feed ? 675 : 960 }, deviceScaleFactor: 2 });
   await p.goto(`http://127.0.0.1:5174/tools/reels/anunci.html?v=${name}${feed ? '&f=feed' : ''}`);
   await p.waitForFunction(() => window.__reel); await p.evaluate(() => window.__reel.ready);
