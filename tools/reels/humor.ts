@@ -1583,24 +1583,24 @@ async function draw() {
     logoTR();
     // en Fit fent esquats sense pes a l'habitació, amb el pols en directe
     const jj = 'sentadillas-sin-peso', jex = CATALOG.get(jj)!;
-    const tx = 55, ty = 370, tw = 970, th = 700;
-    fitStage(jj, num('t', 0.5) * new MannequinScene(jex.motion).motion.total, 'effort', tx, ty, tw, th, num('z', 1.0), { room: 0, angle: num('a', 30) });
+    const tx = 55, ty = 370, tw = 970, th = 640;
+    fitStage(jj, num('t', 0.5) * new MannequinScene(jex.motion).motion.total, 'effort', tx, ty, tw, th, num('z', 1.0), { room: 0, angle: num('a', 85) });
     // píndola de pols, com a l'app
-    rr(tx + 28, ty + 28, 262, 84, 42); g.fillStyle = 'rgba(8,11,20,.78)'; g.fill();
+    rr(tx + 28, ty + 32, 206, 64, 32); g.fillStyle = 'rgba(8,11,20,.78)'; g.fill();
     const heart = (hx: number, hy: number, hs: number, col: string) => { g.fillStyle = col; g.beginPath(); g.moveTo(hx, hy + hs * 0.9); g.bezierCurveTo(hx - hs * 1.6, hy - hs * 0.2, hx - hs * 0.6, hy - hs * 1.3, hx, hy - hs * 0.4); g.bezierCurveTo(hx + hs * 0.6, hy - hs * 1.3, hx + hs * 1.6, hy - hs * 0.2, hx, hy + hs * 0.9); g.fill(); };
-    heart(tx + 82, ty + 72, 18, '#E9467A');
-    text('132', tx + 118, ty + 90, 'italic 800 56px "Barlow Condensed"', '#FFFFFF', 'left');
-    g.font = 'italic 800 56px "Barlow Condensed"'; text('bpm', tx + 118 + g.measureText('132').width + 12, ty + 88, '600 30px Barlow', '#AEB8D6', 'left');
+    heart(tx + 68, ty + 66, 13, '#E9467A');
+    text('132', tx + 94, ty + 80, 'italic 800 42px "Barlow Condensed"', '#FFFFFF', 'left');
+    g.font = 'italic 800 42px "Barlow Condensed"'; text('bpm', tx + 94 + g.measureText('132').width + 10, ty + 78, '600 24px Barlow', '#AEB8D6', 'left');
     rr(tx + tw - 160, ty + 34, 132, 64, 32); g.fillStyle = '#5B83FF'; g.fill();
     text('FORÇA', tx + tw - 94, ty + 77, '700 32px "Barlow Condensed"', '#FFFFFF');
     // rellotge
-    watch(230, 1435, 0.86, '132');
+    if (num('watch', 1)) watch(num('wx', 900), num('wy', 900), num('ws', 0.5), '132');
     // gràfica de pulsacions, com la de l'app (Historial › Pulsacions)
-    const cx0 = 455, cy0 = 1115, cw = 570, ch = 660;
+    const cx0 = 55, cy0 = 1060, cw = 970, ch = 800;
     rr(cx0, cy0, cw, ch, 32); g.fillStyle = '#141A23'; g.fill(); g.strokeStyle = '#242E3B'; g.lineWidth = 2; g.stroke();
-    heart(cx0 + 44, cy0 + 56, 14, '#FF4D6A');
-    text('Pulsacions', cx0 + 72, cy0 + 68, '800 36px Barlow', '#F1F4F8', 'left');
-    text('18:30 – 19:00', cx0 + cw - 30, cy0 + 66, '600 26px Barlow', '#8D99AA', 'right');
+    heart(cx0 + 52, cy0 + 62, 17, '#FF4D6A');
+    text('Pulsacions', cx0 + 86, cy0 + 78, '800 44px Barlow', '#F1F4F8', 'left');
+    text('18:30 – 19:00', cx0 + cw - 36, cy0 + 76, '600 32px Barlow', '#8D99AA', 'right');
     // dades: una mostra cada 5 s durant 30 min
     const rn = rnd(23), N = 360, data: number[] = [];
     let hr = 84, noise = 0;
@@ -1618,36 +1618,36 @@ async function draw() {
     // estadístiques
     const stats: Array<[string, number]> = [['Mitjana', avg], ['Màx.', mx], ['Mín.', mn]];
     stats.forEach(([k2, val], i) => {
-      const sx = cx0 + 30 + i * 175, sy = cy0 + 104;
-      rr(sx, sy, 160, 74, 18); g.fillStyle = '#1B2330'; g.fill();
-      text(k2.toUpperCase(), sx + 16, sy + 30, '700 20px Barlow', '#8D99AA', 'left');
-      text(`${val}`, sx + 16, sy + 64, '800 32px Barlow', i === 1 ? '#FF4D6A' : '#F1F4F8', 'left');
-      g.font = '800 32px Barlow'; text('ppm', sx + 22 + g.measureText(`${val}`).width, sy + 64, '600 20px Barlow', '#8D99AA', 'left');
+      const sw = (cw - 60 - 2 * 20) / 3, sx = cx0 + 30 + i * (sw + 20), sy = cy0 + 116;
+      rr(sx, sy, sw, 92, 20); g.fillStyle = '#1B2330'; g.fill();
+      text(k2.toUpperCase(), sx + 22, sy + 36, '700 24px Barlow', '#8D99AA', 'left');
+      text(`${val}`, sx + 22, sy + 78, '800 40px Barlow', i === 1 ? '#FF4D6A' : '#F1F4F8', 'left');
+      g.font = '800 40px Barlow'; text('ppm', sx + 30 + g.measureText(`${val}`).width, sy + 78, '600 24px Barlow', '#8D99AA', 'left');
     });
     // àrea de la gràfica
-    const pl = cx0 + 72, pr = cx0 + cw - 26, pt = cy0 + 250, pb = cy0 + ch - 64;
+    const pl = cx0 + 86, pr = cx0 + cw - 34, pt = cy0 + 290, pb = cy0 + ch - 76;
     const lo = Math.floor((mn - 8) / 10) * 10, hi = Math.ceil((mx + 8) / 10) * 10;
     const X = (i: number) => pl + (i / (N - 1)) * (pr - pl), Y = (b2: number) => pt + (pb - pt) * (1 - (b2 - lo) / (hi - lo));
     for (let b2 = lo; b2 <= hi; b2 += 20) {
       g.strokeStyle = '#242E3B'; g.lineWidth = 2; g.beginPath(); g.moveTo(pl, Y(b2)); g.lineTo(pr, Y(b2)); g.stroke();
-      text(`${b2}`, pl - 12, Y(b2) + 8, '600 22px Barlow', '#8D99AA', 'right');
+      text(`${b2}`, pl - 14, Y(b2) + 9, '600 26px Barlow', '#8D99AA', 'right');
     }
     // hores
     const clock = (min: number) => `${18 + Math.floor((30 + min) / 60)}:${String((30 + min) % 60).padStart(2, '0')}`;
-    for (const mm of [10, 20]) { const gx = pl + (mm / 30) * (pr - pl); g.strokeStyle = '#242E3B'; g.beginPath(); g.moveTo(gx, pt); g.lineTo(gx, pb); g.stroke(); text(clock(mm), gx, pb + 40, '600 22px Barlow', '#8D99AA'); }
-    text(clock(0), pl, pb + 40, '800 22px Barlow', '#F1F4F8', 'left');
-    text(clock(30), pr, pb + 40, '800 22px Barlow', '#F1F4F8', 'right');
+    for (const mm of [10, 20]) { const gx = pl + (mm / 30) * (pr - pl); g.strokeStyle = '#242E3B'; g.beginPath(); g.moveTo(gx, pt); g.lineTo(gx, pb); g.stroke(); text(clock(mm), gx, pb + 48, '600 26px Barlow', '#8D99AA'); }
+    text(clock(0), pl, pb + 48, '800 26px Barlow', '#F1F4F8', 'left');
+    text(clock(30), pr, pb + 48, '800 26px Barlow', '#F1F4F8', 'right');
     // canvis de bloc
     for (const [mm, lab, col] of [[0, 'ESC.', '#FF7A33'], [6, 'FORÇA', '#5B83FF'], [20, 'ABD.', '#FF5C8D'], [25, 'ESTIR.', '#22C7B8']] as const) {
       const bx = pl + (mm / 30) * (pr - pl);
       g.setLineDash([12, 8]); g.strokeStyle = col; g.lineWidth = 3; g.beginPath(); g.moveTo(bx, pt - 14); g.lineTo(bx, pb); g.stroke(); g.setLineDash([]);
-      text(lab, bx, pt - 24, '800 22px Barlow', col, mm === 0 ? 'left' : 'center');
+      text(lab, bx, pt - 26, '800 26px Barlow', col, mm === 0 ? 'left' : 'center');
     }
     // mitjana
     g.setLineDash([8, 10]); g.strokeStyle = 'rgba(255,77,106,.55)'; g.lineWidth = 2; g.beginPath(); g.moveTo(pl, Y(avg)); g.lineTo(pr, Y(avg)); g.stroke(); g.setLineDash([]);
     // línia del pols
     g.beginPath(); data.forEach((b2, i) => (i ? g.lineTo(X(i), Y(b2)) : g.moveTo(X(i), Y(b2)))); g.lineTo(X(N - 1), pb); g.lineTo(X(0), pb); g.closePath(); g.fillStyle = 'rgba(255,77,106,.14)'; g.fill();
-    g.beginPath(); data.forEach((b2, i) => (i ? g.lineTo(X(i), Y(b2)) : g.moveTo(X(i), Y(b2)))); g.strokeStyle = '#FF4D6A'; g.lineWidth = 4; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke();
+    g.beginPath(); data.forEach((b2, i) => (i ? g.lineTo(X(i), Y(b2)) : g.moveTo(X(i), Y(b2)))); g.strokeStyle = '#FF4D6A'; g.lineWidth = 4.5; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke();
   } else if (v === 'vhist') {
     kicker('Historial', 150);
     titleL('Cada dia', 'compta', 250);
