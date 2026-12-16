@@ -1795,24 +1795,94 @@ async function draw() {
     });
     }, -0.12, 0.09, 48);
   } else if (v === 'vmed') {
-    for (const [x, y, rad, c] of [[300, 900, 560, '245,190,60'], [900, 800, 520, '233,70,122'], [540, 1500, 600, '139,92,246']] as const) { const gl = g.createRadialGradient(x, y, 0, x, y, rad); gl.addColorStop(0, `rgba(${c},.24)`); gl.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gl; g.fillRect(0, 0, W, H); }
-    rays(300, 960, 760, 18);
-    confetti(120, 41, [0, 0, W, H], [[40, 40, 1000, 330], [30, 1540, 1020, 300]]);
     kicker('Reptes i premis', 110);
     text('MEDALLES', 64, 236, '700 140px "Barlow Condensed"', '#FFFFFF', 'left');
     text('ET MOTIVO CADA DIA', 64, 322, 'italic 800 74px "Barlow Condensed"', '#5B86FF', 'left');
     logoTR();
-    fitFree('sentadilla-con-salto', 0.5, 'happy', 20, 470, 560, 1000, 1.45, { pre: tuck, scale: 1.15, angle: 40, glow: 'rgba(245,190,60,.25)', dx: -75, dy: 40 });
-    g.beginPath(); g.ellipse(252, 1388, 110, 15, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(0,0,0,.3)'; g.fill();
-    for (const [a2, b2, s2] of [[120, 760, 24], [520, 670, 18], [90, 1160, 16], [600, 1320, 20], [1010, 640, 18]]) sparkle(a2, b2, s2);
-    medalReal(810, 830, 330, 'gold', ['#E9467A', '#FFFFFF', '#E9467A'], -0.25, 0.08);
-    medalReal(680, 1170, 230, 'silver', ['#3D6BF5', '#FFFFFF', '#3D6BF5'], 0.3, -0.12);
-    medalReal(940, 1190, 230, 'bronze', ['#22A06B', '#F5BE3C', '#22A06B'], -0.35, 0.14);
-    g.font = 'italic 800 170px "Barlow Condensed"'; const w72 = g.measureText('72').width;
-    text('72', 64, 1720, 'italic 800 170px "Barlow Condensed"', '#F5BE3C', 'left');
-    text('MEDALLES', 64 + w72 + 22, 1650, '700 60px "Barlow Condensed"', '#FFFFFF', 'left');
-    text('PER GUANYAR', 64 + w72 + 22, 1714, '700 60px "Barlow Condensed"', '#FFFFFF', 'left');
-    text('Per constància, temps, calories i més', 64, 1800, '600 40px Barlow', '#DCE2F0', 'left');
+    const card2 = (x: number, y: number, w: number, h: number) => { rr(x, y, w, h, 32); g.fillStyle = '#141A23'; g.fill(); g.strokeStyle = '#242E3B'; g.lineWidth = 2; g.stroke(); };
+    const ico = (d: string, x: number, y: number, sz: number, col: string, alpha = 1) => { g.save(); g.translate(x, y); g.scale(sz / 24, sz / 24); g.globalAlpha = alpha; g.strokeStyle = col; g.lineWidth = 2.2; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(new Path2D(d)); g.restore(); };
+    const note = (t: string, y: number) => text(t, 64, y, '600 36px Barlow', '#DCE2F0', 'left');
+    const BOLT = 'M13 3 5 13.5h6L10 21l8-10.5h-6z', FLAME = 'M12 3c.8 3 4.5 5 4.5 9.5a4.5 4.5 0 0 1-9 0c0-2.2 1-3.6 2.2-4.6.1 1.8 1 2.9 2.3 3.1-.6-2.7-.8-5.2 0-8z';
+    const TROPHY = 'M8 4h8v5.5a4 4 0 0 1-8 0zM8 6H4.5a3.5 3.5 0 0 0 3.8 4M16 6h3.5a3.5 3.5 0 0 1-3.8 4M12 13.5V17M8.5 21h7M10 17h4v4h-4z', CAL = 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4';
+    const TIER: Record<string, [string, string, string]> = { bronze: ['#CD8A4F', '#8A5126', '#FFFFFF'], plata: ['#E8EDF3', '#8D99A8', '#26303C'], or: ['#FFE08A', '#D9921A', '#3A2500'] };
+    // medalla com a l'app: degradat radial, anell interior clar i icona
+    const badge = (cx: number, cy: number, rad: number, tier: string | null, d: string) => {
+      g.save();
+      if (tier) {
+        const [m1, m2, fg] = TIER[tier];
+        g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = rad * 0.35; g.shadowOffsetY = rad * 0.12;
+        const gr = g.createRadialGradient(cx - rad * 0.36, cy - rad * 0.44, 0, cx, cy, rad * 1.25); gr.addColorStop(0, m1); gr.addColorStop(1, m2);
+        g.beginPath(); g.arc(cx, cy, rad, 0, Math.PI * 2); g.fillStyle = gr; g.fill(); g.restore();
+        g.beginPath(); g.arc(cx, cy, rad * 0.93, 0, Math.PI * 2); g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = rad * 0.13; g.stroke();
+        ico(d, cx - rad * 0.5, cy - rad * 0.5, rad, fg);
+      } else {
+        g.beginPath(); g.arc(cx, cy, rad, 0, Math.PI * 2); g.fillStyle = '#1B2330'; g.fill();
+        g.beginPath(); g.arc(cx, cy, rad - 2, 0, Math.PI * 2); g.strokeStyle = '#2E3949'; g.lineWidth = 4; g.stroke(); g.restore();
+        ico(d, cx - rad * 0.5, cy - rad * 0.5, rad, '#8D99AA', 0.35);
+      }
+    };
+    // 1) progrés general
+    note('72 medalles d’or, plata i bronze', 400);
+    const ay = 430, ah = 260;
+    card3d(55, ay, 970, ah, () => {
+      card2(55, ay, 970, ah);
+      g.font = '800 96px "Barlow Condensed"'; const w15 = g.measureText('15').width;
+      text('15', 100, ay + 112, '800 96px "Barlow Condensed"', '#F1F4F8', 'left');
+      text('de 72', 100 + w15 + 16, ay + 112, '600 48px Barlow', '#8D99AA', 'left');
+      text('21 %', 980, ay + 108, '800 64px "Barlow Condensed"', '#FF7A33', 'right');
+      rr(100, ay + 140, 880, 24, 12); g.fillStyle = '#1B2330'; g.fill();
+      const pg = g.createLinearGradient(100, 0, 100 + 880 * 0.21, 0); pg.addColorStop(0, '#FF7A33'); pg.addColorStop(1, '#F5BE3C');
+      rr(100, ay + 140, 880 * 0.21, 24, 12); g.fillStyle = pg; g.fill();
+      ([['or', '1/33', 'Or'], ['plata', '5/24', 'Plata'], ['bronze', '9/15', 'Bronze']] as const).forEach(([t, n2, l], i) => {
+        const cx = 100 + i * 300; rr(cx, ay + 188, 280, 50, 25); g.fillStyle = '#1B2330'; g.fill();
+        const [m1, m2] = TIER[t]; const gr = g.createRadialGradient(cx + 32, ay + 205, 0, cx + 38, ay + 213, 16); gr.addColorStop(0, m1); gr.addColorStop(1, m2);
+        g.beginPath(); g.arc(cx + 38, ay + 213, 14, 0, Math.PI * 2); g.fillStyle = gr; g.fill();
+        text(n2, cx + 66, ay + 225, '700 32px Barlow', '#F1F4F8', 'left');
+        text(l, cx + 260, ay + 225, '500 30px Barlow', '#8D99AA', 'right');
+      });
+    }, -0.12, 0.09, 48);
+    // 2) grup «Entrenaments»
+    note('Per entrenaments, constància i molt més', 780);
+    const by = 810, bh = 500;
+    card3d(55, by, 970, bh, () => {
+      card2(55, by, 970, bh);
+      rr(95, by + 34, 64, 64, 18); g.fillStyle = 'rgba(245,190,60,.16)'; g.fill(); ico(BOLT, 107, by + 46, 40, '#F5BE3C');
+      text('ENTRENAMENTS', 182, by + 82, '700 46px "Barlow Condensed"', '#F1F4F8', 'left');
+      text('2/8', 985, by + 82, '700 40px "Barlow Condensed"', '#8D99AA', 'right');
+      const names: Array<[string, boolean]> = [['Primer pas', true], ['Deu de deu', true], ['Constant', false], ['Mig centenar', false], ['Centenari', false], ['Llegenda', false], ['Un any entrenant', false], ['Cinc-cents', false]];
+      names.forEach(([n2, ok], i) => {
+        const cx = 55 + 970 / 8 + (i % 4) * (970 / 4), cy = by + 185 + Math.floor(i / 4) * 195;
+        badge(cx, cy, 52, ok ? 'bronze' : null, BOLT);
+        text(n2, cx, cy + 92, ok ? '600 30px Barlow' : '500 30px Barlow', ok ? '#F1F4F8' : '#8D99AA');
+      });
+    }, -0.12, 0.09, 48);
+    // 3) fitxa d'una medalla
+    note('Cada medalla té la seva fitxa', 1400);
+    const cy0 = 1430, ch = 450;
+    card3d(55, cy0, 970, ch, () => {
+      card2(55, cy0, 970, ch);
+      const glow = g.createRadialGradient(540, cy0, 0, 540, cy0, 620); glow.addColorStop(0, 'rgba(205,127,63,.38)'); glow.addColorStop(1, 'rgba(205,127,63,0)');
+      g.save(); rr(55, cy0, 970, ch, 32); g.clip(); g.fillStyle = glow; g.fillRect(55, cy0, 970, ch); g.restore();
+      const mx = 225, my = cy0 + 165;
+      const halo = g.createRadialGradient(mx, my, 60, mx, my, 160); halo.addColorStop(0, 'rgba(205,127,63,.5)'); halo.addColorStop(1, 'rgba(205,127,63,0)');
+      g.fillStyle = halo; g.beginPath(); g.arc(mx, my, 160, 0, Math.PI * 2); g.fill();
+      for (let k = 0; k < 8; k++) { const a2 = (k / 8) * Math.PI * 2 + 0.3; g.beginPath(); g.arc(mx + Math.cos(a2) * 140, my + Math.sin(a2) * 140, k % 2 ? 4 : 6, 0, Math.PI * 2); g.fillStyle = 'rgba(205,138,79,.85)'; g.fill(); }
+      badge(mx, my, 105, 'bronze', FLAME);
+      g.save(); g.beginPath(); g.arc(mx, my, 105, 0, Math.PI * 2); g.clip();
+      const sh2 = g.createLinearGradient(mx - 80, my - 100, mx + 20, my + 60); sh2.addColorStop(0, 'rgba(255,255,255,0)'); sh2.addColorStop(0.5, 'rgba(255,255,255,.35)'); sh2.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = sh2; g.fillRect(mx - 110, my - 110, 220, 220); g.restore();
+      g.save(); g.font = '700 32px Barlow'; (g as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = '4px';
+      text('MEDALLA DE BRONZE', 395, cy0 + 105, '700 32px Barlow', '#D99A62', 'left'); g.restore();
+      text('EN RATXA', 392, cy0 + 205, '800 104px "Barlow Condensed"', '#F1F4F8', 'left');
+      text('5 dies seguits entrenant.', 395, cy0 + 262, '500 36px Barlow', '#DCE2F0', 'left');
+      const facts: Array<[string, string, string]> = [[CAL, '17 de novembre', 'Fa 29 dies'], [TROPHY, '15 de 72', 'medalles aconseguides']];
+      facts.forEach(([d, t1, t2], i) => {
+        const fx = 95 + i * 455, fy = cy0 + 318; rr(fx, fy, 435, 100, 22); g.fillStyle = '#1B2330'; g.fill();
+        ico(d, fx + 26, fy + 28, 44, '#D99A62');
+        text(t1, fx + 92, fy + 44, '700 32px Barlow', '#F1F4F8', 'left');
+        text(t2, fx + 92, fy + 80, '500 28px Barlow', '#8D99AA', 'left');
+      });
+    }, -0.12, 0.09, 48);
   } else if (v === 'vfin') {
     rays(W / 2, 560, 900, 22);
     const halo = g.createRadialGradient(W / 2, 520, 0, W / 2, 520, 520); halo.addColorStop(0, 'rgba(245,190,60,.30)'); halo.addColorStop(0.4, 'rgba(61,107,245,.20)'); halo.addColorStop(1, 'rgba(61,107,245,0)'); g.fillStyle = halo; g.fillRect(0, 0, W, H);
