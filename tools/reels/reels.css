@@ -99,3 +99,26 @@
 #stage.ad .phone { top: 245px; }
 #stage.ad .phone { top: 270px; }
 .ad-intro .intro-sub { margin: -6px 0 6px; font: 700 26px/1 "Barlow Condensed", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #F2B53E; }
+
+/* portada (entrada) més treballada: logo amb resplendor, nom, titular, etiquetes i tres mòbils en ventall a baix */
+.ad-intro { justify-content: flex-start; padding: 0; overflow: hidden; }
+.ad-intro::before { content: ""; position: absolute; left: 50%; top: 40px; width: 520px; height: 520px; margin-left: -260px; border-radius: 50%; background: radial-gradient(circle, rgb(245 190 60 / .22) 0%, rgb(61 107 245 / .18) 38%, rgb(61 107 245 / 0) 70%); }
+.intro-top { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 112px; }
+.ad-intro .intro-top img { width: 132px; height: 132px; border-radius: 31px; box-shadow: 0 0 0 2px rgb(245 190 60 / .55), 0 0 46px rgb(245 190 60 / .35), 0 18px 44px rgb(0 0 0 / .55); }
+.intro-name { margin: 8px 0 0; font: 700 50px/1 "Barlow Condensed", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+.intro-name b { color: #F5BE3C; }
+.intro-rule { display: block; width: 64px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #F5BE3C, #6E93FF); }
+.ad-intro .intro-top h2 { margin: 4px 0 0; font-size: 64px; line-height: .98; text-shadow: 0 6px 24px rgb(0 0 0 / .45); }
+.ad-intro .intro-top h2 em { color: #6E93FF; }
+.intro-chips { display: flex; gap: 8px; margin: 10px 0 0; }
+.intro-chips span { font: 600 16px/1 "Barlow", sans-serif; color: #DCE2F0; padding: 8px 12px; border-radius: 999px; background: rgb(255 255 255 / .07); border: 1px solid rgb(143 174 255 / .3); white-space: nowrap; }
+.intro-fan { position: absolute; left: 0; right: 0; bottom: 0; height: 400px; z-index: 1; }
+.intro-fan::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(10 14 32 / 0) 0%, rgb(8 11 24 / .55) 70%, rgb(8 11 24 / .9) 100%); }
+.mini { position: absolute; bottom: -150px; left: 50%; width: 190px; height: 410px; margin-left: -95px; border-radius: 30px; background: #05070C center 24px / 100% auto no-repeat; border: 8px solid #05070C; box-shadow: 0 0 0 2px #2A3554, 0 24px 60px rgb(0 0 0 / .6), 0 0 60px rgb(61 107 245 / .25); }
+.mini.l { transform: translate(-150px, 40px) rotate(-14deg); opacity: .8; }
+.mini.r { transform: translate(150px, 40px) rotate(14deg); opacity: .8; }
+.mini.c { bottom: -110px; }
+#stage.feed .intro-fan { height: 260px; }
+#stage.feed .intro-top { padding-top: 60px; }
+#stage.ad .intro-top { padding-top: 150px; }
+#stage.ad .intro-fan { display: none; }

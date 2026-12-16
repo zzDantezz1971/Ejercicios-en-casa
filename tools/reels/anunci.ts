@@ -16,7 +16,7 @@ type Video = { intro: string; introSub?: string; play: string; screens: Screen[]
 const VIDEOS: Record<string, Video> = {
   // anuncio general
   anunci: {
-    intro: 'Entrena a casa,<br /><em>en català</em>', play: 'Gratis a Google Play',
+    intro: 'Exercicis a casa,<br /><em>en català</em>', play: 'Gratis a Google Play',
     screens: [
       { ms: 4500, shots: ['home'], k: 'La teva taula', h: 'Tot a punt<br /><em>en un toc</em>', p: 'Obre l’app, prem «Comença» i a entrenar. Sense pensar què toca avui.' },
       { ms: 5000, shots: ['w1', 'w3'], k: 'Entrenament guiat', h: 'Et diu què fer<br /><em>i quan</em>', p: 'Cada exercici en 3D, amb compte enrere i avisos per veu en català.' },
