@@ -1328,14 +1328,13 @@ async function draw() {
     text('274', 56, 430, 'italic 800 300px "Barlow Condensed"', '#F5BE3C', 'left');
     text('EXERCICIS', 56 + wn + 30, 330, '700 96px "Barlow Condensed"', '#FFFFFF', 'left');
     text('GUIATS', 56 + wn + 30, 430, 'italic 800 104px "Barlow Condensed"', '#5B86FF', 'left');
-    const tiles: Array<[string, string, number, number]> = [['sentadilla-con-barra', 'Força', 0.4, -20], ['plancha-frontal', 'Abdominals', 0.3, 0], ['saltos-de-tijera-jumping-jacks', 'Escalfament', 0.5, 0], ['postura-de-la-paloma', 'Estiraments', 0.3, 30], ['el-cien', 'Pilates', 0.3, 20], ['swing-con-pesa-rusa', 'Amb pesa russa', 0.5, 25]];
-    tiles.forEach(([id, lab, t, ang], i) => {
-      const x = 55 + (i % 2) * 495, y = 510 + Math.floor(i / 2) * 395, w = 475, h = 360;
+    const tiles: Array<[string, string, number, number, number?]> = [['sentadilla-con-barra', 'Força', 0.4, -20], ['plancha-frontal', 'Abdominals', 0.3, 0], ['saltos-de-tijera-jumping-jacks', 'Escalfament', 0.5, 0], ['cuadriceps-de-pie', 'Estiraments', 0.2, 150, 0.95], ['el-cien', 'Pilates', 0.3, 20], ['swing-con-pesa-rusa', 'Amb pesa russa', 0.5, 25]];
+    tiles.forEach(([id, lab, t, ang, zm], i) => {
+      const x = 55 + (i % 2) * 495, y = 505 + Math.floor(i / 2) * 395, w = 475, h = 320;
       const ex = CATALOG.get(id); if (!ex) return;
-      fitStage(id, t * new MannequinScene(ex.motion).motion.total, 'effort', x, y, w, h, 1.15, { angle: ang });
-      g.font = '700 38px "Barlow Condensed"'; const lw = g.measureText(lab.toUpperCase()).width + 40;
-      rr(x + 18, y + 18, lw, 56, 28); g.fillStyle = 'rgba(8,11,24,.75)'; g.fill();
-      text(lab.toUpperCase(), x + 18 + lw / 2, y + 58, '700 38px "Barlow Condensed"', '#FFFFFF');
+      fitStage(id, t * new MannequinScene(ex.motion).motion.total, 'effort', x, y, w, h, zm ?? 1.15, { angle: ang });
+      // el nom, a sota del quadre (no tapa en Fit)
+      text(lab.toUpperCase(), x + w / 2, y + h + 44, '700 34px "Barlow Condensed"', '#DCE2F0');
     });
     chips(['Amb material', 'Sense material', 'Per temps o per repeticions'], 1715, 32);
     brand('Tria’ls tu, o deixa que l’app ho faci', 34);
