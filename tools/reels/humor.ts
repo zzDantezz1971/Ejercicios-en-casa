@@ -1749,7 +1749,7 @@ async function draw() {
         text(`${d}`, cx2, cy2 + 10, '800 36px Barlow', '#FFFFFF');
       } else text(`${d}`, cx2, cy2 + 12, '500 34px Barlow', '#F1F4F8');
     }
-    }, -0.13, 0.09, 48);
+    }, -0.12, 0.09, 48);
     // 2) resum del mes (dades reals)
     note('Resum del mes: dies, temps, calories i pols', 1192);
     const sy = 1222, sw2 = 485, sh2 = 138;
@@ -1769,7 +1769,7 @@ async function draw() {
       text(val, ccx - tot / 2 + 68, ccy + 76, '700 58px "Barlow Condensed"', '#F1F4F8', 'left');
       text(lab, ccx, ccy + 118, '500 30px Barlow', '#8D99AA');
     });
-    }, -0.12, -0.1, 48);
+    }, -0.12, 0.09, 48);
     // 3) temps per bloc (dades reals)
     note('Temps per bloc', 1555);
     const by = 1585, bh = 295;
@@ -1792,7 +1792,7 @@ async function draw() {
       if (!m2) { rr(520, yy - 11, 6, 22, 3); g.fillStyle = col; g.fill(); }
       text(t2, 985, yy + 12, '500 32px Barlow', '#8D99AA', 'right');
     });
-    }, -0.12, 0.1, 48);
+    }, -0.12, 0.09, 48);
   } else if (v === 'vmed') {
     for (const [x, y, rad, c] of [[300, 900, 560, '245,190,60'], [900, 800, 520, '233,70,122'], [540, 1500, 600, '139,92,246']] as const) { const gl = g.createRadialGradient(x, y, 0, x, y, rad); gl.addColorStop(0, `rgba(${c},.24)`); gl.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gl; g.fillRect(0, 0, W, H); }
     rays(300, 960, 760, 18);
