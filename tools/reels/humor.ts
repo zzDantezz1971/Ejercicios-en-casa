@@ -1387,6 +1387,24 @@ async function draw() {
     // només l'escenari de l'app amb la habitació (per enganxar-lo a una captura)
     const id = q.get('ex') ?? 'sentadilla-con-barra', ex = CATALOG.get(id)!;
     fitStage(id, num('t', 0) * new MannequinScene(ex.motion).motion.total, 'effort', 0, 0, num('w', 714), num('sh', 1030), num('z', 1), { angle: num('a', 0), room: num('turn', 0) });
+  } else if (v === 'vmix') {
+    // vídeo: barreja de quantitat + 3D
+    kicker('Entrenament guiat en 3D', 120);
+    g.font = 'italic 800 200px "Barlow Condensed"'; const wn = g.measureText('274').width;
+    text('274', 56, 330, 'italic 800 200px "Barlow Condensed"', '#F5BE3C', 'left');
+    text('EXERCICIS', 56 + wn + 24, 262, '700 66px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('GUIATS', 56 + wn + 24, 330, 'italic 800 72px "Barlow Condensed"', '#5B86FF', 'left');
+    text('Jo els faig amb tu, en 3D', 64, 410, '600 44px Barlow', '#DCE2F0', 'left');
+    const tm: Array<[string, string, number, number, number]> = [['saltos-de-tijera-jumping-jacks', 'Escalfament', 0.5, 0, 0.95], ['sentadilla-con-barra', 'Força', 0.4, 25, 1.05], ['plancha-frontal', 'Abdominals', 0.3, 20, 1.02], ['cuadriceps-de-pie', 'Estiraments', 0.2, 150, 0.95]];
+    tm.forEach(([id, lab, t, ang, zm], i) => {
+      const x = 55 + (i % 2) * 495, y = 460 + Math.floor(i / 2) * 565, w = 475, h = 490;
+      const ex = CATALOG.get(id); if (!ex) return;
+      fitStage(id, t * new MannequinScene(ex.motion).motion.total, 'effort', x, y, w, h, zm, { angle: ang, room: 0 });
+      text(lab.toUpperCase(), x + w / 2, y + h + 50, '700 38px "Barlow Condensed"', '#DCE2F0');
+    });
+    chips(['Amb material', 'Sense material'], 1595, 44);
+    chips(['Per temps', 'Per repeticions'], 1693, 44);
+    brand('Jo te’ls ensenyo, tu només copies', 34);
   } else if (v === 'vq') {
     // vídeo: quantitat d'exercicis
     kicker('Tot el que necessites', 120);
