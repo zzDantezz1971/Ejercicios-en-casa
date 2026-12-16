@@ -1692,15 +1692,53 @@ async function draw() {
     g.beginPath(); data.forEach((b2, i) => (i ? g.lineTo(X(i), Y(b2)) : g.moveTo(X(i), Y(b2)))); g.lineTo(X(N - 1), pb); g.lineTo(X(0), pb); g.closePath(); g.fillStyle = 'rgba(255,77,106,.14)'; g.fill();
     g.beginPath(); data.forEach((b2, i) => (i ? g.lineTo(X(i), Y(b2)) : g.moveTo(X(i), Y(b2)))); g.strokeStyle = '#FF4D6A'; g.lineWidth = 4.5; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke();
   } else if (v === 'vhist') {
-    kicker('Historial', 150);
-    titleL('Cada dia', 'compta', 250);
-    text('Calendari, ratxes, temps i calories', 64, 450, '600 44px Barlow', '#DCE2F0', 'left');
-    card('app-h-month.jpg', 520, 560, 470, 5);
-    card('app-hist.jpg', 90, 600, 470, -4);
-    rr(560, 1500, 456, 120, 30); g.fillStyle = 'rgba(8,11,24,.9)'; g.fill(); g.strokeStyle = 'rgba(245,190,60,.6)'; g.lineWidth = 3; g.stroke();
-    flame(625, 1562, 40); text('15 dies a l’octubre', 680, 1580, '700 52px "Barlow Condensed"', '#FFFFFF', 'left');
-    chips(['Calendari', 'Resum del mes', 'Pes i IMC'], 1665, 32);
-    brand('Mira com avances', 40);
+    kicker('Historial', 110);
+    titleL('Cada dia', 'compta', 210);
+    logoTR();
+    const card2 = (x: number, y: number, w: number, h: number) => { rr(x, y, w, h, 32); g.fillStyle = '#141A23'; g.fill(); g.strokeStyle = '#242E3B'; g.lineWidth = 2; g.stroke(); };
+    // calendari d'octubre
+    const kx = 55, ky = 380, kw = 970, kh = 790;
+    card2(kx, ky, kw, kh);
+    text('OCTUBRE DEL 2026', kx + kw / 2, ky + 82, '700 48px "Barlow Condensed"', '#F1F4F8');
+    for (const [ax, d] of [[kx + 60, -1], [kx + kw - 60, 1]] as const) { rr(ax - 30, ky + 38, 60, 60, 16); g.fillStyle = '#1B2330'; g.fill(); g.strokeStyle = '#8D99AA'; g.lineWidth = 4; g.beginPath(); g.moveTo(ax - 6 * d, ky + 54); g.lineTo(ax + 6 * d, ky + 68); g.lineTo(ax - 6 * d, ky + 82); g.stroke(); }
+    const cwc = (kw - 60) / 7, x0 = kx + 30;
+    ['Dl', 'Dt', 'Dc', 'Dj', 'Dv', 'Ds', 'Dg'].forEach((d, i) => text(d, x0 + cwc * (i + 0.5), ky + 160, '700 30px Barlow', '#8D99AA'));
+    const done = new Set([1, 2, 5, 7, 9, 12, 14, 16, 19, 21, 23, 26, 27, 28, 30]);
+    const dots: Record<number, string[]> = {};
+    const pal = ['#FF7A33', '#5B83FF', '#FF5C8D', '#22C7B8'], rd = rnd(5);
+    done.forEach((d) => { dots[d] = pal.filter((_c, i) => i === 0 || i === 3 || rd() > 0.35); });
+    for (let d = 1; d <= 31; d++) {
+      const cell = d - 1 + 3, col = cell % 7, row = Math.floor(cell / 7);
+      const cx2 = x0 + cwc * (col + 0.5), cy2 = ky + 250 + row * 112;
+      if (done.has(d)) {
+        rr(cx2 - 54, cy2 - 46, 108, 96, 24);
+        const gr = g.createLinearGradient(0, cy2 - 46, 0, cy2 + 50); gr.addColorStop(0, '#5B83FF'); gr.addColorStop(1, '#3D5FD6'); g.fillStyle = gr; g.fill();
+        text(`${d}`, cx2, cy2 + 10, '800 40px Barlow', '#FFFFFF');
+        const ds = dots[d]; ds.forEach((c, k) => { g.fillStyle = c; g.strokeStyle = '#FFFFFF'; g.lineWidth = 2.5; g.beginPath(); g.arc(cx2 + (k - (ds.length - 1) / 2) * 18, cy2 + 32, 6, 0, Math.PI * 2); g.fill(); g.stroke(); });
+      } else text(`${d}`, cx2, cy2 + 12, '600 38px Barlow', '#C9D1DE');
+    }
+    // resum del mes
+    const sy = 1205, sh = 200, sw = (970 - 40) / 3;
+    const stats: Array<[string, string, string, string]> = [['15', 'dies', 'Dies entrenats', '#5B83FF'], ['3 h 32', 'min', 'Temps total', '#22C7B8'], ['1.674', 'kcal', 'Calories', '#FF7A33']];
+    stats.forEach(([val, un, lab, col], i) => {
+      const x = 55 + i * (sw + 20); card2(x, sy, sw, sh);
+      rr(x + 26, sy + 28, 54, 8, 4); g.fillStyle = col; g.fill();
+      g.font = '800 60px Barlow'; const vw = g.measureText(val).width;
+      text(val, x + 26, sy + 112, '800 60px Barlow', '#F1F4F8', 'left');
+      text(un, x + 34 + vw, sy + 112, '600 30px Barlow', '#8D99AA', 'left');
+      text(lab, x + 26, sy + 162, '600 30px Barlow', '#8D99AA', 'left');
+    });
+    // temps per bloc
+    const by = 1440, bh = 420; card2(55, by, 970, bh);
+    text('TEMPS PER BLOC', 95, by + 70, '700 40px "Barlow Condensed"', '#F1F4F8', 'left');
+    const bl: Array<[string, string, number, string]> = [['Escalfament', '1 h 00 min', 60, '#FF7A33'], ['Força', '1 h 08 min', 68, '#5B83FF'], ['Abdominals', '51 min', 51, '#FF5C8D'], ['Estiraments', '34 min', 34, '#22C7B8']];
+    bl.forEach(([n2, t2, m2, col], i) => {
+      const yy = by + 140 + i * 72;
+      text(n2, 95, yy + 12, '700 34px Barlow', '#F1F4F8', 'left');
+      rr(380, yy - 10, 440, 22, 11); g.fillStyle = '#1B2330'; g.fill();
+      rr(380, yy - 10, 440 * (m2 / 68), 22, 11); g.fillStyle = col; g.fill();
+      text(t2, 985, yy + 12, '600 30px Barlow', '#8D99AA', 'right');
+    });
   } else if (v === 'vmed') {
     for (const [x, y, rad, c] of [[300, 900, 560, '245,190,60'], [900, 800, 520, '233,70,122'], [540, 1500, 600, '139,92,246']] as const) { const gl = g.createRadialGradient(x, y, 0, x, y, rad); gl.addColorStop(0, `rgba(${c},.24)`); gl.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gl; g.fillRect(0, 0, W, H); }
     rays(300, 960, 760, 18);
