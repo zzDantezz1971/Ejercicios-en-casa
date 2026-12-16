@@ -25,7 +25,7 @@ setLook(FIT_LOOK, () => true);
 const W = 1080, H = Number(new URLSearchParams(location.search).get('h') ?? 1350);
 const out = document.getElementById('out') as HTMLCanvasElement;
 out.height = H;
-const g = out.getContext('2d')!;
+let g = out.getContext('2d')!;
 const glc = document.createElement('canvas');
 const r = new THREE.WebGLRenderer({ canvas: glc, antialias: true, alpha: true, preserveDrawingBuffer: true });
 r.shadowMap.enabled = true;
@@ -1038,6 +1038,34 @@ function titleL(white: string, blue: string, y: number, s1 = 96, s2 = 112) {
 }
 /** Etiqueta groga petita sobre el títol (tema). */
 function kicker(s2: string, y: number) { text(s2.toUpperCase(), 64, y, '700 40px "Barlow Condensed"', '#F5BE3C', 'left'); }
+/**
+ * Recuadre en 3D: dibuixa `draw` (amb coordenades de la pàgina) en una textura i la posa a la cara d'una placa
+ * amb gruix, una mica inclinada en perspectiva i amb ombra sobre el fons.
+ */
+function card3d(x: number, y: number, w: number, h: number, draw: () => void, rx = -0.08, ry = 0.06, depth = 30) {
+  const K = 2, c2 = document.createElement('canvas'); c2.width = w * K; c2.height = h * K;
+  const main = g; g = c2.getContext('2d')!; g.scale(K, K); g.translate(-x, -y); draw(); g = main;
+  const tex = new THREE.CanvasTexture(c2); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; tex.repeat.set(1 / w, 1 / h);
+  const rad = 32, sh = new THREE.Shape();
+  sh.moveTo(rad, 0); sh.lineTo(w - rad, 0); sh.quadraticCurveTo(w, 0, w, rad); sh.lineTo(w, h - rad); sh.quadraticCurveTo(w, h, w - rad, h);
+  sh.lineTo(rad, h); sh.quadraticCurveTo(0, h, 0, h - rad); sh.lineTo(0, rad); sh.quadraticCurveTo(0, 0, rad, 0);
+  const geo = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: true, bevelThickness: 4, bevelSize: 3, bevelSegments: 3, curveSegments: 16 });
+  geo.translate(-w / 2, -h / 2, -depth);
+  const front = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
+  const side = new THREE.MeshStandardMaterial({ color: '#2B3A63', roughness: 0.35, metalness: 0.5, envMapIntensity: 1.2 });
+  const m = new THREE.Mesh(geo, [front, side]); m.rotation.set(rx, ry, 0);
+  const sc = new THREE.Scene(); sc.environment = studioEnv(); sc.add(m);
+  sc.add(new THREE.HemisphereLight(0xffffff, 0x223355, 1.2));
+  const dl = new THREE.DirectionalLight(0xffffff, 2.2); dl.position.set(-300, 600, 500); sc.add(dl);
+  const pad = 70, W2 = w + pad * 2, H2 = h + pad * 2, fov = 22;
+  const cam = new THREE.PerspectiveCamera(fov, W2 / H2, 10, 20000);
+  const dist = (H2 / 2) / Math.tan((fov * Math.PI) / 360);
+  cam.position.set(0, 0, dist); cam.lookAt(0, 0, 0);
+  r.setSize(W2 * K, H2 * K, false); r.setClearColor(0x000000, 0); r.render(sc, cam);
+  g.save(); g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 50; g.shadowOffsetY = 28;
+  g.drawImage(glc, x - pad, y - pad, W2, H2); g.restore();
+  geo.dispose(); tex.dispose();
+}
 /** Logo i «KASA FIT» a dalt a la dreta. */
 function logoTR() {
   const ls = 74; g.font = '700 46px "Barlow Condensed"'; const tw = g.measureText('KASA FIT').width, kw = g.measureText('KASA ').width;
@@ -1702,6 +1730,7 @@ async function draw() {
     // 1) calendari de novembre (dades reals)
     note('Els dies que entrenes queden marcats', 400);
     const kx = 55, ky = 430, kw = 970, kh = 700;
+    card3d(kx, ky, kw, kh, () => {
     card2(kx, ky, kw, kh);
     text('NOVEMBRE DEL 2026', kx + kw / 2, ky + 78, '700 46px "Barlow Condensed"', '#F1F4F8');
     for (const [ax, d] of [[kx + 62, -1], [kx + kw - 62, 1]] as const) { rr(ax - 32, ky + 30, 64, 64, 18); g.strokeStyle = '#242E3B'; g.lineWidth = 2; g.stroke(); g.strokeStyle = '#F1F4F8'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(ax - 6 * d, ky + 48); g.lineTo(ax + 6 * d, ky + 62); g.lineTo(ax - 6 * d, ky + 76); g.stroke(); }
@@ -1714,14 +1743,18 @@ async function draw() {
       const cx2 = x0 + cwc * (col + 0.5), cy2 = ky + 220 + row * 88;
       if (d < 1) { text(`${25 + cell + 1}`, cx2, cy2 + 12, '500 34px Barlow', '#6B7686'); continue; }
       if (done.has(d)) {
+        rr(cx2 - 54, cy2 - 34, 108, 80, 22); g.fillStyle = '#1E2766'; g.fill();
         rr(cx2 - 54, cy2 - 40, 108, 80, 22);
-        const gr = g.createLinearGradient(cx2 - 54, cy2 - 40, cx2 + 54, cy2 + 40); gr.addColorStop(0, '#5B70D6'); gr.addColorStop(1, '#3445A8'); g.fillStyle = gr; g.fill();
-        text(`${d}`, cx2, cy2 + 12, '800 36px Barlow', '#FFFFFF');
+        const gr = g.createLinearGradient(cx2 - 54, cy2 - 40, cx2 + 54, cy2 + 40); gr.addColorStop(0, '#6B80E6'); gr.addColorStop(1, '#3445A8'); g.fillStyle = gr; g.fill();
+        text(`${d}`, cx2, cy2 + 10, '800 36px Barlow', '#FFFFFF');
       } else text(`${d}`, cx2, cy2 + 12, '500 34px Barlow', '#F1F4F8');
     }
+    }, -0.13, 0.09, 48);
     // 2) resum del mes (dades reals)
     note('Resum del mes: dies, temps, calories i pols', 1192);
-    const sy = 1222, sw2 = 485, sh2 = 138; card2(55, sy, 970, sh2 * 2);
+    const sy = 1222, sw2 = 485, sh2 = 138;
+    card3d(55, sy, 970, sh2 * 2, () => {
+    card2(55, sy, 970, sh2 * 2);
     g.strokeStyle = '#242E3B'; g.lineWidth = 2; g.beginPath(); g.moveTo(55 + sw2, sy + 14); g.lineTo(55 + sw2, sy + sh2 * 2 - 14); g.moveTo(69, sy + sh2); g.lineTo(1011, sy + sh2); g.stroke();
     const st: Array<[string, string, string, boolean, string]> = [
       ['19', 'Dies entrenats', '#FF7A33', false, 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],
@@ -1736,9 +1769,12 @@ async function draw() {
       text(val, ccx - tot / 2 + 68, ccy + 76, '700 58px "Barlow Condensed"', '#F1F4F8', 'left');
       text(lab, ccx, ccy + 118, '500 30px Barlow', '#8D99AA');
     });
+    }, -0.12, -0.1, 48);
     // 3) temps per bloc (dades reals)
     note('Temps per bloc', 1555);
-    const by = 1585, bh = 295; card2(55, by, 970, bh);
+    const by = 1585, bh = 295;
+    card3d(55, by, 970, bh, () => {
+    card2(55, by, 970, bh);
     const SEC: Record<string, Array<[string, number]>> = {
       warm: [['M12 2.5c1.2 3.6 6 5.6 6 11a6 6 0 0 1-12 0c0-2.9 1.4-4.8 3-6.1.1 2.3 1.2 3.7 2.9 4C11 8.8 10.9 5.6 12 2.5z', 0.95], ['M12 11.5c.6 1.7 3 2.7 3 5.2a3 3 0 0 1-6 0c0-1.4.7-2.3 1.5-3 .1 1 .6 1.7 1.4 1.9-.4-1.3-.4-2.8.1-4.1z', 0.45]],
       weights: [['M2.5 9.2a1 1 0 0 1 1-1h1.4v7.6H3.5a1 1 0 0 1-1-1z M19.1 8.2h1.4a1 1 0 0 1 1 1v5.6a1 1 0 0 1-1 1h-1.4z', 0.55], ['M5.6 5.5h2.2a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5.6a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1z M16.2 5.5h2.2a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-2.2a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1z', 0.95], ['M8.8 11h6.4v2H8.8z', 0.8]],
@@ -1756,6 +1792,7 @@ async function draw() {
       if (!m2) { rr(520, yy - 11, 6, 22, 3); g.fillStyle = col; g.fill(); }
       text(t2, 985, yy + 12, '500 32px Barlow', '#8D99AA', 'right');
     });
+    }, -0.12, 0.1, 48);
   } else if (v === 'vmed') {
     for (const [x, y, rad, c] of [[300, 900, 560, '245,190,60'], [900, 800, 520, '233,70,122'], [540, 1500, 600, '139,92,246']] as const) { const gl = g.createRadialGradient(x, y, 0, x, y, rad); gl.addColorStop(0, `rgba(${c},.24)`); gl.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gl; g.fillRect(0, 0, W, H); }
     rays(300, 960, 760, 18);
