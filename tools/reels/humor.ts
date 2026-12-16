@@ -1402,9 +1402,14 @@ async function draw() {
       fitStage(id, t * new MannequinScene(ex.motion).motion.total, 'effort', x, y, w, h, zm, { angle: ang, room: 0 });
       text(lab.toUpperCase(), x + w / 2, y + h + 52, '700 46px "Barlow Condensed"', '#DCE2F0');
     });
-    chips(['Amb material', 'Sense material'], 1572, 48);
-    chips(['Per temps', 'Per repeticions'], 1676, 48);
-    brand('', 38);
+    chips(['Amb material', 'Sense material'], 1650, 48);
+    chips(['Per temps', 'Per repeticions'], 1760, 48);
+    // logo a dalt a la dreta
+    { const ls = 74; g.font = '700 46px "Barlow Condensed"'; const tw = g.measureText('KASA FIT').width, kw = g.measureText('KASA ').width;
+      const lx = W - 64 - tw - 20 - ls, ly = 52;
+      g.save(); rr(lx, ly, ls, ls, 18); g.clip(); g.drawImage(logo, lx, ly, ls, ls); g.restore();
+      text('KASA', lx + ls + 20, ly + ls - 14, '700 46px "Barlow Condensed"', '#FFFFFF', 'left');
+      text('FIT', lx + ls + 20 + kw, ly + ls - 14, '700 46px "Barlow Condensed"', '#F5BE3C', 'left'); }
   } else if (v === 'vq') {
     // vídeo: quantitat d'exercicis
     kicker('Tot el que necessites', 120);
