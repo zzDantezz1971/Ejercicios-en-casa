@@ -1410,15 +1410,144 @@ async function draw() {
     titleL('Faig cada exercici', 'amb tu, en 3D', 250);
     const tot = (id: string) => new MannequinScene(CATALOG.get(id)!.motion).motion.total;
     const lab = (s2: string, x: number, y: number, al: CanvasTextAlign = 'center') => text(s2, x, y, '700 46px "Barlow Condensed"', '#FFFFFF', al);
-    fitStage('sentadilla-con-barra', 0.4 * tot('sentadilla-con-barra'), 'effort', 55, 430, 475, 520, 1.2, { angle: 25 });
+    const t4: Array<[string, string, number, number, number]> = [['sentadilla-con-barra', 'Esquat amb barra', 0.4, 25, 1.05], ['press-de-banca-con-mancuernas', 'Press de banca', 0, 0, 1.1], ['flexiones', 'Flexions', 0.3, -35, 1.0], ['swing-con-pesa-rusa', 'Balanceig amb pesa', 0.5, 25, 1.0]];
+    t4.forEach(([id, l2, t, ang, zm], i) => {
+      const x = 55 + (i % 2) * 495, y = 430 + Math.floor(i / 2) * 650, w = 475, h = 540;
+      fitStage(id, t * tot(id), 'effort', x, y, w, h, zm, { angle: ang, room: 0 });
+      lab(l2, x + w / 2, y + h + 58);
+    });
+    brand('Jo te’ls ensenyo, tu només copies', 42);
+  } else if (v === 'fit4') {
+    // fons més alegre: tocs rosa, verd i lila
+    for (const [x, y, rad, c] of [[100, 300, 520, '236,72,153'], [1000, 500, 520, '34,160,107'], [540, 1200, 600, '139,92,246'], [980, 80, 400, '245,190,60']] as const) {
+      const gl = g.createRadialGradient(x, y, 0, x, y, rad); gl.addColorStop(0, `rgba(${c},.30)`); gl.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gl; g.fillRect(0, 0, W, H);
+    }
+    confetti(150, 31, [0, 0, W, H - 130], [[60, 40, 960, 230], [40, 1060, 1000, 140]]);
+    for (const [x, y, len, ang, col] of [[-20, 120, 190, 0.3, '#E9467A'], [1100, 330, 210, 3.35, '#F5BE3C'], [-20, 1010, 200, -0.15, '#4CD38A'], [900, 1015, 200, 3.3, '#5B86FF'], [330, 18, 180, 0.08, '#8B5CF6'], [600, 22, 160, -0.1, '#FF7FA8']] as const) streamer(x, y, len, ang, col);
+    title('Fes-me', 'a la teva manera', 140);
+    const looks = [
+      FIT_LOOK,
+      { body: 'woman', skin: '#F6D3BC', hair: 'ponytail', hairColor: '#B5482A', shirt: '#EC4899', shorts: '#1E2633', shoe: '#F3F5F8', top: 'tank', bottom: 'leggings', glasses: 'none', beard: 'none' },
+      { skin: '#EBBE9B', hair: 'short', hairColor: '#3B2A20', beard: 'full', shirt: '#22A06B', shorts: '#3A4555', shoe: '#F2A516', top: 'tee', bottom: 'shorts', glasses: 'normal' },
+      { body: 'woman', skin: '#6B4430', hair: 'bun', hairColor: '#141010', shirt: '#8B5CF6', shorts: '#1E2633', shoe: '#14B8A6', top: 'long', bottom: 'leggings', glasses: 'none', beard: 'none', headband: 'sport' },
+    ] as const;
+    const ts = [0.5, 0.25, 0.5, 0.25];
+    looks.forEach((lk, i) => {
+      setLook(lk as Parameters<typeof setLook>[0], () => true);
+      fitFree('saltos-de-tijera-jumping-jacks', ts[i], 'happy', 5 + i * 250, 290, 320, 780, num('z', 1.48), { shadowY: num('shy', 590), shadowW: 80, glow: ['rgba(91,134,255,.30)', 'rgba(236,72,153,.28)', 'rgba(34,160,107,.28)', 'rgba(139,92,246,.30)'][i] });
+    });
+    setLook(FIT_LOOK, () => true);
+    text('Pell · Cabell · Barba · Ulleres · Roba · Colors', W / 2, 1100, '600 54px Barlow', '#FFFFFF');
+    text('Algunes opcions són prémium', W / 2, 1160, '500 36px Barlow', '#AEB8D6');
+    brand('Tria com vols que sigui', 48);
+  } else if (v === 'fit5') {
+    for (const [x, y, rad, c] of [[300, 600, 560, '245,190,60'], [900, 500, 520, '233,70,122'], [540, 1250, 600, '139,92,246']] as const) {
+      const gl = g.createRadialGradient(x, y, 0, x, y, rad); gl.addColorStop(0, `rgba(${c},.26)`); gl.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gl; g.fillRect(0, 0, W, H);
+    }
+    rays(300, 620, 700, 18);
+    confetti(120, 41, [0, 0, W, H - 140], [[60, 20, 960, 230], [30, 1050, 1020, 150]]);
+    title('Et motivo', 'cada dia', 110);
+    // en Fit, saltant d'alegria (a l'aire: l'ombra queda més avall i petita)
+    fitFree('sentadilla-con-salto', num('t', 0.5), 'happy', 20, 130, 560, 1000, num('z', 1.45), { pre: tuck, scale: num('k', 1.15), angle: num('ang', 40), glow: 'rgba(245,190,60,.25)', dx: num('dx', -75), dy: num('dy', 40) });
+    g.beginPath(); g.ellipse(252, num('shy', 1048), 110, 15, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(0,0,0,.3)'; g.fill();
+    for (const [a2, b2, s2] of [[120, 420, 24], [520, 330, 18], [90, 820, 16], [600, 980, 20], [1010, 300, 18]]) sparkle(a2, b2, s2);
+    medalReal(num('gx', 810), num('gy', 490), 330, 'gold', ['#E9467A', '#FFFFFF', '#E9467A'], -0.25, 0.08);
+    medalReal(num('sx', 680), num('sy', 830), 230, 'silver', ['#3D6BF5', '#FFFFFF', '#3D6BF5'], 0.3, -0.12);
+    medalReal(num('bx', 940), num('by', 850), 230, 'bronze', ['#22A06B', '#F5BE3C', '#22A06B'], -0.35, 0.14);
+    // a baix: 72 medalles i la ratxa
+    g.font = 'italic 800 150px "Barlow Condensed"'; const w72 = g.measureText('72').width;
+    text('72', 64, 1178, 'italic 800 150px "Barlow Condensed"', '#F5BE3C', 'left');
+    text('MEDALLES', 64 + w72 + 18, 1118, '700 52px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('PER GUANYAR', 64 + w72 + 18, 1172, '700 52px "Barlow Condensed"', '#FFFFFF', 'left');
+    rr(600, 1066, 416, 116, 30); g.fillStyle = 'rgba(8,11,24,.88)'; g.fill(); g.strokeStyle = 'rgba(245,190,60,.6)'; g.lineWidth = 3; g.stroke();
+    flame(660, 1126, 38);
+    text('Ratxa de 12 dies', 712, 1142, '700 50px "Barlow Condensed"', '#FFFFFF', 'left');
+    brand('Cada dia compta', 44);
+  } else if (v === 'fit6') {
+    confetti(num('cn', 260), 61, [0, 0, W, H - 140], [[150, 40, 780, 220], [540, 250, 500, 110], [370, 1095, 340, 95], [num('ax0', 330), num('ay0', 300), num('aw0', 330), num('ah0', 330)]], num('ck', 0.5));
+    curls(num('sn', 70), 63, [0, 0, W, H - 140], [[150, 40, 780, 220], [540, 250, 500, 110], [370, 1095, 340, 95], [num('ax0', 330), num('ay0', 300), num('aw0', 330), num('ah0', 330)]]);
+    title('Jo ja he', 'entrenat!', 130);
+    const t6 = 0;
+    let fsc: MannequinScene | undefined;
+    fitFree('mesa-invertida', t6, 'happy', num('fx', 0), num('fy', 260), W, num('fh', 860), num('z', 1.1), { angle: num('ang', 30), pre: restPose, over: () => {
+      // tres gotes de suor: front, templa i galta
+      const cam = fsc!.camera, hd = partsOf(fsc!).head.position;
+      const px = (p: THREE.Vector3): [number, number] => { const v = p.clone().project(cam); return [num('fx', 0) + num('dx', 40) + (v.x + 1) / 2 * W, num('fy', 260) + num('dy', -25) + (1 - v.y) / 2 * num('fh', 860)]; };
+      const [hx, hy] = px(hd);
+      for (const [ox, oy, sz] of [[num('s1x', 24), num('s1y', -41), 18], [num('s2x', -22), num('s2y', -24), 17], [num('s3x', 7), num('s3y', 25), 15]] as const) sweat(hx + ox, hy + oy, sz);
+    }, dx: num('dx', 40), dy: num('dy', -25), noMat: 'mat', extra: (sc) => {
+      fsc = sc;
+      towel3d(sc, t6);
+      // les mans, sense ombra pròpia a terra (si no semblen surar)
+      const pa = partsOf(sc) as unknown as Record<string, THREE.Object3D>;
+      for (const k of Object.keys(pa)) if (/^(palm|fing\d|thumb|wrist)[LR]$/.test(k)) pa[k].castShadow = false;
+      const J = joints3d(sc, t6);
+      bottle3d(sc, t6, new THREE.Vector3(J.pel.x + num('bx', 8), 0, J.pel.z + num('bz', 44)), q.get('bc') ?? '#E9467A');
+    } });
+    speech(num('sbx', 800), num('sby', 310), 'I tu, quan comences?', 54, '#FFFFFF', '#141B33', num('stx', 620), num('sty', 400));
+    pill('Enllaç a la bio', W / 2, 1110, '#F5BE3C', '#141B33', 50);
+    brand('Descarrega-la a Google Play', 40);
+  } else if (v === 'set1') {
+    // Rutines de la setmana (14-20 de desembre), 1/3: portada
+    confetti(60, 71, [0, 0, W, H - 140], [[100, 40, 880, 420], [200, 470, 680, 120]], 0.6);
+    title('Rutines de', 'la setmana', 170);
+    pill('14–20 DE DESEMBRE', W / 2, 330, '#F5BE3C', '#141B33', 46);
+    fitFree(q.get('ex') ?? 'saltos-de-tijera-jumping-jacks', num('t', 0.5), 'happy', 0, num('fy', 420), W, num('fh', 640), num('z', 1.0), { noMat: 'mat', angle: q.get('ang') === null ? undefined : num('ang', 0) });
+    speech(num('bx', 230), num('by', 560), 'Sense material', 44, '#FFFFFF', '#141B33', num('btx', 360), num('bty', 640));
+    speech(num('cx', 830), num('cy', 640), 'Amb manuelles', 44, '#5B86FF', '#FFFFFF', num('ctx', 720), num('cty', 720));
+    text('DUES RUTINES NOVES', W / 2, 1110, '700 62px "Barlow Condensed"', '#FFFFFF');
+    text('cada dilluns', W / 2, 1168, 'italic 600 44px Barlow', '#F5BE3C');
+    brand('Kasa Fit · Prèmium');
+  } else if (v === 'set2') {
+    // 2/3: la de sense material
+    text('SENSE MATERIAL', 64, 170, 'italic 800 120px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('Cos sencer en 15 minuts', 64, 240, '600 48px Barlow', '#F5BE3C', 'left');
+    card('setmana-1', 180, 290, 720, -2);
+    fitFree(q.get('ex') ?? 'zancada-atras', num('t', 0.75), 'happy', 0, num('fy', 830), W, num('fh', 380), num('z', 1.25), { noMat: 'mat', angle: num('ang', -30), dx: num('dx', 0), dy: num('dy', -35) });
+    brand('Taules › Taules fetes');
+  } else if (v === 'set3') {
+    // 3/3: la de manuelles
+    text('AMB MANUELLES', 64, 170, 'italic 800 120px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('Si en tens, l’app te la marca «Per a tu»', 64, 240, '600 44px Barlow', '#F5BE3C', 'left');
+    card('setmana-0', 64, 320, 660, 2);
+    fitFree(q.get('ex') ?? 'curl-de-biceps', num('t', 0.5), 'happy', num('fx', 640), num('fy', 520), num('fw', 440), num('fh', 690), num('z', 1.35), { noMat: 'mat' });
+    brand('Descarrega-la a Google Play', 40);
+  } else if (v === 'stage') {
+    // només l'escenari de l'app amb la habitació (per enganxar-lo a una captura)
+    const id = q.get('ex') ?? 'sentadilla-con-barra', ex = CATALOG.get(id)!;
+    fitStage(id, num('t', 0) * new MannequinScene(ex.motion).motion.total, 'effort', 0, 0, num('w', 714), num('sh', 1030), num('z', 1), { angle: num('a', 0), room: num('turn', 0) });
+  } else if (v === 'vq') {
+    // vídeo: quantitat d'exercicis
+    kicker('Tot el que necessites', 120);
+    g.font = 'italic 800 200px "Barlow Condensed"'; const wn = g.measureText('274').width;
+    text('274', 56, 330, 'italic 800 200px "Barlow Condensed"', '#F5BE3C', 'left');
+    text('EXERCICIS', 56 + wn + 24, 262, '700 66px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('GUIATS', 56 + wn + 24, 330, 'italic 800 72px "Barlow Condensed"', '#5B86FF', 'left');
+    const tiles: Array<[string, string, number, number, number?]> = [['saltos-de-tijera-jumping-jacks', 'Escalfament', 0.5, 0, 0.95], ['sentadilla-con-barra', 'Força', 0.4, -20, 1.0], ['plancha-frontal', 'Abdominals', 0.3, 20, 1.02], ['cuadriceps-de-pie', 'Estiraments', 0.2, 150, 0.95]];
+    tiles.forEach(([id, lab, t, ang, zm], i) => {
+      const x = 55 + (i % 2) * 495, y = 385 + Math.floor(i / 2) * 575, w = 475, h = 505;
+      const ex = CATALOG.get(id); if (!ex) return;
+      fitStage(id, t * new MannequinScene(ex.motion).motion.total, 'effort', x, y, w, h, zm ?? 1.15, { angle: ang, room: 0 });
+      // el nom, a sota del quadre (no tapa en Fit)
+      text(lab.toUpperCase(), x + w / 2, y + h + 50, '700 38px "Barlow Condensed"', '#DCE2F0');
+    });
+    chips(['Amb material', 'Sense material'], 1560, 48);
+    chips(['Per temps', 'Per repeticions'], 1668, 48);
+    brand('Tria’ls tu, o deixa que l’app ho faci', 34);
+  } else if (v === 'v3d') {
+    kicker('Entrenament guiat', 150);
+    titleL('Faig cada exercici', 'amb tu, en 3D', 250);
+    const tot = (id: string) => new MannequinScene(CATALOG.get(id)!.motion).motion.total;
+    const lab = (s2: string, x: number, y: number, al: CanvasTextAlign = 'center') => text(s2, x, y, '700 46px "Barlow Condensed"', '#FFFFFF', al);
+    fitStage('sentadilla-con-barra', 0.4 * tot('sentadilla-con-barra'), 'effort', 55, 430, 475, 520, 1.2, { angle: 25, room: 0 });
     lab('Esquat amb barra', 55 + 237, 1010);
-    fitStage('press-de-banca-con-mancuernas', 0, 'effort', 550, 430, 475, 520, 1.25, {});
+    fitStage('press-de-banca-con-mancuernas', 0, 'effort', 550, 430, 475, 520, 1.25, { room: 0 });
     lab('Press de banca', 550 + 237, 1010);
-    fitStage('flexiones', 0.3 * tot('flexiones'), 'effort', 55, 1060, 970, 300, 0.88, { noMat: 'mat', scale: 1.3, dy: -118, dx: -100 });
+    fitStage('flexiones', 0.3 * tot('flexiones'), 'effort', 55, 1060, 970, 300, 0.88, { noMat: 'mat', scale: 1.3, dy: -118, dx: -100, room: 0 });
     lab('Flexions', 100, 1225, 'left');
-    fitStage('swing-con-pesa-rusa', 0.5 * tot('swing-con-pesa-rusa'), 'effort', 55, 1390, 475, 300, 1.25, { angle: 25 });
+    fitStage('swing-con-pesa-rusa', 0.5 * tot('swing-con-pesa-rusa'), 'effort', 55, 1390, 475, 300, 1.25, { angle: 25, room: 0 });
     lab('Balanceig', 55 + 237, 1740);
-    fitStage('plancha-lateral', 0.3 * tot('plancha-lateral'), 'effort', 550, 1390, 475, 300, 1.0, {});
+    fitStage('plancha-lateral', 0.3 * tot('plancha-lateral'), 'effort', 550, 1390, 475, 300, 1.0, { room: 0 });
     lab('Planxa lateral', 550 + 237, 1740);
     brand('Jo te’ls ensenyo, tu només copies', 40);
   } else if (v === 'vrel') {
