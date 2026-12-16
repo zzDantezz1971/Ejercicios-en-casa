@@ -1037,6 +1037,14 @@ function titleL(white: string, blue: string, y: number, s1 = 96, s2 = 112) {
 }
 /** Etiqueta groga petita sobre el títol (tema). */
 function kicker(s2: string, y: number) { text(s2.toUpperCase(), 64, y, '700 40px "Barlow Condensed"', '#F5BE3C', 'left'); }
+/** Logo i «KASA FIT» a dalt a la dreta. */
+function logoTR() {
+  const ls = 74; g.font = '700 46px "Barlow Condensed"'; const tw = g.measureText('KASA FIT').width, kw = g.measureText('KASA ').width;
+  const lx = W - 64 - tw - 20 - ls, ly = 52;
+  g.save(); rr(lx, ly, ls, ls, 18); g.clip(); g.drawImage(logo, lx, ly, ls, ls); g.restore();
+  text('KASA', lx + ls + 20, ly + ls - 14, '700 46px "Barlow Condensed"', '#FFFFFF', 'left');
+  text('FIT', lx + ls + 20 + kw, ly + ls - 14, '700 46px "Barlow Condensed"', '#F5BE3C', 'left');
+}
 /** Rellotge intel·ligent dibuixat, amb el pols. */
 function watch(cx: number, cy: number, s: number, bpm: string) {
   g.save();
@@ -1059,7 +1067,7 @@ function watch(cx: number, cy: number, s: number, bpm: string) {
   text(bpm, cx + 22 * s, cy + 22 * s, `italic 800 ${120 * s}px "Barlow Condensed"`, '#FFFFFF');
   text('bpm', cx + 22 * s, cy + 70 * s, `600 ${30 * s}px Barlow`, '#AEB8D6');
   g.strokeStyle = '#E9467A'; g.lineWidth = 5 * s; g.lineJoin = 'round'; g.beginPath();
-  const y0 = cy + 118 * s, pts = [[-110, 0], [-60, 0], [-40, -30], [-20, 30], [0, -55], [20, 25], [40, 0], [110, 0]];
+  const y0 = cy + 130 * s, pts = [[-110, 0], [-60, 0], [-40, -22], [-20, 22], [0, -42], [20, 18], [40, 0], [110, 0]];
   pts.forEach(([a, b], i) => (i ? g.lineTo(cx + a * s, y0 + b * s) : g.moveTo(cx + a * s, y0 + b * s))); g.stroke();
   g.restore();
 }
@@ -1404,12 +1412,7 @@ async function draw() {
     });
     chips(['Amb material', 'Sense material'], 1650, 48);
     chips(['Per temps', 'Per repeticions'], 1760, 48);
-    // logo a dalt a la dreta
-    { const ls = 74; g.font = '700 46px "Barlow Condensed"'; const tw = g.measureText('KASA FIT').width, kw = g.measureText('KASA ').width;
-      const lx = W - 64 - tw - 20 - ls, ly = 52;
-      g.save(); rr(lx, ly, ls, ls, 18); g.clip(); g.drawImage(logo, lx, ly, ls, ls); g.restore();
-      text('KASA', lx + ls + 20, ly + ls - 14, '700 46px "Barlow Condensed"', '#FFFFFF', 'left');
-      text('FIT', lx + ls + 20 + kw, ly + ls - 14, '700 46px "Barlow Condensed"', '#F5BE3C', 'left'); }
+    logoTR();
   } else if (v === 'vq') {
     // vídeo: quantitat d'exercicis
     kicker('Tot el que necessites', 120);
@@ -1575,13 +1578,14 @@ async function draw() {
     brand('Jo te’ls ensenyo, tu només copies', 40);
   } else if (v === 'vrel') {
     for (const [x, y, rad, c] of [[820, 900, 560, '233,70,122'], [200, 1500, 600, '61,107,245']] as const) { const gl = g.createRadialGradient(x, y, 0, x, y, rad); gl.addColorStop(0, `rgba(${c},.22)`); gl.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gl; g.fillRect(0, 0, W, H); }
-    kicker('Rellotge i pulsòmetre', 150);
-    titleL('Connecta el teu', 'rellotge', 250);
-    text('Veus el pols mentre entrenes', 64, 450, '600 44px Barlow', '#DCE2F0', 'left');
-    card('app-cf-watch.jpg', 60, 560, 440, -4);
-    watch(num('wx', 760), num('wy', 1010), 1.15, '142');
-    chips(['Bluetooth', 'Rellotges', 'Pulsòmetres de pit'], 1560, 34);
-    brand('Entrena al teu ritme', 40);
+    kicker('Rellotge i pulsòmetre', 110);
+    titleL('Connecta el teu', 'rellotge', 210);
+    text('Veus el pols mentre entrenes', 64, 420, '700 52px Barlow', '#FFFFFF', 'left');
+    card('app-cf-watch.jpg', 56, 510, 470, -4);
+    watch(num('wx', 785), num('wy', 1000), 1.22, '142');
+    chips(['Bluetooth', 'Rellotges'], 1650, 48);
+    chips(['Pulsòmetres de pit'], 1760, 48);
+    logoTR();
   } else if (v === 'vhist') {
     kicker('Historial', 150);
     titleL('Cada dia', 'compta', 250);
