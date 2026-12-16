@@ -876,10 +876,10 @@ function headphones3d(sc: MannequinScene) {
   }
 }
 /** Micròfon d'estudi amb peu i ones de so. */
-function micro(cx: number, top: number, s: number) {
+function micro(cx: number, top: number, s: number, stand = 330, waves = true) {
   g.save(); g.lineCap = 'round';
   // ones
-  for (let k = 1; k <= 3; k++) {
+  for (let k = 1; k <= (waves ? 3 : 0); k++) {
     g.strokeStyle = `rgba(245,190,60,${0.9 - k * 0.22})`; g.lineWidth = 9 * s;
     for (const d of [-1, 1]) { g.beginPath(); g.arc(cx, top + 120 * s, (95 + k * 48) * s, d < 0 ? Math.PI * 0.78 : -Math.PI * 0.22, d < 0 ? Math.PI * 1.22 : Math.PI * 0.22); g.stroke(); }
   }
@@ -897,9 +897,62 @@ function micro(cx: number, top: number, s: number) {
   // forquilla i peu
   g.strokeStyle = '#2A3352'; g.lineWidth = 14 * s;
   g.beginPath(); g.moveTo(cx - mw / 2 - 18 * s, top + mh * 0.45); g.quadraticCurveTo(cx - mw / 2 - 18 * s, top + mh + 50 * s, cx, top + mh + 50 * s); g.quadraticCurveTo(cx + mw / 2 + 18 * s, top + mh + 50 * s, cx + mw / 2 + 18 * s, top + mh * 0.45); g.stroke();
-  g.lineWidth = 16 * s; g.beginPath(); g.moveTo(cx, top + mh + 50 * s); g.lineTo(cx, top + mh + 330 * s); g.stroke();
-  g.beginPath(); g.ellipse(cx, top + mh + 340 * s, 110 * s, 22 * s, 0, 0, Math.PI * 2); g.fillStyle = '#2A3352'; g.fill();
+  g.lineWidth = 16 * s; g.beginPath(); g.moveTo(cx, top + mh + 50 * s); g.lineTo(cx, top + mh + stand * s); g.stroke();
+  g.beginPath(); g.ellipse(cx, top + mh + (stand + 10) * s, 110 * s, 22 * s, 0, 0, Math.PI * 2); g.fillStyle = '#2A3352'; g.fill();
   g.restore();
+}
+/** Rètol lluminós «ON AIR». */
+function onAir(x: number, y: number) {
+  g.save();
+  g.shadowColor = 'rgba(255,60,80,.9)'; g.shadowBlur = 50;
+  rr(x, y, 250, 92, 20); g.fillStyle = '#E5304A'; g.fill();
+  g.shadowBlur = 0;
+  g.lineWidth = 5; g.strokeStyle = '#FF8A98'; rr(x + 8, y + 8, 234, 76, 14); g.stroke();
+  g.restore();
+  text('ON AIR', x + 125, y + 64, '700 58px "Barlow Condensed"', '#FFFFFF');
+}
+/** Dial de ràdio amb l'agulla a una freqüència. */
+function dial(x: number, y: number, w: number, f: number) {
+  rr(x, y, w, 96, 18); g.fillStyle = 'rgba(8,11,24,.6)'; g.fill();
+  g.strokeStyle = 'rgba(143,174,255,.35)'; g.lineWidth = 2; rr(x, y, w, 96, 18); g.stroke();
+  const x0 = x + 34, x1 = x + w - 34, fx = (v: number) => x0 + (v - 88) / 20 * (x1 - x0);
+  for (let v = 88; v <= 108; v += 0.5) {
+    const big = v % 2 === 0;
+    g.strokeStyle = big ? '#DCE2F0' : 'rgba(220,226,240,.45)'; g.lineWidth = big ? 3 : 2;
+    g.beginPath(); g.moveTo(fx(v), y + 18); g.lineTo(fx(v), y + (big ? 46 : 36)); g.stroke();
+    if (big && v % 4 === 0 && Math.abs(v - f) > 2) text(String(v), fx(v), y + 80, '600 24px Barlow', '#AEB8D6');
+  }
+  g.save(); g.shadowColor = 'rgba(255,60,80,.9)'; g.shadowBlur = 16;
+  g.strokeStyle = '#FF4D63'; g.lineWidth = 6; g.beginPath(); g.moveTo(fx(f), y + 10); g.lineTo(fx(f), y + 86); g.stroke(); g.restore();
+}
+/** Barres d'equalitzador al fons. */
+function equalizer(x: number, y: number, w: number, h: number, n: number, seed: number) {
+  const R = rnd(seed), bw = w / n;
+  for (let i = 0; i < n; i++) {
+    const bh = h * (0.25 + 0.75 * Math.abs(Math.sin(i * 0.45)) * (0.6 + 0.4 * R()));
+    const gr = g.createLinearGradient(0, y + h - bh, 0, y + h);
+    gr.addColorStop(0, 'rgba(91,134,255,.32)'); gr.addColorStop(1, 'rgba(91,134,255,.03)');
+    rr(x + i * bw + 4, y + h - bh, bw - 8, bh, 6); g.fillStyle = gr; g.fill();
+  }
+}
+/** Taula d'estudi de ràdio, amb una petita mesa de mescles. */
+function desk(y: number) {
+  const top = g.createLinearGradient(0, y, 0, y + 40);
+  top.addColorStop(0, '#3A4A80'); top.addColorStop(1, '#26356E');
+  g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 30; g.shadowOffsetY = -6;
+  g.beginPath(); g.moveTo(-20, y + 40); g.lineTo(40, y); g.lineTo(W - 40, y); g.lineTo(W + 20, y + 40); g.closePath(); g.fillStyle = top; g.fill();
+  g.restore();
+  const fr = g.createLinearGradient(0, y + 40, 0, H);
+  fr.addColorStop(0, '#16204A'); fr.addColorStop(1, '#080B18');
+  g.fillStyle = fr; g.fillRect(0, y + 40, W, H - y - 40);
+  g.fillStyle = 'rgba(143,174,255,.35)'; g.fillRect(0, y + 40, W, 3);
+  // mesa de mescles
+  const mx = num('mxx', 450), my = y + 4;
+  rr(mx, my - 26, 300, 34, 8); g.fillStyle = '#0E1530'; g.fill();
+  for (let k = 0; k < 8; k++) {
+    g.fillStyle = 'rgba(220,226,240,.25)'; g.fillRect(mx + 22 + k * 36, my - 20, 4, 22);
+    rr(mx + 14 + k * 36, my - 20 + ((k * 7) % 16), 20, 8, 3); g.fillStyle = ['#F5BE3C', '#5B86FF', '#E9467A', '#4CD38A'][k % 4]; g.fill();
+  }
 }
 const v = new URLSearchParams(location.search).get('v') ?? 'dilluns';
 const q = new URLSearchParams(location.search);
@@ -1207,18 +1260,27 @@ async function draw() {
     fitFree(q.get('ex') ?? 'curl-de-biceps', num('t', 0.5), 'happy', num('fx', 640), num('fy', 520), num('fw', 440), num('fh', 690), num('z', 1.35), { noMat: 'mat' });
     brand('Descarrega-la a Google Play', 40);
   } else if (v === 'radio') {
-    // Kasa Fit a Ràdio Maricel: en Fit amb auriculars saludant, i un micro
-    confetti(34, 47, [0, 0, W, H - 140], [[40, 40, 1000, 520], [40, 560, 520, 640], [480, 520, 600, 760]], 0.6);
-    pill('● A LA RÀDIO', num('lx', 250), 70, '#F5BE3C', '#141B33', 46);
-    text('KASA FIT,', 64, 300, '700 92px "Barlow Condensed"', '#FFFFFF', 'left');
-    text('A RÀDIO MARICEL', 64, 410, 'italic 800 115px "Barlow Condensed"', '#5B86FF', 'left');
-    text('Una app per fer exercici a casa', 64, 480, '600 40px Barlow', '#DCE2F0', 'left');
-    text('i en català, des de Sitges', 64, 532, '600 40px Barlow', '#DCE2F0', 'left');
-    micro(num('mx', 250), num('my', 640), num('ms', 0.9));
-    fitFree('saltos-de-tijera-jumping-jacks', 0, 'happy', num('fx', 470), num('fy', 540), num('fw', 600), num('fh', 660), num('z', 1.25), {
-      pre: wave, extra: headphones3d, angle: num('ang', -18), shadowY: num('shy', 618), shadowW: 120,
+    // Kasa Fit a Ràdio Maricel (Sitges): estudi de ràdio, en Fit amb auriculars darrere la taula
+    const dy = num('dk', 1010);
+    equalizer(0, num('eqy', 640), W, 380, 26, 9);
+    pill('● A LA RÀDIO', 214, 64, '#F5BE3C', '#141B33', 44);
+    onAir(num('ox', 766), 60);
+    text('KASA FIT A', 64, 262, '700 92px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('RÀDIO MARICEL', 64, 380, 'italic 800 128px "Barlow Condensed"', '#5B86FF', 'left');
+    text('SITGES', 64, 470, 'italic 800 88px "Barlow Condensed"', '#F5BE3C', 'left');
+    g.font = 'italic 800 88px "Barlow Condensed"';
+    const sw = g.measureText('SITGES').width;
+    text('· 107.8 FM', 64 + sw + 18, 468, '700 60px "Barlow Condensed"', '#DCE2F0', 'left');
+    dial(64, num('dly', 510), 560, 107.8);
+    fitFree('saltos-de-tijera-jumping-jacks', 0, 'happy', num('fx', 500), num('fy', 600), num('fw', 600), num('fh', 860), num('z', 1.45), {
+      pre: wave, extra: headphones3d, angle: num('ang', -18),
     });
-    brand('Escolta l’entrevista · enllaç a la bio', 36);
+    desk(dy);
+    micro(num('mx', 330), dy - 330, 0.8, 150, true);
+    speech(num('bx', 860), num('by', 520), 'Bon dia, Sitges!', 46, '#FFFFFF', '#141B33', num('btx', 900), num('bty', 640));
+    text('Una app per fer exercici a casa,', W / 2, dy + 120, '600 40px Barlow', '#FFFFFF');
+    text('pensada en català des del primer dia', W / 2, dy + 172, '600 40px Barlow', '#FFFFFF');
+    brand('Escolta l’entrevista · enllaç a la bio', 34);
   } else if (v === 'setw') {
     // Rutines de la setmana en una sola imatge: les dues targetes de l'app i en Fit al costat
     confetti(40, 81, [0, 0, W, H - 140], [[40, 40, 1000, 280], [40, 300, 620, 920]], 0.6);
