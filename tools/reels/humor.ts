@@ -1696,48 +1696,65 @@ async function draw() {
     titleL('Cada dia', 'compta', 210);
     logoTR();
     const card2 = (x: number, y: number, w: number, h: number) => { rr(x, y, w, h, 32); g.fillStyle = '#141A23'; g.fill(); g.strokeStyle = '#242E3B'; g.lineWidth = 2; g.stroke(); };
-    // calendari d'octubre
-    const kx = 55, ky = 380, kw = 970, kh = 790;
+    // icona de l'app (camins SVG de 24×24)
+    const ico = (d: string, x: number, y: number, sz: number, col: string, fill = false, alpha = 1) => { g.save(); g.translate(x, y); g.scale(sz / 24, sz / 24); g.globalAlpha = alpha; const p2 = new Path2D(d); if (fill) { g.fillStyle = col; g.fill(p2); } else { g.strokeStyle = col; g.lineWidth = 2; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(p2); } g.restore(); };
+    const note = (t: string, y: number) => text(t, 64, y, '600 36px Barlow', '#DCE2F0', 'left');
+    // 1) calendari de novembre (dades reals)
+    note('Els dies que entrenes queden marcats', 400);
+    const kx = 55, ky = 430, kw = 970, kh = 700;
     card2(kx, ky, kw, kh);
-    text('OCTUBRE DEL 2026', kx + kw / 2, ky + 82, '700 48px "Barlow Condensed"', '#F1F4F8');
-    for (const [ax, d] of [[kx + 60, -1], [kx + kw - 60, 1]] as const) { rr(ax - 30, ky + 38, 60, 60, 16); g.fillStyle = '#1B2330'; g.fill(); g.strokeStyle = '#8D99AA'; g.lineWidth = 4; g.beginPath(); g.moveTo(ax - 6 * d, ky + 54); g.lineTo(ax + 6 * d, ky + 68); g.lineTo(ax - 6 * d, ky + 82); g.stroke(); }
+    text('NOVEMBRE DEL 2026', kx + kw / 2, ky + 78, '700 46px "Barlow Condensed"', '#F1F4F8');
+    for (const [ax, d] of [[kx + 62, -1], [kx + kw - 62, 1]] as const) { rr(ax - 32, ky + 30, 64, 64, 18); g.strokeStyle = '#242E3B'; g.lineWidth = 2; g.stroke(); g.strokeStyle = '#F1F4F8'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(ax - 6 * d, ky + 48); g.lineTo(ax + 6 * d, ky + 62); g.lineTo(ax - 6 * d, ky + 76); g.stroke(); }
     const cwc = (kw - 60) / 7, x0 = kx + 30;
-    ['Dl', 'Dt', 'Dc', 'Dj', 'Dv', 'Ds', 'Dg'].forEach((d, i) => text(d, x0 + cwc * (i + 0.5), ky + 160, '700 30px Barlow', '#8D99AA'));
-    const done = new Set([1, 2, 5, 7, 9, 12, 14, 16, 19, 21, 23, 26, 27, 28, 30]);
-    const dots: Record<number, string[]> = {};
-    const pal = ['#FF7A33', '#5B83FF', '#FF5C8D', '#22C7B8'], rd = rnd(5);
-    done.forEach((d) => { dots[d] = pal.filter((_c, i) => i === 0 || i === 3 || rd() > 0.35); });
-    for (let d = 1; d <= 31; d++) {
-      const cell = d - 1 + 3, col = cell % 7, row = Math.floor(cell / 7);
-      const cx2 = x0 + cwc * (col + 0.5), cy2 = ky + 250 + row * 112;
+    ['Dl', 'Dt', 'Dc', 'Dj', 'Dv', 'Ds', 'Dg'].forEach((d, i) => text(d, x0 + cwc * (i + 0.5), ky + 145, '700 28px Barlow', '#8D99AA'));
+    const done = new Set([4, 5, 6, 7, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 23, 24, 25, 26, 27]);
+    // l'1 de novembre del 2026 és diumenge: la primera fila comença amb 26-31 d'octubre
+    for (let cell = 0; cell < 36; cell++) {
+      const col = cell % 7, row = Math.floor(cell / 7), d = cell - 5;
+      const cx2 = x0 + cwc * (col + 0.5), cy2 = ky + 220 + row * 88;
+      if (d < 1) { text(`${25 + cell + 1}`, cx2, cy2 + 12, '500 34px Barlow', '#6B7686'); continue; }
       if (done.has(d)) {
-        rr(cx2 - 54, cy2 - 46, 108, 96, 24);
-        const gr = g.createLinearGradient(0, cy2 - 46, 0, cy2 + 50); gr.addColorStop(0, '#5B83FF'); gr.addColorStop(1, '#3D5FD6'); g.fillStyle = gr; g.fill();
-        text(`${d}`, cx2, cy2 + 10, '800 40px Barlow', '#FFFFFF');
-        const ds = dots[d]; ds.forEach((c, k) => { g.fillStyle = c; g.strokeStyle = '#FFFFFF'; g.lineWidth = 2.5; g.beginPath(); g.arc(cx2 + (k - (ds.length - 1) / 2) * 18, cy2 + 32, 6, 0, Math.PI * 2); g.fill(); g.stroke(); });
-      } else text(`${d}`, cx2, cy2 + 12, '600 38px Barlow', '#C9D1DE');
+        rr(cx2 - 54, cy2 - 40, 108, 80, 22);
+        const gr = g.createLinearGradient(cx2 - 54, cy2 - 40, cx2 + 54, cy2 + 40); gr.addColorStop(0, '#5B70D6'); gr.addColorStop(1, '#3445A8'); g.fillStyle = gr; g.fill();
+        text(`${d}`, cx2, cy2 + 12, '800 36px Barlow', '#FFFFFF');
+      } else text(`${d}`, cx2, cy2 + 12, '500 34px Barlow', '#F1F4F8');
     }
-    // resum del mes
-    const sy = 1205, sh = 200, sw = (970 - 40) / 3;
-    const stats: Array<[string, string, string, string]> = [['15', 'dies', 'Dies entrenats', '#5B83FF'], ['3 h 32', 'min', 'Temps total', '#22C7B8'], ['1.674', 'kcal', 'Calories', '#FF7A33']];
-    stats.forEach(([val, un, lab, col], i) => {
-      const x = 55 + i * (sw + 20); card2(x, sy, sw, sh);
-      rr(x + 26, sy + 28, 54, 8, 4); g.fillStyle = col; g.fill();
-      g.font = '800 60px Barlow'; const vw = g.measureText(val).width;
-      text(val, x + 26, sy + 112, '800 60px Barlow', '#F1F4F8', 'left');
-      text(un, x + 34 + vw, sy + 112, '600 30px Barlow', '#8D99AA', 'left');
-      text(lab, x + 26, sy + 162, '600 30px Barlow', '#8D99AA', 'left');
+    // 2) resum del mes (dades reals)
+    note('Resum del mes: dies, temps, calories i pols', 1192);
+    const sy = 1222, sw2 = 485, sh2 = 138; card2(55, sy, 970, sh2 * 2);
+    g.strokeStyle = '#242E3B'; g.lineWidth = 2; g.beginPath(); g.moveTo(55 + sw2, sy + 14); g.lineTo(55 + sw2, sy + sh2 * 2 - 14); g.moveTo(69, sy + sh2); g.lineTo(1011, sy + sh2); g.stroke();
+    const st: Array<[string, string, string, boolean, string]> = [
+      ['19', 'Dies entrenats', '#FF7A33', false, 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],
+      ['10 h 39 min', 'En total', '#F5BE3C', false, 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2'],
+      ['4.860', 'Kcal', '#8FA0E8', false, 'M12 3c.8 3 4.5 5 4.5 9.5a4.5 4.5 0 0 1-9 0c0-2.2 1-3.6 2.2-4.6.1 1.8 1 2.9 2.3 3.1-.6-2.7-.8-5.2 0-8z'],
+      ['103', 'Ppm de mitjana', '#E5484D', true, 'M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z'],
+    ];
+    st.forEach(([val, lab, col, fill, d], i) => {
+      const ccx = 55 + (i % 2) * sw2 + sw2 / 2, ccy = sy + Math.floor(i / 2) * sh2;
+      g.font = '700 58px "Barlow Condensed"'; const vw = g.measureText(val).width, tot = 52 + 16 + vw;
+      ico(d, ccx - tot / 2, ccy + 30, 52, col, fill);
+      text(val, ccx - tot / 2 + 68, ccy + 76, '700 58px "Barlow Condensed"', '#F1F4F8', 'left');
+      text(lab, ccx, ccy + 118, '500 30px Barlow', '#8D99AA');
     });
-    // temps per bloc
-    const by = 1440, bh = 420; card2(55, by, 970, bh);
-    text('TEMPS PER BLOC', 95, by + 70, '700 40px "Barlow Condensed"', '#F1F4F8', 'left');
-    const bl: Array<[string, string, number, string]> = [['Escalfament', '1 h 00 min', 60, '#FF7A33'], ['Força', '1 h 08 min', 68, '#5B83FF'], ['Abdominals', '51 min', 51, '#FF5C8D'], ['Estiraments', '34 min', 34, '#22C7B8']];
-    bl.forEach(([n2, t2, m2, col], i) => {
-      const yy = by + 140 + i * 72;
-      text(n2, 95, yy + 12, '700 34px Barlow', '#F1F4F8', 'left');
-      rr(380, yy - 10, 440, 22, 11); g.fillStyle = '#1B2330'; g.fill();
-      rr(380, yy - 10, 440 * (m2 / 68), 22, 11); g.fillStyle = col; g.fill();
-      text(t2, 985, yy + 12, '600 30px Barlow', '#8D99AA', 'right');
+    // 3) temps per bloc (dades reals)
+    note('Temps per bloc', 1555);
+    const by = 1585, bh = 295; card2(55, by, 970, bh);
+    const SEC: Record<string, Array<[string, number]>> = {
+      warm: [['M12 2.5c1.2 3.6 6 5.6 6 11a6 6 0 0 1-12 0c0-2.9 1.4-4.8 3-6.1.1 2.3 1.2 3.7 2.9 4C11 8.8 10.9 5.6 12 2.5z', 0.95], ['M12 11.5c.6 1.7 3 2.7 3 5.2a3 3 0 0 1-6 0c0-1.4.7-2.3 1.5-3 .1 1 .6 1.7 1.4 1.9-.4-1.3-.4-2.8.1-4.1z', 0.45]],
+      weights: [['M2.5 9.2a1 1 0 0 1 1-1h1.4v7.6H3.5a1 1 0 0 1-1-1z M19.1 8.2h1.4a1 1 0 0 1 1 1v5.6a1 1 0 0 1-1 1h-1.4z', 0.55], ['M5.6 5.5h2.2a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5.6a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1z M16.2 5.5h2.2a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-2.2a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1z', 0.95], ['M8.8 11h6.4v2H8.8z', 0.8]],
+      abs: [['M7 4.5c2.8-1.3 7.2-1.3 10 0l.8 9.5c-.3 3.4-2.4 5.9-5.8 6.6-3.4-.7-5.5-3.2-5.8-6.6z', 0.35], ['M9.2 6.6h2.3v2.6H9.2zM12.5 6.6h2.3v2.6h-2.3zM9.2 10.2h2.3v2.6H9.2zM12.5 10.2h2.3v2.6h-2.3zM9.6 13.8h1.9v2.8c-.8-.4-1.5-1.3-1.9-2.8zM12.5 13.8h1.9c-.4 1.5-1.1 2.4-1.9 2.8z', 0.95]],
+      stretch: [['M12 2.6a2 2 0 1 1 0 4 2 2 0 0 1 0-4z', 0.95], ['M3.6 8.6c.2-.7.9-1 1.6-.8l6.8 1.7 6.8-1.7c.7-.2 1.4.1 1.6.8.2.7-.2 1.4-.9 1.6l-5.3 1.6v3.4l3.4 5.4c.4.6.2 1.4-.4 1.8-.6.4-1.4.2-1.8-.4L12 16.9l-3.4 5.1c-.4.6-1.2.8-1.8.4-.6-.4-.8-1.2-.4-1.8l3.4-5.4v-3.4L4.5 10.2c-.7-.2-1.1-.9-.9-1.6z', 0.9]],
+    };
+    const bl: Array<[string, string, string, number, string]> = [['warm', 'Escalfament', '46 min', 46, '#FF7A33'], ['weights', 'Força', '2 h 25 min', 145, '#5B83FF'], ['abs', 'Abdominals', '—', 0, '#FF5C8D'], ['stretch', 'Estiraments', '7 h 28 min', 448, '#22C7B8']];
+    bl.forEach(([k2, n2, t2, m2, col], i) => {
+      const yy = by + 62 + i * 60;
+      rr(90, yy - 26, 52, 52, 14); g.fillStyle = col + '2E'; g.fill();
+      SEC[k2].forEach(([d, al]) => ico(d, 100, yy - 16, 32, col, true, al));
+      text(n2, 165, yy + 12, '700 34px Barlow', '#F1F4F8', 'left');
+      rr(520, yy - 11, 290, 22, 11); g.fillStyle = '#1B2330'; g.fill();
+      rr(520, yy - 11, Math.max(22, 290 * (m2 / 448)), 22, 11); g.fillStyle = m2 ? col : '#1B2330'; g.fill();
+      if (!m2) { rr(520, yy - 11, 6, 22, 3); g.fillStyle = col; g.fill(); }
+      text(t2, 985, yy + 12, '500 32px Barlow', '#8D99AA', 'right');
     });
   } else if (v === 'vmed') {
     for (const [x, y, rad, c] of [[300, 900, 560, '245,190,60'], [900, 800, 520, '233,70,122'], [540, 1500, 600, '139,92,246']] as const) { const gl = g.createRadialGradient(x, y, 0, x, y, rad); gl.addColorStop(0, `rgba(${c},.24)`); gl.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gl; g.fillRect(0, 0, W, H); }
