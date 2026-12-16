@@ -1383,6 +1383,10 @@ async function draw() {
     card('setmana-0', 64, 320, 660, 2);
     fitFree(q.get('ex') ?? 'curl-de-biceps', num('t', 0.5), 'happy', num('fx', 640), num('fy', 520), num('fw', 440), num('fh', 690), num('z', 1.35), { noMat: 'mat' });
     brand('Descarrega-la a Google Play', 40);
+  } else if (v === 'stage') {
+    // només l'escenari de l'app amb la habitació (per enganxar-lo a una captura)
+    const id = q.get('ex') ?? 'sentadilla-con-barra', ex = CATALOG.get(id)!;
+    fitStage(id, num('t', 0) * new MannequinScene(ex.motion).motion.total, 'effort', 0, 0, num('w', 714), num('sh', 1030), num('z', 1), { angle: num('a', 0), room: num('turn', 0) });
   } else if (v === 'vq') {
     // vídeo: quantitat d'exercicis
     kicker('Tot el que necessites', 120);
