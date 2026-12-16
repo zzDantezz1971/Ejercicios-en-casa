@@ -1330,14 +1330,14 @@ async function draw() {
     text('GUIATS', 56 + wn + 24, 330, 'italic 800 72px "Barlow Condensed"', '#5B86FF', 'left');
     const tiles: Array<[string, string, number, number, number?]> = [['saltos-de-tijera-jumping-jacks', 'Escalfament', 0.5, 0, 0.95], ['sentadilla-con-barra', 'Força', 0.4, -20, 1.0], ['plancha-frontal', 'Abdominals', 0.3, 20, 1.02], ['cuadriceps-de-pie', 'Estiraments', 0.2, 150, 0.95]];
     tiles.forEach(([id, lab, t, ang, zm], i) => {
-      const x = 55 + (i % 2) * 495, y = 385 + Math.floor(i / 2) * 590, w = 475, h = 520;
+      const x = 55 + (i % 2) * 495, y = 385 + Math.floor(i / 2) * 575, w = 475, h = 505;
       const ex = CATALOG.get(id); if (!ex) return;
       fitStage(id, t * new MannequinScene(ex.motion).motion.total, 'effort', x, y, w, h, zm ?? 1.15, { angle: ang });
       // el nom, a sota del quadre (no tapa en Fit)
       text(lab.toUpperCase(), x + w / 2, y + h + 50, '700 38px "Barlow Condensed"', '#DCE2F0');
     });
-    chips(['Amb material', 'Sense material'], 1588, 42);
-    chips(['Per temps o per repeticions'], 1680, 42);
+    chips(['Amb material', 'Sense material'], 1560, 48);
+    chips(['Per temps', 'Per repeticions'], 1668, 48);
     brand('Tria’ls tu, o deixa que l’app ho faci', 34);
   } else if (v === 'v3d') {
     kicker('Entrenament guiat', 150);
