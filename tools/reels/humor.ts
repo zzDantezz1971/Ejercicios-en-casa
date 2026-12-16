@@ -859,6 +859,48 @@ function medal3d(cx: number, cy: number, size: number, color: string, ribbon: st
   text(num2, cx, cy + size * 0.13, `800 italic ${Math.round(size * 0.36)}px "Barlow Condensed"`, 'rgba(70,40,0,.55)');
 }
 
+/** Auriculars 3D al cap d'en Fit (arc per sobre i dos auriculars a les orelles). */
+function headphones3d(sc: MannequinScene) {
+  const { c, up, lat } = headAxes(sc), R = num('hr', 10.6);
+  const dark = new THREE.MeshStandardMaterial({ color: '#1B2030', roughness: 0.35, metalness: 0.5 });
+  const band = new THREE.Mesh(new THREE.TorusGeometry(R, 1.15, 14, 48, Math.PI), dark);
+  band.position.copy(c).addScaledVector(up, num('hu', 1));
+  // el semicercle del torus va de +X a -X passant per +Y: s'alinea amb (lat, up)
+  band.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(lat, up, lat.clone().cross(up)));
+  sc.scene.add(band);
+  for (const sgn of [-1, 1]) {
+    const cup = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 3, 28), new THREE.MeshStandardMaterial({ color: '#F5BE3C', roughness: 0.4, metalness: 0.2 }));
+    cup.position.copy(c).addScaledVector(lat, sgn * R).addScaledVector(up, num('hu', 1) - 1.5);
+    cup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), lat);
+    sc.scene.add(cup);
+  }
+}
+/** Micròfon d'estudi amb peu i ones de so. */
+function micro(cx: number, top: number, s: number) {
+  g.save(); g.lineCap = 'round';
+  // ones
+  for (let k = 1; k <= 3; k++) {
+    g.strokeStyle = `rgba(245,190,60,${0.9 - k * 0.22})`; g.lineWidth = 9 * s;
+    for (const d of [-1, 1]) { g.beginPath(); g.arc(cx, top + 120 * s, (95 + k * 48) * s, d < 0 ? Math.PI * 0.78 : -Math.PI * 0.22, d < 0 ? Math.PI * 1.22 : Math.PI * 0.22); g.stroke(); }
+  }
+  // cos del micro
+  const mw = 120 * s, mh = 230 * s;
+  const gr = g.createLinearGradient(cx - mw / 2, 0, cx + mw / 2, 0);
+  gr.addColorStop(0, '#5E6A8A'); gr.addColorStop(0.45, '#E4E9F5'); gr.addColorStop(1, '#4A5470');
+  rr(cx - mw / 2, top, mw, mh, mw / 2); g.fillStyle = gr; g.fill();
+  g.save(); rr(cx - mw / 2, top, mw, mh * 0.62, mw / 2); g.clip();
+  g.strokeStyle = 'rgba(20,27,51,.45)'; g.lineWidth = 3 * s;
+  for (let y = top + 14 * s; y < top + mh * 0.62; y += 16 * s) { g.beginPath(); g.moveTo(cx - mw / 2, y); g.lineTo(cx + mw / 2, y); g.stroke(); }
+  for (let x = cx - mw / 2 + 14 * s; x < cx + mw / 2; x += 16 * s) { g.beginPath(); g.moveTo(x, top); g.lineTo(x, top + mh * 0.62); g.stroke(); }
+  g.restore();
+  rr(cx - mw / 2 - 4 * s, top + mh * 0.6, mw + 8 * s, 20 * s, 8 * s); g.fillStyle = '#F5BE3C'; g.fill();
+  // forquilla i peu
+  g.strokeStyle = '#2A3352'; g.lineWidth = 14 * s;
+  g.beginPath(); g.moveTo(cx - mw / 2 - 18 * s, top + mh * 0.45); g.quadraticCurveTo(cx - mw / 2 - 18 * s, top + mh + 50 * s, cx, top + mh + 50 * s); g.quadraticCurveTo(cx + mw / 2 + 18 * s, top + mh + 50 * s, cx + mw / 2 + 18 * s, top + mh * 0.45); g.stroke();
+  g.lineWidth = 16 * s; g.beginPath(); g.moveTo(cx, top + mh + 50 * s); g.lineTo(cx, top + mh + 330 * s); g.stroke();
+  g.beginPath(); g.ellipse(cx, top + mh + 340 * s, 110 * s, 22 * s, 0, 0, Math.PI * 2); g.fillStyle = '#2A3352'; g.fill();
+  g.restore();
+}
 const v = new URLSearchParams(location.search).get('v') ?? 'dilluns';
 const q = new URLSearchParams(location.search);
 const num = (k: string, d: number) => Number(q.get(k) ?? d);
@@ -1164,6 +1206,19 @@ async function draw() {
     card('setmana-0', 64, 320, 660, 2);
     fitFree(q.get('ex') ?? 'curl-de-biceps', num('t', 0.5), 'happy', num('fx', 640), num('fy', 520), num('fw', 440), num('fh', 690), num('z', 1.35), { noMat: 'mat' });
     brand('Descarrega-la a Google Play', 40);
+  } else if (v === 'radio') {
+    // Kasa Fit a Ràdio Maricel: en Fit amb auriculars saludant, i un micro
+    confetti(34, 47, [0, 0, W, H - 140], [[40, 40, 1000, 520], [40, 560, 520, 640], [480, 520, 600, 760]], 0.6);
+    pill('● A LA RÀDIO', num('lx', 250), 70, '#F5BE3C', '#141B33', 46);
+    text('KASA FIT,', 64, 300, '700 92px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('A RÀDIO MARICEL', 64, 410, 'italic 800 115px "Barlow Condensed"', '#5B86FF', 'left');
+    text('Una app per fer exercici a casa', 64, 480, '600 40px Barlow', '#DCE2F0', 'left');
+    text('i en català, des de Sitges', 64, 532, '600 40px Barlow', '#DCE2F0', 'left');
+    micro(num('mx', 250), num('my', 640), num('ms', 0.9));
+    fitFree('saltos-de-tijera-jumping-jacks', 0, 'happy', num('fx', 470), num('fy', 540), num('fw', 600), num('fh', 660), num('z', 1.25), {
+      pre: wave, extra: headphones3d, angle: num('ang', -18), shadowY: num('shy', 618), shadowW: 120,
+    });
+    brand('Escolta l’entrevista · enllaç a la bio', 36);
   } else if (v === 'setw') {
     // Rutines de la setmana en una sola imatge: les dues targetes de l'app i en Fit al costat
     confetti(40, 81, [0, 0, W, H - 140], [[40, 40, 1000, 280], [40, 300, 620, 920]], 0.6);
