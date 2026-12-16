@@ -1323,20 +1323,21 @@ async function draw() {
     brand('Descarrega-la a Google Play', 40);
   } else if (v === 'vq') {
     // vídeo: quantitat d'exercicis
-    kicker('Tot el que necessites', 150);
-    g.font = 'italic 800 300px "Barlow Condensed"'; const wn = g.measureText('274').width;
-    text('274', 56, 430, 'italic 800 300px "Barlow Condensed"', '#F5BE3C', 'left');
-    text('EXERCICIS', 56 + wn + 30, 330, '700 96px "Barlow Condensed"', '#FFFFFF', 'left');
-    text('GUIATS', 56 + wn + 30, 430, 'italic 800 104px "Barlow Condensed"', '#5B86FF', 'left');
+    kicker('Tot el que necessites', 120);
+    g.font = 'italic 800 200px "Barlow Condensed"'; const wn = g.measureText('274').width;
+    text('274', 56, 330, 'italic 800 200px "Barlow Condensed"', '#F5BE3C', 'left');
+    text('EXERCICIS', 56 + wn + 24, 262, '700 66px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('GUIATS', 56 + wn + 24, 330, 'italic 800 72px "Barlow Condensed"', '#5B86FF', 'left');
     const tiles: Array<[string, string, number, number, number?]> = [['saltos-de-tijera-jumping-jacks', 'Escalfament', 0.5, 0, 0.95], ['sentadilla-con-barra', 'Força', 0.4, -20, 1.0], ['plancha-frontal', 'Abdominals', 0.3, 20, 1.02], ['cuadriceps-de-pie', 'Estiraments', 0.2, 150, 0.95]];
     tiles.forEach(([id, lab, t, ang, zm], i) => {
-      const x = 55 + (i % 2) * 495, y = 505 + Math.floor(i / 2) * 600, w = 475, h = 520;
+      const x = 55 + (i % 2) * 495, y = 385 + Math.floor(i / 2) * 590, w = 475, h = 520;
       const ex = CATALOG.get(id); if (!ex) return;
       fitStage(id, t * new MannequinScene(ex.motion).motion.total, 'effort', x, y, w, h, zm ?? 1.15, { angle: ang });
       // el nom, a sota del quadre (no tapa en Fit)
       text(lab.toUpperCase(), x + w / 2, y + h + 50, '700 38px "Barlow Condensed"', '#DCE2F0');
     });
-    chips(['Amb material', 'Sense material', 'Per temps o per repeticions'], 1715, 32);
+    chips(['Amb material', 'Sense material'], 1588, 42);
+    chips(['Per temps o per repeticions'], 1680, 42);
     brand('Tria’ls tu, o deixa que l’app ho faci', 34);
   } else if (v === 'v3d') {
     kicker('Entrenament guiat', 150);
