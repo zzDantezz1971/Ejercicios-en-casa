@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js';
 import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import helvetikerBold from './assets/fonts/helvetiker_bold.typeface.json'; // three ja no porta les fonts (des de la 0.18x): còpia de three 0.170
 import { CATALOG } from '../../src/data/catalog';
 import { MannequinScene, to3D, type Mood } from '../../src/figure/Mannequin';
@@ -1045,6 +1046,46 @@ function logoTR() {
   text('KASA', lx + ls + 20, ly + ls - 14, '700 46px "Barlow Condensed"', '#FFFFFF', 'left');
   text('FIT', lx + ls + 20 + kw, ly + ls - 14, '700 46px "Barlow Condensed"', '#F5BE3C', 'left');
 }
+/** Rellotge intel·ligent en 3D: caixa d'alumini amb reflexos, vidre, corona, corretja de silicona i la pantalla amb el pols. */
+function watch3d(cx: number, cy: number, w: number, h: number, bpm: string) {
+  // pantalla (textura)
+  const tc = document.createElement('canvas'); tc.width = 520; tc.height = 640; const x = tc.getContext('2d')!;
+  x.fillStyle = '#000'; x.beginPath(); x.roundRect(0, 0, 520, 640, 70); x.fill();
+  x.textAlign = 'right'; x.fillStyle = '#FFFFFF'; x.font = '600 40px Barlow'; x.fillText('18:34', 470, 78);
+  x.textAlign = 'left'; x.fillStyle = '#FF4D6A'; x.font = '700 38px "Barlow Condensed"'; x.fillText('PULSACIONS', 52, 78);
+  const hx = 104, hy = 250, hs = 40; x.fillStyle = '#FF2D55'; x.beginPath(); x.moveTo(hx, hy + hs * 0.9); x.bezierCurveTo(hx - hs * 1.6, hy - hs * 0.2, hx - hs * 0.6, hy - hs * 1.3, hx, hy - hs * 0.4); x.bezierCurveTo(hx + hs * 0.6, hy - hs * 1.3, hx + hs * 1.6, hy - hs * 0.2, hx, hy + hs * 0.9); x.fill();
+  x.fillStyle = '#FFFFFF'; x.font = 'italic 800 200px "Barlow Condensed"'; x.fillText(bpm, 178, 320);
+  x.fillStyle = '#9AA3B5'; x.font = '600 44px Barlow'; x.fillText('ppm', 186, 384);
+  x.strokeStyle = '#FF2D55'; x.lineWidth = 9; x.lineJoin = 'round'; x.lineCap = 'round'; x.beginPath();
+  const ek = [[40, 0], [150, 0], [180, -40], [210, 40], [245, -110], [280, 60], [310, 0], [480, 0]];
+  ek.forEach(([a, b], i) => (i ? x.lineTo(a, 520 + b) : x.moveTo(a, 520 + b))); x.stroke();
+  const tex = new THREE.CanvasTexture(tc); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  prop3d((sc) => {
+    sc.environment = studioEnv();
+    const grp = new THREE.Group(); grp.rotation.set(num('rx', 0.28), num('ry', -0.3), num('rz', 0.05)); sc.add(grp);
+    const alu = new THREE.MeshStandardMaterial({ color: '#B8BEC9', metalness: 0.95, roughness: 0.22, envMapIntensity: 1.1 });
+    const caseM = new THREE.Mesh(new RoundedBoxGeometry(1.0, 1.2, 0.32, 8, 0.2), alu); grp.add(caseM);
+    const glass = new THREE.MeshPhysicalMaterial({ color: '#05070A', metalness: 0.2, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.4 });
+    const gl = new THREE.Mesh(new RoundedBoxGeometry(0.94, 1.14, 0.06, 8, 0.18), glass); gl.position.z = 0.15; grp.add(gl);
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.985), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, transparent: true })); scr.position.z = 0.1801; grp.add(scr);
+    // corona i botó
+    const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.09, 32), alu); crown.rotation.z = Math.PI / 2; crown.position.set(0.535, 0.2, 0); grp.add(crown);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.012, 10, 32), new THREE.MeshStandardMaterial({ color: '#E5484D', roughness: 0.4 })); ring.rotation.y = Math.PI / 2; ring.position.set(0.585, 0.2, 0); grp.add(ring);
+    const btn = new THREE.Mesh(new RoundedBoxGeometry(0.05, 0.26, 0.09, 4, 0.02), alu); btn.position.set(0.51, -0.18, 0); grp.add(btn);
+    // corretja que fa la volta al canell
+    const band = new THREE.MeshStandardMaterial({ color: '#222C4C', roughness: 0.5, metalness: 0.0 });
+    const R = num('R', 0.78), seg = new RoundedBoxGeometry(0.8, 0.17, 0.09, 3, 0.04);
+    for (let i = 0; i < 26; i++) {
+      for (const sgn of [1, -1]) {
+        const th = 0.62 + i * 0.1; const yy = sgn * R * Math.sin(th), zz = -R + R * Math.cos(th) - 0.02;
+        const m = new THREE.Mesh(seg, band); m.position.set(0, yy, zz); m.rotation.x = -sgn * th; grp.add(m);
+      }
+    }
+    // forats de la corretja
+    const hole = new THREE.MeshStandardMaterial({ color: '#141A30', roughness: 0.8 });
+    for (let k = 0; k < 4; k++) { const th = 0.95 + k * 0.17; const m = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.1, 16), hole); m.rotation.x = Math.PI / 2 + th; m.position.set(0, -R * Math.sin(th) * 1.01, -R + R * Math.cos(th) * 1.01); grp.add(m); }
+  }, cx, cy, w, h, [0, 0.25, 4.6], [0, -0.05, 0], 30);
+}
 /** Rellotge intel·ligent dibuixat, amb el pols. */
 function watch(cx: number, cy: number, s: number, bpm: string) {
   g.save();
@@ -1576,6 +1617,8 @@ async function draw() {
     fitStage('plancha-lateral', 0.3 * tot('plancha-lateral'), 'effort', 550, 1390, 475, 300, 1.0, { room: 0 });
     lab('Planxa lateral', 550 + 237, 1740);
     brand('Jo te’ls ensenyo, tu només copies', 40);
+  } else if (v === 'w3d') {
+    watch3d(540, 600, 700, 860, '118');
   } else if (v === 'vrel') {
     for (const [x, y, rad, c] of [[820, 1250, 560, '233,70,122'], [200, 700, 600, '61,107,245']] as const) { const gl = g.createRadialGradient(x, y, 0, x, y, rad); gl.addColorStop(0, `rgba(${c},.18)`); gl.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gl; g.fillRect(0, 0, W, H); }
     kicker('Rellotge i pulsòmetre', 110);
@@ -1589,12 +1632,12 @@ async function draw() {
     rr(tx + 28, ty + 32, 206, 64, 32); g.fillStyle = 'rgba(8,11,20,.78)'; g.fill();
     const heart = (hx: number, hy: number, hs: number, col: string) => { g.fillStyle = col; g.beginPath(); g.moveTo(hx, hy + hs * 0.9); g.bezierCurveTo(hx - hs * 1.6, hy - hs * 0.2, hx - hs * 0.6, hy - hs * 1.3, hx, hy - hs * 0.4); g.bezierCurveTo(hx + hs * 0.6, hy - hs * 1.3, hx + hs * 1.6, hy - hs * 0.2, hx, hy + hs * 0.9); g.fill(); };
     heart(tx + 68, ty + 66, 13, '#E9467A');
-    text('132', tx + 94, ty + 80, 'italic 800 42px "Barlow Condensed"', '#FFFFFF', 'left');
-    g.font = 'italic 800 42px "Barlow Condensed"'; text('bpm', tx + 94 + g.measureText('132').width + 10, ty + 78, '600 24px Barlow', '#AEB8D6', 'left');
-    rr(tx + tw - 160, ty + 34, 132, 64, 32); g.fillStyle = '#5B83FF'; g.fill();
-    text('FORÇA', tx + tw - 94, ty + 77, '700 32px "Barlow Condensed"', '#FFFFFF');
+    text('118', tx + 94, ty + 80, 'italic 800 42px "Barlow Condensed"', '#FFFFFF', 'left');
+    g.font = 'italic 800 42px "Barlow Condensed"'; text('bpm', tx + 94 + g.measureText('118').width + 10, ty + 78, '600 24px Barlow', '#AEB8D6', 'left');
+    rr(tx + tw - 236, ty + 32, 208, 64, 32); g.fillStyle = '#FF7A33'; g.fill();
+    text('ESCALFAMENT', tx + tw - 132, ty + 76, '700 32px "Barlow Condensed"', '#FFFFFF');
     // rellotge
-    if (num('watch', 1)) watch(num('wx', 900), num('wy', 900), num('ws', 0.5), '132');
+    if (num('watch', 1)) { g.save(); g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 50; g.shadowOffsetY = 18; watch3d(num('wx', 870), num('wy', 880), num('ww', 360), num('wh', 440), '118'); g.restore(); }
     // gràfica de pulsacions, com la de l'app (Historial › Pulsacions)
     const cx0 = 55, cy0 = 1060, cw = 970, ch = 800;
     rr(cx0, cy0, cw, ch, 32); g.fillStyle = '#141A23'; g.fill(); g.strokeStyle = '#242E3B'; g.lineWidth = 2; g.stroke();
