@@ -956,6 +956,64 @@ function desk(y: number) {
     rr(mx + 14 + k * 36, my - 20 + ((k * 7) % 16), 20, 8, 3); g.fillStyle = ['#F5BE3C', '#5B86FF', '#E9467A', '#4CD38A'][k % 4]; g.fill();
   }
 }
+/** Fila d'etiquetes centrada. */
+function chips(list: string[], y: number, size = 30, bg = 'rgba(255,255,255,.08)', fg = '#DCE2F0') {
+  g.font = `600 ${size}px Barlow`;
+  const pad = size * 0.7, gap = size * 0.45, ws = list.map((t) => g.measureText(t).width + pad * 2);
+  let x = (W - ws.reduce((a, b) => a + b, 0) - gap * (list.length - 1)) / 2;
+  list.forEach((t, i) => {
+    rr(x, y, ws[i], size * 1.9, size * 0.95); g.fillStyle = bg; g.fill();
+    g.strokeStyle = 'rgba(143,174,255,.35)'; g.lineWidth = 2; g.stroke();
+    text(t, x + ws[i] / 2, y + size * 1.28, `600 ${size}px Barlow`, fg);
+    x += ws[i] + gap;
+  });
+}
+/** Títol vertical (vídeo): dues línies a l'esquerra. */
+function titleL(white: string, blue: string, y: number, s1 = 96, s2 = 112) {
+  text(white.toUpperCase(), 64, y, `700 ${s1}px "Barlow Condensed"`, '#FFFFFF', 'left');
+  text(blue.toUpperCase(), 64, y + s2 * 1.0, `italic 800 ${s2}px "Barlow Condensed"`, '#5B86FF', 'left');
+}
+/** Etiqueta groga petita sobre el títol (tema). */
+function kicker(s2: string, y: number) { text(s2.toUpperCase(), 64, y, '700 40px "Barlow Condensed"', '#F5BE3C', 'left'); }
+/** Rellotge intel·ligent dibuixat, amb el pols. */
+function watch(cx: number, cy: number, s: number, bpm: string) {
+  g.save();
+  // corretja
+  const st = g.createLinearGradient(cx - 90 * s, 0, cx + 90 * s, 0); st.addColorStop(0, '#1B2340'); st.addColorStop(0.5, '#2A3560'); st.addColorStop(1, '#1B2340');
+  rr(cx - 95 * s, cy - 330 * s, 190 * s, 660 * s, 60 * s); g.fillStyle = st; g.fill();
+  for (let k = 0; k < 6; k++) { g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.arc(cx, cy + (200 + k * 22) * s, 7 * s, 0, Math.PI * 2); g.fill(); }
+  // caixa
+  g.shadowColor = 'rgba(61,107,245,.55)'; g.shadowBlur = 70 * s;
+  rr(cx - 160 * s, cy - 190 * s, 320 * s, 380 * s, 90 * s);
+  const bz = g.createLinearGradient(0, cy - 190 * s, 0, cy + 190 * s); bz.addColorStop(0, '#6A7390'); bz.addColorStop(1, '#2B3147');
+  g.fillStyle = bz; g.fill(); g.shadowBlur = 0;
+  rr(cx - 140 * s, cy - 170 * s, 280 * s, 340 * s, 74 * s); g.fillStyle = '#05070C'; g.fill();
+  rr(cx + 158 * s, cy - 70 * s, 18 * s, 60 * s, 8 * s); g.fillStyle = '#8A93AE'; g.fill();
+  // pantalla
+  text('PULSACIONS', cx, cy - 100 * s, `700 ${30 * s}px "Barlow Condensed"`, '#AEB8D6');
+  g.fillStyle = '#E9467A'; g.beginPath();
+  const hx = cx - 92 * s, hy = cy - 10 * s, hs = 26 * s;
+  g.moveTo(hx, hy + hs * 0.9); g.bezierCurveTo(hx - hs * 1.6, hy - hs * 0.2, hx - hs * 0.6, hy - hs * 1.3, hx, hy - hs * 0.4); g.bezierCurveTo(hx + hs * 0.6, hy - hs * 1.3, hx + hs * 1.6, hy - hs * 0.2, hx, hy + hs * 0.9); g.fill();
+  text(bpm, cx + 22 * s, cy + 22 * s, `italic 800 ${120 * s}px "Barlow Condensed"`, '#FFFFFF');
+  text('bpm', cx + 22 * s, cy + 70 * s, `600 ${30 * s}px Barlow`, '#AEB8D6');
+  g.strokeStyle = '#E9467A'; g.lineWidth = 5 * s; g.lineJoin = 'round'; g.beginPath();
+  const y0 = cy + 118 * s, pts = [[-110, 0], [-60, 0], [-40, -30], [-20, 30], [0, -55], [20, 25], [40, 0], [110, 0]];
+  pts.forEach(([a, b], i) => (i ? g.lineTo(cx + a * s, y0 + b * s) : g.moveTo(cx + a * s, y0 + b * s))); g.stroke();
+  g.restore();
+}
+/** Botó «Disponible a Google Play». */
+function playBadge(cx: number, y: number, s = 1) {
+  const w = 520 * s, h = 150 * s;
+  g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 30; g.shadowOffsetY = 10;
+  rr(cx - w / 2, y, w, h, 28 * s); g.fillStyle = '#05070C'; g.fill(); g.restore();
+  g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 3; rr(cx - w / 2, y, w, h, 28 * s); g.stroke();
+  const tx = cx - w / 2 + 50 * s, ty = y + h / 2;
+  const cols = ['#34A853', '#4285F4', '#FBBC04', '#EA4335'];
+  const tri = (a: [number, number], b: [number, number], c: [number, number], col: string) => { g.beginPath(); g.moveTo(tx + a[0] * s, ty + a[1] * s); g.lineTo(tx + b[0] * s, ty + b[1] * s); g.lineTo(tx + c[0] * s, ty + c[1] * s); g.closePath(); g.fillStyle = col; g.fill(); };
+  tri([0, -44], [0, 0], [40, -22], cols[0]); tri([0, 0], [0, 44], [40, 22], cols[3]); tri([0, -44], [0, 44], [24, 0], cols[1]); tri([40, -22], [62, 0], [40, 22], cols[2]);
+  text('DISPONIBLE A', tx + 100 * s, y + 58 * s, `600 ${28 * s}px Barlow`, '#FFFFFF', 'left');
+  text('Google Play', tx + 98 * s, y + 116 * s, `600 ${56 * s}px Barlow`, '#FFFFFF', 'left');
+}
 const v = new URLSearchParams(location.search).get('v') ?? 'dilluns';
 const q = new URLSearchParams(location.search);
 const num = (k: string, d: number) => Number(q.get(k) ?? d);
@@ -963,7 +1021,7 @@ const num = (k: string, d: number) => Number(q.get(k) ?? d);
 /** Captura d'una targeta de l'app (tools/reels/assets), amb les cantonades arrodonides i ombra. */
 const shots: Record<string, HTMLImageElement> = {};
 function shot(name: string): HTMLImageElement {
-  if (!shots[name]) { shots[name] = new Image(); shots[name].src = `/tools/reels/assets/${name}.png`; }
+  if (!shots[name]) { shots[name] = new Image(); shots[name].src = `/tools/reels/assets/${name.includes('.') ? name : name + '.png'}`; }
   return shots[name];
 }
 function card(name: string, x: number, y: number, w: number, rot = 0) {
@@ -984,6 +1042,8 @@ async function draw() {
   await Promise.all(['700 86px "Barlow Condensed"', 'italic 800 100px "Barlow Condensed"', '500 32px Barlow', '600 24px Barlow', 'italic 600 34px Barlow', '700 44px Caveat', '600 28px Barlow', '600 48px Barlow', '600 40px Barlow', '700 50px Caveat', '700 58px Caveat', 'italic 800 100px "Barlow Condensed"', 'italic 800 88px "Barlow Condensed"', '700 76px "Barlow Condensed"', '600 24px Barlow', '600 22px Barlow', '700 60px "Barlow Condensed"', '700 52px "Barlow Condensed"', '700 44px "Barlow Condensed"', '700 92px "Barlow Condensed"', 'italic 800 170px "Barlow Condensed"', 'italic 800 115px "Barlow Condensed"', 'italic 800 150px "Barlow Condensed"', 'italic 800 190px "Barlow Condensed"', 'italic 800 128px "Barlow Condensed"', '700 70px "Barlow Condensed"', '700 62px "Barlow Condensed"', '700 60px "Barlow Condensed"', '700 54px "Barlow Condensed"', '600 40px Barlow', '700 46px "Barlow Condensed"', 'italic 800 190px "Barlow Condensed"', '700 34px "Barlow Condensed"', '700 30px "Barlow Condensed"', 'italic 600 30px Barlow', '600 42px Barlow', '500 28px Barlow', '600 34px Barlow', '600 36px Barlow', 'italic 800 100px "Barlow Condensed"', '700 50px "Barlow Condensed"', '700 66px "Barlow Condensed"', '700 58px "Barlow Condensed"'].map((f) => document.fonts.load(f)));
   await document.fonts.ready;
   await new Promise((res) => (logo.complete ? res(0) : (logo.onload = () => res(0))));
+  const pre: Record<string, string[]> = { vrel: ['app-cf-watch.jpg'], vhist: ['app-h-month.jpg', 'app-hist.jpg'], vfin: ['qr-play'] };
+  await Promise.all((pre[v] ?? []).map((n) => { const im = shot(n); return im.complete ? 0 : new Promise((res) => (im.onload = res)); }));
   if (v.startsWith('set')) await Promise.all(['setmana-0', 'setmana-1'].map((n) => { const im = shot(n); return im.complete ? 0 : new Promise((res) => (im.onload = res)); }));
   if (v === 'fit') {
     // només en Fit, fons transparent (per a cartells i altres muntatges)
@@ -1261,6 +1321,94 @@ async function draw() {
     card('setmana-0', 64, 320, 660, 2);
     fitFree(q.get('ex') ?? 'curl-de-biceps', num('t', 0.5), 'happy', num('fx', 640), num('fy', 520), num('fw', 440), num('fh', 690), num('z', 1.35), { noMat: 'mat' });
     brand('Descarrega-la a Google Play', 40);
+  } else if (v === 'vq') {
+    // vídeo: quantitat d'exercicis
+    kicker('Tot el que necessites', 150);
+    g.font = 'italic 800 300px "Barlow Condensed"'; const wn = g.measureText('274').width;
+    text('274', 56, 430, 'italic 800 300px "Barlow Condensed"', '#F5BE3C', 'left');
+    text('EXERCICIS', 56 + wn + 30, 330, '700 96px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('GUIATS', 56 + wn + 30, 430, 'italic 800 104px "Barlow Condensed"', '#5B86FF', 'left');
+    const tiles: Array<[string, string, number, number]> = [['sentadilla-con-barra', 'Força', 0.4, -20], ['plancha-frontal', 'Abdominals', 0.3, 0], ['saltos-de-tijera-jumping-jacks', 'Escalfament', 0.5, 0], ['postura-de-la-paloma', 'Estiraments', 0.3, 30], ['el-cien', 'Pilates', 0.3, 20], ['swing-con-pesa-rusa', 'Amb pesa russa', 0.5, 25]];
+    tiles.forEach(([id, lab, t, ang], i) => {
+      const x = 55 + (i % 2) * 495, y = 510 + Math.floor(i / 2) * 395, w = 475, h = 360;
+      const ex = CATALOG.get(id); if (!ex) return;
+      fitStage(id, t * new MannequinScene(ex.motion).motion.total, 'effort', x, y, w, h, 1.15, { angle: ang });
+      g.font = '700 38px "Barlow Condensed"'; const lw = g.measureText(lab.toUpperCase()).width + 40;
+      rr(x + 18, y + 18, lw, 56, 28); g.fillStyle = 'rgba(8,11,24,.75)'; g.fill();
+      text(lab.toUpperCase(), x + 18 + lw / 2, y + 58, '700 38px "Barlow Condensed"', '#FFFFFF');
+    });
+    chips(['Amb material', 'Sense material', 'Per temps o per repeticions'], 1715, 32);
+    brand('Tria’ls tu, o deixa que l’app ho faci', 34);
+  } else if (v === 'v3d') {
+    kicker('Entrenament guiat', 150);
+    titleL('Faig cada exercici', 'amb tu, en 3D', 250);
+    const tot = (id: string) => new MannequinScene(CATALOG.get(id)!.motion).motion.total;
+    const lab = (s2: string, x: number, y: number, al: CanvasTextAlign = 'center') => text(s2, x, y, '700 46px "Barlow Condensed"', '#FFFFFF', al);
+    fitStage('sentadilla-con-barra', 0.4 * tot('sentadilla-con-barra'), 'effort', 55, 430, 475, 520, 1.2, { angle: 25 });
+    lab('Esquat amb barra', 55 + 237, 1010);
+    fitStage('press-de-banca-con-mancuernas', 0, 'effort', 550, 430, 475, 520, 1.25, {});
+    lab('Press de banca', 550 + 237, 1010);
+    fitStage('flexiones', 0.3 * tot('flexiones'), 'effort', 55, 1060, 970, 300, 0.88, { noMat: 'mat', scale: 1.3, dy: -118, dx: -100 });
+    lab('Flexions', 100, 1225, 'left');
+    fitStage('swing-con-pesa-rusa', 0.5 * tot('swing-con-pesa-rusa'), 'effort', 55, 1390, 475, 300, 1.25, { angle: 25 });
+    lab('Balanceig', 55 + 237, 1740);
+    fitStage('plancha-lateral', 0.3 * tot('plancha-lateral'), 'effort', 550, 1390, 475, 300, 1.0, {});
+    lab('Planxa lateral', 550 + 237, 1740);
+    brand('Jo te’ls ensenyo, tu només copies', 40);
+  } else if (v === 'vrel') {
+    for (const [x, y, rad, c] of [[820, 900, 560, '233,70,122'], [200, 1500, 600, '61,107,245']] as const) { const gl = g.createRadialGradient(x, y, 0, x, y, rad); gl.addColorStop(0, `rgba(${c},.22)`); gl.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gl; g.fillRect(0, 0, W, H); }
+    kicker('Rellotge i pulsòmetre', 150);
+    titleL('Connecta el teu', 'rellotge', 250);
+    text('Veus el pols mentre entrenes', 64, 450, '600 44px Barlow', '#DCE2F0', 'left');
+    card('app-cf-watch.jpg', 60, 560, 440, -4);
+    watch(num('wx', 760), num('wy', 1010), 1.15, '142');
+    chips(['Bluetooth', 'Rellotges', 'Pulsòmetres de pit'], 1560, 34);
+    brand('Entrena al teu ritme', 40);
+  } else if (v === 'vhist') {
+    kicker('Historial', 150);
+    titleL('Cada dia', 'compta', 250);
+    text('Calendari, ratxes, temps i calories', 64, 450, '600 44px Barlow', '#DCE2F0', 'left');
+    card('app-h-month.jpg', 520, 560, 470, 5);
+    card('app-hist.jpg', 90, 600, 470, -4);
+    rr(560, 1500, 456, 120, 30); g.fillStyle = 'rgba(8,11,24,.9)'; g.fill(); g.strokeStyle = 'rgba(245,190,60,.6)'; g.lineWidth = 3; g.stroke();
+    flame(625, 1562, 40); text('15 dies a l’octubre', 680, 1580, '700 52px "Barlow Condensed"', '#FFFFFF', 'left');
+    chips(['Calendari', 'Resum del mes', 'Pes i IMC'], 1665, 32);
+    brand('Mira com avances', 40);
+  } else if (v === 'vmed') {
+    for (const [x, y, rad, c] of [[300, 900, 560, '245,190,60'], [900, 800, 520, '233,70,122'], [540, 1500, 600, '139,92,246']] as const) { const gl = g.createRadialGradient(x, y, 0, x, y, rad); gl.addColorStop(0, `rgba(${c},.24)`); gl.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gl; g.fillRect(0, 0, W, H); }
+    rays(300, 960, 760, 18);
+    confetti(120, 41, [0, 0, W, H - 140], [[40, 100, 1000, 400], [30, 1420, 1020, 300]]);
+    kicker('Medalles', 150);
+    titleL('Et motivo', 'cada dia', 250);
+    fitFree('sentadilla-con-salto', 0.5, 'happy', 20, 470, 560, 1000, 1.45, { pre: tuck, scale: 1.15, angle: 40, glow: 'rgba(245,190,60,.25)', dx: -75, dy: 40 });
+    g.beginPath(); g.ellipse(252, 1388, 110, 15, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(0,0,0,.3)'; g.fill();
+    for (const [a2, b2, s2] of [[120, 760, 24], [520, 670, 18], [90, 1160, 16], [600, 1320, 20], [1010, 640, 18]]) sparkle(a2, b2, s2);
+    medalReal(810, 830, 330, 'gold', ['#E9467A', '#FFFFFF', '#E9467A'], -0.25, 0.08);
+    medalReal(680, 1170, 230, 'silver', ['#3D6BF5', '#FFFFFF', '#3D6BF5'], 0.3, -0.12);
+    medalReal(940, 1190, 230, 'bronze', ['#22A06B', '#F5BE3C', '#22A06B'], -0.35, 0.14);
+    g.font = 'italic 800 170px "Barlow Condensed"'; const w72 = g.measureText('72').width;
+    text('72', 64, 1600, 'italic 800 170px "Barlow Condensed"', '#F5BE3C', 'left');
+    text('MEDALLES', 64 + w72 + 22, 1530, '700 60px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('PER GUANYAR', 64 + w72 + 22, 1594, '700 60px "Barlow Condensed"', '#FFFFFF', 'left');
+    brand('Constància, temps, calories i més', 34);
+  } else if (v === 'vfin') {
+    rays(W / 2, 560, 900, 22);
+    const halo = g.createRadialGradient(W / 2, 520, 0, W / 2, 520, 520); halo.addColorStop(0, 'rgba(245,190,60,.30)'); halo.addColorStop(0.4, 'rgba(61,107,245,.20)'); halo.addColorStop(1, 'rgba(61,107,245,0)'); g.fillStyle = halo; g.fillRect(0, 0, W, H);
+    const s0 = 280, lx = W / 2 - s0 / 2, ly = 330;
+    g.save(); g.shadowColor = 'rgba(245,190,60,.55)'; g.shadowBlur = 80; rr(lx, ly, s0, s0, 64); g.fillStyle = '#000'; g.fill(); g.restore();
+    g.save(); rr(lx, ly, s0, s0, 64); g.clip(); g.drawImage(logo, lx, ly, s0, s0); g.restore();
+    g.strokeStyle = 'rgba(245,190,60,.7)'; g.lineWidth = 4; rr(lx, ly, s0, s0, 64); g.stroke();
+    g.font = '700 120px "Barlow Condensed"'; const kw = g.measureText('KASA ').width, fw2 = g.measureText('KASA FIT').width;
+    text('KASA', W / 2 - fw2 / 2, 790, '700 120px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('FIT', W / 2 - fw2 / 2 + kw, 790, '700 120px "Barlow Condensed"', '#F5BE3C', 'left');
+    const lg = g.createLinearGradient(W / 2 - 70, 0, W / 2 + 70, 0); lg.addColorStop(0, '#F5BE3C'); lg.addColorStop(1, '#6E93FF'); rr(W / 2 - 70, 830, 140, 8, 4); g.fillStyle = lg; g.fill();
+    text('EXERCICIS A CASA,', W / 2, 960, '700 92px "Barlow Condensed"', '#FFFFFF');
+    text('EN CATALÀ', W / 2, 1060, 'italic 800 104px "Barlow Condensed"', '#5B86FF');
+    chips(['Gratis', 'Sense anuncis', 'Sense registre'], 1110, 34);
+    playBadge(W / 2, 1270, 1.1);
+    const qr = shot('qr-play'); const qs = 230, qx = W / 2 - qs / 2, qy = 1490;
+    rr(qx - 18, qy - 18, qs + 36, qs + 36, 24); g.fillStyle = '#FFFFFF'; g.fill(); g.drawImage(qr, qx, qy, qs, qs);
+    text('Escaneja’m i descarrega-la', W / 2, 1790, '600 38px Barlow', '#DCE2F0');
   } else if (v === 'radio') {
     // Kasa Fit a Ràdio Maricel (Sitges): estudi de ràdio, en Fit amb auriculars darrere la taula
     // a les històries (h=1920) es deixa lloc dalt i baix per als controls d'Instagram
