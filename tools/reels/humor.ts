@@ -1404,7 +1404,7 @@ async function draw() {
     });
     chips(['Amb material', 'Sense material'], 1572, 48);
     chips(['Per temps', 'Per repeticions'], 1676, 48);
-    brand('Jo te’ls ensenyo, tu només copies', 38);
+    brand('', 38);
   } else if (v === 'vq') {
     // vídeo: quantitat d'exercicis
     kicker('Tot el que necessites', 120);
