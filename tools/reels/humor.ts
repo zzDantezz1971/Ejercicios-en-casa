@@ -1692,8 +1692,8 @@ async function draw() {
     g.beginPath(); data.forEach((b2, i) => (i ? g.lineTo(X(i), Y(b2)) : g.moveTo(X(i), Y(b2)))); g.lineTo(X(N - 1), pb); g.lineTo(X(0), pb); g.closePath(); g.fillStyle = 'rgba(255,77,106,.14)'; g.fill();
     g.beginPath(); data.forEach((b2, i) => (i ? g.lineTo(X(i), Y(b2)) : g.moveTo(X(i), Y(b2)))); g.strokeStyle = '#FF4D6A'; g.lineWidth = 4.5; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke();
   } else if (v === 'vhist') {
-    kicker('Historial', 110);
-    titleL('Cada dia', 'compta', 210);
+    kicker('El teu progrés', 110);
+    titleL('Historial amb resum', 'setmanal o mensual', 210);
     logoTR();
     const card2 = (x: number, y: number, w: number, h: number) => { rr(x, y, w, h, 32); g.fillStyle = '#141A23'; g.fill(); g.strokeStyle = '#242E3B'; g.lineWidth = 2; g.stroke(); };
     // icona de l'app (camins SVG de 24×24)
