@@ -1797,9 +1797,11 @@ async function draw() {
   } else if (v === 'vmed') {
     for (const [x, y, rad, c] of [[300, 900, 560, '245,190,60'], [900, 800, 520, '233,70,122'], [540, 1500, 600, '139,92,246']] as const) { const gl = g.createRadialGradient(x, y, 0, x, y, rad); gl.addColorStop(0, `rgba(${c},.24)`); gl.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gl; g.fillRect(0, 0, W, H); }
     rays(300, 960, 760, 18);
-    confetti(120, 41, [0, 0, W, H - 140], [[40, 100, 1000, 400], [30, 1420, 1020, 300]]);
-    kicker('Medalles', 150);
-    titleL('Et motivo', 'cada dia', 250);
+    confetti(120, 41, [0, 0, W, H], [[40, 40, 1000, 330], [30, 1540, 1020, 300]]);
+    kicker('Reptes i premis', 110);
+    text('MEDALLES', 64, 236, '700 140px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('ET MOTIVO CADA DIA', 64, 322, 'italic 800 74px "Barlow Condensed"', '#5B86FF', 'left');
+    logoTR();
     fitFree('sentadilla-con-salto', 0.5, 'happy', 20, 470, 560, 1000, 1.45, { pre: tuck, scale: 1.15, angle: 40, glow: 'rgba(245,190,60,.25)', dx: -75, dy: 40 });
     g.beginPath(); g.ellipse(252, 1388, 110, 15, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(0,0,0,.3)'; g.fill();
     for (const [a2, b2, s2] of [[120, 760, 24], [520, 670, 18], [90, 1160, 16], [600, 1320, 20], [1010, 640, 18]]) sparkle(a2, b2, s2);
@@ -1807,10 +1809,10 @@ async function draw() {
     medalReal(680, 1170, 230, 'silver', ['#3D6BF5', '#FFFFFF', '#3D6BF5'], 0.3, -0.12);
     medalReal(940, 1190, 230, 'bronze', ['#22A06B', '#F5BE3C', '#22A06B'], -0.35, 0.14);
     g.font = 'italic 800 170px "Barlow Condensed"'; const w72 = g.measureText('72').width;
-    text('72', 64, 1600, 'italic 800 170px "Barlow Condensed"', '#F5BE3C', 'left');
-    text('MEDALLES', 64 + w72 + 22, 1530, '700 60px "Barlow Condensed"', '#FFFFFF', 'left');
-    text('PER GUANYAR', 64 + w72 + 22, 1594, '700 60px "Barlow Condensed"', '#FFFFFF', 'left');
-    brand('Constància, temps, calories i més', 34);
+    text('72', 64, 1720, 'italic 800 170px "Barlow Condensed"', '#F5BE3C', 'left');
+    text('MEDALLES', 64 + w72 + 22, 1650, '700 60px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('PER GUANYAR', 64 + w72 + 22, 1714, '700 60px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('Per constància, temps, calories i més', 64, 1800, '600 40px Barlow', '#DCE2F0', 'left');
   } else if (v === 'vfin') {
     rays(W / 2, 560, 900, 22);
     const halo = g.createRadialGradient(W / 2, 520, 0, W / 2, 520, 520); halo.addColorStop(0, 'rgba(245,190,60,.30)'); halo.addColorStop(0.4, 'rgba(61,107,245,.20)'); halo.addColorStop(1, 'rgba(61,107,245,0)'); g.fillStyle = halo; g.fillRect(0, 0, W, H);
