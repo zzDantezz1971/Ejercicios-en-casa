@@ -57,7 +57,7 @@ function background() {
     g.fillStyle = gl; g.fillRect(0, 0, W, H);
   }
 }
-interface StageOpts { eyesClosed?: boolean; angle?: number; night?: boolean; under?: () => void; over?: () => void; clip?: () => void; dy?: number; dx?: number; scale?: number; noMat?: boolean | 'mat'; bare?: boolean; extra?: (sc: MannequinScene) => void; pre?: (sc: MannequinScene) => void }
+interface StageOpts { eyesClosed?: boolean; angle?: number; night?: boolean; under?: () => void; over?: () => void; clip?: () => void; dy?: number; dx?: number; scale?: number; noMat?: boolean | 'mat'; bare?: boolean; extra?: (sc: MannequinScene) => void; pre?: (sc: MannequinScene) => void; room?: number }
 /** Fit haciendo un ejercicio (instante `ms`) dentro del escenario gris de la app (o de noche). */
 function fitStage(id: string, ms: number, mood: Mood, x: number, y: number, w: number, h: number, zoom: number, o: StageOpts = {}) {
   const ex = CATALOG.get(id)!;
@@ -69,6 +69,7 @@ function fitStage(id: string, ms: number, mood: Mood, x: number, y: number, w: n
   sc.placeCamera();
   // sin esterilla ni sombra del suelo (p. ej. para meterlo en la cama)
   if (o.noMat) sc.scene.traverse((m) => { if (m instanceof THREE.Mesh && ((!m.castShadow && m.geometry instanceof THREE.BoxGeometry) || (o.noMat === true && m.material instanceof THREE.ShadowMaterial))) m.visible = false; });
+  if (o.room !== undefined) room3d(sc, o.room);
   o.pre?.(sc);
   sc.mood = mood;
   if (o.eyesClosed) (sc as unknown as { blinkOffset: number }).blinkOffset = 4300 - (1000 % 4300) + 20;
@@ -240,6 +241,67 @@ const std = (color: string, rough = 0.6, metal = 0) => new THREE.MeshStandardMat
 function rnd(seed: number) { let x = seed; return () => ((x = (x * 16807) % 2147483647) / 2147483647); }
 function mesh(sc: THREE.Scene, geo: THREE.BufferGeometry, m: THREE.Material, p: [number, number, number], sc3: [number, number, number] = [1, 1, 1], rot: [number, number, number] = [0, 0, 0]) {
   const x = new THREE.Mesh(geo, m); x.position.set(...p); x.scale.set(...sc3); x.rotation.set(...rot); sc.add(x); return x;
+}
+/** Textura de parquet (lamas de madera), dibujada una vez. */
+let parquetTex: THREE.CanvasTexture | null = null;
+function parquet() {
+  if (parquetTex) return parquetTex;
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512; const x = c.getContext('2d')!;
+  const rn = rnd(7); const lw = 64;
+  for (let col = 0; col < 8; col++) {
+    let yy = -rn() * 300;
+    while (yy < 512) {
+      const L = 180 + rn() * 220, t = 0.85 + rn() * 0.3;
+      x.fillStyle = `rgb(${Math.round(176 * t)},${Math.round(124 * t)},${Math.round(80 * t)})`; x.fillRect(col * lw, yy, lw, L);
+      x.strokeStyle = 'rgba(70,40,20,.35)'; x.lineWidth = 2; x.strokeRect(col * lw + 1, yy, lw - 2, L);
+      for (let k = 0; k < 5; k++) { x.strokeStyle = `rgba(90,55,25,${0.08 + rn() * 0.1})`; x.beginPath(); const gx = col * lw + 6 + rn() * (lw - 12); x.moveTo(gx, yy); x.bezierCurveTo(gx + 4, yy + L / 3, gx - 4, yy + 2 * L / 3, gx, yy + L); x.stroke(); }
+      yy += L;
+    }
+  }
+  parquetTex = new THREE.CanvasTexture(c); parquetTex.wrapS = parquetTex.wrapT = THREE.RepeatWrapping; parquetTex.repeat.set(6, 6); parquetTex.colorSpace = THREE.SRGBColorSpace;
+  return parquetTex;
+}
+/** Habitació 3D al voltant d'en Fit: terra de parquet i un racó amb dues parets (finestra i planta).
+ *  `turn` gira el racó (graus) respecte de la càmera. */
+function room3d(sc: MannequinScene, turn = 0) {
+  const S3 = sc.scene, cam = sc.camera;
+  const c = (sc as unknown as { center: THREE.Vector3 }).center;
+  const f = new THREE.Vector3(c.x - cam.position.x, 0, c.z - cam.position.z).normalize();
+  const base = Math.atan2(f.x, f.z) + (turn * Math.PI) / 180;
+  const grp = new THREE.Group(); grp.position.set(c.x, 0, c.z); grp.rotation.y = base; S3.add(grp);
+  const add = (geo: THREE.BufferGeometry, m: THREE.Material, p: [number, number, number], s3: [number, number, number], ry = 0, shadow = true) => { const ms = new THREE.Mesh(geo, m); ms.position.set(...p); ms.scale.set(...s3); ms.rotation.y = ry; ms.receiveShadow = shadow; ms.castShadow = false; grp.add(ms); return ms; };
+  const box = new THREE.BoxGeometry(1, 1, 1);
+  // terra
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), new THREE.MeshStandardMaterial({ map: parquet(), roughness: 0.55 }));
+  fl.rotation.x = -Math.PI / 2; fl.position.y = -0.6; fl.receiveShadow = true; grp.add(fl);
+  // racó: dues parets a ±45° darrere d'en Fit (eix +z del grup = cap enrere)
+  const D = 175, H2 = 520, L = 900;
+  const corner = new THREE.Vector3(0, 0, D * Math.SQRT2);
+  const wallA = std('#F6EBDD', 0.95), wallB = std('#DCE6F2', 0.95), skirt = std('#F4EFE8', 0.6);
+  const dirOf = (sgn: number) => new THREE.Vector3(-sgn * Math.SQRT1_2, 0, -Math.SQRT1_2);   // del racó cap endavant
+  const nrmOf = (sgn: number) => new THREE.Vector3(sgn * Math.SQRT1_2, 0, -Math.SQRT1_2);    // cap a dins
+  for (const [sgn, m] of [[1, wallA], [-1, wallB]] as const) {
+    const mid = corner.clone().addScaledVector(dirOf(sgn), L / 2);
+    add(box, m, [mid.x, H2 / 2, mid.z], [L, H2, 4], -sgn * Math.PI / 4);
+    const sk = mid.clone().addScaledVector(nrmOf(sgn), 4);
+    add(box, skirt, [sk.x, 6, sk.z], [L, 12, 4], -sgn * Math.PI / 4);
+  }
+  // punt sobre una paret: distància `t` des del racó, altura `yy`, separació `off` de la paret
+  const onWall = (sgn: number, t: number, yy: number, off = 3) => { const p = corner.clone().addScaledVector(dirOf(sgn), t).addScaledVector(nrmOf(sgn), off); p.y = yy; return p; };
+  // finestra a la paret A
+  const wp = onWall(1, 125, 165, 3);
+  add(box, std('#FFFFFF', 0.4), [wp.x, wp.y, wp.z], [120, 150, 4], -Math.PI / 4);
+  const glass = new THREE.MeshStandardMaterial({ color: '#BFE3FF', emissive: '#9FD3FF', emissiveIntensity: 0.55, roughness: 0.15 });
+  const gp = onWall(1, 125, 165, 5);
+  add(box, glass, [gp.x, gp.y, gp.z], [106, 136, 2], -Math.PI / 4, false);
+  const mp = onWall(1, 125, 165, 7);
+  add(box, std('#FFFFFF', 0.4), [mp.x, mp.y, mp.z], [4, 136, 2], -Math.PI / 4);
+  add(box, std('#FFFFFF', 0.4), [mp.x, mp.y, mp.z], [106, 4, 2], -Math.PI / 4);
+  // planta, a la paret B
+  const pc = onWall(-1, 160, 0, 32);
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(17, 13, 36, 24), std('#D9D2C7', 0.7)); pot.position.set(pc.x, 18, pc.z); pot.castShadow = true; pot.receiveShadow = true; grp.add(pot);
+  const leaf = std('#3E8E55', 0.7), leaf2 = std('#2F7244', 0.7), rn = rnd(3), sph = new THREE.SphereGeometry(1, 14, 10);
+  for (let i = 0; i < 14; i++) { const a = rn() * Math.PI * 2, rr2 = 6 + rn() * 16, hy = 50 + rn() * 55; const l = new THREE.Mesh(sph, i % 2 ? leaf : leaf2); l.position.set(pc.x + Math.cos(a) * rr2, hy, pc.z + Math.sin(a) * rr2); l.scale.set(9, 20, 5); l.rotation.set(rn() - 0.5, a, (rn() - 0.5) * 1.2); l.castShadow = true; grp.add(l); }
 }
 /** Torró d'Alacant: barra de miel y almendras enteras, con la oblea blanca arriba y abajo, y un trozo cortado. */
 function torro3d(cx: number, cy: number) {
@@ -1332,7 +1394,7 @@ async function draw() {
     tiles.forEach(([id, lab, t, ang, zm], i) => {
       const x = 55 + (i % 2) * 495, y = 385 + Math.floor(i / 2) * 575, w = 475, h = 505;
       const ex = CATALOG.get(id); if (!ex) return;
-      fitStage(id, t * new MannequinScene(ex.motion).motion.total, 'effort', x, y, w, h, zm ?? 1.15, { angle: ang });
+      fitStage(id, t * new MannequinScene(ex.motion).motion.total, 'effort', x, y, w, h, zm ?? 1.15, { angle: ang, room: 0 });
       // el nom, a sota del quadre (no tapa en Fit)
       text(lab.toUpperCase(), x + w / 2, y + h + 50, '700 38px "Barlow Condensed"', '#DCE2F0');
     });
