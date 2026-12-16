@@ -20,8 +20,10 @@ import { setLook } from '../../src/figure/look';
 const FIT_LOOK = { skin: '#C68B62', shirt: '#2F5BEA', shorts: '#7A1F2B', shoe: '#E5484D', glasses: 'sun', beard: 'stubble', hair: 'none', top: 'tank', bottom: 'leggings' } as const;
 setLook(FIT_LOOK, () => true);
 
-const W = 1080, H = 1350;
+// alçada: 1350 (post 4:5) o 1920 amb ?h=1920 (històries 9:16)
+const W = 1080, H = Number(new URLSearchParams(location.search).get('h') ?? 1350);
 const out = document.getElementById('out') as HTMLCanvasElement;
+out.height = H;
 const g = out.getContext('2d')!;
 const glc = document.createElement('canvas');
 const r = new THREE.WebGLRenderer({ canvas: glc, antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -100,7 +102,7 @@ const logo = new Image();
 logo.src = '/icon-512.png';
 /** Abajo: logo pequeño, «KASA FIT» y la frase. */
 function brand(line: string, size = 32) {
-  const s = 74, x = 64, y = H - 64 - s;
+  const s = 74, x = 64, y = H - 64 - s - num('bb', 0);
   g.save(); rr(x, y, s, s, 18); g.clip(); g.drawImage(logo, x, y, s, s); g.restore();
   g.font = '700 46px "Barlow Condensed"';
   text('KASA', x + s + 22, y + s - 14, '700 46px "Barlow Condensed"', '#FFFFFF', 'left');
@@ -1261,26 +1263,28 @@ async function draw() {
     brand('Descarrega-la a Google Play', 40);
   } else if (v === 'radio') {
     // Kasa Fit a Ràdio Maricel (Sitges): estudi de ràdio, en Fit amb auriculars darrere la taula
-    const dy = num('dk', 1010);
-    equalizer(0, num('eqy', 640), W, 380, 26, 9);
-    pill('● A LA RÀDIO', 214, 64, '#F5BE3C', '#141B33', 44);
-    onAir(num('ox', 766), 60);
-    text('KASA FIT A', 64, 262, '700 92px "Barlow Condensed"', '#FFFFFF', 'left');
-    text('RÀDIO MARICEL', 64, 380, 'italic 800 128px "Barlow Condensed"', '#5B86FF', 'left');
-    text('SITGES', 64, 470, 'italic 800 88px "Barlow Condensed"', '#F5BE3C', 'left');
+    // a les històries (h=1920) es deixa lloc dalt i baix per als controls d'Instagram
+    const T = H > 1350 ? 200 : 0, B = H > 1350 ? 230 : 0;
+    const dy = num('dk', H - 340 - B);
+    equalizer(0, num('eqy', dy - 370), W, 380, 26, 9);
+    pill('● A LA RÀDIO', 214, T + 64, '#F5BE3C', '#141B33', 44);
+    onAir(num('ox', 766), T + 60);
+    text('KASA FIT A', 64, T + 262, '700 92px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('RÀDIO MARICEL', 64, T + 380, 'italic 800 128px "Barlow Condensed"', '#5B86FF', 'left');
+    text('SITGES', 64, T + 470, 'italic 800 88px "Barlow Condensed"', '#F5BE3C', 'left');
     g.font = 'italic 800 88px "Barlow Condensed"';
     const sw = g.measureText('SITGES').width;
-    text('· 107.8 FM', 64 + sw + 18, 468, '700 60px "Barlow Condensed"', '#DCE2F0', 'left');
-    dial(64, num('dly', 510), 560, 107.8);
-    fitFree('saltos-de-tijera-jumping-jacks', 0, 'happy', num('fx', 500), num('fy', 600), num('fw', 600), num('fh', 860), num('z', 1.45), {
+    text('· 107.8 FM', 64 + sw + 18, T + 468, '700 60px "Barlow Condensed"', '#DCE2F0', 'left');
+    dial(64, T + num('dly', 510), 560, 107.8);
+    fitFree('saltos-de-tijera-jumping-jacks', 0, 'happy', num('fx', 500), num('fy', dy - 410), num('fw', 600), num('fh', 860), num('z', 1.45), {
       pre: wave, extra: headphones3d, angle: num('ang', -18),
     });
     desk(dy);
     micro(num('mx', 330), dy - 330, 0.8, 150, true);
-    speech(num('bx', 860), num('by', 520), 'Bon dia, Sitges!', 46, '#FFFFFF', '#141B33', num('btx', 900), num('bty', 640));
+    speech(num('bx', 860), num('by', dy - 490), 'Bon dia, Sitges!', 46, '#FFFFFF', '#141B33', num('btx', 900), num('bty', dy - 370));
     text('Una app per fer exercici a casa,', W / 2, dy + 120, '600 40px Barlow', '#FFFFFF');
     text('pensada en català des del primer dia', W / 2, dy + 172, '600 40px Barlow', '#FFFFFF');
-    brand('Escolta l’entrevista · enllaç a la bio', 34);
+    if (B) { q.set('bb', String(B)); brand('Escolta l’entrevista ↓', 36); } else brand('Escolta l’entrevista · enllaç a la bio', 34);
   } else if (v === 'setw') {
     // Rutines de la setmana en una sola imatge: les dues targetes de l'app i en Fit al costat
     confetti(40, 81, [0, 0, W, H - 140], [[40, 40, 1000, 280], [40, 300, 620, 920]], 0.6);
