@@ -1721,7 +1721,8 @@ async function draw() {
     g.beginPath(); data.forEach((b2, i) => (i ? g.lineTo(X(i), Y(b2)) : g.moveTo(X(i), Y(b2)))); g.strokeStyle = '#FF4D6A'; g.lineWidth = 4.5; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke();
   } else if (v === 'vhist') {
     kicker('El teu progrés', 110);
-    titleL('Historial amb resum', 'setmanal o mensual', 210);
+    text('HISTORIAL', 64, 236, '700 140px "Barlow Condensed"', '#FFFFFF', 'left');
+    text('RESUM SETMANAL O MENSUAL', 64, 322, 'italic 800 74px "Barlow Condensed"', '#5B86FF', 'left');
     logoTR();
     const card2 = (x: number, y: number, w: number, h: number) => { rr(x, y, w, h, 32); g.fillStyle = '#141A23'; g.fill(); g.strokeStyle = '#242E3B'; g.lineWidth = 2; g.stroke(); };
     // icona de l'app (camins SVG de 24×24)
