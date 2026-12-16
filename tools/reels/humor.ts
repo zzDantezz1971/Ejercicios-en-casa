@@ -1328,13 +1328,13 @@ async function draw() {
     text('274', 56, 430, 'italic 800 300px "Barlow Condensed"', '#F5BE3C', 'left');
     text('EXERCICIS', 56 + wn + 30, 330, '700 96px "Barlow Condensed"', '#FFFFFF', 'left');
     text('GUIATS', 56 + wn + 30, 430, 'italic 800 104px "Barlow Condensed"', '#5B86FF', 'left');
-    const tiles: Array<[string, string, number, number, number?]> = [['sentadilla-con-barra', 'Força', 0.4, -20], ['plancha-frontal', 'Abdominals', 0.3, 0], ['saltos-de-tijera-jumping-jacks', 'Escalfament', 0.5, 0], ['cuadriceps-de-pie', 'Estiraments', 0.2, 150, 0.95], ['el-cien', 'Pilates', 0.3, 20], ['swing-con-pesa-rusa', 'Amb pesa russa', 0.5, 25]];
+    const tiles: Array<[string, string, number, number, number?]> = [['saltos-de-tijera-jumping-jacks', 'Escalfament', 0.5, 0, 0.95], ['sentadilla-con-barra', 'Força', 0.4, -20, 1.0], ['plancha-frontal', 'Abdominals', 0.3, 20, 1.02], ['cuadriceps-de-pie', 'Estiraments', 0.2, 150, 0.95]];
     tiles.forEach(([id, lab, t, ang, zm], i) => {
-      const x = 55 + (i % 2) * 495, y = 505 + Math.floor(i / 2) * 395, w = 475, h = 320;
+      const x = 55 + (i % 2) * 495, y = 505 + Math.floor(i / 2) * 600, w = 475, h = 520;
       const ex = CATALOG.get(id); if (!ex) return;
       fitStage(id, t * new MannequinScene(ex.motion).motion.total, 'effort', x, y, w, h, zm ?? 1.15, { angle: ang });
       // el nom, a sota del quadre (no tapa en Fit)
-      text(lab.toUpperCase(), x + w / 2, y + h + 44, '700 34px "Barlow Condensed"', '#DCE2F0');
+      text(lab.toUpperCase(), x + w / 2, y + h + 50, '700 38px "Barlow Condensed"', '#DCE2F0');
     });
     chips(['Amb material', 'Sense material', 'Per temps o per repeticions'], 1715, 32);
     brand('Tria’ls tu, o deixa que l’app ho faci', 34);
