@@ -22,6 +22,10 @@ const FIT_LOOK = { skin: '#C68B62', shirt: '#2F5BEA', shorts: '#7A1F2B', shoe: '
 setLook(FIT_LOOK, () => true);
 
 // alçada: 1350 (post 4:5) o 1920 amb ?h=1920 (històries 9:16)
+/** Idioma dels textos de les imatges de l'anunci (?lang=gl|eu; per defecte, català). */
+const LG = new URLSearchParams(location.search).get('lang') ?? 'ca';
+function tl(ca: string, gl: string, eu: string) { return LG === 'gl' ? gl : LG === 'eu' ? eu : ca; }
+const SECN = (ca: string) => ({ Escalfament: tl(ca, 'Quecemento', 'Beroketa'), Força: tl(ca, 'Forza', 'Indarra'), Abdominals: tl(ca, 'Abdominais', 'Abdominalak'), Estiraments: tl(ca, 'Estiramentos', 'Luzaketak') } as Record<string, string>)[ca] ?? ca;
 const W = 1080, H = Number(new URLSearchParams(location.search).get('h') ?? 1350);
 const out = document.getElementById('out') as HTMLCanvasElement;
 out.height = H;
@@ -1080,10 +1084,10 @@ function watch3d(cx: number, cy: number, w: number, h: number, bpm: string) {
   const tc = document.createElement('canvas'); tc.width = 520; tc.height = 640; const x = tc.getContext('2d')!;
   x.fillStyle = '#000'; x.beginPath(); x.roundRect(0, 0, 520, 640, 70); x.fill();
   x.textAlign = 'right'; x.fillStyle = '#FFFFFF'; x.font = '600 40px Barlow'; x.fillText('18:34', 470, 78);
-  x.textAlign = 'left'; x.fillStyle = '#FF4D6A'; x.font = '700 38px "Barlow Condensed"'; x.fillText('PULSACIONS', 52, 78);
+  x.textAlign = 'left'; x.fillStyle = '#FF4D6A'; x.font = '700 38px "Barlow Condensed"'; x.fillText(tl('PULSACIONS','PULSACIÓNS','TAUPADAK'), 52, 78);
   const hx = 104, hy = 250, hs = 40; x.fillStyle = '#FF2D55'; x.beginPath(); x.moveTo(hx, hy + hs * 0.9); x.bezierCurveTo(hx - hs * 1.6, hy - hs * 0.2, hx - hs * 0.6, hy - hs * 1.3, hx, hy - hs * 0.4); x.bezierCurveTo(hx + hs * 0.6, hy - hs * 1.3, hx + hs * 1.6, hy - hs * 0.2, hx, hy + hs * 0.9); x.fill();
   x.fillStyle = '#FFFFFF'; x.font = 'italic 800 200px "Barlow Condensed"'; x.fillText(bpm, 178, 320);
-  x.fillStyle = '#9AA3B5'; x.font = '600 44px Barlow'; x.fillText('ppm', 186, 384);
+  x.fillStyle = '#9AA3B5'; x.font = '600 44px Barlow'; x.fillText(tl('ppm','ppm','tpm'), 186, 384);
   x.strokeStyle = '#FF2D55'; x.lineWidth = 9; x.lineJoin = 'round'; x.lineCap = 'round'; x.beginPath();
   const ek = [[40, 0], [150, 0], [180, -40], [210, 40], [245, -110], [280, 60], [310, 0], [480, 0]];
   ek.forEach(([a, b], i) => (i ? x.lineTo(a, 520 + b) : x.moveTo(a, 520 + b))); x.stroke();
@@ -1150,7 +1154,7 @@ function playBadge(cx: number, y: number, s = 1) {
   const cols = ['#34A853', '#4285F4', '#FBBC04', '#EA4335'];
   const tri = (a: [number, number], b: [number, number], c: [number, number], col: string) => { g.beginPath(); g.moveTo(tx + a[0] * s, ty + a[1] * s); g.lineTo(tx + b[0] * s, ty + b[1] * s); g.lineTo(tx + c[0] * s, ty + c[1] * s); g.closePath(); g.fillStyle = col; g.fill(); };
   tri([0, -44], [0, 0], [40, -22], cols[0]); tri([0, 0], [0, 44], [40, 22], cols[3]); tri([0, -44], [0, 44], [24, 0], cols[1]); tri([40, -22], [62, 0], [40, 22], cols[2]);
-  text('DISPONIBLE A', tx + 100 * s, y + 58 * s, `600 ${28 * s}px Barlow`, '#FFFFFF', 'left');
+  text(tl('DISPONIBLE A','DISPOÑIBLE EN','ESKURATU HEMEN:'), tx + 100 * s, y + 58 * s, `600 ${28 * s}px Barlow`, '#FFFFFF', 'left');
   text('Google Play', tx + 98 * s, y + 116 * s, `600 ${56 * s}px Barlow`, '#FFFFFF', 'left');
 }
 const v = new URLSearchParams(location.search).get('v') ?? 'dilluns';
@@ -1466,21 +1470,21 @@ async function draw() {
     fitStage(id, num('t', 0) * new MannequinScene(ex.motion).motion.total, 'effort', 0, 0, num('w', 714), num('sh', 1030), num('z', 1), { angle: num('a', 0), room: num('turn', 0) });
   } else if (v === 'vmix') {
     // vídeo: barreja de quantitat + 3D
-    kicker('Entrenament guiat en 3D', 110);
+    kicker(tl('Entrenament guiat en 3D','Adestramento guiado en 3D','3Dko entrenamendu gidatua'), 110);
     g.font = 'italic 800 140px "Barlow Condensed"'; const wn = g.measureText('274').width;
     text('274', 56, 252, 'italic 800 140px "Barlow Condensed"', '#F5BE3C', 'left');
-    text('EXERCICIS', 56 + wn + 20, 204, '700 48px "Barlow Condensed"', '#FFFFFF', 'left');
-    text('GUIATS', 56 + wn + 20, 252, 'italic 800 52px "Barlow Condensed"', '#5B86FF', 'left');
-    text('Jo els faig amb tu, en 3D', 64, 338, '700 56px Barlow', '#FFFFFF', 'left');
+    text(tl('EXERCICIS','EXERCICIOS','ARIKETA'), 56 + wn + 20, 204, '700 48px "Barlow Condensed"', '#FFFFFF', 'left');
+    text(tl('GUIATS','GUIADOS','GIDATU'), 56 + wn + 20, 252, 'italic 800 52px "Barlow Condensed"', '#5B86FF', 'left');
+    text(tl('Jo els faig amb tu, en 3D','Fágoos contigo, en 3D','Zurekin egiten ditut, 3Dn'), 64, 338, '700 56px Barlow', '#FFFFFF', 'left');
     const tm: Array<[string, string, number, number, number]> = [['saltos-de-tijera-jumping-jacks', 'Escalfament', 0.5, 0, 0.95], ['sentadilla-con-barra', 'Força', 0.4, 25, 1.05], ['plancha-frontal', 'Abdominals', 0.3, 20, 1.02], ['cuadriceps-de-pie', 'Estiraments', 0.2, 150, 0.95]];
     tm.forEach(([id, lab, t, ang, zm], i) => {
       const x = 55 + (i % 2) * 495, y = 385 + Math.floor(i / 2) * 590, w = 475, h = 520;
       const ex = CATALOG.get(id); if (!ex) return;
       fitStage(id, t * new MannequinScene(ex.motion).motion.total, 'effort', x, y, w, h, zm, { angle: ang, room: 0 });
-      text(lab.toUpperCase(), x + w / 2, y + h + 52, '700 46px "Barlow Condensed"', '#DCE2F0');
+      text(SECN(lab).toUpperCase(), x + w / 2, y + h + 52, '700 46px "Barlow Condensed"', '#DCE2F0');
     });
-    chips(['Amb material', 'Sense material'], 1650, 48);
-    chips(['Per temps', 'Per repeticions'], 1760, 48);
+    chips([tl('Amb material','Con material','Materialarekin'), tl('Sense material','Sen material','Materialik gabe')], 1650, 48);
+    chips([tl('Per temps','Por tempo','Denboraz'), tl('Per repeticions','Por repeticións','Errepikapenez')], 1760, 48);
     logoTR();
   } else if (v === 'vq') {
     // vídeo: quantitat d'exercicis
@@ -1649,8 +1653,8 @@ async function draw() {
     watch3d(540, 600, 700, 860, '118');
   } else if (v === 'vrel') {
     for (const [x, y, rad, c] of [[820, 1250, 560, '233,70,122'], [200, 700, 600, '61,107,245']] as const) { const gl = g.createRadialGradient(x, y, 0, x, y, rad); gl.addColorStop(0, `rgba(${c},.18)`); gl.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gl; g.fillRect(0, 0, W, H); }
-    kicker('Rellotge i pulsòmetre', 110);
-    titleL('Connecta el teu', 'rellotge', 210);
+    kicker(tl('Rellotge i pulsòmetre','Reloxo e pulsómetro','Erlojua eta pultsometroa'), 110);
+    titleL(tl('Connecta el teu','Conecta o teu','Konektatu zure'), tl('rellotge','reloxo','erlojua'), 210);
     logoTR();
     // en Fit fent esquats sense pes a l'habitació, amb el pols en directe
     const jj = 'sentadillas-sin-peso', jex = CATALOG.get(jj)!;
@@ -1661,16 +1665,16 @@ async function draw() {
     const heart = (hx: number, hy: number, hs: number, col: string) => { g.fillStyle = col; g.beginPath(); g.moveTo(hx, hy + hs * 0.9); g.bezierCurveTo(hx - hs * 1.6, hy - hs * 0.2, hx - hs * 0.6, hy - hs * 1.3, hx, hy - hs * 0.4); g.bezierCurveTo(hx + hs * 0.6, hy - hs * 1.3, hx + hs * 1.6, hy - hs * 0.2, hx, hy + hs * 0.9); g.fill(); };
     heart(tx + 68, ty + 66, 13, '#E9467A');
     text('118', tx + 94, ty + 80, 'italic 800 42px "Barlow Condensed"', '#FFFFFF', 'left');
-    g.font = 'italic 800 42px "Barlow Condensed"'; text('bpm', tx + 94 + g.measureText('118').width + 10, ty + 78, '600 24px Barlow', '#AEB8D6', 'left');
+    g.font = 'italic 800 42px "Barlow Condensed"'; text(tl('bpm','ppm','tpm'), tx + 94 + g.measureText('118').width + 10, ty + 78, '600 24px Barlow', '#AEB8D6', 'left');
     rr(tx + tw - 236, ty + 32, 208, 64, 32); g.fillStyle = '#FF7A33'; g.fill();
-    text('ESCALFAMENT', tx + tw - 132, ty + 76, '700 32px "Barlow Condensed"', '#FFFFFF');
+    text(SECN('Escalfament').toUpperCase(), tx + tw - 132, ty + 76, '700 32px "Barlow Condensed"', '#FFFFFF');
     // rellotge
     if (num('watch', 1)) { g.save(); g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 50; g.shadowOffsetY = 18; watch3d(num('wx', 870), num('wy', 880), num('ww', 360), num('wh', 440), '118'); g.restore(); }
     // gràfica de pulsacions, com la de l'app (Historial › Pulsacions)
     const cx0 = 55, cy0 = 1060, cw = 970, ch = 800;
     rr(cx0, cy0, cw, ch, 32); g.fillStyle = '#141A23'; g.fill(); g.strokeStyle = '#242E3B'; g.lineWidth = 2; g.stroke();
     heart(cx0 + 52, cy0 + 62, 17, '#FF4D6A');
-    text('Pulsacions', cx0 + 86, cy0 + 78, '800 44px Barlow', '#F1F4F8', 'left');
+    text(tl('Pulsacions','Pulsacións','Taupadak'), cx0 + 86, cy0 + 78, '800 44px Barlow', '#F1F4F8', 'left');
     text('18:30 – 19:00', cx0 + cw - 36, cy0 + 76, '600 32px Barlow', '#8D99AA', 'right');
     // dades: una mostra cada 5 s durant 30 min
     const rn = rnd(23), N = 360, data: number[] = [];
@@ -1687,13 +1691,13 @@ async function draw() {
     }
     const avg = Math.round(data.reduce((a2, b2) => a2 + b2, 0) / N), mx = Math.max(...data), mn = Math.min(...data);
     // estadístiques
-    const stats: Array<[string, number]> = [['Mitjana', avg], ['Màx.', mx], ['Mín.', mn]];
+    const stats: Array<[string, number]> = [[tl('Mitjana','Media','Batez best.'), avg], [tl('Màx.','Máx.','Geh.'), mx], [tl('Mín.','Mín.','Gutx.'), mn]];
     stats.forEach(([k2, val], i) => {
       const sw = (cw - 60 - 2 * 20) / 3, sx = cx0 + 30 + i * (sw + 20), sy = cy0 + 116;
       rr(sx, sy, sw, 92, 20); g.fillStyle = '#1B2330'; g.fill();
       text(k2.toUpperCase(), sx + 22, sy + 36, '700 24px Barlow', '#8D99AA', 'left');
       text(`${val}`, sx + 22, sy + 78, '800 40px Barlow', i === 1 ? '#FF4D6A' : '#F1F4F8', 'left');
-      g.font = '800 40px Barlow'; text('ppm', sx + 30 + g.measureText(`${val}`).width, sy + 78, '600 24px Barlow', '#8D99AA', 'left');
+      g.font = '800 40px Barlow'; text(tl('ppm','ppm','tpm'), sx + 30 + g.measureText(`${val}`).width, sy + 78, '600 24px Barlow', '#8D99AA', 'left');
     });
     // àrea de la gràfica
     const pl = cx0 + 86, pr = cx0 + cw - 34, pt = cy0 + 290, pb = cy0 + ch - 76;
@@ -1709,7 +1713,7 @@ async function draw() {
     text(clock(0), pl, pb + 48, '800 26px Barlow', '#F1F4F8', 'left');
     text(clock(30), pr, pb + 48, '800 26px Barlow', '#F1F4F8', 'right');
     // canvis de bloc
-    for (const [mm, lab, col] of [[0, 'ESC.', '#FF7A33'], [6, 'FORÇA', '#5B83FF'], [20, 'ABD.', '#FF5C8D'], [25, 'ESTIR.', '#22C7B8']] as const) {
+    for (const [mm, lab, col] of [[0, tl('ESC.','QUEC.','BER.'), '#FF7A33'], [6, tl('FORÇA','FORZA','INDARRA'), '#5B83FF'], [20, 'ABD.', '#FF5C8D'], [25, tl('ESTIR.','ESTIR.','LUZ.'), '#22C7B8']] as Array<[number, string, string]>) {
       const bx = pl + (mm / 30) * (pr - pl);
       g.setLineDash([12, 8]); g.strokeStyle = col; g.lineWidth = 3; g.beginPath(); g.moveTo(bx, pt - 14); g.lineTo(bx, pb); g.stroke(); g.setLineDash([]);
       text(lab, bx, pt - 26, '800 26px Barlow', col, mm === 0 ? 'left' : 'center');
@@ -1720,23 +1724,23 @@ async function draw() {
     g.beginPath(); data.forEach((b2, i) => (i ? g.lineTo(X(i), Y(b2)) : g.moveTo(X(i), Y(b2)))); g.lineTo(X(N - 1), pb); g.lineTo(X(0), pb); g.closePath(); g.fillStyle = 'rgba(255,77,106,.14)'; g.fill();
     g.beginPath(); data.forEach((b2, i) => (i ? g.lineTo(X(i), Y(b2)) : g.moveTo(X(i), Y(b2)))); g.strokeStyle = '#FF4D6A'; g.lineWidth = 4.5; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke();
   } else if (v === 'vhist') {
-    kicker('El teu progrés', 110);
-    text('HISTORIAL', 64, 236, '700 140px "Barlow Condensed"', '#FFFFFF', 'left');
-    text('RESUM SETMANAL O MENSUAL', 64, 322, 'italic 800 74px "Barlow Condensed"', '#5B86FF', 'left');
+    kicker(tl('El teu progrés','O teu progreso','Zure aurrerapena'), 110);
+    text(tl('HISTORIAL','HISTORIAL','HISTORIALA'), 64, 236, '700 140px "Barlow Condensed"', '#FFFFFF', 'left');
+    text(tl('RESUM SETMANAL O MENSUAL','RESUMO SEMANAL OU MENSUAL','ASTEKO EDO HILEKO LABURPENA'), 64, 322, 'italic 800 74px "Barlow Condensed"', '#5B86FF', 'left');
     logoTR();
     const card2 = (x: number, y: number, w: number, h: number) => { rr(x, y, w, h, 32); g.fillStyle = '#141A23'; g.fill(); g.strokeStyle = '#242E3B'; g.lineWidth = 2; g.stroke(); };
     // icona de l'app (camins SVG de 24×24)
     const ico = (d: string, x: number, y: number, sz: number, col: string, fill = false, alpha = 1) => { g.save(); g.translate(x, y); g.scale(sz / 24, sz / 24); g.globalAlpha = alpha; const p2 = new Path2D(d); if (fill) { g.fillStyle = col; g.fill(p2); } else { g.strokeStyle = col; g.lineWidth = 2; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(p2); } g.restore(); };
     const note = (t: string, y: number) => text(t, 64, y, '600 36px Barlow', '#DCE2F0', 'left');
     // 1) calendari de novembre (dades reals)
-    note('Els dies que entrenes queden marcats', 400);
+    note(tl('Els dies que entrenes queden marcats','Os días que adestras quedan marcados','Entrenatzen duzun egunak markatuta geratzen dira'), 400);
     const kx = 55, ky = 430, kw = 970, kh = 700;
     card3d(kx, ky, kw, kh, () => {
     card2(kx, ky, kw, kh);
-    text('NOVEMBRE DEL 2026', kx + kw / 2, ky + 78, '700 46px "Barlow Condensed"', '#F1F4F8');
+    text(tl('NOVEMBRE DEL 2026','NOVEMBRO DE 2026','2026KO AZAROA'), kx + kw / 2, ky + 78, '700 46px "Barlow Condensed"', '#F1F4F8');
     for (const [ax, d] of [[kx + 62, -1], [kx + kw - 62, 1]] as const) { rr(ax - 32, ky + 30, 64, 64, 18); g.strokeStyle = '#242E3B'; g.lineWidth = 2; g.stroke(); g.strokeStyle = '#F1F4F8'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(ax - 6 * d, ky + 48); g.lineTo(ax + 6 * d, ky + 62); g.lineTo(ax - 6 * d, ky + 76); g.stroke(); }
     const cwc = (kw - 60) / 7, x0 = kx + 30;
-    ['Dl', 'Dt', 'Dc', 'Dj', 'Dv', 'Ds', 'Dg'].forEach((d, i) => text(d, x0 + cwc * (i + 0.5), ky + 145, '700 28px Barlow', '#8D99AA'));
+    (LG === 'gl' ? ['L', 'M', 'Mé', 'X', 'V', 'S', 'D'] : LG === 'eu' ? ['Al', 'Ar', 'Az', 'Og', 'Or', 'Lr', 'Ig'] : ['Dl', 'Dt', 'Dc', 'Dj', 'Dv', 'Ds', 'Dg']).forEach((d, i) => text(d, x0 + cwc * (i + 0.5), ky + 145, '700 28px Barlow', '#8D99AA'));
     const done = new Set([4, 5, 6, 7, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 23, 24, 25, 26, 27]);
     // l'1 de novembre del 2026 és diumenge: la primera fila comença amb 26-31 d'octubre
     for (let cell = 0; cell < 36; cell++) {
@@ -1752,16 +1756,16 @@ async function draw() {
     }
     }, -0.12, 0.09, 48);
     // 2) resum del mes (dades reals)
-    note('Resum del mes: dies, temps, calories i pols', 1192);
+    note(tl('Resum del mes: dies, temps, calories i pols','Resumo do mes: días, tempo, calorías e pulso','Hileko laburpena: egunak, denbora, kaloriak eta pultsua'), 1192);
     const sy = 1222, sw2 = 485, sh2 = 138;
     card3d(55, sy, 970, sh2 * 2, () => {
     card2(55, sy, 970, sh2 * 2);
     g.strokeStyle = '#242E3B'; g.lineWidth = 2; g.beginPath(); g.moveTo(55 + sw2, sy + 14); g.lineTo(55 + sw2, sy + sh2 * 2 - 14); g.moveTo(69, sy + sh2); g.lineTo(1011, sy + sh2); g.stroke();
     const st: Array<[string, string, string, boolean, string]> = [
-      ['19', 'Dies entrenats', '#FF7A33', false, 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],
-      ['10 h 39 min', 'En total', '#F5BE3C', false, 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2'],
+      ['19', tl('Dies entrenats','Días adestrados','Egun entrenatuta'), '#FF7A33', false, 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],
+      ['10 h 39 min', tl('En total','En total','Guztira'), '#F5BE3C', false, 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2'],
       ['4.860', 'Kcal', '#8FA0E8', false, 'M12 3c.8 3 4.5 5 4.5 9.5a4.5 4.5 0 0 1-9 0c0-2.2 1-3.6 2.2-4.6.1 1.8 1 2.9 2.3 3.1-.6-2.7-.8-5.2 0-8z'],
-      ['103', 'Ppm de mitjana', '#E5484D', true, 'M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z'],
+      ['103', tl('Ppm de mitjana','Ppm de media','Tpm batez beste'), '#E5484D', true, 'M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z'],
     ];
     st.forEach(([val, lab, col, fill, d], i) => {
       const ccx = 55 + (i % 2) * sw2 + sw2 / 2, ccy = sy + Math.floor(i / 2) * sh2;
@@ -1772,7 +1776,7 @@ async function draw() {
     });
     }, -0.12, 0.09, 48);
     // 3) temps per bloc (dades reals)
-    note('Temps per bloc', 1555);
+    note(tl('Temps per bloc','Tempo por bloque','Denbora blokeka'), 1555);
     const by = 1585, bh = 295;
     card3d(55, by, 970, bh, () => {
     card2(55, by, 970, bh);
@@ -1787,7 +1791,7 @@ async function draw() {
       const yy = by + 62 + i * 60;
       rr(90, yy - 26, 52, 52, 14); g.fillStyle = col + '2E'; g.fill();
       SEC[k2].forEach(([d, al]) => ico(d, 100, yy - 16, 32, col, true, al));
-      text(n2, 165, yy + 12, '700 34px Barlow', '#F1F4F8', 'left');
+      text(SECN(n2), 165, yy + 12, '700 34px Barlow', '#F1F4F8', 'left');
       rr(520, yy - 11, 290, 22, 11); g.fillStyle = '#1B2330'; g.fill();
       rr(520, yy - 11, Math.max(22, 290 * (m2 / 448)), 22, 11); g.fillStyle = m2 ? col : '#1B2330'; g.fill();
       if (!m2) { rr(520, yy - 11, 6, 22, 3); g.fillStyle = col; g.fill(); }
@@ -1795,9 +1799,9 @@ async function draw() {
     });
     }, -0.12, 0.09, 48);
   } else if (v === 'vmed') {
-    kicker('Reptes i premis', 110);
-    text('MEDALLES', 64, 236, '700 140px "Barlow Condensed"', '#FFFFFF', 'left');
-    text('ET MOTIVO CADA DIA', 64, 322, 'italic 800 74px "Barlow Condensed"', '#5B86FF', 'left');
+    kicker(tl('Reptes i premis','Retos e premios','Erronkak eta sariak'), 110);
+    text(tl('MEDALLES','MEDALLAS','DOMINAK'), 64, 236, '700 140px "Barlow Condensed"', '#FFFFFF', 'left');
+    text(tl('ET MOTIVO CADA DIA','MOTÍVOTE CADA DÍA','EGUNERO MOTIBATZEN ZAITUT'), 64, 322, 'italic 800 74px "Barlow Condensed"', '#5B86FF', 'left');
     logoTR();
     const card2 = (x: number, y: number, w: number, h: number) => { rr(x, y, w, h, 32); g.fillStyle = '#141A23'; g.fill(); g.strokeStyle = '#242E3B'; g.lineWidth = 2; g.stroke(); };
     const ico = (d: string, x: number, y: number, sz: number, col: string, alpha = 1) => { g.save(); g.translate(x, y); g.scale(sz / 24, sz / 24); g.globalAlpha = alpha; g.strokeStyle = col; g.lineWidth = 2.2; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(new Path2D(d)); g.restore(); };
@@ -1822,18 +1826,18 @@ async function draw() {
       }
     };
     // 1) progrés general
-    note('72 medalles d’or, plata i bronze', 400);
+    note(tl('72 medalles d’or, plata i bronze','72 medallas de ouro, prata e bronce','72 domina: urrea, zilarra eta brontzea'), 400);
     const ay = 430, ah = 260;
     card3d(55, ay, 970, ah, () => {
       card2(55, ay, 970, ah);
       g.font = '800 96px "Barlow Condensed"'; const w15 = g.measureText('15').width;
       text('15', 100, ay + 112, '800 96px "Barlow Condensed"', '#F1F4F8', 'left');
-      text('de 72', 100 + w15 + 16, ay + 112, '600 48px Barlow', '#8D99AA', 'left');
+      text(tl('de 72','de 72','/ 72'), 100 + w15 + 16, ay + 112, '600 48px Barlow', '#8D99AA', 'left');
       text('21 %', 980, ay + 108, '800 64px "Barlow Condensed"', '#FF7A33', 'right');
       rr(100, ay + 140, 880, 24, 12); g.fillStyle = '#1B2330'; g.fill();
       const pg = g.createLinearGradient(100, 0, 100 + 880 * 0.21, 0); pg.addColorStop(0, '#FF7A33'); pg.addColorStop(1, '#F5BE3C');
       rr(100, ay + 140, 880 * 0.21, 24, 12); g.fillStyle = pg; g.fill();
-      ([['or', '1/33', 'Or'], ['plata', '5/24', 'Plata'], ['bronze', '9/15', 'Bronze']] as const).forEach(([t, n2, l], i) => {
+      ([['or', '1/33', tl('Or','Ouro','Urrea')], ['plata', '5/24', tl('Plata','Prata','Zilarra')], ['bronze', '9/15', tl('Bronze','Bronce','Brontzea')]] as const).forEach(([t, n2, l], i) => {
         const cx = 100 + i * 300; rr(cx, ay + 188, 280, 50, 25); g.fillStyle = '#1B2330'; g.fill();
         const [m1, m2] = TIER[t]; const gr = g.createRadialGradient(cx + 32, ay + 205, 0, cx + 38, ay + 213, 16); gr.addColorStop(0, m1); gr.addColorStop(1, m2);
         g.beginPath(); g.arc(cx + 38, ay + 213, 14, 0, Math.PI * 2); g.fillStyle = gr; g.fill();
@@ -1842,22 +1846,23 @@ async function draw() {
       });
     }, -0.12, 0.09, 48);
     // 2) grup «Entrenaments»
-    note('Per entrenaments, constància i molt més', 780);
+    note(tl('Per entrenaments, constància i molt més','Por adestramentos, constancia e moito máis','Entrenamendu, iraunkortasun eta askoz gehiagogatik'), 780);
     const by = 810, bh = 500;
     card3d(55, by, 970, bh, () => {
       card2(55, by, 970, bh);
       rr(95, by + 34, 64, 64, 18); g.fillStyle = 'rgba(245,190,60,.16)'; g.fill(); ico(BOLT, 107, by + 46, 40, '#F5BE3C');
-      text('ENTRENAMENTS', 182, by + 82, '700 46px "Barlow Condensed"', '#F1F4F8', 'left');
+      text(tl('ENTRENAMENTS','ADESTRAMENTOS','ENTRENAMENDUAK'), 182, by + 82, '700 46px "Barlow Condensed"', '#F1F4F8', 'left');
       text('2/8', 985, by + 82, '700 40px "Barlow Condensed"', '#8D99AA', 'right');
-      const names: Array<[string, boolean]> = [['Primer pas', true], ['Deu de deu', true], ['Constant', false], ['Mig centenar', false], ['Centenari', false], ['Llegenda', false], ['Un any entrenant', false], ['Cinc-cents', false]];
+      const names: Array<[string, boolean]> = [[tl('Primer pas','Primeiro paso','Lehen urratsa'), true], [tl('Deu de deu','Dez de dez','Hamar hamarretik'), true], [tl('Constant','Constante','Iraunkorra'), false], [tl('Mig centenar','Medio cento','Berrogeita hamar'), false], [tl('Centenari','Centenario','Ehun'), false], [tl('Llegenda','Lenda','Kondaira'), false], [tl('Un any entrenant','Un ano adestrando','Urtebete entrenatzen'), false], [tl('Cinc-cents','Cincocentos','Bostehun'), false]];
       names.forEach(([n2, ok], i) => {
         const cx = 55 + 970 / 8 + (i % 4) * (970 / 4), cy = by + 185 + Math.floor(i / 4) * 195;
         badge(cx, cy, 52, ok ? 'bronze' : null, BOLT);
-        text(n2, cx, cy + 92, ok ? '600 30px Barlow' : '500 30px Barlow', ok ? '#F1F4F8' : '#8D99AA');
+        let fs2 = 30; g.font = `${ok ? 600 : 500} ${fs2}px Barlow`; while (g.measureText(n2).width > 220 && fs2 > 22) { fs2--; g.font = `${ok ? 600 : 500} ${fs2}px Barlow`; }
+        text(n2, cx, cy + 92, `${ok ? 600 : 500} ${fs2}px Barlow`, ok ? '#F1F4F8' : '#8D99AA');
       });
     }, -0.12, 0.09, 48);
     // 3) fitxa d'una medalla
-    note('Cada medalla té la seva fitxa', 1400);
+    note(tl('Cada medalla té la seva fitxa','Cada medalla ten a súa ficha','Domina bakoitzak bere fitxa du'), 1400);
     const cy0 = 1430, ch = 450;
     card3d(55, cy0, 970, ch, () => {
       card2(55, cy0, 970, ch);
@@ -1872,10 +1877,10 @@ async function draw() {
       const sh2 = g.createLinearGradient(mx - 80, my - 100, mx + 20, my + 60); sh2.addColorStop(0, 'rgba(255,255,255,0)'); sh2.addColorStop(0.5, 'rgba(255,255,255,.35)'); sh2.addColorStop(1, 'rgba(255,255,255,0)');
       g.fillStyle = sh2; g.fillRect(mx - 110, my - 110, 220, 220); g.restore();
       g.save(); g.font = '700 32px Barlow'; (g as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = '4px';
-      text('MEDALLA DE BRONZE', 395, cy0 + 105, '700 32px Barlow', '#D99A62', 'left'); g.restore();
-      text('EN RATXA', 392, cy0 + 205, '800 104px "Barlow Condensed"', '#F1F4F8', 'left');
-      text('5 dies seguits entrenant.', 395, cy0 + 262, '500 36px Barlow', '#DCE2F0', 'left');
-      const facts: Array<[string, string, string]> = [[CAL, '17 de novembre', 'Fa 29 dies'], [TROPHY, '15 de 72', 'medalles aconseguides']];
+      text(tl('MEDALLA DE BRONZE','MEDALLA DE BRONCE','BRONTZEZKO DOMINA'), 395, cy0 + 105, '700 32px Barlow', '#D99A62', 'left'); g.restore();
+      text(tl('EN RATXA','EN RACHA','BOLADA ONEAN'), 392, cy0 + 205, '800 104px "Barlow Condensed"', '#F1F4F8', 'left');
+      text(tl('5 dies seguits entrenant.','5 días seguidos adestrando.','5 egun jarraian entrenatzen.'), 395, cy0 + 262, '500 36px Barlow', '#DCE2F0', 'left');
+      const facts: Array<[string, string, string]> = [[CAL, tl('17 de novembre','17 de novembro','Azaroaren 17a'), tl('Fa 29 dies','Hai 29 días','Duela 29 egun')], [TROPHY, tl('15 de 72','15 de 72','15 / 72'), tl('medalles aconseguides','medallas conseguidas','domina lortuta')]];
       facts.forEach(([d, t1, t2], i) => {
         const fx = 95 + i * 455, fy = cy0 + 318; rr(fx, fy, 435, 100, 22); g.fillStyle = '#1B2330'; g.fill();
         ico(d, fx + 26, fy + 28, 44, '#D99A62');
@@ -1894,13 +1899,13 @@ async function draw() {
     text('KASA', W / 2 - fw2 / 2, 790, '700 120px "Barlow Condensed"', '#FFFFFF', 'left');
     text('FIT', W / 2 - fw2 / 2 + kw, 790, '700 120px "Barlow Condensed"', '#F5BE3C', 'left');
     const lg = g.createLinearGradient(W / 2 - 70, 0, W / 2 + 70, 0); lg.addColorStop(0, '#F5BE3C'); lg.addColorStop(1, '#6E93FF'); rr(W / 2 - 70, 830, 140, 8, 4); g.fillStyle = lg; g.fill();
-    text('EXERCICIS A CASA,', W / 2, 960, '700 92px "Barlow Condensed"', '#FFFFFF');
-    text('EN CATALÀ', W / 2, 1060, 'italic 800 104px "Barlow Condensed"', '#5B86FF');
-    chips(['Gratis', 'Sense anuncis', 'Sense registre'], 1110, 34);
+    text(tl('EXERCICIS A CASA,','EXERCICIOS NA CASA,','ETXEKO ARIKETAK,'), W / 2, 960, '700 92px "Barlow Condensed"', '#FFFFFF');
+    text(tl('EN CATALÀ','EN GALEGO','EUSKARAZ'), W / 2, 1060, 'italic 800 104px "Barlow Condensed"', '#5B86FF');
+    chips([tl('Gratis','Gratis','Doan'), tl('Sense anuncis','Sen anuncios','Iragarkirik gabe'), tl('Sense registre','Sen rexistro','Erregistrorik gabe')], 1110, 34);
     playBadge(W / 2, 1270, 1.1);
     const qr = shot('qr-play'); const qs = 230, qx = W / 2 - qs / 2, qy = 1490;
     rr(qx - 18, qy - 18, qs + 36, qs + 36, 24); g.fillStyle = '#FFFFFF'; g.fill(); g.drawImage(qr, qx, qy, qs, qs);
-    text('Escaneja’m i descarrega-la', W / 2, 1790, '600 38px Barlow', '#DCE2F0');
+    text(tl('Escaneja’m i descarrega-la','Escanéame e descárgaa','Eskaneatu eta deskargatu'), W / 2, 1790, '600 38px Barlow', '#DCE2F0');
   } else if (v === 'radio') {
     // Kasa Fit a Ràdio Maricel (Sitges): estudi de ràdio, en Fit amb auriculars darrere la taula
     // a les històries (h=1920) es deixa lloc dalt i baix per als controls d'Instagram
