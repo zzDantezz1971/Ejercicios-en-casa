@@ -1,5 +1,5 @@
 /* Publicaciones de humor para Instagram (1080 × 1350) con Fit, en el estilo azul de los anuncios.
-   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis | anynou | planxa3 | excuses | descans | fit1…fit6 (presentació d'en Fit: 1 portada, 2 idiomes, 3 exercicis en 3D…). window.ready dice cuándo está dibujada. */
+   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis | anynou | planxa3 | excuses | descans | noel | fit1…fit6 (presentació d'en Fit: 1 portada, 2 idiomes, 3 exercicis en 3D…). window.ready dice cuándo está dibujada. */
 import '@fontsource/barlow/latin-500.css';
 import '@fontsource/barlow/latin-600.css';
 import '@fontsource/barlow/latin-600-italic.css';
@@ -480,6 +480,33 @@ function partyHat(sc: MannequinScene) {
   sc.scene.add(hat);
   const pom = new THREE.Mesh(new THREE.SphereGeometry(2.2, 16, 12), new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.9 }));
   pom.position.copy(c).addScaledVector(up, 22.5); sc.scene.add(pom);
+}
+/** Barret de Nadal 3D (con, vora blanca i borla). */
+function hat3d(sc: MannequinScene) {
+  const { c, up, face } = headAxes(sc);
+  const red = new THREE.MeshStandardMaterial({ color: '#D42A3A', roughness: 0.6 }), white = new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.95 });
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(8.2, 17, 32), red);
+  const tip = up.clone().multiplyScalar(0.8).addScaledVector(face, -0.6).normalize();
+  cone.position.copy(c).addScaledVector(up, 12).addScaledVector(tip, 5);
+  cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tip); sc.scene.add(cone);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(8.4, 2.4, 14, 40), white);
+  rim.position.copy(c).addScaledVector(up, 6.5); rim.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), up); sc.scene.add(rim);
+  const pom = new THREE.Mesh(new THREE.SphereGeometry(2.8, 16, 12), white);
+  pom.position.copy(cone.position).addScaledVector(tip, 9); sc.scene.add(pom);
+}
+/** El Pare Noel: barret, panxa grossa i cinturó negre amb sivella daurada. */
+function santa3d(sc: MannequinScene) {
+  hat3d(sc);
+  const P = partsOf(sc) as unknown as Record<string, THREE.Mesh>, { face } = headAxes(sc);
+  const f = face.clone(); f.y = 0; f.normalize();
+  P.belly.scale.multiplyScalar(num('pb', 1.55)); P.belly.position.addScaledVector(f, 4);
+  P.chest.scale.multiplyScalar(1.15);
+  const bc = P.belly.position.clone(); bc.y -= num('beltY', 3);
+  const rad = Math.max(P.belly.scale.x, P.belly.scale.z) * 1.0;
+  const belt = new THREE.Mesh(new THREE.TorusGeometry(rad, 2.2, 12, 48), new THREE.MeshStandardMaterial({ color: '#15161C', roughness: 0.4 }));
+  belt.position.copy(bc); belt.rotation.x = Math.PI / 2; belt.scale.set(1, P.belly.scale.z / P.belly.scale.x, 1); sc.scene.add(belt);
+  const buckle = new THREE.Mesh(new THREE.BoxGeometry(6, 5, 1.2), new THREE.MeshStandardMaterial({ color: '#F5BE3C', roughness: 0.25, metalness: 0.8 }));
+  buckle.position.copy(bc).addScaledVector(f, P.belly.scale.z + 1.6); buckle.lookAt(buckle.position.clone().add(f)); sc.scene.add(buckle);
 }
 /** Confeti de colores repartido por la imagen. */
 function confetti(n: number, seed: number, area: [number, number, number, number], avoid: Array<[number, number, number, number]> = [], k = 1) {
@@ -2060,6 +2087,49 @@ async function draw() {
     stat(x + 230, 1026, 300, 'El que diu l’app', '10 SEGONS', '#FFFFFF');
     stat(x + 550, 1026, w - 550, 'El que necessites', '10 DIES', '#F5BE3C');
     brand('Respira… i cap a la següent!', 40);
+  } else if (v === 'noel') {
+    title('Pare Noel', 'encallat a la xemeneia', 150);
+    const x = 64, y = 300, w = W - 128, h = 840;
+    // escena de nit: cel, lluna, neu i teulada
+    g.save(); rr(x, y, w, h, 40); g.clip();
+    const sky = g.createLinearGradient(0, y, 0, y + h); sky.addColorStop(0, '#1B2546'); sky.addColorStop(1, '#0B1022');
+    g.fillStyle = sky; g.fillRect(x, y, w, h);
+    stars(x, y, w, h * 0.55); moon(x + 110, y + 110, 48);
+    for (const [a, b, s2] of [[0.08, 0.2, 14], [0.3, 0.12, 10], [0.55, 0.3, 12], [0.7, 0.18, 9], [0.9, 0.45, 13], [0.45, 0.5, 10], [0.15, 0.55, 12]]) snowflake(x + a * w, y + b * h, s2, 0.5);
+    const roofY = y + num('ry', 690);
+    g.beginPath(); g.moveTo(x, roofY + 40); g.lineTo(x + w, roofY - 30); g.lineTo(x + w, y + h); g.lineTo(x, y + h); g.closePath();
+    const tile = g.createLinearGradient(0, roofY - 30, 0, y + h); tile.addColorStop(0, '#6B2A2F'); tile.addColorStop(1, '#3A1418'); g.fillStyle = tile; g.fill();
+    g.beginPath(); g.moveTo(x, roofY + 40); g.lineTo(x + w, roofY - 30); g.lineTo(x + w, roofY - 8); g.lineTo(x, roofY + 62); g.closePath(); g.fillStyle = '#F4F7FF'; g.fill();
+    g.restore();
+    // el Pare Noel, de cintura en amunt, sortint de la xemeneia
+    const cx = x + num('chx', 250), cw = num('chw', 220), ctop = y + num('cty', 520);
+    setLook({ skin: '#EBBE9B', hairColor: '#F4F4F4', shirt: '#D42A3A', shorts: '#D42A3A', shoe: '#1E2633', glasses: 'normal', beard: 'full', hair: 'short', top: 'long', bottom: 'leggings', body: 'man', headband: 'none' }, () => true);
+    const sw = num('sw', 500), sh = num('sh', 700);
+    fitStage('saltos-de-tijera-jumping-jacks', num('st', 0.5) * new MannequinScene(CATALOG.get('saltos-de-tijera-jumping-jacks')!.motion).motion.total, 'effort', cx - sw / 2, ctop - num('sy', 360), sw, sh, num('sz', 1.4), {
+      bare: true, noMat: true, extra: santa3d,
+      clip: () => { g.beginPath(); g.rect(x, y, w, ctop + 26 - y); },
+    });
+    setLook(FIT_LOOK, () => true);
+    // xemeneia (davant del Pare Noel)
+    const cb = roofY + 40 - ((cx - x) / w) * 70 + 30;
+    const br = g.createLinearGradient(cx - cw / 2, 0, cx + cw / 2, 0); br.addColorStop(0, '#A8462F'); br.addColorStop(0.5, '#C65A3C'); br.addColorStop(1, '#8A3524');
+    g.fillStyle = br; g.fillRect(cx - cw / 2 + 14, ctop + 30, cw - 28, cb - ctop - 30);
+    g.strokeStyle = 'rgba(60,20,12,.55)'; g.lineWidth = 3;
+    for (let ry = ctop + 30, k = 0; ry < cb; ry += 34, k++) {
+      g.beginPath(); g.moveTo(cx - cw / 2 + 14, ry); g.lineTo(cx + cw / 2 - 14, ry); g.stroke();
+      for (let bx = cx - cw / 2 + 14 + (k % 2 ? 36 : 0); bx < cx + cw / 2 - 14; bx += 72) { g.beginPath(); g.moveTo(bx, ry); g.lineTo(bx, Math.min(ry + 34, cb)); g.stroke(); }
+    }
+    rr(cx - cw / 2, ctop, cw, 44, 10); g.fillStyle = '#7A2D20'; g.fill();
+    rr(cx - cw / 2 - 6, ctop - 14, cw + 12, 24, 12); g.fillStyle = '#F4F7FF'; g.fill();
+    for (const [dx, dy, s2] of [[-0.6, -0.5, 18], [0.7, -0.6, 14], [-0.8, -0.2, 12]]) drop(cx + dx * 160, ctop - 200 + dy * 120, s2);
+    // en Fit, a la teulada, amb barret de Nadal
+    const fx = x + num('fx', 560), fw = 380, fh = num('fh', 600), fy = y + num('fy', 195);
+    fitStage(q.get('ex') ?? 'saltos-de-tijera-jumping-jacks', num('ft', 0.5) * new MannequinScene(CATALOG.get(q.get('ex') ?? 'saltos-de-tijera-jumping-jacks')!.motion).motion.total, 'happy', fx, fy, fw, fh, num('fz', 1.15), {
+      bare: true, noMat: true, extra: hat3d,
+    });
+    bubble(x + num('bx', 400), y + 30, 520, ['«Pare Noel, prova Kasa Fit:', '10 minuts al dia i l’any', 'que ve hi passes de sobres!»'], x + num('btx', 730), y + num('bty', 250));
+    caption(x, y + h - 140, w, '«HO, HO… OSTRES, NO PASSO!»', 'Nit de Nadal, primera parada', '#FF7FA8');
+    brand('Pare Noel, el regal és per a tu!', 38);
   } else if (v === 'anynou') {
     confetti(110, 21, [0, 0, W, H - 120], [[230, 300, 620, 200], [320, 80, 460, 190], [530, 960, 530, 250]]);
     const yg = g.createRadialGradient(W / 2, 170, 0, W / 2, 170, 420); yg.addColorStop(0, 'rgba(245,190,60,.35)'); yg.addColorStop(1, 'rgba(245,190,60,0)'); g.fillStyle = yg; g.fillRect(0, 0, W, 420);
