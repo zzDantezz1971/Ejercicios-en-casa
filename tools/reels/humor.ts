@@ -1,5 +1,5 @@
 /* Publicaciones de humor para Instagram (1080 × 1350) con Fit, en el estilo azul de los anuncios.
-   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis | anynou | planxa3 | excuses | descans | noel | llista | fit1…fit6 (presentació d'en Fit: 1 portada, 2 idiomes, 3 exercicis en 3D…). window.ready dice cuándo está dibujada. */
+   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis | anynou | planxa3 | excuses | descans | noel | cua | fit1…fit6 (presentació d'en Fit: 1 portada, 2 idiomes, 3 exercicis en 3D…). window.ready dice cuándo está dibujada. */
 import '@fontsource/barlow/latin-500.css';
 import '@fontsource/barlow/latin-600.css';
 import '@fontsource/barlow/latin-600-italic.css';
@@ -2140,50 +2140,67 @@ async function draw() {
     bubble(x + num('bx', 400), y + 30, 520, ['«Pare Noel, prova Kasa Fit:', '10 minuts al dia i l’any', 'que ve hi passes de sobres!»'], x + num('btx', 730), y + num('bty', 250));
     caption(x, y + h - 140, w, '«HO, HO… OSTRES, NO PASSO!»', 'Nit de Nadal, primera parada', '#FF7FA8');
     brand('Pare Noel, el regal és per a tu!', 38);
-  } else if (v === 'llista') {
-    title('Propòsits d’any nou', 'a dia 7 de gener', 150);
-    // el paper de la llista, una mica tort
-    const px = 64, py = 300, pw = num('pw', 640), ph = 860;
-    g.save(); g.translate(px + pw / 2, py + ph / 2); g.rotate(num('rot', -0.025)); g.translate(-pw / 2, -ph / 2);
-    g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 30; g.shadowOffsetY = 14;
-    rr(0, 0, pw, ph, 18); g.fillStyle = '#FFFDF5'; g.fill(); g.shadowColor = 'transparent';
-    g.strokeStyle = 'rgba(91,134,255,.22)'; g.lineWidth = 2;
-    for (let ly = 150; ly < ph - 20; ly += 108) { g.beginPath(); g.moveTo(30, ly + 40); g.lineTo(pw - 30, ly + 40); g.stroke(); }
-    g.strokeStyle = 'rgba(233,70,122,.35)'; g.beginPath(); g.moveTo(70, 20); g.lineTo(70, ph - 20); g.stroke();
-    text('2027 · PROPÒSITS', pw / 2, 92, '800 54px "Barlow Condensed"', '#121722');
-    const items: Array<[string, string]> = [
-      ['Gimnàs cada dia', 'hi vaig anar el dia 2'],
-      ['Córrer una marató', 'de sèries, al sofà'],
-      ['Deixar el dolç', 'el tortell no compta, oi?'],
-      ['Llevar-me a les 6', 'les 6 de la tarda?'],
-      ['Aprendre japonès', 'arigato… i prou'],
-    ];
-    items.forEach(([it, note], k) => {
-      const ly = 170 + k * 108;
-      text((k + 1) + '. ' + it, 96, ly, 'italic 600 44px Barlow', '#2B3350', 'left');
-      g.font = 'italic 600 44px Barlow'; const iw = g.measureText((k + 1) + '. ' + it).width;
-      g.strokeStyle = '#E9467A'; g.lineWidth = 6; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(88, ly - 14 + (k % 2) * 3); g.lineTo(104 + iw, ly - 16 - (k % 2) * 3); g.stroke();
-      text(note, 120, ly + 34, 'italic 500 26px Barlow', '#E9467A', 'left');
-    });
-    // l'únic que aguanta
-    const ly = 170 + 5 * 108 + 6;
-    rr(80, ly - 56, pw - 120, 110, 22); g.fillStyle = 'rgba(63,201,138,.16)'; g.fill();
-    g.strokeStyle = '#3FC98A'; g.lineWidth = 4; rr(80, ly - 56, pw - 120, 110, 22); g.stroke();
-    text('6. 10 minuts al dia', 112, ly - 6, 'italic 700 44px Barlow', '#0E7A45', 'left');
-    text('amb Kasa Fit  ✓ encara viu!', 112, ly + 36, 'italic 600 28px Barlow', '#0E7A45', 'left');
+  } else if (v === 'cua') {
+    title('2 de gener', 'la cua del gimnàs', 150);
+    const x = 64, y = 300, w = W - 128, h = 860, gy = y + num('gy', 690);
+    g.save(); rr(x, y, w, h, 40); g.clip();
+    const sky = g.createLinearGradient(0, y, 0, y + h); sky.addColorStop(0, '#1B2546'); sky.addColorStop(1, '#0E1430');
+    g.fillStyle = sky; g.fillRect(x, y, w, h);
+    stars(x, y, w, 200);
+    // vorera
+    g.fillStyle = '#2A3150'; g.fillRect(x, gy, w, h); g.fillStyle = '#3A4266'; g.fillRect(x, gy, w, 10);
+    // el gimnàs (esquerra)
+    const bx = x, bw = num('bw', 250);
+    g.fillStyle = '#3B4363'; g.fillRect(bx, y + 120, bw, gy - y - 120);
+    g.fillStyle = '#2E3552'; for (let k = 0; k < 6; k++) g.fillRect(bx, y + 160 + k * 90, bw, 4);
+    const dw = 150, dx = bx + bw - dw - 40, dy = gy - 250;
+    rr(dx, dy, dw, 250, 10); g.fillStyle = '#FFE7A8'; g.fill();
+    g.strokeStyle = '#1B2033'; g.lineWidth = 8; rr(dx, dy, dw, 250, 10); g.stroke();
+    g.beginPath(); g.moveTo(dx + dw / 2, dy); g.lineTo(dx + dw / 2, dy + 250); g.stroke();
+    // cartell «PLE»
+    g.save(); g.translate(dx + dw / 2, dy + 90); g.rotate(-0.06);
+    rr(-62, -34, 124, 68, 8); g.fillStyle = '#FFFFFF'; g.fill();
+    text('PLE', 0, 20, '800 50px "Barlow Condensed"', '#E5303F'); g.restore();
+    // rètol de neó
+    g.save(); g.shadowColor = '#FF5C8D'; g.shadowBlur = 30;
+    text('GIMNÀS', bx + bw / 2, y + 200, 'italic 800 78px "Barlow Condensed"', '#FFB3CB'); g.restore();
+    text('AFORAMENT COMPLET', bx + bw / 2, y + 245, '700 26px "Barlow Condensed"', '#FF7FA8');
+    // la casa d'en Fit (dreta), amb finestra il·luminada
+    const hx = x + w - num('hw', 230), hw = num('hw', 230);
+    g.fillStyle = '#4A3A5E'; g.fillRect(hx, y + 250, hw, gy - y - 250);
+    g.beginPath(); g.moveTo(hx - 24, y + 258); g.lineTo(hx + hw / 2, y + 150); g.lineTo(hx + hw + 24, y + 258); g.closePath(); g.fillStyle = '#6B2A2F'; g.fill();
     g.restore();
-    // calendari: 7 de gener
-    const cx = num('calx', 880), cy = num('caly', 400);
-    rr(cx - 100, cy - 90, 200, 190, 28); g.fillStyle = '#FFFFFF'; g.fill();
-    g.save(); rr(cx - 100, cy - 90, 200, 58, 28); g.clip(); g.fillStyle = '#E9467A'; g.fillRect(cx - 100, cy - 90, 200, 58); g.restore();
-    text('GENER', cx, cy - 46, '700 36px "Barlow Condensed"', '#FFFFFF');
-    text('7', cx, cy + 78, '800 110px "Barlow Condensed"', '#121722');
-    // en Fit, content, amb el barret de festa
-    const fx = num('fx', 700), fy = num('fy', 520), fw = 360, fh = num('fh', 620);
-    fitFree('saltos-de-tijera-jumping-jacks', num('t', 0.5), 'happy', fx, fy, fw, fh, num('z', 1.2), { extra: partyHat, shadowY: num('shy', 500), shadowW: 110 });
-    for (const [a2, b2, s2] of [[730, 560, 16], [1030, 600, 20], [740, 900, 12], [1035, 960, 14]]) sparkle(a2, b2, s2);
-    brand('Comença petit… i aguanta tot l’any.', 34);
+    const wx = hx + 30, wy = y + 300, ww = hw - 60, wh = 270;
+    // la cua: cinc persones amb abric, mirant cap a la porta
+    const looks: Array<Partial<Parameters<typeof setLook>[0]>> = [
+      { skin: '#EBBE9B', hairColor: '#6B4A3A', shirt: '#2F9E6A', shorts: '#1E2633', shoe: '#1E2633', hair: 'ponytail', body: 'woman' },
+      { skin: '#8A5A3C', hairColor: '#141010', shirt: '#F2A516', shorts: '#3A4555', shoe: '#F2F2F2', hair: 'short', beard: 'stubble' },
+      { skin: '#E2A983', hairColor: '#C9772E', shirt: '#8B5CF6', shorts: '#2E2E3A', shoe: '#E5484D', hair: 'bob', body: 'woman' },
+      { skin: '#F0C8A8', hairColor: '#D9D4CC', shirt: '#3D6BF5', shorts: '#5A4632', shoe: '#5A4632', hair: 'short', beard: 'full', glasses: 'normal' },
+      { skin: '#C68B62', hairColor: '#2A1A12', shirt: '#E9467A', shorts: '#1E2633', shoe: '#FFFFFF', hair: 'bun', body: 'woman' },
+    ];
+    const qw = num('qw', 150), qh = num('qh', 470), q0 = x + num('q0', 245), qs = num('qs', 80);
+    looks.forEach((lk, k) => {
+      setLook({ glasses: 'none', beard: 'none', hair: 'short', top: 'long', bottom: 'leggings', body: 'man', headband: 'none', ...lk }, () => true);
+      const qx = q0 + k * qs;
+      fitStage('saltos-de-tijera-jumping-jacks', 0, k === 4 ? 'neutral' : 'neutral', qx, gy - qh + num('qd', 95), qw, qh, num('qz', 2.1), {
+        bare: true, noMat: true, angle: num('qa', 75),
+        under: () => { g.beginPath(); g.ellipse(qx + qw / 2, gy + 20, 40, 8, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(0,0,0,.35)'; g.fill(); },
+      });
+    });
+    setLook(FIT_LOOK, () => true);
+    // en Fit, dins de casa, fent jumping jacks
+    rr(wx - 10, wy - 10, ww + 20, wh + 20, 14); g.fillStyle = '#2A2033'; g.fill();
+    fitStage('saltos-de-tijera-jumping-jacks', num('ft', 0.5) * new MannequinScene(CATALOG.get('saltos-de-tijera-jumping-jacks')!.motion).motion.total, 'happy', wx, wy, ww, wh, num('fz', 1.3), {
+      noMat: 'mat', dy: num('fdy', 30),
+      under: () => { const lg = g.createRadialGradient(wx + ww / 2, wy + wh / 2, 0, wx + ww / 2, wy + wh / 2, 220); lg.addColorStop(0, '#FFE7A8'); lg.addColorStop(1, '#E7A84A'); g.fillStyle = lg; g.fillRect(wx, wy, ww, wh); },
+      over: () => { for (const cx2 of [wx, wx + ww - 26]) { g.fillStyle = '#E9467A'; g.fillRect(cx2, wy, 26, wh); g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(cx2 + 8, wy, 4, wh); g.fillRect(cx2 + 18, wy, 3, wh); } },
+    });
+    // bafarades
+    speech(num('s1x', 520), num('s1y', 520), '«Quant falta?»', 32, '#FFFFFF', '#121722', num('s1tx', 540), num('s1ty', 690));
+    speech(num('s2x', 880), num('s2y', 400), '«Jo ja he acabat!»', 30, '#F5BE3C', '#1B1405', num('s2tx', 870), num('s2ty', 590));
+    caption(x, y + h - 140, w, 'EN FIT, A CASA, SENSE CUA', '10 minuts i llestos. Ni abric ni quota.', '#F5BE3C');
+    brand('El teu gimnàs, a la sala d’estar.', 34);
   } else if (v === 'anynou') {
     confetti(110, 21, [0, 0, W, H - 120], [[230, 300, 620, 200], [320, 80, 460, 190], [530, 960, 530, 250]]);
     const yg = g.createRadialGradient(W / 2, 170, 0, W / 2, 170, 420); yg.addColorStop(0, 'rgba(245,190,60,.35)'); yg.addColorStop(1, 'rgba(245,190,60,0)'); g.fillStyle = yg; g.fillRect(0, 0, W, 420);
