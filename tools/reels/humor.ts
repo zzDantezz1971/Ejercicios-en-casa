@@ -2562,6 +2562,92 @@ async function draw() {
     rr(cx, cy, cw, 62, 31); g.fillStyle = who.accent; g.fill();
     text('Totes a l’app, en català', cx + cw / 2, cy + 42, '700 32px "Barlow Condensed"', '#121722');
     brand(who.line, 34);
+  } else if (v === 'gp1' || v === 'gp2' || v === 'gp3') {
+    const GOLD = '#F5BE3C', GREEN = '#3FC98A';
+    const tick = (cx: number, cy: number, ok: boolean, col = GREEN) => {
+      g.beginPath(); g.arc(cx, cy, 21, 0, Math.PI * 2); g.fillStyle = ok ? col : 'rgba(255,255,255,.08)'; g.fill();
+      g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 5; g.strokeStyle = ok ? '#0B1022' : '#7C86A3'; g.beginPath();
+      if (ok) { g.moveTo(cx - 10, cy + 1); g.lineTo(cx - 3, cy + 9); g.lineTo(cx + 11, cy - 8); } else { g.moveTo(cx - 8, cy - 8); g.lineTo(cx + 8, cy + 8); g.moveTo(cx + 8, cy - 8); g.lineTo(cx - 8, cy + 8); }
+      g.stroke(); g.lineCap = 'butt';
+    };
+    if (v === 'gp1') {
+      title('Gratis', 'o Prèmium?', 150);
+      const x = 64, y = 290, w = W - 128, c1 = x + 640, c2 = x + 840;
+      const rows: Array<[string, string | boolean, string | boolean]> = [
+        ['Més de 200 exercicis en 3D', true, true],
+        ['Com es fa i quins músculs treballa', true, true],
+        ['Taules d’entrenament', '1', 'Sense límit'],
+        ['Taula lliure', true, true],
+        ['«Crea-la per mi» i taules fetes', false, true],
+        ['Pla setmanal', false, true],
+        ['Historial', 'Setmana actual', 'Tot, sempre'],
+        ['Resums de la setmana i del mes', false, true],
+        ['Objectiu de pes', false, true],
+        ['Personalitzar el ninot', 'Colors', 'Complet'],
+        ['Temes de color', '2', '7'],
+        ['Còpia de seguretat', false, true],
+      ];
+      const rh = 64, top = y + 104, hh = top + rows.length * rh + 24 - y;
+      rr(x, y, w, hh, 36); g.fillStyle = 'rgba(8,11,24,.62)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.10)'; g.lineWidth = 2; g.stroke();
+      rr(c2 - 112, y + 14, 224, hh - 28, 28); g.fillStyle = 'rgba(245,190,60,.13)'; g.fill(); g.strokeStyle = 'rgba(245,190,60,.75)'; g.lineWidth = 3; g.stroke();
+      text('GRATIS', c1, y + 72, '700 40px "Barlow Condensed"', '#DCE2F0');
+      text('PRÈMIUM', c2, y + 72, '800 42px "Barlow Condensed"', GOLD);
+      sparkle(c2 + 86, y + 40, 12);
+      rows.forEach(([lab, a, b], i) => {
+        const cy = top + i * rh + rh / 2;
+        if (i) { g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(x + 28, cy - rh / 2, c1 - 100 - x - 28 + 200, 2); }
+        text(lab, x + 34, cy + 10, '500 29px Barlow', '#FFFFFF', 'left');
+        for (const [val, cx, col] of [[a, c1, GREEN], [b, c2, GOLD]] as const) {
+          if (typeof val === 'boolean') tick(cx, cy, val, col);
+          else text(val, cx, cy + 11, `700 ${val.length > 10 ? 27 : 34}px "Barlow Condensed"`, col === GOLD ? GOLD : '#FFFFFF');
+        }
+      });
+      brand('Menys de 2 € al mes amb el pla anual', 30);
+    } else if (v === 'gp2') {
+      title('Amb la versió', 'gratuïta', 150);
+      fitFree('saltos-de-tijera-jumping-jacks', 0, 'happy', num('fx', 20), num('fy', 330), 480, 820, num('z', 1.55), {
+        pre: wave, angle: num('ang', -18), shadowY: num('sy', 760), shadowW: 140,
+      });
+      const items: Array<[string, string]> = [
+        ['Més de 200 exercicis', 'Amb el ninot en 3D que t’ensenya com es fa cada un.'],
+        ['Una taula teva', 'Munta-la al teu gust amb la «Taula lliure».'],
+        ['L’historial de la setmana', 'Mira tot el que has entrenat aquests dies.'],
+        ['En català', 'I també en castellà i en anglès.'],
+      ];
+      const cx = 500, cw = 516; let cy = 330;
+      items.forEach(([n, why]) => {
+        const wl = wrap(why, cw - 120, '500 28px Barlow'), ch = 96 + wl.length * 36;
+        rr(cx, cy, cw, ch, 26); g.fillStyle = 'rgba(8,11,24,.78)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 2; g.stroke();
+        tick(cx + 54, cy + 50, true);
+        text(n.toUpperCase(), cx + 96, cy + 62, '700 40px "Barlow Condensed"', '#FFFFFF', 'left');
+        wl.forEach((l, i) => text(l, cx + 96, cy + 100 + i * 36, '500 28px Barlow', '#DCE2F0', 'left'));
+        cy += ch + 22;
+      });
+      pill('SENSE PAGAR RES', cx + cw / 2, cy + 10, GREEN, '#0B1022', 40);
+      brand('Comença avui a entrenar a casa.', 34);
+    } else {
+      title('I amb el', 'Prèmium…', 150);
+      fitFree('saltos-de-tijera-jumping-jacks', 0, 'happy', num("fx", 600), num("fy", 320), 460, 860, num("z", 1.72), {
+        angle: num('ang', 18), shadowY: num('sy', 740), shadowW: 140, glow: 'rgba(245,190,60,.35)', extra: (sc) => kingProps(sc, '#7A1F9B', '#E9467A'),
+      });
+      const items = ['Totes les taules que vulguis', 'Taules fetes a la teva mida: «Crea-la per mi»', 'Pla setmanal: una taula per a cada dia', 'Tot l’historial i els teus rècords', 'Resums de cada setmana i de cada mes', 'Objectiu de pes', 'Ninot a la teva manera i 7 temes de color', 'Còpia de seguretat'];
+      const lx = 64, lw = 560; let ly = 322;
+      const blocks = items.map((t) => wrap(t, lw - 100, '600 31px Barlow'));
+      const lh = blocks.reduce((s, b) => s + 30 + b.length * 38, 0) + 20;
+      rr(lx, ly - 10, lw, lh, 30); g.fillStyle = 'rgba(8,11,24,.72)'; g.fill(); g.strokeStyle = 'rgba(245,190,60,.55)'; g.lineWidth = 2.5; g.stroke();
+      ly += 14;
+      blocks.forEach((b) => {
+        const bh = 30 + b.length * 38;
+        tick(lx + 48, ly + bh / 2 - 6, true, GOLD);
+        b.forEach((l, i) => text(l, lx + 88, ly + 34 + i * 38, '600 31px Barlow', '#FFFFFF', 'left'));
+        ly += bh;
+      });
+      ly += 30;
+      rr(lx, ly, lw, 84, 42); g.fillStyle = GOLD; g.fill();
+      text('Menys de 2 € al mes amb el pla anual', lx + lw / 2, ly + 54, '700 36px "Barlow Condensed"', '#121722');
+      text('Ho pots deixar quan vulguis des de Google Play', lx + lw / 2, ly + 128, '500 27px Barlow', '#DCE2F0');
+      brand('Entrena com un rei, a casa.', 34);
+    }
   } else if (v === 'anynou') {
     confetti(110, 21, [0, 0, W, H - 120], [[230, 300, 620, 200], [320, 80, 460, 190], [530, 960, 530, 250]]);
     const yg = g.createRadialGradient(W / 2, 170, 0, W / 2, 170, 420); yg.addColorStop(0, 'rgba(245,190,60,.35)'); yg.addColorStop(1, 'rgba(245,190,60,0)'); g.fillStyle = yg; g.fillRect(0, 0, W, 420);
