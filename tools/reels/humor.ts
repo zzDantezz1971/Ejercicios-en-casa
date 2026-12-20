@@ -1,5 +1,5 @@
 /* Publicaciones de humor para Instagram (1080 × 1350) con Fit, en el estilo azul de los anuncios.
-   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis | anynou | planxa3 | excuses | descans | noel | cua | ninot | fit1…fit6 (presentació d'en Fit: 1 portada, 2 idiomes, 3 exercicis en 3D…). window.ready dice cuándo está dibujada. */
+   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis | anynou | planxa3 | excuses | descans | noel | cua | ninot | esqui | fit1…fit6 (presentació d'en Fit: 1 portada, 2 idiomes, 3 exercicis en 3D…). window.ready dice cuándo está dibujada. */
 import '@fontsource/barlow/latin-500.css';
 import '@fontsource/barlow/latin-600.css';
 import '@fontsource/barlow/latin-600-italic.css';
@@ -553,6 +553,27 @@ function beanie3d(sc: MannequinScene) {
   cuff.position.copy(c).addScaledVector(up, 5.5); cuff.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), up); sc.scene.add(cuff);
   const pom = new THREE.Mesh(new THREE.SphereGeometry(3.2, 16, 12), new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 1 }));
   pom.position.copy(c).addScaledVector(up, 15); sc.scene.add(pom);
+}
+/** Esquís sota les sabates i un bastó a cada mà. */
+function ski3d(sc: MannequinScene) {
+  const P = partsOf(sc) as unknown as Record<string, THREE.Mesh>, { face } = headAxes(sc);
+  const f = face.clone(); f.y = 0; f.normalize();
+  const skiM = new THREE.MeshStandardMaterial({ color: '#E5303F', roughness: 0.35, metalness: 0.2 });
+  for (const sd of ['L', 'R']) {
+    const so = P['sole' + sd].position.clone();
+    const ski = new THREE.Mesh(new THREE.BoxGeometry(5, 1.2, 78), skiM);
+    ski.position.copy(so).addScaledVector(f, 8); ski.position.y = so.y - 2.5;
+    ski.lookAt(ski.position.clone().add(f)); sc.scene.add(ski);
+    const tip = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.5, 5, 16, 1, false, 0, Math.PI), skiM);
+    tip.position.copy(ski.position).addScaledVector(f, 39); tip.position.y += 1.6; tip.rotation.set(0, Math.atan2(f.x, f.z) + Math.PI / 2, Math.PI / 2); sc.scene.add(tip);
+    // bastó: de la mà cap enrere i avall fins a la neu
+    const hand = P['palm' + sd].position.clone(), end = hand.clone().addScaledVector(f, -22); end.y = so.y - 2;
+    const len = hand.distanceTo(end), mid = hand.clone().lerp(end, 0.5);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, len, 10), new THREE.MeshStandardMaterial({ color: '#C9D1E3', roughness: 0.3, metalness: 0.8 }));
+    pole.position.copy(mid); pole.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), end.clone().sub(hand).normalize()); sc.scene.add(pole);
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 0.5, 16), new THREE.MeshStandardMaterial({ color: '#1B2033' }));
+    disc.position.copy(hand.clone().lerp(end, 0.92)); sc.scene.add(disc);
+  }
 }
 /** Confeti de colores repartido por la imagen. */
 function confetti(n: number, seed: number, area: [number, number, number, number], avoid: Array<[number, number, number, number]> = [], k = 1) {
@@ -2271,6 +2292,44 @@ async function draw() {
     bubble(x + 30, y + 28, 480, ['«M’hi apunto, però', 'sense suar… que em fonc!»'], x + num('btx', 240), y + num('bty', 190));
     caption(x, y + h - 140, w, 'FA FRED? ENTRENA A CASA', '10 minuts, al costat del radiador', '#5B86FF');
     brand('L’hivern és més curt fent jumping jacks.', 32);
+  } else if (v === 'esqui') {
+    title('En Fit també', 'surt de casa', 150);
+    const x = 64, y = 300, w = W - 128, h = 860;
+    g.save(); rr(x, y, w, h, 40); g.clip();
+    const sky = g.createLinearGradient(0, y, 0, y + h); sky.addColorStop(0, '#5FA4F5'); sky.addColorStop(0.6, '#BFDDFB'); sky.addColorStop(1, '#E9F3FF');
+    g.fillStyle = sky; g.fillRect(x, y, w, h);
+    const sun = g.createRadialGradient(x + w - 150, y + 130, 0, x + w - 150, y + 130, 160); sun.addColorStop(0, 'rgba(255,240,180,1)'); sun.addColorStop(0.35, 'rgba(255,225,140,.8)'); sun.addColorStop(1, 'rgba(255,225,140,0)');
+    g.fillStyle = sun; g.fillRect(x, y, w, h);
+    // muntanyes amb neu
+    for (const [mx, mh, mw, col] of [[x + 180, 330, 300, '#6E86B5'], [x + 520, 400, 360, '#5A72A3'], [x + 860, 300, 280, '#7A91BE']] as const) {
+      const top = y + 560 - mh;
+      g.beginPath(); g.moveTo(mx - mw, y + 560); g.lineTo(mx, top); g.lineTo(mx + mw, y + 560); g.closePath(); g.fillStyle = col; g.fill();
+      g.beginPath(); g.moveTo(mx - mw * 0.28, top + mh * 0.28); g.lineTo(mx, top); g.lineTo(mx + mw * 0.28, top + mh * 0.28);
+      g.lineTo(mx + mw * 0.12, top + mh * 0.22); g.lineTo(mx, top + mh * 0.3); g.lineTo(mx - mw * 0.14, top + mh * 0.22); g.closePath(); g.fillStyle = '#FFFFFF'; g.fill();
+    }
+    // la pista, en baixada cap a l'esquerra
+    const sl = num('sl', 0.16);
+    g.beginPath(); g.moveTo(x, y + 470 + w * sl); g.lineTo(x + w, y + 470); g.lineTo(x + w, y + h); g.lineTo(x, y + h); g.closePath();
+    const sn = g.createLinearGradient(0, y + 470, 0, y + h); sn.addColorStop(0, '#FFFFFF'); sn.addColorStop(1, '#D6E3F7'); g.fillStyle = sn; g.fill();
+    // pins petits al fons
+    for (const [tx, ts] of [[x + 60, 0.6], [x + 120, 0.45], [x + w - 70, 0.7], [x + w - 140, 0.5]] as const) {
+      const base = y + 470 + (x + w - tx) * sl + 6; g.fillStyle = '#2C5A46';
+      for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(tx, base - 230 * ts + k * 60 * ts); g.lineTo(tx - (50 + k * 18) * ts, base - 110 * ts + k * 52 * ts); g.lineTo(tx + (50 + k * 18) * ts, base - 110 * ts + k * 52 * ts); g.closePath(); g.fill(); }
+    }
+    g.restore();
+    // en Fit esquiant (posició de sentadilla), amb esquís i bastons
+    const fx = x + num('fx', 230), fy = y + num('fy', 90), fw = 520, fh = num('fh', 640);
+    const rn = rnd(9);
+    g.save(); g.translate(fx + fw / 2, fy + fh / 2); g.rotate(-sl * 0.9); g.translate(-(fx + fw / 2), -(fy + fh / 2));
+    // esquitxos de neu darrere
+    for (let k = 0; k < 40; k++) { const a = rn(), b = rn(); g.beginPath(); g.arc(fx + fw - 200 + a * 160, fy + num('spy', 560) - b * 120 * (a), 3 + rn() * 8, 0, Math.PI * 2); g.fillStyle = `rgba(255,255,255,${0.6 + rn() * 0.4})`; g.fill(); }
+    fitStage('sentadillas-sin-peso', num('t', 0.42) * new MannequinScene(CATALOG.get('sentadillas-sin-peso')!.motion).motion.total, 'happy', fx, fy, fw, fh, num('z', 1.05), {
+      bare: true, noMat: true, angle: num('ang', 100), extra: (sc) => { beanie3d(sc); ski3d(sc); },
+    });
+    g.restore();
+    bubble(x + num('bx', 300), y + 30, 450, ['«També entreno fora:', 'les sentadilles de casa,', 'ara a la pista!»'], x + num('btx', 500), y + num('bty', 280));
+    caption(x, y + h - 140, w, 'LES CAMES, PREPARADES A CASA', '10 minuts al dia i a la pista sense agulletes', '#3D6BF5');
+    brand('Entrena a casa. Gaudeix a fora.', 36);
   } else if (v === 'anynou') {
     confetti(110, 21, [0, 0, W, H - 120], [[230, 300, 620, 200], [320, 80, 460, 190], [530, 960, 530, 250]]);
     const yg = g.createRadialGradient(W / 2, 170, 0, W / 2, 170, 420); yg.addColorStop(0, 'rgba(245,190,60,.35)'); yg.addColorStop(1, 'rgba(245,190,60,0)'); g.fillStyle = yg; g.fillRect(0, 0, W, 420);
