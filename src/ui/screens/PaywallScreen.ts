@@ -105,7 +105,7 @@ export class PaywallScreen implements Screen {
           : this.error ? [h('p', { class: 'muted small' }, 'No se han podido cargar los precios de Google Play. Comprueba la conexión y vuelve a intentarlo.')]
           : [...plans.filter((o) => o.plan === 'anual'), ...plans.filter((o) => o.plan !== 'anual')].map(planCard))),
       this.error ? null : h('ul', { class: 'pw-perks pw-pay' },
-        ...['Menos de 2 € al mes con el plan anual', 'Un solo pago desbloquea toda la app', 'Cancela cuando quieras desde Google Play'].map((t) => h('li', {}, icon('check'), t))),
+        ...['Un solo pago desbloquea toda la app', 'Cancela cuando quieras desde Google Play'].map((t) => h('li', {}, icon('check'), t))),
       this.error ? h('button', { class: 'btn ghost block', onclick: () => { this.offers = null; this.error = false; this.render(); void this.load(); } }, 'Reintentar') : null,
       trial && !this.error ? h('section', { class: 'pw-trial', 'aria-label': `Pruébalo ${trial} días gratis` },
         h('h2', { class: 'pw-trial-title' }, `Empieza con ${trial} días gratis`),

@@ -4,7 +4,7 @@ import { IS_NATIVE } from '../platform/native';
 import { KasaNative } from '../platform/kasaNative';
 import { deviceHash, verifyToken } from './activationToken';
 
-/* Acceso a la app de Google Play: suscripción (1,99 €/mes o 19,99 €/año, con 7 días de prueba gratis en Google Play)
+/* Acceso a la app de Google Play: suscripción (1,99 €/mes o 19,99 €/año, con 1 mes de prueba gratis en Google Play)
    o un código de acceso gratis. Sin suscripción ni código se usa la versión gratis: todos los ejercicios y una sola
    tabla (hecha con «Tabla vacía»), y el historial de la semana en curso. «Créala por mí», las tablas hechas,
    el plan de la semana, los resúmenes, el objetivo de peso, personalizar el muñeco, la copia de seguridad y algunos avisos son de Prémium. La versión web no se cobra; ahí se puede activar una vista previa
@@ -149,13 +149,13 @@ export class Access {
 
   /** Precios y prueba gratis de los dos planes, tal como los da Google Play (en la web, de muestra). */
   async offers(): Promise<PlanOffer[]> {
-    if (!IS_NATIVE) return [{ plan: 'anual', price: '19,99 €', trialDays: 7 }, { plan: 'mensual', price: '1,99 €', trialDays: 7 }];
+    if (!IS_NATIVE) return [{ plan: 'anual', price: '19,99 €', trialDays: 30 }, { plan: 'mensual', price: '1,99 €', trialDays: 30 }];
     const { products } = await NativePurchases.getProducts({ productIdentifiers: [SUB_ID], productType: PURCHASE_TYPE.SUBS });
     const out: PlanOffer[] = [];
     for (const plan of Object.keys(PLANS) as PlanId[]) {
       const list = products.filter((p) => p.identifier === PLANS[plan]);
       if (!list.length) continue;
-      // con la oferta de prueba gratis de Play Console (7 días), si esta cuenta de Google todavía puede usarla
+      // con la oferta de prueba gratis de Play Console (1 mes), si esta cuenta de Google todavía puede usarla
       // (Google solo la da una vez); si no, el plan base sin prueba
       const p = list.find((x) => trialDays(x) > 0) ?? list[0];
       out.push({ plan, price: p.priceString, trialDays: trialDays(p), offerToken: p.offerToken });

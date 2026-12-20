@@ -49,6 +49,8 @@ html, body { margin: 0; background: var(--bg); color: var(--fg); }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   font: 1rem/1.45 var(--body);
+  /* Barlow, en català, pinta «l·l» amb el punt damunt de la l («Cancelİla»): sense aquesta regla surt bé */
+  font-feature-settings: "locl" 0;
   -webkit-tap-highlight-color: transparent;
   padding-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
   padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
