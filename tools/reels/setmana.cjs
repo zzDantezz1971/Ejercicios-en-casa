@@ -56,6 +56,13 @@ function rang(d) {
     .weekly-box .maker-weekly-tag .ico { width: 19px; height: 19px; }
     .weekly-box .maker-weekly strong { font-size: 1.4rem; line-height: 1.15; display: block; margin: 2px 0 4px; }` });
   await p.waitForTimeout(300);
+  // si l'etiqueta és llarga («Bandes elàstiques») i «Per a tu» no hi cap, es fa una mica més petita
+  await p.evaluate(() => document.querySelectorAll('.weekly-box .maker-weekly-row').forEach((r) => {
+    const t = r.querySelector('.maker-weekly-tag'), last = r.lastElementChild;
+    const fits = () => !last || last.getBoundingClientRect().right <= r.closest('.maker-weekly').getBoundingClientRect().right - 8;
+    for (let s = 1.0; t && !fits() && s >= 0.75; s -= 0.05) { t.style.fontSize = s + 'rem'; t.style.letterSpacing = '0'; }
+  }));
+  await p.waitForTimeout(200);
   const cards = p.locator('.weekly-box .maker-weekly');
   // setmana-0: la de material («Per a tu», surt primer); setmana-1: la sense material
   await cards.nth(0).screenshot({ path: path.join(assets, 'setmana-0.png') });
