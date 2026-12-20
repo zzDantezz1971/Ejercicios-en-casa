@@ -1,5 +1,5 @@
 /* Publicaciones de humor para Instagram (1080 × 1350) con Fit, en el estilo azul de los anuncios.
-   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis | anynou | planxa3 | excuses | descans | noel | cua | fit1…fit6 (presentació d'en Fit: 1 portada, 2 idiomes, 3 exercicis en 3D…). window.ready dice cuándo está dibujada. */
+   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis | anynou | planxa3 | excuses | descans | noel | cua | ninot | fit1…fit6 (presentació d'en Fit: 1 portada, 2 idiomes, 3 exercicis en 3D…). window.ready dice cuándo está dibujada. */
 import '@fontsource/barlow/latin-500.css';
 import '@fontsource/barlow/latin-600.css';
 import '@fontsource/barlow/latin-600-italic.css';
@@ -517,6 +517,42 @@ function grape(x: number, y: number, s: number, eaten: boolean) {
   }
   g.strokeStyle = '#6B4A2A'; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y - s * 0.9); g.lineTo(x + s * 0.3, y - s * 1.4); g.stroke();
   if (eaten) { g.strokeStyle = '#3FC98A'; g.lineWidth = 5; g.beginPath(); g.moveTo(x - s * 0.6, y); g.lineTo(x - s * 0.1, y + s * 0.5); g.lineTo(x + s * 0.8, y - s * 0.6); g.stroke(); }
+}
+/** Ninot de neu: nas de pastanaga, ulls i botons de carbó, barret de copa i bufanda. */
+function snowman3d(sc: MannequinScene) {
+  const { c, up, face, lat } = headAxes(sc), P = partsOf(sc) as unknown as Record<string, THREE.Mesh>;
+  const coal = new THREE.MeshStandardMaterial({ color: '#15161C', roughness: 0.6 });
+  const nose = new THREE.Mesh(new THREE.ConeGeometry(1.6, 9, 16), new THREE.MeshStandardMaterial({ color: '#F28C28', roughness: 0.5 }));
+  nose.position.copy(c).addScaledVector(face, 11); nose.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), face); sc.scene.add(nose);
+  // barret de copa
+  const hat = new THREE.Group();
+  const brim = new THREE.Mesh(new THREE.CylinderGeometry(11, 11, 1.2, 32), coal); hat.add(brim);
+  const crown = new THREE.Mesh(new THREE.CylinderGeometry(7, 7.4, 12, 32), coal); crown.position.y = 6.5; hat.add(crown);
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 7.5, 2.4, 32), new THREE.MeshStandardMaterial({ color: '#D42A3A', roughness: 0.5 })); band.position.y = 2; hat.add(band);
+  hat.position.copy(c).addScaledVector(up, 8); hat.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), up); sc.scene.add(hat);
+  // bufanda
+  const red = new THREE.MeshStandardMaterial({ color: '#D42A3A', roughness: 0.8 });
+  const neck = P.neck.position.clone();
+  const sc1 = new THREE.Mesh(new THREE.TorusGeometry(5.6, 2.4, 12, 32), red); sc1.position.copy(neck); sc1.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), up); sc.scene.add(sc1);
+  const tail = new THREE.Mesh(new THREE.BoxGeometry(4.2, 14, 1.6), red);
+  tail.position.copy(neck).addScaledVector(face, 5).addScaledVector(lat, 3).addScaledVector(up, -8); tail.lookAt(tail.position.clone().add(face)); sc.scene.add(tail);
+  // botons
+  for (const k of [0.2, 0.5, 0.8]) {
+    const b = new THREE.Mesh(new THREE.SphereGeometry(1.4, 12, 10), coal);
+    const pos = neck.clone().lerp(P.pelvis.position, k);
+    b.position.copy(pos).addScaledVector(face, Math.max(P.chest.scale.z, P.belly.scale.z) * 0.98 + 0.6); sc.scene.add(b);
+  }
+}
+/** Gorra de llana amb borla. */
+function beanie3d(sc: MannequinScene) {
+  const { c, up } = headAxes(sc);
+  const wool = new THREE.MeshStandardMaterial({ color: '#F5BE3C', roughness: 0.95 });
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(9.4, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), wool);
+  cap.position.copy(c).addScaledVector(up, 4.5); cap.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), up); sc.scene.add(cap);
+  const cuff = new THREE.Mesh(new THREE.TorusGeometry(9.2, 2.0, 12, 40), new THREE.MeshStandardMaterial({ color: '#E5484D', roughness: 0.95 }));
+  cuff.position.copy(c).addScaledVector(up, 5.5); cuff.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), up); sc.scene.add(cuff);
+  const pom = new THREE.Mesh(new THREE.SphereGeometry(3.2, 16, 12), new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 1 }));
+  pom.position.copy(c).addScaledVector(up, 15); sc.scene.add(pom);
 }
 /** Confeti de colores repartido por la imagen. */
 function confetti(n: number, seed: number, area: [number, number, number, number], avoid: Array<[number, number, number, number]> = [], k = 1) {
@@ -2201,6 +2237,40 @@ async function draw() {
     speech(num('s2x', 880), num('s2y', 400), '«Jo ja he acabat!»', 30, '#F5BE3C', '#1B1405', num('s2tx', 870), num('s2ty', 590));
     caption(x, y + h - 140, w, 'EN FIT, A CASA, SENSE CUA', '10 minuts i llestos. Ni abric ni quota.', '#F5BE3C');
     brand('El teu gimnàs, a la sala d’estar.', 34);
+  } else if (v === 'ninot') {
+    title('Ni el ninot de neu', 'es queda quiet', 150);
+    const x = 64, y = 300, w = W - 128, h = 860, gy = y + num('gy', 650);
+    g.save(); rr(x, y, w, h, 40); g.clip();
+    const sky = g.createLinearGradient(0, y, 0, y + h); sky.addColorStop(0, '#22336E'); sky.addColorStop(1, '#3D5AA8');
+    g.fillStyle = sky; g.fillRect(x, y, w, h);
+    // pins i turons nevats
+    for (const [tx, ts] of [[x + 70, 1], [x + 150, 0.7], [x + w - 90, 1.1], [x + w - 190, 0.75]] as const) {
+      g.fillStyle = '#1E4A3A';
+      for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(tx, gy - 260 * ts + k * 70 * ts); g.lineTo(tx - (60 + k * 22) * ts, gy - 120 * ts + k * 60 * ts); g.lineTo(tx + (60 + k * 22) * ts, gy - 120 * ts + k * 60 * ts); g.closePath(); g.fill(); }
+    }
+    g.beginPath(); g.moveTo(x, gy + 20); g.quadraticCurveTo(x + w * 0.3, gy - 50, x + w * 0.6, gy + 10); g.quadraticCurveTo(x + w * 0.85, gy + 50, x + w, gy - 10); g.lineTo(x + w, y + h); g.lineTo(x, y + h); g.closePath();
+    const sn = g.createLinearGradient(0, gy - 50, 0, y + h); sn.addColorStop(0, '#FFFFFF'); sn.addColorStop(1, '#C9D7F2'); g.fillStyle = sn; g.fill();
+    const rn = rnd(5);
+    for (let k = 0; k < 60; k++) { g.beginPath(); g.arc(x + rn() * w, y + rn() * h * 0.8, 2 + rn() * 4, 0, Math.PI * 2); g.fillStyle = `rgba(255,255,255,${0.5 + rn() * 0.5})`; g.fill(); }
+    g.restore();
+    const jj = CATALOG.get('saltos-de-tijera-jumping-jacks')!, tot = new MannequinScene(jj.motion).motion.total;
+    // el ninot de neu: el mateix maniquí, tot blanc
+    setLook({ skin: '#F4F8FF', hairColor: '#F4F8FF', shirt: '#F4F8FF', shorts: '#EEF3FF', shoe: '#E2EAFA', glasses: 'none', beard: 'none', hair: 'none', top: 'long', bottom: 'leggings', body: 'man', headband: 'none' }, () => true);
+    const nx = x + num('nx', 20), nw = 470, ny = y + num('ny', 150), nh = num('nh', 640);
+    fitStage(jj.id, num('nt', 0.5) * tot, 'happy', nx, ny, nw, nh, num('nz', 1.05), {
+      bare: true, noMat: true, extra: snowman3d, angle: num('na', 12),
+      under: () => { g.beginPath(); g.ellipse(nx + nw / 2, ny + num('nsh', 540), 130, 20, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(40,60,120,.25)'; g.fill(); },
+    });
+    setLook(FIT_LOOK, () => true);
+    // en Fit amb gorra de llana
+    const fx = x + num('fx', 470), fw = 470, fy = y + num('fy', 150), fh = num('fh', 640);
+    fitStage(jj.id, num('ft', 0.5) * tot, 'happy', fx, fy, fw, fh, num('fz', 1.05), {
+      bare: true, noMat: true, extra: beanie3d, angle: num('fa', -12),
+      under: () => { g.beginPath(); g.ellipse(fx + fw / 2, fy + num('fsh', 535), 130, 20, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(40,60,120,.25)'; g.fill(); },
+    });
+    bubble(x + 30, y + 28, 480, ['«M’hi apunto, però', 'sense suar… que em fonc!»'], x + num('btx', 240), y + num('bty', 190));
+    caption(x, y + h - 140, w, 'FA FRED? ENTRENA A CASA', '10 minuts, al costat del radiador', '#5B86FF');
+    brand('L’hivern és més curt fent jumping jacks.', 32);
   } else if (v === 'anynou') {
     confetti(110, 21, [0, 0, W, H - 120], [[230, 300, 620, 200], [320, 80, 460, 190], [530, 960, 530, 250]]);
     const yg = g.createRadialGradient(W / 2, 170, 0, W / 2, 170, 420); yg.addColorStop(0, 'rgba(245,190,60,.35)'); yg.addColorStop(1, 'rgba(245,190,60,0)'); g.fillStyle = yg; g.fillRect(0, 0, W, 420);
