@@ -1,5 +1,5 @@
 /* Publicaciones de humor para Instagram (1080 × 1350) con Fit, en el estilo azul de los anuncios.
-   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis | anynou | planxa3 | excuses | descans | noel | fit1…fit6 (presentació d'en Fit: 1 portada, 2 idiomes, 3 exercicis en 3D…). window.ready dice cuándo está dibujada. */
+   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis | anynou | planxa3 | excuses | descans | noel | anynou2 | fit1…fit6 (presentació d'en Fit: 1 portada, 2 idiomes, 3 exercicis en 3D…). window.ready dice cuándo está dibujada. */
 import '@fontsource/barlow/latin-500.css';
 import '@fontsource/barlow/latin-600.css';
 import '@fontsource/barlow/latin-600-italic.css';
@@ -2130,6 +2130,43 @@ async function draw() {
     bubble(x + num('bx', 400), y + 30, 520, ['«Pare Noel, prova Kasa Fit:', '10 minuts al dia i l’any', 'que ve hi passes de sobres!»'], x + num('btx', 730), y + num('bty', 250));
     caption(x, y + h - 140, w, '«HO, HO… OSTRES, NO PASSO!»', 'Nit de Nadal, primera parada', '#FF7FA8');
     brand('Pare Noel, el regal és per a tu!', 38);
+  } else if (v === 'anynou2') {
+    title('Propòsits d’any nou', '00:00 vs. 12:00', 150);
+    const y = 300, h = 900, w = 470, gap = 28, x1 = (W - 2 * w - gap) / 2, x2 = x1 + w + gap;
+    const jj = CATALOG.get('saltos-de-tijera-jumping-jacks')!;
+    fitStage('saltos-de-tijera-jumping-jacks', num('jj', 0.5) * new MannequinScene(jj.motion).motion.total, 'happy', x1, y, w, h, num('z1', 1.18), {
+      dy: 10, extra: partyHat,
+      under: () => {
+        const sun = g.createRadialGradient(x1 + w / 2, y + 380, 0, x1 + w / 2, y + 380, 330);
+        sun.addColorStop(0, 'rgba(233,70,122,.32)'); sun.addColorStop(1, 'rgba(245,190,60,0)');
+        g.fillStyle = sun; g.fillRect(x1, y, w, h);
+        for (const [a, b, s2] of [[0.14, 0.3, 22], [0.86, 0.26, 26], [0.1, 0.56, 16], [0.9, 0.5, 18], [0.22, 0.17, 14]]) sparkle(x1 + a * w, y + b * h, s2);
+      },
+    });
+    const by = y + num('by', 540); // altura del colchón
+    fitStage(q.get('sleep') ?? 'mariposa-tumbado', num('sl', 0), 'relaxed', x2, y, w, h, num('z2', 1.2), {
+      eyesClosed: true, night: true, extra: partyHat, dy: num('dy2', -112), dx: num('dx2', 50), scale: num('k2', 1.2), noMat: true, angle: q.get('ang2') === null ? undefined : num('ang2', 0),
+      under: () => {
+        stars(x2, y, w, h * 0.6);
+        bedBack(x2, by, w);
+      },
+      // de Fit solo se ve lo que queda fuera del edredón y encima de la almohada
+      clip: () => {
+        const cx = x2 + num('cx', 172), bottom = by - num('cy', 72), hx = x2 + num('hx', 170), shoulder = by - num('sh', 150);
+        g.beginPath(); g.moveTo(x2, y); g.lineTo(hx, y); g.lineTo(hx - 10, shoulder - 24); g.quadraticCurveTo(hx + 26, shoulder - 6, cx, shoulder + 16); g.lineTo(cx, bottom); g.lineTo(x2 + num('nx', 100), bottom); g.lineTo(x2 + num('nx', 100) - 30, by - 122); g.lineTo(x2, by - 122); g.closePath();
+      },
+      over: () => bedFront(x2, by, w, num('dt', 130)),
+    });
+    // despertadores: el de las 6 sonando; el de la realidad, ajornat
+    confetti(40, 7, [x1 + 10, y + 90, w - 20, h - 260], [[x1 + 110, y + 150, 260, 560]]);
+    alarm(x1 + w - 78, y + h - 290, 0.5, true, '00:00');
+    alarm(x2 + 84, y + 150, 0.55, false, '12:00');
+    zzz(x2 + w * 0.36, y + h * 0.4);
+    pill('1 GEN., 00:00', x1 + w / 2, y + 28, '#3D6BF5');
+    pill('1 GEN., 12:00', x2 + w / 2, y + 28, '#E9467A');
+    caption(x1, y + h - 140, w, '«AQUEST ANY, CADA DIA!»', 'entrenar, menjar bé i dormir 8 h', '#F5BE3C');
+    caption(x2, y + h - 140, w, '«MILLOR DEMÀ»', 'el barret de festa, encara posat', '#FF7FA8');
+    brand('Tranquil: Kasa Fit també obre demà.', 34);
   } else if (v === 'anynou') {
     confetti(110, 21, [0, 0, W, H - 120], [[230, 300, 620, 200], [320, 80, 460, 190], [530, 960, 530, 250]]);
     const yg = g.createRadialGradient(W / 2, 170, 0, W / 2, 170, 420); yg.addColorStop(0, 'rgba(245,190,60,.35)'); yg.addColorStop(1, 'rgba(245,190,60,0)'); g.fillStyle = yg; g.fillRect(0, 0, W, 420);
