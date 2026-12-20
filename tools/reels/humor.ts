@@ -1,5 +1,5 @@
 /* Publicaciones de humor para Instagram (1080 × 1350) con Fit, en el estilo azul de los anuncios.
-   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis | anynou | planxa3 | excuses | descans | noel | cua | ninot | esqui | fit1…fit6 (presentació d'en Fit: 1 portada, 2 idiomes, 3 exercicis en 3D…). window.ready dice cuándo está dibujada. */
+   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis | anynou | planxa3 | excuses | descans | noel | cua | ninot | esqui | fitfa-casteller | fitfa-bomber | fitfa-pages | fitfa-muntanyenc | fit1…fit6 (presentació d'en Fit: 1 portada, 2 idiomes, 3 exercicis en 3D…). window.ready dice cuándo está dibujada. */
 import '@fontsource/barlow/latin-500.css';
 import '@fontsource/barlow/latin-600.css';
 import '@fontsource/barlow/latin-600-italic.css';
@@ -574,6 +574,118 @@ function ski3d(sc: MannequinScene) {
     const disc = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 0.5, 16), new THREE.MeshStandardMaterial({ color: '#1B2033' }));
     disc.position.copy(hand.clone().lerp(end, 0.92)); sc.scene.add(disc);
   }
+}
+/* ---------- «Fit fa de…»: vestits ---------- */
+const mt = (color: string, rough = 0.7, side: THREE.Side = THREE.FrontSide) => new THREE.MeshStandardMaterial({ color, roughness: rough, side });
+/** Franja (cilindre obert) al voltant d'una peça del cos, a la fracció `t` de la seva alçada. */
+function stripe3d(m: THREE.Mesh, t: number, color: string, hgt = 0.1, grow = 1.08) {
+  m.geometry.computeBoundingBox(); const bb = m.geometry.boundingBox!;
+  const rx = Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z) / 2, hy = bb.max.y - bb.min.y;
+  const s = new THREE.Mesh(new THREE.CylinderGeometry(rx * grow, rx * grow, hy * hgt, 28, 1, true), new THREE.MeshStandardMaterial({ color, roughness: 0.25, metalness: 0.3, emissive: color, emissiveIntensity: 0.25, side: THREE.DoubleSide }));
+  s.position.set((bb.max.x + bb.min.x) / 2, bb.min.y + hy * t, (bb.max.z + bb.min.z) / 2); m.add(s);
+}
+/** Faixa ampla a la cintura. */
+function faixa3d(sc: MannequinScene, color: string) {
+  const P = partsOf(sc);
+  const f = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.1, num('fxh', 0.75), 36, 1, true), mt(color, 0.85, THREE.DoubleSide));
+  f.position.set(0, num('fxy', -0.35), 0); P.belly.add(f);
+}
+/** Mocador lligat al cap (casteller). */
+function mocador3d(sc: MannequinScene) {
+  const { c, up, face, lat } = headAxes(sc), red = mt('#D42A3A', 0.85);
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(9.5, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), red);
+  cap.position.copy(c).addScaledVector(up, num('mcy', 4.6)); cap.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), up); sc.scene.add(cap);
+  for (const sd of [-1, 1]) {
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(2.2, 8, 12), red);
+    const d = face.clone().multiplyScalar(-1).addScaledVector(up, -0.6).addScaledVector(lat, sd * 0.5).normalize();
+    tip.position.copy(c).addScaledVector(up, 4).addScaledVector(face, -9.5).addScaledVector(d, 3.5); tip.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); sc.scene.add(tip);
+  }
+}
+/** Casc de bomber amb ràfec i cresta. */
+function casc3d(sc: MannequinScene) {
+  const { c, up, face } = headAxes(sc), y = mt('#F2C230', 0.3);
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), up);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(10.6, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), y);
+  dome.position.copy(c).addScaledVector(up, num('ccy', 4)); dome.quaternion.copy(q); sc.scene.add(dome);
+  const brim = new THREE.Mesh(new THREE.CylinderGeometry(12.6, 12.6, 0.9, 40), y);
+  brim.position.copy(dome.position).addScaledVector(face, -1.6); brim.quaternion.copy(q); sc.scene.add(brim);
+  const ridge = new THREE.Mesh(new THREE.BoxGeometry(2.4, 3, 18), y);
+  ridge.position.copy(dome.position).addScaledVector(up, 9.6); ridge.up.copy(up); ridge.lookAt(ridge.position.clone().add(face)); sc.scene.add(ridge);
+  const badge = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 0.6, 20), new THREE.MeshStandardMaterial({ color: '#C9D1E3', metalness: 0.8, roughness: 0.3 }));
+  badge.position.copy(dome.position).addScaledVector(face, 9.4).addScaledVector(up, 4); badge.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), face); sc.scene.add(badge);
+}
+/** Vestit de bomber: casc i franges reflectants. */
+function bomber3d(sc: MannequinScene) {
+  casc3d(sc);
+  const P = partsOf(sc);
+  for (const s of ['L', 'R']) { stripe3d(P['calf' + s], 0.55, '#E8F06A', 0.12); stripe3d(P['calf' + s], 0.3, '#D9DEE8', 0.08); stripe3d(P['fa' + s], 0.5, '#E8F06A', 0.14); }
+}
+/** Barretina vermella que cau cap a un costat. */
+function barretina3d(sc: MannequinScene) {
+  const { c, up, lat, face } = headAxes(sc), red = mt('#C8102E', 0.9);
+  const base = c.clone().addScaledVector(up, num('bry', 5));
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(9.7, 9.9, 3.2, 36), mt('#3A1218', 0.9));
+  band.position.copy(base); band.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), up); sc.scene.add(band);
+  const sd = num('brs', 1);
+  const p0 = base.clone(), p1 = base.clone().addScaledVector(up, 16), p2 = base.clone().addScaledVector(up, 10).addScaledVector(lat, 14 * sd).addScaledVector(face, 2);
+  for (let i = 0; i <= 14; i++) {
+    const t = i / 14, a = p0.clone().multiplyScalar((1 - t) ** 2).addScaledVector(p1, 2 * t * (1 - t)).addScaledVector(p2, t * t);
+    const s = new THREE.Mesh(new THREE.SphereGeometry(9.4 - t * 6.4, 20, 14), red); s.position.copy(a); sc.scene.add(s);
+  }
+}
+/** Caixa de fusta plena de tomàquets entre les mans (i sense manuelles). */
+function caixa3d(sc: MannequinScene) {
+  const D = (sc as unknown as { dumbbells: Array<{ bar: THREE.Mesh; p1: THREE.Mesh; p2: THREE.Mesh }> }).dumbbells;
+  for (const d of D) d.bar.visible = d.p1.visible = d.p2.visible = false;
+  const P = partsOf(sc), { face } = headAxes(sc), f = face.clone(); f.y = 0; f.normalize();
+  const a = P.palmL.position, b = P.palmR.position, mid = a.clone().lerp(b, 0.5), wd = a.distanceTo(b) + 6;
+  const box = new THREE.Group();
+  const wood = mt('#B9824C', 0.8), dark = mt('#8A5A2E', 0.8);
+  const bot = new THREE.Mesh(new THREE.BoxGeometry(wd, 1.2, 20), dark); bot.position.y = -num('cxh', 9); box.add(bot);
+  for (const [x, z, w, d] of [[0, 10, wd, 1.2], [0, -10, wd, 1.2], [wd / 2, 0, 1.2, 20], [-wd / 2, 0, 1.2, 20]] as const) {
+    for (const yy of [-6.5, -1.5]) { const s = new THREE.Mesh(new THREE.BoxGeometry(w, 3.6, d), wood); s.position.set(x, yy, z); box.add(s); }
+  }
+  const rn = rnd(4), tom = mt('#E0352B', 0.35), leaf = mt('#3E8E3A', 0.8);
+  for (let i = 0; i < 14; i++) {
+    const t = new THREE.Mesh(new THREE.SphereGeometry(3.4, 16, 12), tom); t.position.set((rn() - 0.5) * (wd - 8), 0.5 + rn() * 2, (rn() - 0.5) * 14); t.scale.y = 0.85; box.add(t);
+    const l = new THREE.Mesh(new THREE.ConeGeometry(1.2, 1.4, 6), leaf); l.position.copy(t.position); l.position.y += 2.8; box.add(l);
+  }
+  // la caixa, de través davant d'en Fit (eix x = d'una mà a l'altra)
+  const ax = b.clone().sub(a); ax.y = 0; ax.normalize();
+  box.position.copy(mid).addScaledVector(f, num('cxf', 4)); box.position.y += num('cxy', 0);
+  box.rotation.y = Math.atan2(-ax.z, ax.x);
+  sc.scene.add(box);
+}
+/** Gorra, motxilla i bastó de muntanya. */
+function muntanya3d(sc: MannequinScene) {
+  const { c, up, face } = headAxes(sc), P = partsOf(sc), f = face.clone(); f.y = 0; f.normalize();
+  // el step, de roca
+  const own = new Set(Object.values(P));
+  sc.scene.traverse((m) => { if (m instanceof THREE.Mesh && !own.has(m) && m.visible && m.geometry instanceof THREE.BoxGeometry) m.material = mt('#8F8A82', 1); });
+  const g1 = mt('#2E8B57', 0.8), q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), up);
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(9.5, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), g1);
+  cap.position.copy(c).addScaledVector(up, num('gcy', 4.6)); cap.quaternion.copy(q); sc.scene.add(cap);
+  const vis = new THREE.Mesh(new THREE.BoxGeometry(12, 0.8, 7), g1);
+  vis.position.copy(cap.position).addScaledVector(face, 11); vis.up.copy(up); vis.lookAt(vis.position.clone().add(face)); sc.scene.add(vis);
+  // motxilla
+  const ch = P.chest, pack = new THREE.Group(), or = mt('#E87B2C', 0.7), dk = mt('#7A3E14', 0.8);
+  const body = new THREE.Mesh(new THREE.BoxGeometry(17, 24, 9), or); pack.add(body);
+  const lid = new THREE.Mesh(new THREE.BoxGeometry(17.6, 5, 10), dk); lid.position.y = 12; pack.add(lid);
+  const pk = new THREE.Mesh(new THREE.BoxGeometry(12, 9, 3), dk); pk.position.set(0, -4, -5.5); pack.add(pk);
+  const roll = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 18, 16), mt('#2F5BEA', 0.8)); roll.rotation.z = Math.PI / 2; roll.position.y = -14; pack.add(roll);
+  pack.position.copy(ch.position).addScaledVector(f, -(ch.scale.z + num('mpz', 5.5))); pack.position.y += num('mpy', 2);
+  pack.lookAt(pack.position.clone().add(f)); sc.scene.add(pack);
+  // bastó a la mà dreta
+  const hand = P.palmR.position.clone(), end = hand.clone().addScaledVector(f, num('pole', 8)); end.y = P.soleR.position.y - 1;
+  const dir = end.clone().sub(hand).normalize(), len = hand.distanceTo(end) + 6, mid = hand.clone().lerp(end, 0.5).addScaledVector(dir, -3);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, len, 10), new THREE.MeshStandardMaterial({ color: '#C9D1E3', roughness: 0.3, metalness: 0.8 }));
+  pole.position.copy(mid); pole.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); sc.scene.add(pole);
+}
+/** Parteix un text en línies que caben a `maxW`. */
+function wrap(s: string, maxW: number, font: string) {
+  g.font = font; const res: string[] = []; let cur = '';
+  for (const w of s.split(' ')) { const t = cur ? cur + ' ' + w : w; if (g.measureText(t).width > maxW && cur) { res.push(cur); cur = w; } else cur = t; }
+  if (cur) res.push(cur); return res;
 }
 /** Confeti de colores repartido por la imagen. */
 function confetti(n: number, seed: number, area: [number, number, number, number], avoid: Array<[number, number, number, number]> = [], k = 1) {
@@ -2330,6 +2442,126 @@ async function draw() {
     bubble(x + num('bx', 300), y + 30, 450, ['«També entreno fora:', 'les sentadilles de casa,', 'ara a la pista!»'], x + num('btx', 500), y + num('bty', 280));
     caption(x, y + h - 140, w, 'LES CAMES, PREPARADES A CASA', '10 minuts al dia i a la pista sense agulletes', '#3D6BF5');
     brand('Entrena a casa. Gaudeix a fora.', 36);
+  } else if (v.startsWith('fitfa-')) {
+    type Who = { sh: number; name: string; look: Record<string, string>; ex: string; t: number; ang: number; z: number; extra: (sc: MannequinScene) => void; items: Array<[string, string]>; line: string; bg: (x: number, y: number, w: number, h: number) => void; accent: string };
+    const WHO: Record<string, Who> = {
+      casteller: {
+        name: 'Casteller', ex: 'sentadillas-sin-peso', t: 0.5, ang: 25, z: 1.55, sh: 740, accent: '#E5484D',
+        look: { skin: '#C68B62', shirt: '#2F5BEA', shorts: '#F4F2EA', shoe: '#E9E4D6', glasses: 'sun', beard: 'stubble', hair: 'none', top: 'long', bottom: 'leggings', body: 'man', headband: 'none' },
+        extra: (sc) => { mocador3d(sc); faixa3d(sc, '#15161C'); },
+        items: [['Planxa frontal', 'Un core fort, com una faixa ben lligada.'], ['Esquats sense pes', 'Cames de ferro per aguantar la pinya.'], ['Gos de caça', 'Equilibri per pujar fins a dalt de tot.']],
+        line: 'Força, equilibri, valor i seny.',
+        bg: (x, y, w, h) => {
+          const sky = g.createLinearGradient(0, y, 0, y + h); sky.addColorStop(0, '#6FB2F2'); sky.addColorStop(1, '#CFE6FB'); g.fillStyle = sky; g.fillRect(x, y, w, h);
+          // façanes de la plaça amb balcons i senyeres
+          const cols = ['#E7C28C', '#D9A46C', '#EBD3A8', '#C98E5E', '#E2B57E'];
+          for (let k = 0; k < 5; k++) {
+            const fx = x + k * (w / 5), fw = w / 5 + 2, top = y + 120 + (k % 2) * 50;
+            g.fillStyle = cols[k]; g.fillRect(fx, top, fw, h); g.fillStyle = 'rgba(0,0,0,.08)'; g.fillRect(fx, top, fw, 14);
+            for (let r2 = 0; r2 < 4; r2++) {
+              const wy = top + 60 + r2 * 150, wx = fx + fw / 2 - 30;
+              g.fillStyle = '#3E5A78'; g.fillRect(wx, wy, 60, 96); g.fillStyle = '#5E3B26'; g.fillRect(wx - 6, wy, 6, 96); g.fillRect(wx + 60, wy, 6, 96);
+              g.strokeStyle = '#2A2A30'; g.lineWidth = 3; g.strokeRect(wx - 14, wy + 70, 88, 26);
+              if ((k + r2) % 3 === 1) for (let s = 0; s < 9; s++) { g.fillStyle = s % 2 ? '#D42A3A' : '#F5C531'; g.fillRect(wx - 10 + s * 9, wy + 96, 9, 70); }
+            }
+          }
+          g.fillStyle = '#B9A58A'; g.fillRect(x, y + h - 200, w, 200);
+        },
+      },
+      bomber: {
+        name: 'Bomber', ex: 'zancadas-alternas', t: 0.3, ang: 70, z: 1.55, sh: 750, accent: '#F2C230',
+        look: { skin: '#C68B62', shirt: '#1F2B4A', shorts: '#1F2B4A', shoe: '#15161C', glasses: 'sun', beard: 'stubble', hair: 'none', top: 'long', bottom: 'leggings', body: 'man', headband: 'none' },
+        extra: bomber3d,
+        items: [['Gambades alternes', 'Per pujar escales amb tot l’equip a sobre.'], ['Flexions amb genolls recolzats', 'Braços forts per estirar la mànega.'], ['Burpees', 'Sona l’alarma: de terra a dempeus en un segon.']],
+        line: 'Entrena a casa. Apaga el sofà.',
+        bg: (x, y, w, h) => {
+          const sky = g.createLinearGradient(0, y, 0, y + h); sky.addColorStop(0, '#F3A35C'); sky.addColorStop(1, '#FBD9A6'); g.fillStyle = sky; g.fillRect(x, y, w, h);
+          // parc de bombers: maó vermell i portes grans
+          const top = y + 130; g.fillStyle = '#A8372E'; g.fillRect(x, top, w, h);
+          g.strokeStyle = 'rgba(0,0,0,.14)'; g.lineWidth = 2;
+          for (let yy = top; yy < y + h; yy += 26) { g.beginPath(); g.moveTo(x, yy); g.lineTo(x + w, yy); g.stroke(); for (let xx = x + ((yy - top) / 26 % 2) * 30; xx < x + w; xx += 60) { g.beginPath(); g.moveTo(xx, yy); g.lineTo(xx, yy + 26); g.stroke(); } }
+          rr(x + 40, top + 24, 300, 70, 10); g.fillStyle = '#F4F2EA'; g.fill();
+          text('BOMBERS', x + 190, top + 80, '800 60px "Barlow Condensed"', '#C8102E');
+          for (const dx of [70, w - 70 - 300]) {
+            g.fillStyle = '#E9E4D6'; g.fillRect(x + dx - 12, top + 150, 324, h); g.fillStyle = '#C8102E'; g.fillRect(x + dx, top + 162, 300, h);
+            for (let k = 0; k < 8; k++) { g.fillStyle = 'rgba(0,0,0,.16)'; g.fillRect(x + dx, top + 200 + k * 60, 300, 4); }
+            for (let k = 0; k < 3; k++) { g.fillStyle = '#9FC4E8'; g.fillRect(x + dx + 18 + k * 96, top + 186, 76, 44); }
+          }
+          g.fillStyle = '#6E6A66'; g.fillRect(x, y + h - 180, w, 180);
+          g.fillStyle = '#F2C230'; for (let k = 0; k < 8; k++) g.fillRect(x + 40 + k * 130, y + h - 100, 70, 10);
+        },
+      },
+      pages: {
+        name: 'Pagès', ex: 'peso-muerto-con-mancuernas', t: 0.5, ang: 60, z: 1.55, sh: 710, accent: '#4CD38A',
+        look: { skin: '#C68B62', shirt: '#F1EBDD', shorts: '#6B4A2A', shoe: '#3A2A1E', glasses: 'sun', beard: 'stubble', hair: 'none', top: 'long', bottom: 'leggings', body: 'man', headband: 'none' },
+        extra: (sc) => { barretina3d(sc); faixa3d(sc, '#C8102E'); caixa3d(sc); },
+        items: [['Pes mort amb manuelles', 'Per aixecar caixes sense patir per l’esquena.'], ['Gambada lateral', 'Per moure’s àgil entre els solcs.'], ['Nedador suau', 'Esquena forta per a tota la jornada.']],
+        line: 'De l’hort a la sala d’estar.',
+        bg: (x, y, w, h) => {
+          const sky = g.createLinearGradient(0, y, 0, y + h); sky.addColorStop(0, '#8CC6F5'); sky.addColorStop(1, '#FCE9B8'); g.fillStyle = sky; g.fillRect(x, y, w, h);
+          const sun = g.createRadialGradient(x + w - 140, y + 120, 0, x + w - 140, y + 120, 150); sun.addColorStop(0, 'rgba(255,236,160,1)'); sun.addColorStop(0.4, 'rgba(255,220,120,.7)'); sun.addColorStop(1, 'rgba(255,220,120,0)'); g.fillStyle = sun; g.fillRect(x, y, w, h);
+          const hz = y + 360;
+          g.fillStyle = '#7FB360'; g.beginPath(); g.moveTo(x, hz); g.quadraticCurveTo(x + w * 0.3, hz - 90, x + w * 0.6, hz - 20); g.quadraticCurveTo(x + w * 0.8, hz - 70, x + w, hz - 10); g.lineTo(x + w, y + h); g.lineTo(x, y + h); g.closePath(); g.fill();
+          // masia
+          const mx = x + w - 330, my = hz - 120;
+          g.fillStyle = '#F3E7CF'; g.fillRect(mx, my, 220, 130); g.fillStyle = '#B5562E'; g.beginPath(); g.moveTo(mx - 16, my + 4); g.lineTo(mx + 110, my - 50); g.lineTo(mx + 236, my + 4); g.closePath(); g.fill();
+          g.fillStyle = '#5E3B26'; rr(mx + 90, my + 60, 40, 70, 18); g.fill(); g.fillRect(mx + 30, my + 30, 30, 36); g.fillRect(mx + 160, my + 30, 30, 36);
+          // camp llaurat
+          g.fillStyle = '#8A5A34'; g.beginPath(); g.moveTo(x, hz + 40); g.lineTo(x + w, hz + 20); g.lineTo(x + w, y + h); g.lineTo(x, y + h); g.closePath(); g.fill();
+          for (let k = -6; k < 14; k++) { g.strokeStyle = 'rgba(60,35,18,.55)'; g.lineWidth = 6; g.beginPath(); g.moveTo(x + w * 0.45 + k * 30, hz + 30); g.lineTo(x + w * 0.45 + k * 150, y + h); g.stroke(); }
+          const rn = rnd(12); for (let k = 0; k < 30; k++) { const px = x + rn() * w, py = hz + 60 + rn() * (h - 400); g.fillStyle = '#3E8E3A'; g.beginPath(); g.ellipse(px, py, 14, 7, -0.4, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(px + 10, py - 4, 12, 6, 0.5, 0, Math.PI * 2); g.fill(); }
+        },
+      },
+      muntanyenc: {
+        name: 'Muntanyenc', ex: 'subida-al-step-con-rodilla-arriba', t: 0.35, ang: 110, z: 1.45, sh: 760, accent: '#E87B2C',
+        look: { skin: '#C68B62', shirt: '#E5484D', shorts: '#4B5B3A', shoe: '#6B4A2A', glasses: 'sun', beard: 'stubble', hair: 'none', top: 'long', bottom: 'leggings', body: 'man', headband: 'none' },
+        extra: muntanya3d,
+        items: [['Pujada a la plataforma amb genoll amunt', 'Per a les pujades més dretes.'], ['Gambades alternes', 'Cames fortes per a tot el desnivell.'], ['Elevació de talons dempeus', 'Bessons a punt per a la baixada.']],
+        line: 'Entrena a casa. El cim t’espera.',
+        bg: (x, y, w, h) => {
+          const sky = g.createLinearGradient(0, y, 0, y + h); sky.addColorStop(0, '#4F95E8'); sky.addColorStop(1, '#D8ECFB'); g.fillStyle = sky; g.fillRect(x, y, w, h);
+          for (const [mx, mh, mw, col] of [[x + 200, 420, 340, '#7C8FB0'], [x + 620, 520, 380, '#62769A'], [x + 920, 380, 300, '#8698B8']] as const) {
+            const top = y + 620 - mh; g.beginPath(); g.moveTo(mx - mw, y + 620); g.lineTo(mx - mw * 0.1, top + 30); g.lineTo(mx, top); g.lineTo(mx + mw * 0.15, top + 40); g.lineTo(mx + mw, y + 620); g.closePath(); g.fillStyle = col; g.fill();
+            g.beginPath(); g.moveTo(mx - mw * 0.25, top + mh * 0.25); g.lineTo(mx - mw * 0.1, top + 30); g.lineTo(mx, top); g.lineTo(mx + mw * 0.15, top + 40); g.lineTo(mx + mw * 0.27, top + mh * 0.25); g.lineTo(mx + mw * 0.08, top + mh * 0.18); g.lineTo(mx - mw * 0.08, top + mh * 0.24); g.closePath(); g.fillStyle = '#FFFFFF'; g.fill();
+          }
+          g.fillStyle = '#5E8F4E'; g.beginPath(); g.moveTo(x, y + 560); g.quadraticCurveTo(x + w * 0.5, y + 500, x + w, y + 590); g.lineTo(x + w, y + h); g.lineTo(x, y + h); g.closePath(); g.fill();
+          // camí i roques
+          g.fillStyle = '#C9AE82'; g.beginPath(); g.moveTo(x + w * 0.62, y + 560); g.quadraticCurveTo(x + w * 0.4, y + 700, x + w * 0.1, y + h); g.lineTo(x + w * 0.55, y + h); g.quadraticCurveTo(x + w * 0.62, y + 700, x + w * 0.66, y + 560); g.closePath(); g.fill();
+          for (const [tx, ts] of [[x + 50, 0.9], [x + 130, 0.65], [x + w - 60, 0.8]] as const) { g.fillStyle = '#2C5A46'; const base = y + 600; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(tx, base - 230 * ts + k * 60 * ts); g.lineTo(tx - (50 + k * 18) * ts, base - 110 * ts + k * 52 * ts); g.lineTo(tx + (50 + k * 18) * ts, base - 110 * ts + k * 52 * ts); g.closePath(); g.fill(); } }
+        },
+      },
+    };
+    const who = WHO[v.slice(6)];
+    title('En Fit fa de', who.name, 150);
+    const x = 64, y = 300, w = W - 128, h = 870;
+    g.save(); rr(x, y, w, h, 40); g.clip(); who.bg(x, y, w, h); g.restore();
+    // en Fit disfressat, a l'esquerra
+    const ex = CATALOG.get(who.ex)!, tot = new MannequinScene(ex.motion).motion.total;
+    setLook(who.look as never, () => true);
+    const fx = x + num('fx', -10), fy = y + num('fy', 40), fw = 500, fh = num('fh', 820);
+    fitStage(ex.id, num('t', who.t) * tot, 'happy', fx, fy, fw, fh, num('z', who.z), {
+      bare: true, noMat: num('mat', 0) ? 'mat' : true, angle: num('ang', who.ang), extra: who.extra,
+      under: () => { g.beginPath(); g.ellipse(fx + fw / 2, fy + num('sh', who.sh), 150, 22, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(0,0,0,.22)'; g.fill(); },
+    });
+    setLook(FIT_LOOK, () => true);
+    // els 3 exercicis, a la dreta
+    const cx = x + w - 440, cw = 410;
+    rr(cx - 10, y + 34, cw + 20, 70, 35); g.fillStyle = 'rgba(8,11,24,.86)'; g.fill();
+    text('ELS SEUS 3 EXERCICIS', cx + cw / 2, y + 83, '700 38px "Barlow Condensed"', '#F5BE3C');
+    let cy = y + 130;
+    who.items.forEach(([n, why], k) => {
+      const nl = wrap(n.toUpperCase(), cw - 110, '700 40px "Barlow Condensed"'), wl = wrap(why, cw - 110, '500 27px Barlow');
+      const ch = 40 + nl.length * 42 + wl.length * 34;
+      rr(cx, cy, cw, ch, 26); g.fillStyle = 'rgba(8,11,24,.84)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = 2; g.stroke();
+      g.beginPath(); g.arc(cx + 50, cy + 52, 30, 0, Math.PI * 2); g.fillStyle = who.accent; g.fill();
+      text(String(k + 1), cx + 50, cy + 66, '800 42px "Barlow Condensed"', '#121722');
+      nl.forEach((l, i) => text(l, cx + 96, cy + 56 + i * 42, '700 40px "Barlow Condensed"', '#FFFFFF', 'left'));
+      wl.forEach((l, i) => text(l, cx + 96, cy + 56 + nl.length * 42 + i * 34, '500 27px Barlow', '#DCE2F0', 'left'));
+      cy += ch + 20;
+    });
+    rr(cx, cy, cw, 62, 31); g.fillStyle = who.accent; g.fill();
+    text('Totes a l’app, en català', cx + cw / 2, cy + 42, '700 32px "Barlow Condensed"', '#121722');
+    brand(who.line, 34);
   } else if (v === 'anynou') {
     confetti(110, 21, [0, 0, W, H - 120], [[230, 300, 620, 200], [320, 80, 460, 190], [530, 960, 530, 250]]);
     const yg = g.createRadialGradient(W / 2, 170, 0, W / 2, 170, 420); yg.addColorStop(0, 'rgba(245,190,60,.35)'); yg.addColorStop(1, 'rgba(245,190,60,0)'); g.fillStyle = yg; g.fillRect(0, 0, W, 420);
