@@ -1,5 +1,5 @@
 /* Publicaciones de humor para Instagram (1080 × 1350) con Fit, en el estilo azul de los anuncios.
-   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis | anynou | planxa3 | excuses | descans | noel | campanades | fit1…fit6 (presentació d'en Fit: 1 portada, 2 idiomes, 3 exercicis en 3D…). window.ready dice cuándo está dibujada. */
+   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis | anynou | planxa3 | excuses | descans | noel | llista | fit1…fit6 (presentació d'en Fit: 1 portada, 2 idiomes, 3 exercicis en 3D…). window.ready dice cuándo está dibujada. */
 import '@fontsource/barlow/latin-500.css';
 import '@fontsource/barlow/latin-600.css';
 import '@fontsource/barlow/latin-600-italic.css';
@@ -2140,44 +2140,50 @@ async function draw() {
     bubble(x + num('bx', 400), y + 30, 520, ['«Pare Noel, prova Kasa Fit:', '10 minuts al dia i l’any', 'que ve hi passes de sobres!»'], x + num('btx', 730), y + num('bty', 250));
     caption(x, y + h - 140, w, '«HO, HO… OSTRES, NO PASSO!»', 'Nit de Nadal, primera parada', '#FF7FA8');
     brand('Pare Noel, el regal és per a tu!', 38);
-  } else if (v === 'campanades') {
-    title('Les 12 campanades', 'versió Kasa Fit', 150);
-    confetti(70, 31, [0, 290, W, H - 420], [[40, 300, 580, 600], [40, 880, 570, 270], [600, 290, 440, 260], [680, 560, 340, 560]]);
-    // rellotge de mitjanit amb un raïm a cada hora
-    const cx = num('cx', 320), cy = num('cy', 600), R = num('cr', 240);
-    const glow = g.createRadialGradient(cx, cy, 0, cx, cy, R * 1.5); glow.addColorStop(0, 'rgba(245,190,60,.30)'); glow.addColorStop(1, 'rgba(245,190,60,0)');
-    g.fillStyle = glow; g.fillRect(cx - R * 1.6, cy - R * 1.6, R * 3.2, R * 3.2);
-    const rim = g.createLinearGradient(cx - R, cy - R, cx + R, cy + R); rim.addColorStop(0, '#FFE27A'); rim.addColorStop(0.5, '#E39B12'); rim.addColorStop(1, '#FFD15C');
-    g.beginPath(); g.arc(cx, cy, R + 22, 0, Math.PI * 2); g.fillStyle = rim; g.fill();
-    const face = g.createRadialGradient(cx - R * 0.3, cy - R * 0.3, 0, cx, cy, R); face.addColorStop(0, '#FFFFFF'); face.addColorStop(1, '#DCE4F5');
-    g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fillStyle = face; g.fill();
-    for (let k = 1; k <= 12; k++) {
-      const a = (k / 12) * Math.PI * 2 - Math.PI / 2, gx = cx + Math.cos(a) * R * 0.78, gy = cy + Math.sin(a) * R * 0.78;
-      grape(gx, gy, num('gs', 17), k <= num('done', 7));
-    }
-    // agulles a les 12
-    g.lineCap = 'round'; g.strokeStyle = '#121722';
-    g.lineWidth = 14; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx, cy - R * 0.5); g.stroke();
-    g.lineWidth = 8; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + 2, cy - R * 0.66); g.stroke();
-    g.beginPath(); g.arc(cx, cy, 14, 0, Math.PI * 2); g.fillStyle = '#E9467A'; g.fill();
-    // «DONG!»
-    g.save(); g.translate(cx + R * 0.85, cy - R * 0.95); g.rotate(0.18);
-    text('DONG!', 0, 0, 'italic 800 64px "Barlow Condensed"', '#F5BE3C'); g.restore();
-    // la regla
-    const rx = 64, ry = num('ry', 900), rw = 520;
-    rr(rx, ry, rw, 230, 30); g.fillStyle = 'rgba(255,255,255,.07)'; g.fill();
-    g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = 2; rr(rx, ry, rw, 230, 30); g.stroke();
-    text('LA NORMA', rx + 34, ry + 56, '700 34px "Barlow Condensed"', '#AEB8D6', 'left');
-    text('1 campanada =', rx + 34, ry + 112, '700 50px "Barlow Condensed"', '#FFFFFF', 'left');
-    text('1 raïm + 1 sentadilla', rx + 34, ry + 168, '700 50px "Barlow Condensed"', '#F5BE3C', 'left');
-    text('Si t’ennueges, compta com a cardio.', rx + 34, ry + 210, 'italic 500 26px Barlow', '#DCE2F0', 'left');
-    // en Fit, en plena sentadilla amb barret de festa
-    const sq = CATALOG.get('sentadillas-sin-peso')!;
-    const fx = num('fx', 600), fy = num('fy', 420), fw = 440, fh = num('fh', 700);
-    fitFree(sq.id, num('t', 0.42), 'effort', fx, fy, fw, fh, num('z', 1.7), { extra: partyHat, angle: num('ang', 30), shadowY: num('shy', 650), shadowW: 140, glow: 'rgba(245,190,60,.22)' });
-    for (const [dx, dy, s2] of [[0.75, 0.2, 18], [0.83, 0.15, 14], [0.8, 0.28, 12]]) drop(fx + fw * dx, fy + fh * dy, s2);
-    bubble(num('bx', 610), num('by', 310), 410, ['«Raïm 7, sentadilla 7…', 'i encara en queden 5!»'], fx + num('btx', 200), fy + num('bty', 150));
-    brand('Bon any! Que el 2027 et pesi poc.', 34);
+  } else if (v === 'llista') {
+    title('Propòsits d’any nou', 'a dia 7 de gener', 150);
+    // el paper de la llista, una mica tort
+    const px = 64, py = 300, pw = num('pw', 640), ph = 860;
+    g.save(); g.translate(px + pw / 2, py + ph / 2); g.rotate(num('rot', -0.025)); g.translate(-pw / 2, -ph / 2);
+    g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 30; g.shadowOffsetY = 14;
+    rr(0, 0, pw, ph, 18); g.fillStyle = '#FFFDF5'; g.fill(); g.shadowColor = 'transparent';
+    g.strokeStyle = 'rgba(91,134,255,.22)'; g.lineWidth = 2;
+    for (let ly = 150; ly < ph - 20; ly += 108) { g.beginPath(); g.moveTo(30, ly + 40); g.lineTo(pw - 30, ly + 40); g.stroke(); }
+    g.strokeStyle = 'rgba(233,70,122,.35)'; g.beginPath(); g.moveTo(70, 20); g.lineTo(70, ph - 20); g.stroke();
+    text('2027 · PROPÒSITS', pw / 2, 92, '800 54px "Barlow Condensed"', '#121722');
+    const items: Array<[string, string]> = [
+      ['Gimnàs cada dia', 'hi vaig anar el dia 2'],
+      ['Córrer una marató', 'de sèries, al sofà'],
+      ['Deixar el dolç', 'el tortell no compta, oi?'],
+      ['Llevar-me a les 6', 'les 6 de la tarda?'],
+      ['Aprendre japonès', 'arigato… i prou'],
+    ];
+    items.forEach(([it, note], k) => {
+      const ly = 170 + k * 108;
+      text((k + 1) + '. ' + it, 96, ly, 'italic 600 44px Barlow', '#2B3350', 'left');
+      g.font = 'italic 600 44px Barlow'; const iw = g.measureText((k + 1) + '. ' + it).width;
+      g.strokeStyle = '#E9467A'; g.lineWidth = 6; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(88, ly - 14 + (k % 2) * 3); g.lineTo(104 + iw, ly - 16 - (k % 2) * 3); g.stroke();
+      text(note, 120, ly + 34, 'italic 500 26px Barlow', '#E9467A', 'left');
+    });
+    // l'únic que aguanta
+    const ly = 170 + 5 * 108 + 6;
+    rr(80, ly - 56, pw - 120, 110, 22); g.fillStyle = 'rgba(63,201,138,.16)'; g.fill();
+    g.strokeStyle = '#3FC98A'; g.lineWidth = 4; rr(80, ly - 56, pw - 120, 110, 22); g.stroke();
+    text('6. 10 minuts al dia', 112, ly - 6, 'italic 700 44px Barlow', '#0E7A45', 'left');
+    text('amb Kasa Fit  ✓ encara viu!', 112, ly + 36, 'italic 600 28px Barlow', '#0E7A45', 'left');
+    g.restore();
+    // calendari: 7 de gener
+    const cx = num('calx', 880), cy = num('caly', 400);
+    rr(cx - 100, cy - 90, 200, 190, 28); g.fillStyle = '#FFFFFF'; g.fill();
+    g.save(); rr(cx - 100, cy - 90, 200, 58, 28); g.clip(); g.fillStyle = '#E9467A'; g.fillRect(cx - 100, cy - 90, 200, 58); g.restore();
+    text('GENER', cx, cy - 46, '700 36px "Barlow Condensed"', '#FFFFFF');
+    text('7', cx, cy + 78, '800 110px "Barlow Condensed"', '#121722');
+    // en Fit, content, amb el barret de festa
+    const fx = num('fx', 700), fy = num('fy', 520), fw = 360, fh = num('fh', 620);
+    fitFree('saltos-de-tijera-jumping-jacks', num('t', 0.5), 'happy', fx, fy, fw, fh, num('z', 1.2), { extra: partyHat, shadowY: num('shy', 500), shadowW: 110 });
+    for (const [a2, b2, s2] of [[730, 560, 16], [1030, 600, 20], [740, 900, 12], [1035, 960, 14]]) sparkle(a2, b2, s2);
+    brand('Comença petit… i aguanta tot l’any.', 34);
   } else if (v === 'anynou') {
     confetti(110, 21, [0, 0, W, H - 120], [[230, 300, 620, 200], [320, 80, 460, 190], [530, 960, 530, 250]]);
     const yg = g.createRadialGradient(W / 2, 170, 0, W / 2, 170, 420); yg.addColorStop(0, 'rgba(245,190,60,.35)'); yg.addColorStop(1, 'rgba(245,190,60,0)'); g.fillStyle = yg; g.fillRect(0, 0, W, 420);
