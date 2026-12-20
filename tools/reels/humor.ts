@@ -2648,6 +2648,39 @@ async function draw() {
       text('Després, 1,99 € al mes o 19,99 € l’any', lx + lw / 2, ly + 128, '500 27px Barlow', '#DCE2F0');
       brand('Entrena com un rei, a casa.', 34);
     }
+  } else if (v === 'mesgratis') {
+    const GOLD = '#F5BE3C';
+    confetti(70, 33, [0, 0, W, H - 140], [[64, 280, 600, 560], [64, 980, W - 128, 230], [180, 50, 720, 240]]);
+    text('HO HEU DEMANAT…', W / 2, 140, '700 72px "Barlow Condensed"', '#FFFFFF');
+    text('1 MES GRATIS!', W / 2, 262, 'italic 800 128px "Barlow Condensed"', GOLD);
+    // els missatges que ens arribaven
+    const msgs = ['«Una setmana per provar-ho', 'se’m fa curta…»', '«Podríeu donar més', 'dies de prova?»', '«Amb un mes veuria', 'si m’hi enganxo!»'];
+    const cols = ['#5B86FF', '#E9467A', '#3FC98A'];
+    for (let k = 0; k < 3; k++) {
+      const bx = 64 + (k % 2) * 40, by = num('my', 320) + k * 175, bw = 470, bh = 120;
+      g.beginPath(); g.arc(bx + 34, by + bh - 10, 30, 0, Math.PI * 2); g.fillStyle = cols[k]; g.fill();
+      // silueta de persona (sense cara ni nom)
+      g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.arc(bx + 34, by + bh - 18, 10, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.ellipse(bx + 34, by + bh + 8, 17, 11, 0, Math.PI, 0); g.fill();
+      const x0 = bx + 80;
+      g.save(); g.shadowColor = 'rgba(0,0,0,.3)'; g.shadowBlur = 14; g.shadowOffsetY = 5;
+      rr(x0, by, bw, bh, 26); g.fillStyle = '#FFFFFF'; g.fill();
+      g.beginPath(); g.moveTo(x0 + 2, by + bh - 40); g.lineTo(x0 - 16, by + bh - 6); g.lineTo(x0 + 30, by + bh - 2); g.closePath(); g.fill();
+      g.restore();
+      text(msgs[k * 2], x0 + 26, by + 50, 'italic 600 32px Barlow', '#121722', 'left');
+      text(msgs[k * 2 + 1], x0 + 26, by + 92, 'italic 600 32px Barlow', '#121722', 'left');
+    }
+    // en Fit, content, amb barret de festa
+    fitFree('saltos-de-tijera-jumping-jacks', num('t', 0.5), 'happy', num('fx', 600), num('fy', 330), 440, 650, num('z', 1.3), {
+      extra: partyHat, angle: num('ang', -15), shadowY: num('sy', 640), shadowW: 130, glow: 'rgba(245,190,60,.28)',
+    });
+    speech(num('sx', 930), num('sy2', 310), '«Fet!»', 54, GOLD, '#121722', num('stx', 900), num('sty', 400));
+    // la targeta de l'oferta
+    const cy = 990;
+    rr(64, cy, W - 128, 190, 34); g.fillStyle = 'rgba(8,11,24,.86)'; g.fill(); g.strokeStyle = 'rgba(245,190,60,.8)'; g.lineWidth = 3; g.stroke();
+    text('Prova tot el Prèmium 1 mes, sense pagar res', W / 2, cy + 74, '700 46px "Barlow Condensed"', '#FFFFFF');
+    text('Si no et convenç, ho deixes a Google Play i no pagues res.', W / 2, cy + 130, '500 29px Barlow', '#DCE2F0');
+    brand('Gràcies per ajudar-nos a millorar!', 32);
   } else if (v === 'anynou') {
     confetti(110, 21, [0, 0, W, H - 120], [[230, 300, 620, 200], [320, 80, 460, 190], [530, 960, 530, 250]]);
     const yg = g.createRadialGradient(W / 2, 170, 0, W / 2, 170, 420); yg.addColorStop(0, 'rgba(245,190,60,.35)'); yg.addColorStop(1, 'rgba(245,190,60,0)'); g.fillStyle = yg; g.fillRect(0, 0, W, 420);
