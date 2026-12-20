@@ -11,6 +11,7 @@ import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js';
 import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
 import helvetikerBold from './assets/fonts/helvetiker_bold.typeface.json'; // three ja no porta les fonts (des de la 0.18x): còpia de three 0.170
 import { CATALOG } from '../../src/data/catalog';
 import { MannequinScene, to3D, type Mood } from '../../src/figure/Mannequin';
@@ -1188,6 +1189,40 @@ async function draw() {
   const pre: Record<string, string[]> = { vrel: ['app-cf-watch.jpg'], vhist: ['app-h-month.jpg', 'app-hist.jpg'], vfin: ['qr-play'] };
   await Promise.all((pre[v] ?? []).map((n) => { const im = shot(n); return im.complete ? 0 : new Promise((res) => (im.onload = res)); }));
   if (v.startsWith('set')) await Promise.all(['setmana-0', 'setmana-1'].map((n) => { const im = shot(n); return im.complete ? 0 : new Promise((res) => (im.onload = res)); }));
+  if (v === 'glb') {
+    // en Fit fent un exercici, exportat com a model 3D (GLB) per renderitzar-lo amb Blender (tools/reels/blender/)
+    const id = q.get('ex') ?? 'saltos-de-tijera-jumping-jacks', ex = CATALOG.get(id)!;
+    // skin=1: el cos d'una sola peça de l'app (public/maniqui.json) en lloc del maniquí de peces
+    const skin = q.get('skin') === '1' ? await (await fetch(q.get('skinf') ?? '/maniqui.json')).json() : undefined;
+    const sc = new MannequinScene(ex.motion, undefined, undefined, skin);
+    sc.setAspect(num('asp', 0.6)); sc.angleOffset = q.get('ang') === null ? DEFAULT_ANGLES[id] ?? 0 : num('ang', 0); sc.placeCamera();
+    sc.mood = 'happy';
+    sc.update(num('t', 0.5) * sc.motion.total, 1000);
+    sc.scene.updateMatrixWorld(true);
+    const out = new THREE.Scene(), v3 = new THREE.Vector3();
+    sc.scene.traverse((m) => {
+      if (!(m instanceof THREE.Mesh) || !m.visible) return;
+      if (m.material instanceof THREE.ShadowMaterial || (!m.castShadow && m.geometry instanceof THREE.BoxGeometry)) return; // terra i esterilla
+      const geo = m.geometry.clone();
+      if (m instanceof THREE.SkinnedMesh) {
+        const pos = geo.attributes.position;
+        for (let i = 0; i < pos.count; i++) { m.getVertexPosition(i, v3); pos.setXYZ(i, v3.x, v3.y, v3.z); }
+        geo.deleteAttribute('skinIndex'); geo.deleteAttribute('skinWeight');
+        geo.computeVertexNormals();
+      }
+      geo.applyMatrix4(m.matrixWorld);
+      if (!geo.attributes.normal) geo.computeVertexNormals();
+      const mats = Array.isArray(m.material) ? m.material : [m.material];
+      const mat = mats.map((mm) => { const c = (mm as THREE.MeshStandardMaterial).color ?? new THREE.Color('#888'); return new THREE.MeshStandardMaterial({ color: c, roughness: (mm as THREE.MeshStandardMaterial).roughness ?? 0.6, metalness: (mm as THREE.MeshStandardMaterial).metalness ?? 0, transparent: mm.transparent, opacity: mm.opacity, vertexColors: !!geo.attributes.color }); });
+      const nm = new THREE.Mesh(geo, mat.length === 1 ? mat[0] : mat); nm.name = m.name || 'part'; out.add(nm);
+    });
+    const cam = sc.camera;
+    (window as unknown as Record<string, unknown>).cam = { pos: cam.position.toArray(), target: (sc as unknown as { center: THREE.Vector3 }).center.toArray(), fov: cam.fov, aspect: cam.aspect, up: cam.up.toArray() };
+    const glb = await new GLTFExporter().parseAsync(out, { binary: true }) as ArrayBuffer;
+    let bin = ''; const u8 = new Uint8Array(glb); for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode(...u8.subarray(i, i + 0x8000));
+    (window as unknown as Record<string, unknown>).glb = btoa(bin);
+    return;
+  }
   if (v === 'fit') {
     // només en Fit, fons transparent (per a cartells i altres muntatges)
     fitFree(q.get('ex') ?? 'saltos-de-tijera-jumping-jacks', num('t', 0.5), 'happy', 0, 0, W, H, num('z', 1.15), { noMat: 'mat', glow: 'rgba(0,0,0,0)' });
