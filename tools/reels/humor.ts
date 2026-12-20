@@ -2602,7 +2602,7 @@ async function draw() {
           else text(val, cx, cy + 11, `700 ${val.length > 10 ? 27 : 34}px "Barlow Condensed"`, col === GOLD ? GOLD : '#FFFFFF');
         }
       });
-      brand('Menys de 2 € al mes amb el pla anual', 30);
+      brand('Prova el Prèmium 1 mes gratis', 34);
     } else if (v === 'gp2') {
       title('Amb la versió', 'gratuïta', 150);
       fitFree('saltos-de-tijera-jumping-jacks', 0, 'happy', num('fx', 20), num('fy', 330), 480, 820, num('z', 1.55), {
@@ -2644,8 +2644,8 @@ async function draw() {
       });
       ly += 30;
       rr(lx, ly, lw, 84, 42); g.fillStyle = GOLD; g.fill();
-      text('Menys de 2 € al mes amb el pla anual', lx + lw / 2, ly + 54, '700 36px "Barlow Condensed"', '#121722');
-      text('Ho pots deixar quan vulguis des de Google Play', lx + lw / 2, ly + 128, '500 27px Barlow', '#DCE2F0');
+      text('PROVA-HO 1 MES GRATIS', lx + lw / 2, ly + 57, '800 44px "Barlow Condensed"', '#121722');
+      text('Després, 1,99 € al mes o 19,99 € l’any', lx + lw / 2, ly + 128, '500 27px Barlow', '#DCE2F0');
       brand('Entrena com un rei, a casa.', 34);
     }
   } else if (v === 'anynou') {
