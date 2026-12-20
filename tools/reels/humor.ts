@@ -1,5 +1,5 @@
 /* Publicaciones de humor para Instagram (1080 × 1350) con Fit, en el estilo azul de los anuncios.
-   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis | anynou | fit1…fit6 (presentació d'en Fit: 1 portada, 2 idiomes, 3 exercicis en 3D…). window.ready dice cuándo está dibujada. */
+   Uso: npm run dev y abrir /tools/reels/humor.html?v=dilluns | deu | torrons | reis | anynou | planxa3 | excuses | descans | fit1…fit6 (presentació d'en Fit: 1 portada, 2 idiomes, 3 exercicis en 3D…). window.ready dice cuándo está dibujada. */
 import '@fontsource/barlow/latin-500.css';
 import '@fontsource/barlow/latin-600.css';
 import '@fontsource/barlow/latin-600-italic.css';
@@ -1983,6 +1983,83 @@ async function draw() {
     text('7 dies de prova gratis', num('prx', 860), num('pry', 1075) + 112, 'italic 600 30px Barlow', '#DCE2F0');
     text('Nova cada dilluns', num('px', 840), num('ny', 172), 'italic 700 66px "Barlow Condensed"', '#FFFFFF');
     brand('', 36);
+  } else if (v === 'planxa3') {
+    title('Les 3 fases', 'de la planxa', 150);
+    const x = 64, w = W - 128, rh = 272, gap = 26, y0 = 292;
+    const fases: Array<[string, Mood, string, string, string, number]> = [
+      ['0:05', 'happy', 'FASE 1', '«Això està xupat»', '#3FC98A', 0],
+      ['0:30', 'neutral', 'FASE 2', '«Per què tremolo?»', '#F5BE3C', 2],
+      ['0:55', 'effort', 'FASE 3', '«Qui va inventar això?»', '#E9467A', 5],
+    ];
+    fases.forEach(([t, mood, fase, frase, color, drops], k) => {
+      const y = y0 + k * (rh + gap), fw = num('pw', 520);
+      fitStage('plancha-frontal', 1500, mood, x, y, w, rh, num('z', 0.6), {
+        dy: num('pdy', -4), dx: num('pdx', -300), angle: num('ang', -12),
+        under: () => {
+          const gl = g.createRadialGradient(x + fw / 2, y + rh / 2, 0, x + fw / 2, y + rh / 2, 320);
+          gl.addColorStop(0, color + '40'); gl.addColorStop(1, color + '00');
+          g.fillStyle = gl; g.fillRect(x, y, w, rh);
+        },
+      });
+      for (let d = 0; d < drops; d++) drop(x + 430 + (d % 3) * 34 + (d > 2 ? 18 : 0), y + 40 + (d > 2 ? 40 : 0) + (d % 2) * 14, 13 + (d % 3) * 3);
+      const tx = x + fw + 10;
+      pill(fase, tx + 70, y + 30, color, k === 1 ? '#1B1405' : '#FFFFFF', 30);
+      text(t, tx + 150, y + 140, '700 92px "Barlow Condensed"', '#FFFFFF', 'left');
+      text(frase, tx, y + 222, 'italic 600 34px Barlow', '#DCE2F0', 'left');
+      // barra de temps
+      rr(tx, y + 244, w - fw - 40, 10, 5); g.fillStyle = 'rgba(255,255,255,.12)'; g.fill();
+      rr(tx, y + 244, (w - fw - 40) * [0.08, 0.5, 0.92][k], 10, 5); g.fillStyle = color; g.fill();
+    });
+    brand('Tu també hi has passat, oi?', 40);
+  } else if (v === 'excuses') {
+    title('Excuses de desembre', 'vs. Kasa Fit', 150);
+    const rows: Array<[string, string]> = [
+      ['«Fa massa fred»', 'Entrenes a casa, amb mitjons'],
+      ['«No tinc temps»', 'Rutines de 10 minuts'],
+      ['«No tinc material»', 'N’hi ha de sense material'],
+      ['«Ja començaré al gener»', 'El gener també té excuses'],
+    ];
+    const x = 64, w = 600, rh = 196, gap = 22, y0 = 300;
+    rows.forEach(([exc, ans], k) => {
+      const y = y0 + k * (rh + gap);
+      rr(x, y, w, rh, 30); g.fillStyle = 'rgba(255,255,255,.07)'; g.fill();
+      g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 2; rr(x, y, w, rh, 30); g.stroke();
+      // excusa ratllada
+      text(exc, x + 34, y + 70, '700 50px "Barlow Condensed"', '#FF7FA8', 'left');
+      g.font = '700 50px "Barlow Condensed"'; const ew = g.measureText(exc).width;
+      g.strokeStyle = '#FF7FA8'; g.lineWidth = 5; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(x + 28, y + 54); g.lineTo(x + 40 + ew, y + 48); g.stroke();
+      // resposta
+      g.beginPath(); g.arc(x + 56, y + 138, 22, 0, Math.PI * 2); g.fillStyle = '#3FC98A'; g.fill();
+      g.strokeStyle = '#FFFFFF'; g.lineWidth = 5; g.beginPath(); g.moveTo(x + 45, y + 139); g.lineTo(x + 53, y + 147); g.lineTo(x + 68, y + 129); g.stroke();
+      text(ans, x + 96, y + 150, '600 34px Barlow', '#FFFFFF', 'left');
+    });
+    const fx = 660, fy = 340, fw = 400, fh = 820;
+    fitFree(q.get('ex') ?? 'saltos-de-tijera-jumping-jacks', num('t', 0.5), 'happy', fx, fy, fw, fh, num('z', 1.15), { shadowY: num('shy', 625), shadowW: 120 });
+    for (const [a, b, s2] of [[700, 380, 18], [1030, 420, 22], [690, 760, 14], [1035, 820, 16]]) sparkle(a, b, s2);
+    brand('Zero excuses, 10 minuts.', 40);
+  } else if (v === 'descans') {
+    title('Quan l’app diu', '«Descans: 10 segons»', 150);
+    const x = 64, y = 300, w = W - 128, h = 640;
+    fitStage(q.get('ex') ?? 'mariposa-tumbado', num('sl', 0), 'relaxed', x, y, w, h, num('z', 0.95), {
+      eyesClosed: true, dy: num('dy', 20), angle: q.get('ang') === null ? undefined : num('ang', 0),
+      under: () => {
+        const gl = g.createRadialGradient(x + w / 2, y + h * 0.6, 0, x + w / 2, y + h * 0.6, 420);
+        gl.addColorStop(0, 'rgba(91,134,255,.28)'); gl.addColorStop(1, 'rgba(91,134,255,0)');
+        g.fillStyle = gl; g.fillRect(x, y, w, h);
+      },
+    });
+    zzz(x + num('zx', 640), y + num('zy', 260));
+    bubble(x + 34, y + 34, 500, ['«Ja?! Si m’acabo', 'd’estirar…»'], x + num('btx', 200), y + num('bty', 280));
+    // rellotge de descans
+    const cx = x + 100, cy = 1060, R = 92;
+    g.lineWidth = 18; g.strokeStyle = '#1C2333'; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = '#3FC98A'; g.lineCap = 'round'; g.beginPath(); g.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * 0.95); g.stroke();
+    text('0:10', cx, cy + 24, '700 72px "Barlow Condensed"', '#FFFFFF');
+    text('DESCANS', x + 230, 1000, '700 56px "Barlow Condensed"', '#FFFFFF', 'left');
+    stat(x + 230, 1026, 300, 'El que diu l’app', '10 SEGONS', '#FFFFFF');
+    stat(x + 550, 1026, w - 550, 'El que necessites', '10 DIES', '#F5BE3C');
+    brand('Respira… i cap a la següent!', 40);
   } else if (v === 'anynou') {
     confetti(110, 21, [0, 0, W, H - 120], [[230, 300, 620, 200], [320, 80, 460, 190], [530, 960, 530, 250]]);
     const yg = g.createRadialGradient(W / 2, 170, 0, W / 2, 170, 420); yg.addColorStop(0, 'rgba(245,190,60,.35)'); yg.addColorStop(1, 'rgba(245,190,60,0)'); g.fillStyle = yg; g.fillRect(0, 0, W, 420);
