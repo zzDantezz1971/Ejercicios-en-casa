@@ -2681,6 +2681,54 @@ async function draw() {
     text('Prova tot el Prèmium 1 mes, sense pagar res', W / 2, cy + 74, '700 46px "Barlow Condensed"', '#FFFFFF');
     text('Si no et convenç, ho deixes a Google Play i no pagues res.', W / 2, cy + 130, '500 29px Barlow', '#DCE2F0');
     brand('Gràcies per ajudar-nos a millorar!', 32);
+  } else if (v === 'crida') {
+    const GOLD = '#F5BE3C', GREEN = '#3FC98A';
+    text('AJUDA’NS A FER', W / 2, 128, '700 74px "Barlow Condensed"', '#FFFFFF');
+    text('VISIBLE EL CATALÀ', W / 2, 232, 'italic 800 104px "Barlow Condensed"', GOLD);
+    // barra de cerca de Play Store
+    const sx = 64, sy = 290, sw = W - 128;
+    g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 20; g.shadowOffsetY = 8;
+    rr(sx, sy, sw, 96, 48); g.fillStyle = '#FFFFFF'; g.fill(); g.restore();
+    g.strokeStyle = '#5F6368'; g.lineWidth = 5; g.beginPath(); g.arc(sx + 58, sy + 44, 15, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.moveTo(sx + 69, sy + 55); g.lineTo(sx + 82, sy + 68); g.stroke();
+    text('Exercicis en català', sx + 110, sy + 62, '500 42px Barlow', '#202124', 'left');
+    g.font = '500 42px Barlow'; const cw = g.measureText('Exercicis en català').width;
+    g.fillStyle = '#1A73E8'; g.fillRect(sx + 116 + cw, sy + 24, 4, 50);
+    // el resultat
+    const ry = sy + 122;
+    rr(sx, ry, sw, 150, 30); g.fillStyle = 'rgba(255,255,255,.96)'; g.fill();
+    g.save(); rr(sx + 26, ry + 22, 106, 106, 24); g.clip(); g.drawImage(logo, sx + 26, ry + 22, 106, 106); g.restore();
+    text('Exercicis en català: Kasa Fit', sx + 156, ry + 66, '700 38px Barlow', '#202124', 'left');
+    text('Gratis · Tot en català', sx + 156, ry + 110, '500 28px Barlow', '#5F6368', 'left');
+    rr(sx + sw - 210, ry + 48, 180, 56, 28); g.fillStyle = '#01875F'; g.fill();
+    // «Instal·la» per trossos: la font, en català, posaria el punt volat damunt de la l
+    { const f = '600 30px Barlow', parts = ['Instal', '·', 'la']; g.font = f; const ws = parts.map((t) => g.measureText(t).width); let x0 = sx + sw - 120 - ws.reduce((a, b) => a + b) / 2;
+      parts.forEach((t, i) => { text(t, x0, ry + 87, f, '#FFFFFF', 'left'); x0 += ws[i]; }); }
+    // els passos
+    const steps: Array<[string, string]> = [
+      ['Obre Play Store', 'Al teu mòbil Android.'],
+      ['Busca «Exercicis en català»', 'Si no surt, busca «Kasa Fit».'],
+      ['Descarrega-la', 'És gratis, i tot en català.'],
+    ];
+    let py = ry + 186;
+    steps.forEach(([a, b], k) => {
+      rr(64, py, 590, 120, 26); g.fillStyle = 'rgba(8,11,24,.8)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 2; g.stroke();
+      g.beginPath(); g.arc(122, py + 60, 34, 0, Math.PI * 2); g.fillStyle = GOLD; g.fill();
+      text(String(k + 1), 122, py + 76, '800 46px "Barlow Condensed"', '#121722');
+      text(a, 176, py + 54, '700 36px "Barlow Condensed"', '#FFFFFF', 'left');
+      text(b, 176, py + 94, '500 27px Barlow', '#DCE2F0', 'left');
+      py += 138;
+    });
+    // en Fit saludant
+    fitFree('saltos-de-tijera-jumping-jacks', 0, 'happy', num('fx', 660), num('fy', 585), 380, 450, num('z', 1.15), {
+      pre: wave, angle: num('ang', -18), shadowY: num('sy', 430), shadowW: 100,
+    });
+    // el missatge
+    const my = 1040;
+    rr(64, my, W - 128, 130, 30); g.fillStyle = GREEN; g.fill();
+    text('Cada cerca en català ens fa pujar una mica més.', W / 2, my + 56, '700 36px "Barlow Condensed"', '#0B1022');
+    text('Entre tots farem que el català també es trobi.', W / 2, my + 100, '600 29px Barlow', '#0B1022');
+    brand('Comparteix-ho, si us plau!', 34);
   } else if (v === 'anynou') {
     confetti(110, 21, [0, 0, W, H - 120], [[230, 300, 620, 200], [320, 80, 460, 190], [530, 960, 530, 250]]);
     const yg = g.createRadialGradient(W / 2, 170, 0, W / 2, 170, 420); yg.addColorStop(0, 'rgba(245,190,60,.35)'); yg.addColorStop(1, 'rgba(245,190,60,0)'); g.fillStyle = yg; g.fillRect(0, 0, W, 420);
