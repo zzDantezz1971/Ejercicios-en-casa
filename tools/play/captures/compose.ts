@@ -8,6 +8,7 @@ document.getElementById('t')!.textContent = q.get('t') ?? '';
 document.getElementById('s')!.textContent = q.get('s') ?? '';
 if (q.get('big')) document.body.classList.add('big');
 if (q.get('card')) document.body.classList.add('card');
+if (q.get('tall')) document.body.classList.add('tall');
 document.getElementById('f')!.textContent = q.get('f') ?? '';
 const img = document.getElementById('img') as HTMLImageElement;
 img.src = q.get('img') ?? '';
