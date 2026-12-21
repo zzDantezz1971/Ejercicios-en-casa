@@ -3,7 +3,7 @@ import { applyColor, applyTheme, COLOR_INFO, COLOR_THEMES, DEFAULT_COLOR, FREE_C
 import { flushDurable } from '../../platform/durable';
 import { showUpdateDialog, showVersionNews } from '../components/updateDialog';
 import { APP_BUILD, APP_VERSION, BUILD_TIME, checkForUpdate, updateReady } from '../../services/Updates';
-import { IS_NATIVE } from '../../platform/native';
+import { IS_ANDROID, IS_IOS, IS_NATIVE } from '../../platform/native';
 import { KasaNative } from '../../platform/kasaNative';
 import { AHO_PKG } from '../../services/Voice';
 import { PLAY_URL } from '../../services/Review';
@@ -65,7 +65,8 @@ export class SettingsScreen implements Screen {
 
   /** App Android: botón para valorar Kasa Fit en Google Play (abre la ficha). */
   private rateCard(): HTMLElement | null {
-    if (!IS_NATIVE) return null;
+    // iPhone: la valoración la pide la propia app (Review.ts); el enlace a la ficha, cuando ya esté publicada
+    if (!IS_ANDROID) return null;
     return h('button', { class: 'card version-card version-open rate-card', onclick: () => window.open(PLAY_URL, '_blank') },
       icon('star'),
       h('div', { class: 'set-text' },
@@ -442,9 +443,9 @@ export class SettingsScreen implements Screen {
         h('div', { class: 'set-text' },
           h('strong', {}, sub ? 'Suscripción activa' : a.kind === 'code' ? 'Acceso con código' : 'Versión gratis'),
           h('p', { class: 'muted small' }, sub
-            ? 'Puedes cambiar de plan o cancelarla en Google Play.'
+            ? IS_IOS ? 'Puedes cambiar de plan o cancelarla en los Ajustes del iPhone.' : 'Puedes cambiar de plan o cancelarla en Google Play.'
             : a.kind === 'code' ? `Código: ${a.codeName ?? ''}. No se te cobra nada.` : 'Todos los ejercicios, una tabla y el historial de la semana en curso. Hazte prémium para tenerlo todo.'))),
-      sub ? h('button', { class: 'btn ghost block', onclick: () => void a.manage() }, 'Gestionar en Google Play')
+      sub ? h('button', { class: 'btn ghost block', onclick: () => void a.manage() }, IS_IOS ? 'Gestionar la suscripción' : 'Gestionar en Google Play')
         : a.kind === 'none' ? h('button', { class: 'btn primary block', onclick: () => this.app.showPremium() }, icon('star'), 'Hazte prémium') : null);
   }
 
@@ -505,7 +506,7 @@ export class SettingsScreen implements Screen {
           }[this.app.voice.lang]);
         },
       }, icon('volume'), 'Probar sonido y voz'),
-      IS_NATIVE ? this.musicCard(s) : null,
+      IS_ANDROID ? this.musicCard(s) : null,
       h('section', { class: 'card setting' }, h('label', { class: 'switch-row', for: 'set-askMusic' },
         h('span', { class: 'set-text' }, h('strong', {}, 'Preguntar por la música'), h('span', { class: 'muted block small' }, 'Antes de cada entrenamiento, «¿Quieres música?» para abrir Spotify o tu app de música.')),
         h('input', { type: 'checkbox', id: 'set-askMusic', class: 'switch', checked: s.askMusic, onchange: (e: Event) => this.update({ askMusic: (e.target as HTMLInputElement).checked }) }))),
@@ -545,7 +546,7 @@ export class SettingsScreen implements Screen {
           ? h('p', { class: 'muted small' }, 'En la app de Android, si instalas la voz en el móvil, los avisos se dirán en tu idioma.')
           : h('p', { class: 'muted small' }, 'Para instalarla: ajustes del móvil › Idioma › Salida de texto a voz › Motor de voz de Google › Instalar datos de voz.'),
       // gallego y euskera: el botón lleva a la ficha de AhoTTS en Google Play y, cuando ya está, a descargar la voz
-      IS_NATIVE ? h('button', { class: 'btn small', onclick: () => { void KasaNative.openVoiceInstall(other ? { pkg: AHO_PKG } : undefined).catch(() => undefined); } }, icon('download'),
+      IS_ANDROID ? h('button', { class: 'btn small', onclick: () => { void KasaNative.openVoiceInstall(other ? { pkg: AHO_PKG } : undefined).catch(() => undefined); } }, icon('download'),
         !other ? 'Instalar la voz' : this.app.voice.ahoInstalled ? 'Descarga la voz' : 'Instala AhoTTS') : other ? ahoPlayLink() : null,
       h('p', { class: 'muted small' }, 'Mientras, puedes elegir otra voz aquí debajo.'));
   }

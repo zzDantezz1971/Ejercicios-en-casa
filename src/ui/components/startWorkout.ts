@@ -2,7 +2,7 @@ import type { WorkoutPlan } from '../../domain/WorkoutPlan';
 import type { SavedRoutine } from '../../domain/types';
 import type { App } from '../App';
 import { h } from '../dom';
-import { IS_NATIVE } from '../../platform/native';
+import { IS_ANDROID } from '../../platform/native';
 import { KasaNative } from '../../platform/kasaNative';
 import { icon } from '../icons';
 import { WorkoutScreen } from '../screens/WorkoutScreen';
@@ -122,11 +122,11 @@ function musicDialog(app: App): Promise<void> {
     const open = async (pkg?: string) => {
       app.haptics.tap();
       let ok = false;
-      if (IS_NATIVE && pkg) {
+      if (IS_ANDROID && pkg) {
         ok = (await KasaNative.openApp({ package: pkg }).catch(() => ({ opened: false }))).opened;
         if (ok) app.store.saveSettings({ ...app.store.settings, musicApp: pkg });
       }
-      if (!ok && IS_NATIVE) ok = (await KasaNative.openMusic().catch(() => ({ opened: false }))).opened;
+      if (!ok && IS_ANDROID) ok = (await KasaNative.openMusic().catch(() => ({ opened: false }))).opened;
       // en la web, Spotify en otra pestaña (con «noopener», window.open devuelve null aunque se abra: no sirve para saberlo)
       if (!ok) window.open('https://open.spotify.com/', '_blank', 'noopener');
       opened();
@@ -134,7 +134,7 @@ function musicDialog(app: App): Promise<void> {
     const openBtn = h('button', { class: 'btn primary', onclick: () => void open() }, icon('music'), 'Abrir la música');
     // en la app: un botón por cada app de música instalada (la elegida la última vez, la primera)
     const apps = h('div', { class: 'music-apps' });
-    if (IS_NATIVE) void KasaNative.musicApps().then(({ apps: list }) => {
+    if (IS_ANDROID) void KasaNative.musicApps().then(({ apps: list }) => {
       if (!list.length) return;
       const last = app.store.settings.musicApp;
       const sorted = [...list].sort((x, y) => Number(y.package === last) - Number(x.package === last));

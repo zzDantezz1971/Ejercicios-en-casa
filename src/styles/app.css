@@ -1427,6 +1427,8 @@ button.wd:active .wd-dot { transform: scale(.92); }
 .pw-badge { position: absolute; top: -10px; right: 12px; background: var(--accent-fill); color: var(--accent-ink); font: 600 .72rem/1 var(--body); padding: 4px 8px; border-radius: 99px; }
 .pw-legal { margin: 0; }
 .pw-links { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.pw-terms { text-align: center; margin: 4px 0 0; }
+.pw-terms a { color: inherit; }
 .pw-code { display: flex; flex-direction: column; gap: 8px; padding: 14px; }
 .pw-code-row { display: flex; gap: 8px; }
 .pw-code-row .text-input { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: .04em; }

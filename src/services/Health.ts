@@ -1,7 +1,7 @@
 import { registerPlugin } from '@capacitor/core';
 import { healthWorkout, type HealthWorkout } from '../domain/healthExport';
 import type { HistoryEntry } from '../domain/types';
-import { IS_NATIVE } from '../platform/native';
+import { IS_ANDROID, IS_NATIVE } from '../platform/native';
 
 /*
  * Health Connect (solo en la app de Android): guardar los entrenamientos y el peso para que salgan en
@@ -18,7 +18,8 @@ interface KasaHealth {
   writeWeight(o: { kg: number; date: string }): Promise<{ written: number }>;
 }
 
-const native = IS_NATIVE ? registerPlugin<KasaHealth>('KasaHealth') : null;
+// Health Connect (Android). En iPhone (Apple Salud), de momento no
+const native = IS_ANDROID ? registerPlugin<KasaHealth>('KasaHealth') : null;
 
 /** Solo para ver la tarjeta en la web mientras se desarrolla (localStorage «vista-previa-health» = available | install). */
 function preview(): HealthStatus | null {

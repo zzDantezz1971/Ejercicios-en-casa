@@ -1,4 +1,4 @@
-import { IS_NATIVE } from '../../platform/native';
+import { IS_ANDROID, IS_IOS } from '../../platform/native';
 import type { App, Screen } from '../App';
 import { h } from '../dom';
 import { icon, type IconName } from '../icons';
@@ -75,12 +75,14 @@ const GUIDE: Array<{ icon: IconName; title: string; sub: string; points: Array<s
       'Conecta un reloj o una pulsera que difunda la frecuencia cardíaca por Bluetooth: verás tus pulsaciones durante el entrenamiento y las calorías se calcularán con tu pulso.',
       'En Ajustes › Smartwatch tienes los pasos para conectarlo.',
       'Samsung Galaxy Watch, Pixel Watch y otros Wear OS: instala en el reloj una app que emita el pulso por Bluetooth (en Ajustes › Smartwatch te explicamos cómo).',
-      ...(IS_NATIVE ? [{ h: 'Apps de salud' },
+      ...(IS_ANDROID ? [{ h: 'Apps de salud' },
         'En Ajustes › Apps de salud puedes guardar tus entrenamientos (tiempo, calorías y pulsaciones) y tu peso en Health Connect, para verlos en Samsung Health, Google Fit, Fitbit y otras apps de salud. Kasa Fit solo escribe: nunca lee tus datos de salud.'] : []),
       { h: 'Copia de seguridad' }, 'Guarda tus tablas, historial y ajustes en un archivo (por ejemplo, en Drive) y restáuralo si cambias de móvil.',
       { h: 'Gratis y prémium' },
       'Gratis: todos los ejercicios, con el muñeco y cómo se hacen; una tabla (con «Tabla libre») y el historial de la semana en curso.',
-      'Prémium: tablas sin límite, «Créala por mí», tablas hechas, el plan de la semana, todo el historial, los resúmenes, el objetivo de peso, la personalización completa del muñeco, todos los temas de color y la copia de seguridad. Se paga y se cancela en Google Play.'] },
+      IS_IOS
+        ? 'Prémium: tablas sin límite, «Créala por mí», tablas hechas, el plan de la semana, todo el historial, los resúmenes, el objetivo de peso, la personalización completa del muñeco, todos los temas de color y la copia de seguridad. Se paga y se cancela en la App Store.'
+        : 'Prémium: tablas sin límite, «Créala por mí», tablas hechas, el plan de la semana, todo el historial, los resúmenes, el objetivo de peso, la personalización completa del muñeco, todos los temas de color y la copia de seguridad. Se paga y se cancela en Google Play.'] },
 ];
 
 /** Guía de la app: todo lo que se puede hacer, organizado en apartados que se abren y cierran. */

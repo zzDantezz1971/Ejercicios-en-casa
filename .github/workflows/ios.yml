@@ -1,0 +1,99 @@
+name: App iPhone
+
+# Genera la app de iPhone (Capacitor) en un Mac de GitHub:
+# - siempre: la compila para el simulador (comprueba que todo compila, sin firmar ni subir nada);
+# - si están los secretos de App Store Connect: la firma y la sube a App Store Connect (TestFlight).
+#   Secretos (Settings › Secrets and variables › Actions):
+#     APPLE_TEAM_ID        identificador del equipo (developer.apple.com › Account › Membership)
+#     APP_STORE_KEY_ID     ID de la llave de la API de App Store Connect
+#     APP_STORE_ISSUER_ID  Issuer ID de esa llave
+#     APP_STORE_KEY        el contenido del archivo AuthKey_XXXX.p8
+#   Con la llave, Xcode crea solo los certificados y perfiles de firma (firma automática).
+# Solo se lanza a mano (Actions → App iPhone → Run workflow).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # para saber cuándo se hizo la versión anterior (las novedades de cada versión, en Configuración)
+  actions: read
+
+concurrency:
+  group: ios
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Versión
+        # número de compilación: tiene que crecer en cada subida (el número de ejecución);
+        # y la fecha de la última compilación buena (las novedades de esta versión son las posteriores a ella)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "ANDROID_VERSION_NAME=$(date -u +%Y.%m.%d)-${{ github.run_number }}" >> "$GITHUB_ENV"
+          echo "ANDROID_VERSION_CODE=${{ github.run_number }}" >> "$GITHUB_ENV"
+          echo "IOS_MARKETING_VERSION=$(date -u +%Y.%-m.%-d)" >> "$GITHUB_ENV"
+          PREV=$(gh api "repos/${{ github.repository }}/actions/workflows/ios.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].created_at' 2>/dev/null || true)
+          echo "ANDROID_PREV_BUILD=$PREV" >> "$GITHUB_ENV"
+      - run: npm run build:ios
+      - name: Compila para el simulador
+        working-directory: ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -n 40
+          test "${PIPESTATUS[0]}" -eq 0
+      - name: Llave de App Store Connect
+        id: key
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.APP_STORE_KEY_ID }}
+          ISSUER: ${{ secrets.APP_STORE_ISSUER_ID }}
+          KEY: ${{ secrets.APP_STORE_KEY }}
+        run: |
+          if [ -z "$TEAM" ] || [ -z "$KEY_ID" ] || [ -z "$ISSUER" ] || [ -z "$KEY" ]; then
+            echo "Sin los secretos de App Store Connect: solo se comprueba que compila."; exit 0
+          fi
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/AuthKey.p8"
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+      - name: Firma y sube a App Store Connect (TestFlight)
+        if: steps.key.outputs.ok == 'true'
+        working-directory: ios/App
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.APP_STORE_KEY_ID }}
+          ISSUER: ${{ secrets.APP_STORE_ISSUER_ID }}
+        run: |
+          set -o pipefail
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic \
+            MARKETING_VERSION="$IOS_MARKETING_VERSION" CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            "${AUTH[@]}" archive | tail -n 40
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$TEAM</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          EOF
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
+            "${AUTH[@]}" | tail -n 40
+      - name: Borra la llave
+        if: always()
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8"

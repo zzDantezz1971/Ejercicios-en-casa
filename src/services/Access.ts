@@ -1,6 +1,6 @@
 import { Preferences } from '@capacitor/preferences';
-import { NativePurchases, PURCHASE_TYPE, type Product } from '@capgo/native-purchases';
-import { IS_NATIVE } from '../platform/native';
+import { INTRO_ELIGIBILITY_STATUS, NativePurchases, PURCHASE_TYPE, type Product } from '@capgo/native-purchases';
+import { IS_IOS, IS_NATIVE } from '../platform/native';
 import { KasaNative } from '../platform/kasaNative';
 import { deviceHash, verifyToken } from './activationToken';
 
@@ -15,6 +15,9 @@ const PREVIEW_KEY = 'vista-previa-gratis';
 /** Producto de suscripción en Play Console y sus dos planes base. */
 export const SUB_ID = 'premium';
 export const PLANS = { mensual: 'mensual', anual: 'anual' } as const;
+/** iPhone (App Store): cada plan es un producto propio, los dos en el mismo grupo de suscripciones. */
+export const IOS_PRODUCTS = { mensual: 'cat.exercicisacasa.app.premium.mensual', anual: 'cat.exercicisacasa.app.premium.anual' } as const;
+const IOS_IDS: readonly string[] = Object.values(IOS_PRODUCTS);
 export type PlanId = keyof typeof PLANS;
 
 /*
@@ -130,7 +133,9 @@ export class Access {
   async checkSubscription(): Promise<boolean> {
     try {
       const { purchases } = await NativePurchases.getPurchases({ productType: PURCHASE_TYPE.SUBS });
-      const ok = purchases.some((p) => p.productIdentifier === SUB_ID && String(p.purchaseState ?? '').toUpperCase() !== 'PENDING');
+      const ok = IS_IOS
+        ? purchases.some((p) => IOS_IDS.includes(p.productIdentifier) && p.isActive === true)
+        : purchases.some((p) => p.productIdentifier === SUB_ID && String(p.purchaseState ?? '').toUpperCase() !== 'PENDING');
       if (ok) {
         this.kind = 'sub';
         await this.save({ ...this.saved, subOkUntil: Date.now() + OFFLINE_DAYS * 864e5 });
@@ -150,6 +155,18 @@ export class Access {
   /** Precios y prueba gratis de los dos planes, tal como los da Google Play (en la web, de muestra). */
   async offers(): Promise<PlanOffer[]> {
     if (!IS_NATIVE) return [{ plan: 'anual', price: '19,99 €', trialDays: 30 }, { plan: 'mensual', price: '1,99 €', trialDays: 30 }];
+    if (IS_IOS) {
+      const { products } = await NativePurchases.getProducts({ productIdentifiers: [...IOS_IDS], productType: PURCHASE_TYPE.SUBS });
+      const out: PlanOffer[] = [];
+      for (const plan of ['anual', 'mensual'] as PlanId[]) {
+        const p = products.find((x) => x.identifier === IOS_PRODUCTS[plan]);
+        if (!p) continue;
+        // Apple solo da la prueba gratis una vez por grupo: si esta cuenta ya la usó, el plan sin prueba
+        const used = p.introEligibility === INTRO_ELIGIBILITY_STATUS.INTRO_ELIGIBILITY_STATUS_INELIGIBLE;
+        out.push({ plan, price: p.priceString, trialDays: used ? 0 : trialDays(p) });
+      }
+      return out;
+    }
     const { products } = await NativePurchases.getProducts({ productIdentifiers: [SUB_ID], productType: PURCHASE_TYPE.SUBS });
     const out: PlanOffer[] = [];
     for (const plan of Object.keys(PLANS) as PlanId[]) {
@@ -165,6 +182,10 @@ export class Access {
 
   /** Abre la compra de Google Play. Devuelve true si queda suscrito. */
   async buy(offer: PlanOffer): Promise<boolean> {
+    if (IS_IOS) {
+      await NativePurchases.purchaseProduct({ productIdentifier: IOS_PRODUCTS[offer.plan], productType: PURCHASE_TYPE.SUBS });
+      return this.checkSubscription();
+    }
     await NativePurchases.purchaseProduct({
       productIdentifier: SUB_ID,
       productType: PURCHASE_TYPE.SUBS,
@@ -256,7 +277,7 @@ export class Access {
     try {
       await NativePurchases.manageSubscriptions();
     } catch {
-      window.open(`https://play.google.com/store/account/subscriptions?sku=${SUB_ID}`, '_blank');
+      window.open(IS_IOS ? 'https://apps.apple.com/account/subscriptions' : `https://play.google.com/store/account/subscriptions?sku=${SUB_ID}`, '_blank');
     }
   }
 

@@ -1,4 +1,4 @@
-import { IS_NATIVE } from '../platform/native';
+import { IS_ANDROID } from '../platform/native';
 import { KasaNative } from '../platform/kasaNative';
 import type { MusicMode } from '../domain/types';
 
@@ -19,7 +19,7 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 /** Tiempo que la música sigue baja después del último aviso. */
 const TAIL = 700;
 
-const active = () => IS_NATIVE && enabled;
+const active = () => IS_ANDROID && enabled;
 
 function grab(pause: boolean): void {
   if (held && (heldPause || !pause)) return;

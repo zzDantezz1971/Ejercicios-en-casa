@@ -1,6 +1,6 @@
 import { TextToSpeech } from '@capacitor-community/text-to-speech';
 import { LANG, type Lang } from '../i18n';
-import { IS_NATIVE } from '../platform/native';
+import { IS_ANDROID, IS_NATIVE } from '../platform/native';
 import { KasaNative, type EngineStatus } from '../platform/kasaNative';
 import { duckWhile, loudVoice, stopSpeechDuck } from './MusicDuck';
 
@@ -113,7 +113,8 @@ export class Voice {
    */
   private async pickNative(): Promise<void> {
     const want = VOICE_CODE[LANG];
-    const st = await KasaNative.voiceStatus({ lang: want }).catch(() => null);
+    // iPhone: no hay motores de voz que elegir; la voz del sistema (con la lista de idiomas, abajo)
+    const st = IS_ANDROID ? await KasaNative.voiceStatus({ lang: want }).catch(() => null) : null;
     if (st && st.engines.length) {
       this.ahoInstalled = st.engines.some((e) => e.engine === AHO_PKG);
       const def = st.engines.find((e) => e.isDefault) ?? st.engines.find((e) => e.engine === st.default);
@@ -226,7 +227,7 @@ export class Voice {
       }
       const plain = () => TextToSpeech.speak({ text, lang, rate, queueStrategy: queue ? 1 : 0, ...(this.nativeIndex !== undefined ? { voice: this.nativeIndex } : {}) });
       // con la música bajada (no pausada), la voz va amplificada; si eso falla, la normal
-      const speech = loudVoice()
+      const speech = IS_ANDROID && loudVoice()
         ? KasaNative.speakLoud({ text, lang, rate, queue, ...(this.nativeName ? { voice: this.nativeName } : {}) }).catch(plain)
         : plain();
       void duckWhile(speech).catch(() => undefined);

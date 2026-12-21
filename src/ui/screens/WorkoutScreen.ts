@@ -1,5 +1,5 @@
 import type { Step, WorkoutPlan } from '../../domain/WorkoutPlan';
-import { IS_NATIVE } from '../../platform/native';
+import { IS_ANDROID } from '../../platform/native';
 import { KasaNative } from '../../platform/kasaNative';
 import { WorkoutSession, type SessionSummary, MIN_HISTORY_SEC } from '../../domain/WorkoutSession';
 import { SECTION_TITLES, summarizeHeart, type ExerciseDef, type HistoryEntry, type SavedRoutine, type SectionId } from '../../domain/types';
@@ -64,7 +64,7 @@ export class WorkoutScreen implements Screen {
   private async openMusic(): Promise<void> {
     this.app.haptics.tap();
     if (this.session.status === 'running') this.session.pause();
-    if (IS_NATIVE) {
+    if (IS_ANDROID) {
       // la app de música elegida en «¿Quieres música?»; si no hay (o no se abre), Spotify o la del sistema
       const pkg = this.app.store.settings.musicApp;
       if (pkg && (await KasaNative.openApp({ package: pkg }).catch(() => ({ opened: false }))).opened) return;

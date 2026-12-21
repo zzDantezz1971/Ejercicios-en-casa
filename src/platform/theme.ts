@@ -1,4 +1,5 @@
-import { IS_NATIVE } from './native';
+import { SystemBars, SystemBarsStyle } from '@capacitor/core';
+import { IS_ANDROID, IS_IOS } from './native';
 import { KasaNative } from './kasaNative';
 
 /* Tema de la interfaz: modo oscuro (por defecto), claro o automático (el del sistema), y color (tema). */
@@ -46,7 +47,9 @@ function paint(): void {
   const bg = getComputedStyle(root).getPropertyValue('--bg').trim() || (light ? '#F3F5F9' : '#0A0D12');
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
   // app Android: barras del sistema del color del fondo, con iconos oscuros en el modo claro
-  if (IS_NATIVE) void KasaNative.setBars({ light, color: bg }).catch(() => undefined);
+  if (IS_ANDROID) void KasaNative.setBars({ light, color: bg }).catch(() => undefined);
+  // iPhone: la web ya pinta debajo de la barra de estado; solo hay que poner los iconos oscuros o claros
+  if (IS_IOS) void SystemBars.setStyle({ style: light ? SystemBarsStyle.Light : SystemBarsStyle.Dark }).catch(() => undefined);
 }
 
 /** Aplica el modo elegido (y sigue los cambios del sistema en automático). */
