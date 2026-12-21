@@ -193,6 +193,56 @@ Galegoz, euskaraz, katalanez, gaztelaniaz eta ingelesez.
 
 ---
 
+## Ecuador (ficha personalizada, español de Latinoamérica)
+
+Play Console › Crecer usuarios › Presencia en Play Store › **Fichas de Play Store personalizadas** › Crear ficha ›
+segmentación por **país: Ecuador**. Capturas: `tools/play/captures/es/`. Precio propio en dólares (Monetización › Suscripciones).
+
+**Nombre de la app** (máx. 30)
+Ejercicios en casa: Kasa Fit
+
+**Descripción breve** (máx. 80)
+Tu gimnasio en casa: rutinas, pilates, estiramientos y más. Sin anuncios.
+
+**Descripción completa**
+Entrena en casa con rutinas hechas a tu medida: calentamiento, pesas, abdominales, pilates y estiramientos.
+
+EN FORMA, A TU RITMO
+Unos pocos minutos al día hacen una gran diferencia: ganas fuerza y flexibilidad, te mueves con más facilidad, tienes más energía y terminas el entrenamiento de mejor humor. Tanto si empiezas desde cero como si ya entrenas, la app se adapta a ti.
+
+Si quieres bajar de peso, Kasa Fit te ayuda a ser constante, que es lo que de verdad funciona: te dice las calorías que quemas en cada entrenamiento, te permite ponerte una meta de peso y te muestra cómo avanzas semana a semana. Con el plan semanal, los recordatorios y las medallas, entrenar se vuelve un hábito.
+
+EMPIEZA EN SEGUNDOS
+Nada de registros ni de formularios eternos. Abres la app, eliges el idioma y a entrenar: en pocos segundos ya estás dentro. Solo te pedimos unos pocos datos para calcular las calorías, y hasta esos son opcionales.
+
+Cada ejercicio te explica cómo se hace y te marca en rojo los músculos que trabajas y en turquesa los que estiras.
+
+QUÉ PUEDES HACER
+• Crear tus rutinas con más de 200 ejercicios, por tiempo o por repeticiones, y elegir el peso (mancuernas, kettlebell o barra).
+• Hacer rutinas libres, sin bloques: los ejercicios que quieras, en el orden que quieras, con series y descansos.
+• Que la app te arme la rutina, elegir una ya hecha o seguir un plan semanal con recordatorios.
+• Entrenar con cuenta regresiva, avisos por voz y vibración, la pantalla siempre encendida y tu música.
+• Conectar un reloj o un pulsómetro por Bluetooth y ver tu pulso mientras entrenas.
+• Ver tu historial en el calendario, los minutos de cada semana y el resumen de cada mes.
+• Anotar tu peso, ponerte una meta y ver tu progreso y tu IMC.
+• Ganar medallas por la constancia, el tiempo, las calorías y mucho más.
+• Ponerte metas semanales de minutos y calorías.
+• Ordenar tus rutinas y agruparlas como quieras.
+
+TUS DATOS SON TUYOS
+• No necesitas crear ninguna cuenta.
+• Todo se guarda solo en tu celular, y entra en la copia de seguridad automática de Android.
+• Sin anuncios y sin rastreo.
+• Puedes hacer y recuperar copias de seguridad cuando quieras.
+
+GRATIS Y PREMIUM
+Gratis: todos los ejercicios, una rutina y el historial de la semana. Con Premium (mensual o anual) lo tienes todo: «Créala por mí», rutinas hechas, plan semanal, resúmenes, meta de peso, temas y más. Se paga y se cancela en Google Play.
+
+En español, catalán e inglés.
+(Con la versión de enero: «En español, catalán, inglés, gallego y euskera».)
+
+---
+
 ## English
 
 **App name** (max. 30)

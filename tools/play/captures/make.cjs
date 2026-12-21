@@ -1,4 +1,4 @@
-// Capturas finales para Google Play (1080 × 1920) a partir de raw/<idioma>/: node tools/play/captures/make.cjs ca|en|gl|eu
+// Capturas finales para Google Play (1080 × 1920) a partir de raw/<idioma>/: node tools/play/captures/make.cjs ca|en|gl|eu|es
 // (con npx vite --port 5174 en marcha). Salen en tools/play/captures/<idioma>/.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -43,6 +43,15 @@ const TEXTS = {
     '7-pes': ['Iritsi zure pisura', 'Helburua, bilakaera eta GMI'],
     '8-medalles': ['Irabazi dominak', 'Konstantziagatik eta ahaleginagatik'],
     '9-resum': ['Asteko eta hileko laburpena', 'Egunak, denbora, kaloriak eta landutako giharrak'],
+  },
+  es: { // ficha personalizada para Ecuador (español de Latinoamérica)
+    '1-inici': ['Entrena en casa, a tu ritmo', 'Tu rutina, lista con un toque'],
+    '2-entrenament': ['Te acompaña en cada ejercicio', 'Cuenta regresiva y avisos por voz'],
+    '4-crea': ['Rutinas a tu medida', 'Libre, hecha para ti o con plan semanal'],
+    '6-historial': ['Cada día cuenta', 'Calendario, rachas y récords'],
+    '7-pes': ['Llega a tu peso', 'Objetivo, progreso e IMC'],
+    '8-medalles': ['Gana medallas', 'Por la constancia y el esfuerzo'],
+    '9-resum': ['Resumen semanal y mensual', 'Días, tiempo, calorías y músculos trabajados'],
   },
 }[lang];
 const BIG = new Set(['4-crea']); // móvil més gran (només la part de baix de la pantalla)
