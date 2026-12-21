@@ -7,6 +7,8 @@ const q = new URLSearchParams(location.search);
 document.getElementById('t')!.textContent = q.get('t') ?? '';
 document.getElementById('s')!.textContent = q.get('s') ?? '';
 if (q.get('big')) document.body.classList.add('big');
+if (q.get('card')) document.body.classList.add('card');
+document.getElementById('f')!.textContent = q.get('f') ?? '';
 const img = document.getElementById('img') as HTMLImageElement;
 img.src = q.get('img') ?? '';
 void Promise.all([document.fonts.load('700 104px "Barlow Condensed"'), document.fonts.load('600 44px Barlow'), img.decode()])

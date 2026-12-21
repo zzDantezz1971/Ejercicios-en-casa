@@ -13,7 +13,7 @@ const TEXTS = {
     '6-historial': ['Cada dia compta', 'Calendari, ratxes i rècords'],
     '7-pes': ['Arriba al teu pes', 'Objectiu, evolució i IMC'],
     '8-medalles': ['Guanya medalles', 'Per la constància i l’esforç'],
-    '9-mes': ['Mira com avances', 'Resum del mes i músculs treballats'],
+    '9-resum': ['Resum setmanal i mensual', 'Dies, temps, calories i pulsacions'],
   },
   en: {
     '1-inici': ['Train at home, at your own pace', 'Your routine, ready in one tap'],
@@ -24,17 +24,18 @@ const TEXTS = {
     '6-historial': ['Every day counts', 'Calendar, streaks and records'],
     '7-pes': ['Reach your weight', 'Goal, progress and BMI'],
     '8-medalles': ['Earn medals', 'For consistency and effort'],
-    '9-mes': ['See your progress', 'Monthly summary and muscles worked'],
+    '9-resum': ['Weekly and monthly summary', 'Days, time, calories and heart rate'],
   },
 }[lang];
 const BIG = new Set(['4-crea']); // móvil més gran (només la part de baix de la pantalla)
+const CARD = { '9-resum': { ca: 'I compara-ho amb la setmana o el mes anterior.', en: 'And compare it with the previous week or month.' }[lang] }; // un tros de pantalla gran, amb una frase a sota
 (async () => {
   const out = path.join(__dirname, lang);
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   for (const [name, [t, s]] of Object.entries(TEXTS)) {
-    const q = new URLSearchParams({ img: `raw/${lang}/${name}.png`, t, s, ...(BIG.has(name) ? { big: '1' } : {}) });
+    const q = new URLSearchParams({ img: `raw/${lang}/${name}.png`, t, s, ...(BIG.has(name) ? { big: '1' } : {}), ...(CARD[name] ? { card: '1', f: CARD[name] } : {}) });
     await p.goto(`http://127.0.0.1:5174/tools/play/captures/compose.html?${q}`);
     await p.waitForFunction(() => document.body.dataset.ready === '1');
     await p.locator('#c').screenshot({ path: path.join(out, `${name}.jpg`), type: 'jpeg', quality: 90 });
