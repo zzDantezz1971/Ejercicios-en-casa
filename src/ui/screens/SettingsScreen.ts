@@ -540,8 +540,8 @@ export class SettingsScreen implements Screen {
     const other = LANG === 'gl' || LANG === 'eu';
     return h('div', { class: 'voice-missing' },
       h('p', { class: 'small' }, h('strong', {}, `${IS_NATIVE ? 'Tu móvil' : 'Este navegador'} no tiene voz en ${name}.`), ' ', 'Los avisos se dicen en castellano.'),
-      // iPhone: sin AhoTTS (es de Android); el catalán y los demás se instalan en los ajustes del iPhone
-      IS_IOS ? h('p', { class: 'muted small' }, other ? 'Apple no tiene esta voz para el iPhone.' : 'Para instalarla: Ajustes del iPhone › Accesibilidad › Contenido leído › Voces.') : null,
+      // iPhone: sin AhoTTS (es de Android); todas las voces, también gallego y euskera, se instalan en los ajustes del iPhone
+      IS_IOS ? h('p', { class: 'muted small' }, 'Para instalarla: Ajustes del iPhone › Accesibilidad › Contenido leído › Voces.') : null,
       other && !IS_IOS ? h('p', { class: 'muted small' }, IS_NATIVE && this.app.voice.ahoInstalled ? 'AhoTTS ya está instalada: solo falta descargar la voz.' : 'Google no tiene esta voz, pero la app gratuita AhoTTS sí:') : null,
       IS_IOS ? null : other ? ahoSteps(this.app.voice.ahoInstalled)
         : !IS_NATIVE

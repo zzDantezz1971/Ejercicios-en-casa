@@ -1381,6 +1381,5 @@ export const UI_EU: Record<string, string> = {
   "Puedes cambiar de plan o cancelarla en los Ajustes del iPhone.": "Plana alda dezakezu edo utzi iPhonearen Ezarpenetan.",
   "Gestionar la suscripción": "Kudeatu harpidetza",
   "Prémium: tablas sin límite, «Créala por mí», tablas hechas, el plan de la semana, todo el historial, los resúmenes, el objetivo de peso, la personalización completa del muñeco, todos los temas de color y la copia de seguridad. Se paga y se cancela en la App Store.": "Premium: mugarik gabeko taulak, «Egin niretzat», taula eginak, asteko plana, historial osoa, laburpenak, pisu-helburua, panpinaren pertsonalizazio osoa, kolore-gai guztiak eta segurtasun-kopia. App Storen ordaintzen eta uzten da.",
-  "Apple no tiene esta voz para el iPhone.": "Applek ez du ahots hau iPhonerako.",
   "Para instalarla: Ajustes del iPhone › Accesibilidad › Contenido leído › Voces.": "Instalatzeko: iPhonearen Ezarpenak › Erabilerraztasuna › Ahozko edukia › Ahotsak.",
 };

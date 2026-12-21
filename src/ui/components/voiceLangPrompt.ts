@@ -94,9 +94,9 @@ export async function checkVoiceAfterLangChange(app: App): Promise<void> {
   if (!v.missingOwn) return;
   const name = { es: 'castellano', ca: 'català', en: 'English', gl: 'galego', eu: 'euskarazko' }[LANG];
   const head = h('p', {}, tr(`Tu móvil no tiene voz en ${name}.`), ' ', 'Los avisos se dicen en castellano.');
-  // iPhone: no hay AhoTTS ni botón para instalar voces; solo se explica (gallego y euskera: Apple no las tiene)
+  // iPhone: no hay botón para instalar voces; se explica dónde (también gallego —Carmela— y euskera —Miren—)
   if (IS_IOS) {
-    await confirmDialog(h('div', {}, head, h('p', {}, aho ? 'Apple no tiene esta voz para el iPhone.' : 'Para instalarla: Ajustes del iPhone › Accesibilidad › Contenido leído › Voces.')), 'Entendido', '');
+    await confirmDialog(h('div', {}, head, h('p', {}, 'Para instalarla: Ajustes del iPhone › Accesibilidad › Contenido leído › Voces.')), 'Entendido', '');
     return;
   }
   if (aho) {

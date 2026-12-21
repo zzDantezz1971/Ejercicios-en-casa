@@ -1381,6 +1381,5 @@ export const UI_GL: Record<string, string> = {
   "Puedes cambiar de plan o cancelarla en los Ajustes del iPhone.": "Podes cambiar de plan ou cancelala nos Axustes do iPhone.",
   "Gestionar la suscripción": "Xestionar a subscrición",
   "Prémium: tablas sin límite, «Créala por mí», tablas hechas, el plan de la semana, todo el historial, los resúmenes, el objetivo de peso, la personalización completa del muñeco, todos los temas de color y la copia de seguridad. Se paga y se cancela en la App Store.": "Prémium: táboas sen límite, «Faima por min», táboas feitas, o plan da semana, todo o historial, os resumos, o obxectivo de peso, a personalización completa do boneco, todos os temas de cor e a copia de seguridade. Págase e cancélase na App Store.",
-  "Apple no tiene esta voz para el iPhone.": "Apple non ten esta voz para o iPhone.",
   "Para instalarla: Ajustes del iPhone › Accesibilidad › Contenido leído › Voces.": "Para instalala: Axustes do iPhone › Accesibilidade › Contido falado › Voces.",
 };
