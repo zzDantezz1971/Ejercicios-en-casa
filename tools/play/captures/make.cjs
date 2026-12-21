@@ -27,13 +27,14 @@ const TEXTS = {
     '9-mes': ['See your progress', 'Monthly summary and muscles worked'],
   },
 }[lang];
+const BIG = new Set(['4-crea']); // móvil més gran (només la part de baix de la pantalla)
 (async () => {
   const out = path.join(__dirname, lang);
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   for (const [name, [t, s]] of Object.entries(TEXTS)) {
-    const q = new URLSearchParams({ img: `raw/${lang}/${name}.png`, t, s });
+    const q = new URLSearchParams({ img: `raw/${lang}/${name}.png`, t, s, ...(BIG.has(name) ? { big: '1' } : {}) });
     await p.goto(`http://127.0.0.1:5174/tools/play/captures/compose.html?${q}`);
     await p.waitForFunction(() => document.body.dataset.ready === '1');
     await p.locator('#c').screenshot({ path: path.join(out, `${name}.jpg`), type: 'jpeg', quality: 90 });
