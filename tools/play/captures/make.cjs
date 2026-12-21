@@ -1,4 +1,4 @@
-// Capturas finales para Google Play (1080 × 1920) a partir de raw/<idioma>/: node tools/play/captures/make.cjs ca|en
+// Capturas finales para Google Play (1080 × 1920) a partir de raw/<idioma>/: node tools/play/captures/make.cjs ca|en|gl|eu
 // (con npx vite --port 5174 en marcha). Salen en tools/play/captures/<idioma>/.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -25,6 +25,24 @@ const TEXTS = {
     '7-pes': ['Reach your weight', 'Goal, progress and BMI'],
     '8-medalles': ['Earn medals', 'For consistency and effort'],
     '9-resum': ['Weekly and monthly summary', 'Days, time, calories and muscles worked'],
+  },
+  gl: {
+    '1-inici': ['Adestra na casa, ao teu ritmo', 'A túa táboa, lista cun toque'],
+    '2-entrenament': ['Acompáñate en cada exercicio', 'Conta atrás e avisos por voz'],
+    '4-crea': ['Táboas á túa medida', 'Libre, feita para ti ou con plan semanal'],
+    '6-historial': ['Cada día conta', 'Calendario, rachas e récords'],
+    '7-pes': ['Chega ao teu peso', 'Obxectivo, evolución e IMC'],
+    '8-medalles': ['Gaña medallas', 'Pola constancia e o esforzo'],
+    '9-resum': ['Resumo semanal e mensual', 'Días, tempo, calorías e músculos traballados'],
+  },
+  eu: {
+    '1-inici': ['Entrenatu etxean, zure erritmoan', 'Zure taula, prest ukitu batez'],
+    '2-entrenament': ['Ariketa guztietan zurekin', 'Atzerako kontaketa eta ahots-abisuak'],
+    '4-crea': ['Taulak zure neurrira', 'Librea, zuretzat egina edo asteko planarekin'],
+    '6-historial': ['Egun bakoitzak balio du', 'Egutegia, segidak eta errekorrak'],
+    '7-pes': ['Iritsi zure pisura', 'Helburua, bilakaera eta GMI'],
+    '8-medalles': ['Irabazi dominak', 'Konstantziagatik eta ahaleginagatik'],
+    '9-resum': ['Asteko eta hileko laburpena', 'Egunak, denbora, kaloriak eta landutako giharrak'],
   },
 }[lang];
 const BIG = new Set(['4-crea']); // móvil més gran (només la part de baix de la pantalla)
