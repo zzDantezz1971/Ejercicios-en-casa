@@ -1,4 +1,5 @@
 /* Herramienta: «gràfic de funcions» de Google Play (1024×500). ?v=fit (con Fit) o ?v=mobil (con capturas de la app).
+   Otros idiomas: &f=lema&sub=subtítulo&s=ruta1.png,ruta2.png (p. ej. las capturas de captures/raw/es/).
    Con npm run dev: /tools/play/grafic.html?v=fit. Cuando acaba, body.dataset.ready = '1'. */
 import '@fontsource/barlow/latin-500.css';
 import '@fontsource/barlow/latin-600.css';
@@ -47,7 +48,7 @@ async function left() {
   const cols = ['#F58A3A', '#4A7BFF', '#E9467A', '#22C3A6'];
   cols.forEach((c, i) => { g.fillStyle = c; rr(x + i * 52, 368, 42, 8, 4); g.fill(); });
   g.fillStyle = 'rgba(225,232,250,.85)'; g.font = '500 26px Barlow';
-  g.fillText('Sense registres · Sense anuncis', x, 425);
+  g.fillText(q.get('sub') ?? 'Sense registres · Sense anuncis', x, 425);
 }
 
 async function fit() {
@@ -72,7 +73,7 @@ async function fit() {
 }
 
 async function phones() {
-  const shots = await Promise.all((q.get('s') ?? 'home,w1').split(',').map((s) => img(`/tools/reels/assets/app-${s}.jpg`)));
+  const shots = await Promise.all((q.get('s') ?? 'home,w1').split(',').map((s) => img(s.includes('/') ? s : `/tools/reels/assets/app-${s}.jpg`)));
   const place = [{ x: 666, y: 60, a: -8 }, { x: 862, y: 40, a: 7 }];
   shots.forEach((im, i) => {
     const p = place[i], pw = 190, ph = 400;
