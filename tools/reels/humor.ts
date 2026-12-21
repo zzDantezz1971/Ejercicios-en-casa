@@ -2688,8 +2688,8 @@ async function draw() {
       g.font = f; const parts = t.split(/(·)/), ws = parts.map((q2) => g.measureText(q2).width); let x0 = x - ws.reduce((m, n) => m + n, 0) / 2;
       parts.forEach((q2, i) => { text(q2, x0, y, f, c, 'left'); x0 += ws[i]; });
     };
-    text('AJUDA’NS A FER', W / 2, 128, '700 74px "Barlow Condensed"', '#FFFFFF');
-    text('VISIBLE EL CATALÀ', W / 2, 232, 'italic 800 104px "Barlow Condensed"', GOLD);
+    text('PER UN 2027', W / 2, 128, '700 74px "Barlow Condensed"', '#FFFFFF');
+    text('AMB MÉS CATALÀ', W / 2, 232, 'italic 800 104px "Barlow Condensed"', GOLD);
     // 1) Play Store: cercador i resultat, en un sol bloc blanc
     const X = 64, Wd = W - 128, py = 286;
     g.save(); g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 30; g.shadowOffsetY = 12;
