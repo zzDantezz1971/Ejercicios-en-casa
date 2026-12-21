@@ -2752,7 +2752,7 @@ async function draw() {
     rr(X + Wd - 230, ry + 74, 200, 60, 30); g.fillStyle = '#01875F'; g.fill();
     textLL('Instal·la', X + Wd - 130, ry + 115, '600 32px Barlow', '#FFFFFF');
     // en Fit saludant, a l'esquerra
-    fitFree('saltos-de-tijera-jumping-jacks', 0, 'happy', num('fx', 30), num('fy', 676), 440, 510, num('z', 1.35), {
+    fitFree('saltos-de-tijera-jumping-jacks', 0, 'happy', num('fx', 30), num('fy', 636), 440, 570, num('z', 1.3), {
       pre: wave, angle: num('ang', 18), glow: 'rgba(0,0,0,0)',
     });
     // el missatge, a la dreta
