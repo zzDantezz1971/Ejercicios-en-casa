@@ -11,6 +11,8 @@
 		<string>ca</string>
 		<string>es</string>
 		<string>en</string>
+		<string>gl</string>
+		<string>eu</string>
 	</array>
 	<key>CFBundleDisplayName</key>
         <string>Kasa Fit</string>

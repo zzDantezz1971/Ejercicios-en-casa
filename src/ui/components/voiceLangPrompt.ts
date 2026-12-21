@@ -1,5 +1,5 @@
 import { LANG, tr } from '../../i18n';
-import { IS_NATIVE } from '../../platform/native';
+import { IS_IOS, IS_NATIVE } from '../../platform/native';
 import { KasaNative } from '../../platform/kasaNative';
 import { AHO_PKG } from '../../services/Voice';
 import { confirmDialog, h } from '../dom';
@@ -94,6 +94,11 @@ export async function checkVoiceAfterLangChange(app: App): Promise<void> {
   if (!v.missingOwn) return;
   const name = { es: 'castellano', ca: 'català', en: 'English', gl: 'galego', eu: 'euskarazko' }[LANG];
   const head = h('p', {}, tr(`Tu móvil no tiene voz en ${name}.`), ' ', 'Los avisos se dicen en castellano.');
+  // iPhone: no hay AhoTTS ni botón para instalar voces; solo se explica (gallego y euskera: Apple no las tiene)
+  if (IS_IOS) {
+    await confirmDialog(h('div', {}, head, h('p', {}, aho ? 'Apple no tiene esta voz para el iPhone.' : 'Para instalarla: Ajustes del iPhone › Accesibilidad › Contenido leído › Voces.')), 'Entendido', '');
+    return;
+  }
   if (aho) {
     if (v.ahoInstalled) { await askDownload(app); return; }
     const body = h('div', {}, head,

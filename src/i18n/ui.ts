@@ -1439,6 +1439,8 @@ const ROWS: Row[] = [
   ["Puedes cambiar de plan o cancelarla en los Ajustes del iPhone.", "Pots canviar de pla o cancel·lar-la a la Configuració de l’iPhone.", "You can change plan or cancel it in your iPhone Settings."],
   ["Gestionar la suscripción", "Gestiona la subscripció", "Manage subscription"],
   ["Prémium: tablas sin límite, «Créala por mí», tablas hechas, el plan de la semana, todo el historial, los resúmenes, el objetivo de peso, la personalización completa del muñeco, todos los temas de color y la copia de seguridad. Se paga y se cancela en la App Store.", "Prèmium: taules sense límit, «Crea-la per mi», taules fetes, el pla setmanal, tot l’historial, els resums, l’objectiu de pes, la personalització completa del ninot, tots els temes de color i la còpia de seguretat. Es paga i es cancel·la a l’App Store.", "Premium: unlimited routines, “Make it for me”, ready-made routines, the weekly plan, your whole history, the summaries, the weight goal, full figure customisation, every colour theme and backups. Paid and cancelled in the App Store."],
+  ["Apple no tiene esta voz para el iPhone.", "Apple no té aquesta veu per a l’iPhone.", "Apple doesn’t have this voice for iPhone."],
+  ["Para instalarla: Ajustes del iPhone › Accesibilidad › Contenido leído › Voces.", "Per instal·lar-la: Configuració de l’iPhone › Accessibilitat › Contingut parlat › Veus.", "To install it: iPhone Settings › Accessibility › Spoken Content › Voices."],
 ];
 
 export const UI_CA: Record<string, string> = Object.fromEntries(ROWS.map((r) => [r[0], r[1]]));

@@ -540,14 +540,16 @@ export class SettingsScreen implements Screen {
     const other = LANG === 'gl' || LANG === 'eu';
     return h('div', { class: 'voice-missing' },
       h('p', { class: 'small' }, h('strong', {}, `${IS_NATIVE ? 'Tu móvil' : 'Este navegador'} no tiene voz en ${name}.`), ' ', 'Los avisos se dicen en castellano.'),
-      other ? h('p', { class: 'muted small' }, IS_NATIVE && this.app.voice.ahoInstalled ? 'AhoTTS ya está instalada: solo falta descargar la voz.' : 'Google no tiene esta voz, pero la app gratuita AhoTTS sí:') : null,
-      other ? ahoSteps(this.app.voice.ahoInstalled)
+      // iPhone: sin AhoTTS (es de Android); el catalán y los demás se instalan en los ajustes del iPhone
+      IS_IOS ? h('p', { class: 'muted small' }, other ? 'Apple no tiene esta voz para el iPhone.' : 'Para instalarla: Ajustes del iPhone › Accesibilidad › Contenido leído › Voces.') : null,
+      other && !IS_IOS ? h('p', { class: 'muted small' }, IS_NATIVE && this.app.voice.ahoInstalled ? 'AhoTTS ya está instalada: solo falta descargar la voz.' : 'Google no tiene esta voz, pero la app gratuita AhoTTS sí:') : null,
+      IS_IOS ? null : other ? ahoSteps(this.app.voice.ahoInstalled)
         : !IS_NATIVE
           ? h('p', { class: 'muted small' }, 'En la app de Android, si instalas la voz en el móvil, los avisos se dirán en tu idioma.')
           : h('p', { class: 'muted small' }, 'Para instalarla: ajustes del móvil › Idioma › Salida de texto a voz › Motor de voz de Google › Instalar datos de voz.'),
       // gallego y euskera: el botón lleva a la ficha de AhoTTS en Google Play y, cuando ya está, a descargar la voz
       IS_ANDROID ? h('button', { class: 'btn small', onclick: () => { void KasaNative.openVoiceInstall(other ? { pkg: AHO_PKG } : undefined).catch(() => undefined); } }, icon('download'),
-        !other ? 'Instalar la voz' : this.app.voice.ahoInstalled ? 'Descarga la voz' : 'Instala AhoTTS') : other ? ahoPlayLink() : null,
+        !other ? 'Instalar la voz' : this.app.voice.ahoInstalled ? 'Descarga la voz' : 'Instala AhoTTS') : other && !IS_IOS ? ahoPlayLink() : null,
       h('p', { class: 'muted small' }, 'Mientras, puedes elegir otra voz aquí debajo.'));
   }
 
@@ -571,7 +573,7 @@ export class SettingsScreen implements Screen {
       list);
     // gallego y euskera en Android: al volver de Google Play o de AhoTTS, se mira otra vez; si ha cambiado algo, la
     // tarjeta se rehace y, si ya hay voz, se dice una frase para que se oiga que funciona
-    if (IS_NATIVE && (LANG === 'gl' || LANG === 'eu') && this.app.voice.missingOwn) {
+    if (IS_ANDROID && (LANG === 'gl' || LANG === 'eu') && this.app.voice.missingOwn) {
       const was = this.app.voice.ahoInstalled;
       const onVisible = () => {
         if (!card.isConnected) { document.removeEventListener('visibilitychange', onVisible); return; }
