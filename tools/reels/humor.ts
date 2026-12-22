@@ -2771,13 +2771,13 @@ async function draw() {
     ['La mateixa app', 'de sempre.', 'Ara la trobes', 'busquis com busquis.'].forEach((l, i) => text(l, tx + 36, 1000 + i * 48, '800 44px "Barlow Condensed"', '#0B1022', 'left'));
     brand('Busca-la a Play Store!', 34);
   } else if (v === 'diu') {
-    // «Com es diu en català?»: una paraula per imatge (?w=manuelles, pilota, plataforma, marfega, gambada, esquat, flexions, encongiment, tisora)
+    // «Com es diu en català?»: una paraula per imatge (?w=manuelles, pilota, plataforma, estoreta, gambada, esquat, flexions, encongiment, tisora)
     const GOLD = '#F5BE3C', RED = '#FF5A6A', GREEN = '#3FC98A';
     const D: Record<string, { no: string[]; si: string[]; ex: string; t: number; ang?: number; z?: number; mat?: boolean; nota: string }> = {
       manuelles: { no: ['Mancuernas', 'Dumbbells'], si: ['MANUELLES'], ex: 'curl-de-biceps', t: 0.45, z: 1.08, ang: 25, nota: 'Una manuella · dues manuelles' },
       pilota: { no: ['Fitball', 'Swiss ball'], si: ['PILOTA', 'SUÏSSA'], ex: 'crunch-en-fitball', t: 0.3, z: 1.2, nota: 'Encongiment a la pilota suïssa' },
       plataforma: { no: ['Step'], si: ['PLATAFORMA'], ex: 'step-basico', t: 0.25, z: 1.2, nota: 'Puja i baixa de la plataforma' },
-      marfega: { no: ['Esterilla', 'Mat'], si: ['MÀRFEGA'], ex: 'bird-dog-perro-de-caza', t: 0.3, z: 0.95, mat: true, nota: 'També en diem estoreta' },
+      estoreta: { no: ['Esterilla', 'Mat'], si: ['ESTORETA'], ex: 'bird-dog-perro-de-caza', t: 0.3, z: 0.95, mat: true, nota: 'També en diem màrfega' },
       gambada: { no: ['Zancada', 'Lunge'], si: ['GAMBADA'], ex: 'zancadas-alternas', t: 0.3, z: 1.2, nota: 'Gambades alternes, cama a cama' },
       esquat: { no: ['Sentadilla', 'Squat'], si: ['ESQUAT'], ex: 'sentadillas-sin-peso', t: 0.3, z: 1.15, nota: 'Un esquat · deu esquats' },
       flexions: { no: ['Push-ups'], si: ['FLEXIONS', 'DE BRAÇOS'], ex: 'flexiones', t: 0.3, nota: 'O simplement: flexions' },
