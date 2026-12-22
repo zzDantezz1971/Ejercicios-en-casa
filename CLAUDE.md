@@ -7,3 +7,5 @@
   "Ver novedades" cuando hay una versión nueva.
 - La app está en catalán (por defecto), castellano e inglés: todo texto nuevo de la interfaz necesita
   su fila en `src/i18n/ui.ts`.
+- Icona de les Kasa Apps (teulada, símbol, nom i ratlles): mides i receptes a `docs/ICONA-KASA-APPS.md`
+  (còpia del d'On està?; si es canvia, canviar-los tots).
