@@ -2776,13 +2776,13 @@ async function draw() {
     const D: Record<string, { no: string[]; si: string[]; ex: string; t: number; ang?: number; z?: number; mat?: boolean; nota: string }> = {
       manuelles: { no: ['Mancuernas', 'Dumbbells'], si: ['MANUELLES'], ex: 'curl-de-biceps', t: 0.45, z: 1.08, ang: 25, nota: 'Una manuella · dues manuelles' },
       pilota: { no: ['Fitball', 'Swiss ball'], si: ['PILOTA', 'SUÏSSA'], ex: 'crunch-en-fitball', t: 0.3, z: 1.2, nota: 'Encongiment a la pilota suïssa' },
-      plataforma: { no: ['Step'], si: ['PLATAFORMA'], ex: 'step-basico', t: 0.25, z: 1.55, nota: 'Puja i baixa de la plataforma' },
-      marfega: { no: ['Esterilla', 'Mat'], si: ['MÀRFEGA'], ex: 'puente-de-gluteos', t: 0.35, z: 0.9, mat: true, nota: 'També en diem estoreta' },
-      gambada: { no: ['Zancada', 'Lunge'], si: ['GAMBADA'], ex: 'zancadas-alternas', t: 0.25, z: 1.6, nota: 'Gambades alternes, cama a cama' },
-      esquat: { no: ['Sentadilla', 'Squat'], si: ['ESQUAT'], ex: 'sentadillas-sin-peso', t: 0.3, z: 1.7, nota: 'Un esquat · deu esquats' },
+      plataforma: { no: ['Step'], si: ['PLATAFORMA'], ex: 'step-basico', t: 0.25, z: 1.2, nota: 'Puja i baixa de la plataforma' },
+      marfega: { no: ['Esterilla', 'Mat'], si: ['MÀRFEGA'], ex: 'bird-dog-perro-de-caza', t: 0.3, z: 0.95, mat: true, nota: 'També en diem estoreta' },
+      gambada: { no: ['Zancada', 'Lunge'], si: ['GAMBADA'], ex: 'zancadas-alternas', t: 0.3, z: 1.2, nota: 'Gambades alternes, cama a cama' },
+      esquat: { no: ['Sentadilla', 'Squat'], si: ['ESQUAT'], ex: 'sentadillas-sin-peso', t: 0.3, z: 1.15, nota: 'Un esquat · deu esquats' },
       flexions: { no: ['Push-ups'], si: ['FLEXIONS', 'DE BRAÇOS'], ex: 'flexiones', t: 0.3, nota: 'O simplement: flexions' },
       encongiment: { no: ['Crunch'], si: ['ENCONGIMENT', 'ABDOMINAL'], ex: 'crunch-abdominal', t: 0.3, nota: 'Puja l’esquena, no el coll' },
-      tisora: { no: ['Jumping jacks'], si: ['SALTS', 'DE TISORA'], ex: 'saltos-de-tijera-jumping-jacks', t: 0.5, z: 1.6, nota: 'Obre i tanca, com unes tisores' },
+      tisora: { no: ['Jumping jacks'], si: ['SALTS', 'DE TISORA'], ex: 'saltos-de-tijera-jumping-jacks', t: 0.5, z: 1.15, nota: 'Obre i tanca, com unes tisores' },
     };
     const d = D[q.get('w') ?? 'manuelles'];
     text('COM ES DIU', W / 2, 118, '700 78px "Barlow Condensed"', '#FFFFFF');
