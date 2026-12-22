@@ -12,6 +12,10 @@ name: App iPhone
 # Solo se lanza a mano (Actions → App iPhone → Run workflow).
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versión (la de App Store Connect, p. ej. 1.0)'
+        default: '1.0'
 
 permissions:
   contents: read
@@ -41,7 +45,7 @@ jobs:
         run: |
           echo "ANDROID_VERSION_NAME=$(date -u +%Y.%m.%d)-${{ github.run_number }}" >> "$GITHUB_ENV"
           echo "ANDROID_VERSION_CODE=${{ github.run_number }}" >> "$GITHUB_ENV"
-          echo "IOS_MARKETING_VERSION=$(date -u +%Y.%-m.%-d)" >> "$GITHUB_ENV"
+          echo "IOS_MARKETING_VERSION=${{ inputs.version || '1.0' }}" >> "$GITHUB_ENV"
           PREV=$(gh api "repos/${{ github.repository }}/actions/workflows/ios.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].created_at' 2>/dev/null || true)
           echo "ANDROID_PREV_BUILD=$PREV" >> "$GITHUB_ENV"
       - run: npm run build:ios
@@ -65,6 +69,36 @@ jobs:
           fi
           printf '%s\n' "$KEY" > "$RUNNER_TEMP/AuthKey.p8"
           echo "ok=true" >> "$GITHUB_OUTPUT"
+      - name: Certificado y perfil de distribución
+        if: steps.key.outputs.ok == 'true'
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.APP_STORE_KEY_ID }}
+          ISSUER: ${{ secrets.APP_STORE_ISSUER_ID }}
+          KEY_PATH: ${{ runner.temp }}/AuthKey.p8
+          BUNDLE_ID: cat.exercicisacasa.app
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
+          "$RUNNER_TEMP/venv/bin/python" .github/scripts/ios-firma.py crea
+          export IOS_PROFILE="$(grep '^IOS_PROFILE=' "$GITHUB_ENV" | tail -n 1 | cut -d= -f2-)"
+          # firma manual solo en el objetivo de la app (los paquetes Swift no llevan perfil)
+          python3 - <<'PY'
+          import os, re
+          p = 'ios/App/App.xcodeproj/project.pbxproj'
+          s = open(p).read()
+          def fix(m):
+              b = m.group(0)
+              if 'PRODUCT_BUNDLE_IDENTIFIER = cat.exercicisacasa.app;' not in b or 'name = Release;' not in b:
+                  return b
+              b = b.replace('CODE_SIGN_STYLE = Automatic;', 'CODE_SIGN_STYLE = Manual;')
+              extra = ('CODE_SIGN_IDENTITY = "Apple Distribution";\n\t\t\t\tDEVELOPMENT_TEAM = %s;\n\t\t\t\t'
+                       'PROVISIONING_PROFILE_SPECIFIER = "%s";\n\t\t\t\t' % (os.environ['TEAM'], os.environ['IOS_PROFILE']))
+              return b.replace('CODE_SIGN_STYLE = Manual;', extra + 'CODE_SIGN_STYLE = Manual;')
+          s2 = re.sub(r'\{\s*isa = XCBuildConfiguration;.*?name = \w+;\s*\}', fix, s, flags=re.S)
+          assert s2 != s, 'no se ha encontrado la configuración Release de la app'
+          open(p, 'w').write(s2)
+          PY
       - name: Firma y sube a App Store Connect (TestFlight)
         if: steps.key.outputs.ok == 'true'
         working-directory: ios/App
@@ -77,11 +111,8 @@ jobs:
           AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
           xcodebuild -project App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
-            DEVELOPMENT_TEAM="$TEAM" CODE_SIGNING_ALLOWED=NO \
             MARKETING_VERSION="$IOS_MARKETING_VERSION" CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
             archive | tail -n 40
-          # sin firmar: la firma de desarrollo pediría un iPhone registrado; la firma de distribución
-          # (App Store) la pone la exportación, que crea sola el certificado y el perfil con la llave
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -89,13 +120,22 @@ jobs:
             <key>method</key><string>app-store-connect</string>
             <key>destination</key><string>upload</string>
             <key>teamID</key><string>$TEAM</string>
-            <key>signingStyle</key><string>automatic</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>signingCertificate</key><string>Apple Distribution</string>
+            <key>provisioningProfiles</key><dict><key>cat.exercicisacasa.app</key><string>$IOS_PROFILE</string></dict>
             <key>manageAppVersionAndBuildNumber</key><false/>
           </dict></plist>
           EOF
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
             -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
             "${AUTH[@]}" | tail -n 40
+      - name: Revoca el certificado y borra el perfil
+        if: always() && steps.key.outputs.ok == 'true'
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_KEY_ID }}
+          ISSUER: ${{ secrets.APP_STORE_ISSUER_ID }}
+          KEY_PATH: ${{ runner.temp }}/AuthKey.p8
+        run: test -x "$RUNNER_TEMP/venv/bin/python" && "$RUNNER_TEMP/venv/bin/python" .github/scripts/ios-firma.py borra || true
       - name: Borra la llave
         if: always()
         run: rm -f "$RUNNER_TEMP/AuthKey.p8"
