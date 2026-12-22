@@ -2770,6 +2770,59 @@ async function draw() {
     rr(tx, 942, tw, 230, 30); g.fillStyle = GREEN; g.fill();
     ['La mateixa app', 'de sempre.', 'Ara la trobes', 'busquis com busquis.'].forEach((l, i) => text(l, tx + 36, 1000 + i * 48, '800 44px "Barlow Condensed"', '#0B1022', 'left'));
     brand('Busca-la a Play Store!', 34);
+  } else if (v === 'diu') {
+    // «Com es diu en català?»: una paraula per imatge (?w=manuelles, pilota, plataforma, marfega, gambada, esquat, flexions, encongiment, tisora)
+    const GOLD = '#F5BE3C', RED = '#FF5A6A', GREEN = '#3FC98A';
+    const D: Record<string, { no: string[]; si: string[]; ex: string; t: number; ang?: number; z?: number; mat?: boolean; nota: string }> = {
+      manuelles: { no: ['Mancuernas', 'Dumbbells'], si: ['MANUELLES'], ex: 'curl-de-biceps', t: 0.45, z: 1.08, ang: 25, nota: 'Una manuella · dues manuelles' },
+      pilota: { no: ['Fitball', 'Swiss ball'], si: ['PILOTA', 'SUÏSSA'], ex: 'crunch-en-fitball', t: 0.3, z: 1.2, nota: 'Encongiment a la pilota suïssa' },
+      plataforma: { no: ['Step'], si: ['PLATAFORMA'], ex: 'step-basico', t: 0.25, z: 1.55, nota: 'Puja i baixa de la plataforma' },
+      marfega: { no: ['Esterilla', 'Mat'], si: ['MÀRFEGA'], ex: 'puente-de-gluteos', t: 0.35, z: 0.9, mat: true, nota: 'També en diem estoreta' },
+      gambada: { no: ['Zancada', 'Lunge'], si: ['GAMBADA'], ex: 'zancadas-alternas', t: 0.25, z: 1.6, nota: 'Gambades alternes, cama a cama' },
+      esquat: { no: ['Sentadilla', 'Squat'], si: ['ESQUAT'], ex: 'sentadillas-sin-peso', t: 0.3, z: 1.7, nota: 'Un esquat · deu esquats' },
+      flexions: { no: ['Push-ups'], si: ['FLEXIONS', 'DE BRAÇOS'], ex: 'flexiones', t: 0.3, nota: 'O simplement: flexions' },
+      encongiment: { no: ['Crunch'], si: ['ENCONGIMENT', 'ABDOMINAL'], ex: 'crunch-abdominal', t: 0.3, nota: 'Puja l’esquena, no el coll' },
+      tisora: { no: ['Jumping jacks'], si: ['SALTS', 'DE TISORA'], ex: 'saltos-de-tijera-jumping-jacks', t: 0.5, z: 1.6, nota: 'Obre i tanca, com unes tisores' },
+    };
+    const d = D[q.get('w') ?? 'manuelles'];
+    text('COM ES DIU', W / 2, 118, '700 78px "Barlow Condensed"', '#FFFFFF');
+    text('EN CATALÀ?', W / 2, 222, 'italic 800 104px "Barlow Condensed"', GOLD);
+    // el que no: ratllat en vermell
+    const ny = 296;
+    rr(64, ny, W - 128, 150, 30); g.fillStyle = 'rgba(255,90,106,.12)'; g.fill(); g.strokeStyle = 'rgba(255,90,106,.5)'; g.lineWidth = 3; g.stroke();
+    g.beginPath(); g.arc(128, ny + 75, 34, 0, Math.PI * 2); g.fillStyle = RED; g.fill();
+    g.strokeStyle = '#FFFFFF'; g.lineWidth = 8; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(114, ny + 61); g.lineTo(142, ny + 89); g.moveTo(142, ny + 61); g.lineTo(114, ny + 89); g.stroke();
+    const nf = `600 ${d.no.length > 1 ? 58 : 66}px Barlow`;
+    g.font = nf; const sep = '  ·  ';
+    const line = d.no.join(sep), lw = g.measureText(line).width; let x0 = 190 + (W - 64 - 190 - lw) / 2;
+    d.no.forEach((w2, i) => {
+      g.font = nf; const ww = g.measureText(w2).width;
+      text(w2, x0, ny + 96, nf, 'rgba(255,255,255,.75)', 'left');
+      g.strokeStyle = RED; g.lineWidth = 7; g.beginPath(); g.moveTo(x0 - 6, ny + 76); g.lineTo(x0 + ww + 6, ny + 76); g.stroke();
+      x0 += ww;
+      if (i < d.no.length - 1) { g.font = nf; text(sep, x0, ny + 96, nf, 'rgba(255,255,255,.4)', 'left'); x0 += g.measureText(sep).width; }
+    });
+    // el que sí
+    const sy = 478, big = d.si.length > 1 ? 120 : 150;
+    g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 20;
+    d.si.forEach((w2, i) => text(w2, W / 2 + 40, sy + big * 0.9 + i * big * 0.92, `800 ${big}px "Barlow Condensed"`, '#FFFFFF'));
+    g.restore();
+    g.font = `800 ${big}px "Barlow Condensed"`; const sw = Math.max(...d.si.map((w2) => g.measureText(w2).width));
+    const cx2 = W / 2 + 40 - sw / 2 - 64, cy2 = sy + big * 0.55;
+    g.beginPath(); g.arc(cx2, cy2, 36, 0, Math.PI * 2); g.fillStyle = GREEN; g.fill();
+    g.strokeStyle = '#0B1022'; g.lineWidth = 9; g.beginPath(); g.moveTo(cx2 - 16, cy2 + 1); g.lineTo(cx2 - 4, cy2 + 14); g.lineTo(cx2 + 17, cy2 - 12); g.stroke();
+    const ul = sy + big * 0.9 + (d.si.length - 1) * big * 0.92 + 22;
+    const cols = ['#F58A3A', '#4A7BFF', '#E9467A', '#22C3A6'];
+    cols.forEach((c, i) => { g.fillStyle = c; rr(W / 2 - 128 + i * 66, ul, 54, 10, 5); g.fill(); });
+    // en Fit fent l'exercici
+    const fy = ul + 34, fh = H - 150 - fy - 76;
+    fitFree(d.ex, num('t', d.t), 'happy', 64, fy, W - 128, fh, num('z', d.z ?? 1.05), { angle: q.get('ang') === null ? d.ang : num('ang', 0), noMat: d.mat ? false : true, dy: num('dy', 0), shadowY: d.mat ? undefined : fh * 0.875, shadowW: 150 });
+    // la nota
+    g.font = 'italic 600 40px Barlow'; const tw2 = g.measureText(d.nota).width + 80;
+    rr(W / 2 - tw2 / 2, H - 150 - 66, tw2, 66, 33); g.fillStyle = 'rgba(8,11,24,.85)'; g.fill(); g.strokeStyle = 'rgba(245,190,60,.5)'; g.lineWidth = 2; g.stroke();
+    text(d.nota, W / 2, H - 150 - 20, 'italic 600 40px Barlow', GOLD);
+    brand('Tots els exercicis, en català', 32);
   } else if (v === 'anynou') {
     confetti(110, 21, [0, 0, W, H - 120], [[230, 300, 620, 200], [320, 80, 460, 190], [530, 960, 530, 250]]);
     const yg = g.createRadialGradient(W / 2, 170, 0, W / 2, 170, 420); yg.addColorStop(0, 'rgba(245,190,60,.35)'); yg.addColorStop(1, 'rgba(245,190,60,0)'); g.fillStyle = yg; g.fillRect(0, 0, W, 420);
