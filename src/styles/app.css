@@ -378,6 +378,10 @@ button:focus-visible, input:focus-visible, label:focus-within { outline: 2px sol
 .workout { height: 100dvh; gap: 10px; padding-bottom: calc(14px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))); --phase: var(--sec); }
 .workout[data-phase="rest"] { --phase: var(--rest); }
 .workout[data-phase="countdown"] { --phase: var(--prep); }
+/* descanso: la etiqueta «Descanso» de la imagen, grande (que no parezca que ya toca el ejercicio), y el número, verde */
+.workout[data-phase="rest"] .w-phase { font-size: 1.5rem; padding: 8px 18px; gap: 9px; top: 12px; left: 12px; }
+.workout[data-phase="rest"] .w-phase .ico { width: 22px; height: 22px; }
+.workout[data-phase="rest"] .ring-time { fill: var(--rest); }
 .workout.switching { --phase: var(--prep); }
 .workout.switching .ring-fg { opacity: .35; }
 .workout .stage { aspect-ratio: auto; flex: 1 1 0; min-height: 180px; }
