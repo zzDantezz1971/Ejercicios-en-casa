@@ -39,3 +39,4 @@ jobs:
           name: informe-lighthouse
           path: .lighthouseci/informe
           if-no-files-found: ignore
+          retention-days: 7

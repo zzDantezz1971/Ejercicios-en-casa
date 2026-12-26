@@ -48,3 +48,4 @@ jobs:
             e2e-informe
             test-results
           if-no-files-found: ignore
+          retention-days: 7

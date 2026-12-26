@@ -35,6 +35,7 @@ jobs:
             e2e-informe
             test-results
           if-no-files-found: ignore
+          retention-days: 7
   android:
     # que l'app Android encara es compila amb les llibreries noves (APK de prova, sense signar)
     runs-on: ubuntu-latest

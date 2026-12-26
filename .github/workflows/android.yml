@@ -96,8 +96,10 @@ jobs:
         with:
           name: app-prueba-apk
           path: android/app/build/outputs/apk/debug/*.apk
+          retention-days: 7
       - if: steps.key.outputs.ok == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: app-google-play-aab
           path: android/app/build/outputs/bundle/release/*.aab
+          retention-days: 7
