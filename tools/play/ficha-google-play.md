@@ -12,14 +12,14 @@ castellano (el texto ya está preparado abajo, en «Castellano», pero **no se s
 gallego y euskera (Galicia y Euskadi). Más adelante, si funciona, se lanza en castellano para el resto de España
 (subir la ficha «Castellano» de abajo). Con el móvil en castellano, hasta entonces la ficha se ve en catalán.
 
-**29 nov 2026:** ca, es y en actualizadas (apartado «En forma, al teu ritme», pilates, repeticiones, tablas libres, música, agrupar tablas). **Las fichas gl y eu de abajo aún NO llevan estos cambios: traducirlos antes de subirlas.**
+**29 nov 2026:** ca, es y en actualizadas (apartado «En forma, al teu ritme», pilates, repeticiones, tablas libres, música, agrupar tablas). **27 dic 2026:** gl y eu puestas al día con esos cambios; en todas, «Tot gratis» en lugar de Prémium y la línea de los cinco idiomas.
 
 **Versión 21:** se añaden las fichas en **gallego (gl-ES)** y **euskera (eu-ES)** (abajo; las revisan los amigos gallegos y de Bilbao antes de subirlas). Ese día, en las demás fichas, la última línea pasa a «En català, castellà, anglès, gallec i basc» / «In Catalan, Spanish, English, Galician and Basque».
 
 - Política de privacidad: https://zzdantezz1971.github.io/kasa-fit-privacidad/privacidad.html (repositorio aparte, público, para que siga funcionando cuando el de la app pase a privado)
 - Correo de contacto: exercicisacasa.app@gmail.com
-- Categoría: Salud y forma física · Sin anuncios · Gratis con compras dentro de la app (suscripción Prémium mensual o anual; el precio lo muestra Google Play)
-- En Play Console › Contenido de la app: marcar «Contiene compras dentro de la aplicación».
+- Categoría: Salud y forma física · Sin anuncios · **Gratis, sin compras dentro de la app** (desde dic. 2026 ya no hay Prémium)
+- En Play Console › Contenido de la app: **desmarcar** «Contiene compras dentro de la aplicación».
 
 ---
 
@@ -62,10 +62,10 @@ LES TEVES DADES SÓN TEVES
 • Sense anuncis i sense seguiment.
 • Pots fer i recuperar còpies de seguretat quan vulguis.
 
-GRATIS I PRÈMIUM
-Gratis: tots els exercicis, una taula i l’historial de la setmana. Amb Prèmium (mensual o anual) ho tens tot: «Crea-la per mi», taules fetes, pla setmanal, resums, objectiu de pes, temes i més. Es paga i es cancel·la a Google Play.
+TOT GRATIS
+Kasa Fit és totalment gratis: tot obert per a tothom, sense subscripcions i sense pagaments dins l’app. «Crea-la per mi», taules fetes, pla setmanal, resums, objectiu de pes, temes i molt més.
 
-En català, castellà i anglès.
+En català, castellà, anglès, gallec i basc.
 
 ---
 
@@ -108,14 +108,14 @@ TUS DATOS SON TUYOS
 • Sin anuncios y sin seguimiento.
 • Puedes hacer y recuperar copias de seguridad cuando quieras.
 
-GRATIS Y PRÉMIUM
-Gratis: todos los ejercicios, una tabla y el historial de la semana. Con Prémium (mensual o anual) lo tienes todo: «Créala por mí», tablas hechas, plan semanal, resúmenes, objetivo de peso, temas y más. Pruébalo 7 días gratis: si lo cancelas antes, no pagas nada. Se paga y se cancela en Google Play.
+TODO GRATIS
+Kasa Fit es totalmente gratis: todo abierto para todos, sin suscripciones y sin pagos dentro de la app. «Créala por mí», tablas hechas, plan semanal, resúmenes, objetivo de peso, temas y mucho más.
 
-En catalán, castellano e inglés.
+En catalán, castellano, inglés, gallego y euskera.
 
 ---
 
-## Galego (gl-ES) — para a versión 21, NON subir antes
+## Galego (gl-ES) — con la versión gratis (revisar con los amigos gallegos si se puede)
 
 **Nome da app** (máx. 30)
 Kasa Fit: Exercicios na casa
@@ -124,7 +124,12 @@ Kasa Fit: Exercicios na casa
 Adestra na casa, acceso en segundos e sen rexistros. Sinxelo e sen anuncios.
 
 **Descrición completa**
-Adestra na casa con rutinas feitas á túa medida: quecemento, pesas, abdominais e estiramentos.
+Adestra na casa con rutinas feitas á túa medida: quecemento, pesas, abdominais, pilates e estiramentos.
+
+EN FORMA, AO TEU RITMO
+Uns poucos minutos ao día xa contan moito: gañas forza e flexibilidade, móveste con máis facilidade, tes máis enerxía e acabas o adestramento de mellor humor. Tanto se comezas de cero como se xa adestras, a app adáptase a ti.
+
+Se queres perder peso, Kasa Fit axúdache a ser constante, que é o que de verdade funciona: dinche as calorías que gastas en cada adestramento, déixache fixar un obxectivo de peso e amósache como avanzas semana a semana. Co plan semanal, os lembretes e as medallas, adestrar convértese nun hábito.
 
 COMEZA EN SEGUNDOS
 Nada de rexistros nin de formularios interminables. Abres a app, escolles o idioma e a adestrar: en poucos segundos xa estás dentro. Só che pedimos uns poucos datos para calcular as calorías, e mesmo eses son opcionais.
@@ -132,14 +137,16 @@ Nada de rexistros nin de formularios interminables. Abres a app, escolles o idio
 Cada exercicio explícache como se fai e márcache en vermello os músculos que traballas e en turquesa os que estiras.
 
 QUE PODES FACER
-• Crear as túas táboas con máis de 200 exercicios e escoller canto dura cada un e o peso (mancuernas, pesa rusa ou barra).
+• Crear as túas táboas con máis de 200 exercicios, por tempo ou por repeticións, e escoller o peso (mancuernas, pesa rusa ou barra).
+• Facer táboas libres, sen bloques: os exercicios que queiras, na orde que queiras, con series e descansos.
 • Que a app che faga a táboa, escoller unha xa feita ou seguir un plan semanal con lembretes.
-• Adestrar con conta atrás, avisos por voz e vibración, e a pantalla sempre acesa.
+• Adestrar con conta atrás, avisos por voz e vibración, a pantalla sempre acesa e a túa música.
 • Conectar un reloxo ou un pulsómetro por Bluetooth e ver o teu pulso mentres adestras.
 • Consultar o teu historial no calendario, os minutos de cada semana e o resumo de cada mes.
 • Anotar o teu peso, fixarte un obxectivo e ver a súa evolución e o teu IMC.
 • Gañar medallas pola constancia, o tempo, as calorías e moito máis.
 • Poñerte obxectivos semanais de minutos e calorías.
+• Ordenar as túas táboas e agrupalas como queiras.
 
 OS TEUS DATOS SON TEUS
 • Non fai falta crear ningunha conta.
@@ -147,14 +154,14 @@ OS TEUS DATOS SON TEUS
 • Sen anuncios e sen seguimento.
 • Podes facer e recuperar copias de seguranza cando queiras.
 
-GRATIS E PRÉMIUM
-Gratis: todos os exercicios, unha táboa e o historial da semana. Con Prémium (mensual ou anual) tes todo: «Faima por min», táboas feitas, plan semanal, resumos, obxectivo de peso, temas e máis. Págase e cancélase en Google Play.
+TODO GRATIS
+Kasa Fit é totalmente gratis: todo aberto para todos, sen subscricións e sen pagamentos dentro da app. «Faima por min», táboas feitas, plan semanal, resumos, obxectivo de peso, temas e moito máis.
 
 En galego, euskara, catalán, castelán e inglés.
 
 ---
 
-## Euskara (eu-ES) — 21. bertsiorako, EZ igo lehenago
+## Euskara (eu-ES) — con la versión gratis (revisar con los amigos de Bilbao si se puede)
 
 **Aplikazioaren izena** (gehienez 30)
 Kasa Fit: Ariketak etxean
@@ -163,7 +170,12 @@ Kasa Fit: Ariketak etxean
 Entrenatu etxean, erregistrorik gabe eta segundotan. Erraza, iragarkirik gabe.
 
 **Deskribapen osoa**
-Entrenatu etxean zuretzat egindako errutinekin: beroketa, pisuak, abdominalak eta luzaketak.
+Entrenatu etxean zuretzat egindako errutinekin: beroketa, pisuak, abdominalak, pilatesa eta luzaketak.
+
+FORMAN, ZURE ERRITMOAN
+Egunean minutu gutxi batzuk asko dira: indarra eta malgutasuna irabazten dituzu, errazago mugitzen zara, energia gehiago duzu eta umore hobearekin amaitzen duzu entrenamendua. Hutsetik hasten bazara edo dagoeneko entrenatzen baduzu, aplikazioa zuregana egokitzen da.
+
+Pisua galdu nahi baduzu, Kasa Fitek konstantea izaten laguntzen dizu, hori baita benetan funtzionatzen duena: entrenamendu bakoitzean erretzen dituzun kaloriak esaten dizkizu, pisu-helburu bat jartzen uzten dizu eta astez aste nola zoazen erakusten dizu. Asteko planarekin, oroigarriekin eta dominekin, entrenatzea ohitura bihurtzen da.
 
 HASI SEGUNDO GUTXITAN
 Ez dago erregistrorik ezta formulario amaigaberik ere. Ireki aplikazioa, aukeratu hizkuntza eta entrenatzera: segundo gutxitan barruan zaude. Kaloriak kalkulatzeko datu gutxi batzuk baino ez dizkizugu eskatzen, eta horiek ere aukerakoak dira.
@@ -171,14 +183,16 @@ Ez dago erregistrorik ezta formulario amaigaberik ere. Ireki aplikazioa, aukerat
 Ariketa bakoitzak nola egiten den azaltzen dizu, eta gorriz markatzen ditu lantzen dituzun giharrak eta turkesaz luzatzen dituzunak.
 
 ZER EGIN DEZAKEZU
-• Zure taulak sortu 200 ariketa baino gehiagorekin, eta aukeratu bakoitzak zenbat irauten duen eta pisua (mankuernak, kettlebella edo barra).
+• Zure taulak sortu 200 ariketa baino gehiagorekin, denboraz edo errepikapenez, eta pisua aukeratu (mankuernak, kettlebella edo barra).
+• Taula libreak egin, blokerik gabe: nahi dituzun ariketak, nahi duzun ordenan, serieekin eta atsedenekin.
 • Aplikazioak taula egitea, prest dagoen taula bat aukeratzea edo asteko plan bat jarraitzea oroigarriekin.
-• Atzerako kontaketarekin, ahots-abisuekin eta bibrazioarekin entrenatu, pantaila beti piztuta dagoela.
+• Atzerako kontaketarekin, ahots-abisuekin eta bibrazioarekin entrenatu, pantaila beti piztuta eta zure musikarekin.
 • Erloju bat edo pultsu-neurgailu bat Bluetooth bidez konektatu eta entrenatzen duzun bitartean pultsua ikusi.
 • Zure historia egutegian kontsultatu, aste bakoitzeko minutuak eta hilabete bakoitzeko laburpena.
 • Zure pisua idatzi, helburu bat jarri eta haren bilakaera eta zure GMI ikusi.
 • Dominak irabazi iraunkortasunagatik, denboragatik, kaloriengatik eta askoz gehiagogatik.
 • Asteko helburuak jarri minututan eta kaloriatan.
+• Zure taulak ordenatu eta nahi duzun moduan multzokatu.
 
 ZURE DATUAK ZUREAK DIRA
 • Ez da konturik sortu behar.
@@ -186,8 +200,8 @@ ZURE DATUAK ZUREAK DIRA
 • Iragarkirik eta jarraipenik gabe.
 • Babeskopiak egin eta berreskura ditzakezu nahi duzunean.
 
-DOAN ETA PREMIUM
-Doan: ariketa guztiak, taula bat eta asteko historia. Premiumekin (hilekoa edo urtekoa) dena duzu: «Egin niretzat», taula eginak, asteko plana, laburpenak, pisu-helburua, gaiak eta gehiago. Google Playn ordaintzen eta bertan behera uzten da.
+DENA DOAN
+Kasa Fit guztiz doakoa da: dena irekita guztiontzat, harpidetzarik gabe eta aplikazio barruko ordainketarik gabe. «Egin niretzat», taula eginak, asteko plana, laburpenak, pisu-helburua, gaiak eta askoz gehiago.
 
 Galegoz, euskaraz, katalanez, gaztelaniaz eta ingelesez.
 
@@ -235,11 +249,10 @@ TUS DATOS SON TUYOS
 • Sin anuncios y sin rastreo.
 • Puedes hacer y recuperar copias de seguridad cuando quieras.
 
-GRATIS Y PREMIUM
-Gratis: todos los ejercicios, una rutina y el historial de la semana. Con Premium (mensual o anual) lo tienes todo: «Créala por mí», rutinas hechas, plan semanal, resúmenes, meta de peso, temas y más. Se paga y se cancela en Google Play.
+TODO GRATIS
+Kasa Fit es totalmente gratis: todo abierto para todos, sin suscripciones y sin pagos dentro de la app. «Créala por mí», rutinas hechas, plan semanal, resúmenes, meta de peso, temas y mucho más.
 
-En español, catalán e inglés.
-(Con la versión de enero: «En español, catalán, inglés, gallego y euskera».)
+En español, catalán, inglés, gallego y euskera.
 
 ---
 
@@ -282,7 +295,7 @@ YOUR DATA IS YOURS
 • No ads and no tracking.
 • Make and restore backups whenever you like.
 
-FREE AND PREMIUM
-Free: every exercise, one routine and this week’s history. With Premium (monthly or yearly) you get everything: “Make it for me”, ready-made routines, weekly plan, summaries, weight goal, themes and more. Payment and cancellation are handled in Google Play.
+ALL FREE
+Kasa Fit is completely free: everything unlocked for everyone, no subscriptions and no in-app purchases. “Make it for me”, ready-made routines, weekly plan, summaries, weight goal, themes and much more.
 
-In Catalan, Spanish and English.
+In Catalan, Spanish, English, Galician and Basque.
