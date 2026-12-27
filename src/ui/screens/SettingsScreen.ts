@@ -421,34 +421,6 @@ export class SettingsScreen implements Screen {
       h('div', { class: 'segmented lang-segs' }, opt('duck', 'Se baja'), opt('pause', 'Se pausa'), opt('off', 'No cambia')));
   }
 
-  /** Suscripción de la app de Google Play (o acceso con código); en la web, la vista previa de la versión gratis. */
-  private accessCard(): HTMLElement {
-    const a = this.app.access;
-    if (!IS_NATIVE) {
-      const on = a.previewing;
-      return h('section', { class: 'card setting rest-card lang-card' },
-        h('div', { class: 'rest-head' },
-          h('span', { class: 'set-icon' }, icon('lock')),
-          h('div', { class: 'set-text' }, h('strong', {}, 'Vista previa de la versión gratis'),
-            h('p', { class: 'muted small' }, 'Solo en este navegador: verás la app como alguien sin suscripción (todos los ejercicios, una sola tabla y el historial de la semana en curso). En la web no se paga nada.'))),
-        h('div', { class: 'segmented lang-segs' },
-          h('button', { class: 'seg' + (on ? '' : ' on'), 'aria-pressed': String(!on), onclick: () => { a.setPreview(false); this.app.applySettings(); this.render(); } }, 'Todo desbloqueado'),
-          h('button', { class: 'seg' + (on ? ' on' : ''), 'aria-pressed': String(on), onclick: () => { a.setPreview(true); this.app.applySettings(); this.render(); } }, 'Versión gratis')),
-        on ? h('button', { class: 'btn ghost block', onclick: () => this.app.showPremium() }, icon('star'), 'Ver la pantalla de Prémium') : null);
-    }
-    const sub = a.kind === 'sub';
-    return h('section', { class: 'card setting rest-card' },
-      h('div', { class: 'rest-head' },
-        h('span', { class: 'set-icon' }, icon('star')),
-        h('div', { class: 'set-text' },
-          h('strong', {}, sub ? 'Suscripción activa' : a.kind === 'code' ? 'Acceso con código' : 'Versión gratis'),
-          h('p', { class: 'muted small' }, sub
-            ? IS_IOS ? 'Puedes cambiar de plan o cancelarla en los Ajustes del iPhone.' : 'Puedes cambiar de plan o cancelarla en Google Play.'
-            : a.kind === 'code' ? `Código: ${a.codeName ?? ''}. No se te cobra nada.` : 'Todos los ejercicios, una tabla y el historial de la semana en curso. Hazte prémium para tenerlo todo.'))),
-      sub ? h('button', { class: 'btn ghost block', onclick: () => void a.manage() }, IS_IOS ? 'Gestionar la suscripción' : 'Gestionar en Google Play')
-        : a.kind === 'none' ? h('button', { class: 'btn primary block', onclick: () => this.app.showPremium() }, icon('star'), 'Hazte prémium') : null);
-  }
-
   private render(): void {
     const s = this.app.store.settings;
     clear(this.body);
@@ -459,7 +431,6 @@ export class SettingsScreen implements Screen {
           h('span', { class: 'set-icon' }, icon('info')),
           h('div', { class: 'set-text' }, h('strong', {}, 'Guía de la app'), h('p', { class: 'muted small' }, 'Todo lo que puede hacer Kasa Fit, explicado paso a paso.')),
           icon('chevron'))),
-      h('h2', { 'data-h': '3',  class: 'block-title' }, IS_NATIVE ? 'Suscripción' : 'Prémium'), this.accessCard(),
       h('h2', { 'data-h': '3',  class: 'block-title' }, 'Idioma'), this.langCard(),
       h('h2', { 'data-h': '3',  class: 'block-title' }, 'Pantalla'), this.themeCard(s), this.colorCard(s),
       // el muñeco no se despliega: va directo a su pantalla

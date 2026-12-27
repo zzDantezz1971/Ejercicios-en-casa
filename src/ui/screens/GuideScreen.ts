@@ -1,4 +1,4 @@
-import { IS_ANDROID, IS_IOS } from '../../platform/native';
+import { IS_ANDROID } from '../../platform/native';
 import type { App, Screen } from '../App';
 import { h } from '../dom';
 import { icon, type IconName } from '../icons';
@@ -45,7 +45,7 @@ const GUIDE: Array<{ icon: IconName; title: string; sub: string; points: Array<s
       { h: 'Pilates' },
       'Los ejercicios de pilates llevan la etiqueta «Pilates». En la lista de cada bloque, «Pilates» (arriba) enseña solo esos.',
       'Para una sesión de pilates: en «Tablas hechas» hay tres (para empezar, core, y espalda y glúteos), y en «Créala por mí» o en el plan de la semana puedes elegir el objetivo «Pilates».',
-      { h: 'Plan de la semana (Prémium)' },
+      { h: 'Plan de la semana' },
       'En «+ Tabla» › Plan de la semana eliges objetivo, días (de 2 a 6), minutos y nivel, y la app crea una tabla para cada día, repartiendo las zonas para que descansen entre sesiones. Antes de crearlo, toca un día para ver sus ejercicios y el tiempo de cada uno y cambiar lo que quieras. Al final te pregunta si quieres que te avise esos días (el recordatorio de entrenar sigue el plan en uso).',
       'Con un plan, la tabla en uso de Inicio es la del día (o, si hoy descansas, la del próximo día de entrenamiento). Si eliges otra tabla tuya, se respeta y el plan deja de salir en Inicio hasta que vuelvas a ponerlo en uso.',
       'Puedes tener varios planes (por ejemplo, uno de fuerza y otro de estiramientos). Arriba en Tablas, toca el plan para ver la lista, elegir el que quieres usar, cambiarle el nombre o crear otro.',
@@ -61,10 +61,10 @@ const GUIDE: Array<{ icon: IconName; title: string; sub: string; points: Array<s
       'Nombre, edad, altura y sexo: se usan para calcular las calorías y el IMC.',
       'Anota tu peso cuando quieras y mira su evolución en el gráfico, con tu objetivo de peso.',
       'Mi material: marca lo que tienes; los ejercicios sin material se ven siempre.'] },
-  { icon: 'settings', title: 'Menú Ajustes', sub: HAS_BACKUP ? 'Personaliza la app, recordatorios, reloj, copia de seguridad y prémium.' : 'Personaliza la app, recordatorios, reloj y prémium.', points: [
-      'Idioma (català, castellano, English, galego o euskara), modo oscuro, claro o el del móvil, y tema de color: azul y verde gratis; terracota, oro, lila, rosa y grafito con Prémium.',
+  { icon: 'settings', title: 'Menú Ajustes', sub: HAS_BACKUP ? 'Personaliza la app, recordatorios, reloj y copia de seguridad.' : 'Personaliza la app, recordatorios y reloj.', points: [
+      'Idioma (català, castellano, English, galego o euskara), modo oscuro, claro o el del móvil, y tema de color: azul, verde, terracota, oro, lila, rosa o grafito.',
       'Los ajustes están por grupos: toca uno para abrirlo o cerrarlo. Con el botón atrás se cierran todos.',
-      'Personaliza el muñeco: color de piel, pelo y ropa; con prémium, también peinado, ropa, gafas, barba y cuerpo de mujer. Toca el muñeco para verlo en grande.',
+      'Personaliza el muñeco: color de piel, pelo y ropa, y también peinado, ropa, gafas, barba y cuerpo de mujer. Toca el muñeco para verlo en grande.',
       'Tiempos de los ejercicios, pitidos, voz y frases motivadoras.',
       'En Avisos › Voz eliges la voz de los avisos entre las de tu móvil (de hombre o de mujer): escúchalas con ▶ antes de elegir.',
       { h: 'Recordatorios' },
@@ -78,11 +78,8 @@ const GUIDE: Array<{ icon: IconName; title: string; sub: string; points: Array<s
       ...(IS_ANDROID ? [{ h: 'Apps de salud' },
         'En Ajustes › Apps de salud puedes guardar tus entrenamientos (tiempo, calorías y pulsaciones) y tu peso en Health Connect, para verlos en Samsung Health, Google Fit, Fitbit y otras apps de salud. Kasa Fit solo escribe: nunca lee tus datos de salud.'] : []),
       { h: 'Copia de seguridad' }, 'Guarda tus tablas, historial y ajustes en un archivo (por ejemplo, en Drive) y restáuralo si cambias de móvil.',
-      { h: 'Gratis y prémium' },
-      'Gratis: todos los ejercicios, con el muñeco y cómo se hacen; una tabla (con «Tabla libre») y el historial de la semana en curso.',
-      IS_IOS
-        ? 'Prémium: tablas sin límite, «Créala por mí», tablas hechas, el plan de la semana, todo el historial, los resúmenes, el objetivo de peso, la personalización completa del muñeco, todos los temas de color y la copia de seguridad. Se paga y se cancela en la App Store.'
-        : 'Prémium: tablas sin límite, «Créala por mí», tablas hechas, el plan de la semana, todo el historial, los resúmenes, el objetivo de peso, la personalización completa del muñeco, todos los temas de color y la copia de seguridad. Se paga y se cancela en Google Play.'] },
+      { h: 'Todo gratis' },
+      'Kasa Fit es totalmente gratis: todo abierto, sin anuncios, sin registros y sin pagos.'] },
 ];
 
 /** Guía de la app: todo lo que se puede hacer, organizado en apartados que se abren y cierran. */

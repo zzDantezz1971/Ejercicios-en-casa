@@ -13,7 +13,6 @@ import { MedalsScreen } from './ui/screens/MedalsScreen';
 import { ProfileScreen } from './ui/screens/ProfileScreen';
 import { TablesScreen } from './ui/screens/TablesScreen';
 import { WelcomeScreen } from './ui/screens/WelcomeScreen';
-import { PaywallScreen } from './ui/screens/PaywallScreen';
 import { firstRunOfNewVersion, initUpdates, onUpdateReady, updatedFrom } from './services/Updates';
 import { loadNews, showUpdateDialog } from './ui/components/updateDialog';
 import { h } from './ui/dom';
@@ -25,7 +24,6 @@ async function start(): Promise<void> {
   await Promise.race([app.access.init(), new Promise((r) => setTimeout(r, 8000))]);
   // ya se sabe si tiene Prémium: tema de color y aspecto del muñeco
   app.applySettings();
-  app.setPaywall(() => new PaywallScreen(app));
   app.setTabs({
     inicio: () => new HomeScreen(app),
     tablas: () => new TablesScreen(app),

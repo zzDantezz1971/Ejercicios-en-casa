@@ -63,7 +63,6 @@ export class App {
   readonly heart = new HeartRate();
   /** Suscripción o código (solo en la app de Google Play). */
   readonly access = new Access();
-  private paywall: (() => Screen) | null = null;
   private stack: Screen[] = [];
   private scroll = new WeakMap<Screen, number>();
   private view = h('div', { class: 'view' });
@@ -110,20 +109,15 @@ export class App {
     this.tabFactory = factory;
   }
 
-  /** Pantalla de suscripción (se registra desde main para no tener dependencias circulares). */
-  setPaywall(factory: () => Screen): void {
-    this.paywall = factory;
-  }
-
   /** Desde cuándo se ve el historial: con Prémium, todo (null); en la versión gratis, la semana en curso (desde el lunes). */
   historySince(now = new Date()): Date | null {
     if (this.access.premium) return null;
     return weekStart(now);
   }
 
-  /** Abre la pantalla para hacerse prémium. */
+  /** Antes abría la pantalla para hacerse prémium; ahora todo es gratis y no hace nada. */
   showPremium(): void {
-    if (this.paywall && !this.current?.el.classList.contains('paywall')) this.push(this.paywall());
+    /* todo gratis */
   }
 
   /** Abre una pestaña de la barra inferior. Sin suscripción ni código, la de suscribirse. */
