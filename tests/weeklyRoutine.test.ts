@@ -83,7 +83,7 @@ describe('Rutina de la setmana', () => {
     expect(t.desc).toBe('Desc');
     expect(t.routine).toEqual({ pesas: [['flexiones', 40]] });
     expect(asTemplate(e, (id) => CATALOG.has(id), 'gl')!.name).toBe('Nombre');
-    expect(asTemplate(e, (id) => CATALOG.has(id), 'eu')!.name).toBe('Nom');
+    expect(asTemplate(e, (id) => CATALOG.has(id), 'eu')!.name).toBe('Nombre');
     expect(asTemplate({ ...e, routine: { pesas: [['no-existe', 40]] } }, (id) => CATALOG.has(id))).toBeUndefined();
   });
 });

@@ -11,6 +11,8 @@ export interface KasaNative {
   voiceStatus(o: { lang: string }): Promise<{ default: string; engines: EngineStatus[] }>;
   /** Arranca ya un motor de voz (AhoTTS...) para que la primera frase no espere a que cargue. */
   warmVoice(o: { engine?: string }): Promise<void>;
+  /** Prepara y guarda frases con un motor de voz (AhoTTS), en segundo plano, para que luego suenen al instante. */
+  precache(o: { engine: string; lang: string; voice?: string; items: Array<{ text: string; rate: number }> }): Promise<void>;
   /** Corta la voz amplificada (y lo que tuviera en cola). */
   stopLoud(): Promise<void>;
   /** Devuelve el foco: la música vuelve a su volumen. */

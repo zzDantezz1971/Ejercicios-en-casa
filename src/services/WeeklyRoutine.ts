@@ -40,9 +40,9 @@ export function today(d = new Date()): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-/** Un texto en el idioma de la app (el gallego, si falta, en castellano; si no, en catalán). */
+/** Un texto en el idioma de la app (el gallego y el euskera, si faltan, en castellano; si no, en catalán). */
 export function pick(t: Texts, lang: Lang = LANG): string {
-  return t[lang] ?? (lang === 'gl' ? t.es : undefined) ?? t.ca;
+  return t[lang] ?? (lang === 'gl' || lang === 'eu' ? t.es : undefined) ?? t.ca;
 }
 
 /** De qué día a qué día va la semana (p. ej. «14–20 de des.»). */

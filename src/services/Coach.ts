@@ -1,4 +1,5 @@
 import type { WorkoutSession } from '../domain/WorkoutSession';
+import type { Step } from '../domain/WorkoutPlan';
 import { SECTION_TITLES } from '../domain/types';
 import { tr } from '../i18n';
 import type { Haptics } from './Haptics';
@@ -49,8 +50,13 @@ export class Coach {
   constructor(session: WorkoutSession, sounds: Sounds, voice: Voice, haptics?: Haptics, opts: { countdown?: boolean; name?: string } = {}) {
     const L = (): VoiceLang => voice.lang;
     const T = () => VT[L()];
-    // en la voz, los nombres de los apartados van en su idioma (si la voz cae al castellano, en castellano)
-    const sec = (s: keyof typeof SECTION_TITLES) => (L() === 'es' ? SECTION_TITLES[s] : tr(SECTION_TITLES[s]));
+    // con un motor de voz lento (AhoTTS, gallego y euskera), las frases de este entrenamiento se preparan ya, en segundo plano
+    const t = T();
+    voice.precache([
+      ...(opts.countdown ? [1, 2, 3].map((n) => ({ text: t.count[n], queue: true })) : []),
+      { text: t.sw },
+      ...session.plan.steps.map((st) => ({ text: stepPhrase(st, L()) })),
+    ]);
     this.off.push(
       session.on('cue', (cue) => {
         switch (cue.type) {
@@ -78,20 +84,8 @@ export class Coach {
         }
       }),
       session.on('step', ({ step }) => {
-        switch (step.kind) {
-          case 'countdown':
-            voice.say(fill(T().prepare, { s: sec(step.section), x: step.next.name }));
-            break;
-          case 'exercise':
-            voice.say(`${step.rounds > 1 && step.position === 1 && (step.set ?? 1) === 1 ? fill(T().round, { a: step.round, b: step.rounds }) : ''}${step.sets && step.setStart ? fill(T().set, { a: step.set ?? 1, b: step.sets }) : ''}${step.exercise.name}${step.weight ? `, ${speakKg(step.weight, L())}` : ''}. ${step.reps ? fill(step.exercise.oneSided ? T().repsSide : T().reps, { n: step.reps }) : speakSeconds(step.seconds, L())}${step.switchAt !== undefined ? T().half : ''}`);
-            break;
-          case 'rest':
-            voice.say(fill(T().rest, { x: step.next.name }));
-            break;
-          case 'sectionBreak':
-            voice.say(fill(T().secDone, { a: sec(step.finished), b: sec(step.next) }));
-            break;
-        }
+        const p = stepPhrase(step, L());
+        if (p) voice.say(p);
       }),
       session.on('finished', (s) => {
         // la frase final (con minutos y calorías) la dice la pantalla de resumen: ver finishPhrase
@@ -107,6 +101,31 @@ export class Coach {
     this.off.forEach((f) => f());
     this.off = [];
   }
+}
+
+/** Lo que dice la voz al empezar cada paso del entrenamiento ('' si no dice nada). */
+export function stepPhrase(step: Step, lang: VoiceLang): string {
+  const T = VT[lang];
+  // en la voz, los nombres de los apartados van en su idioma (si la voz cae al castellano, en castellano)
+  const sec = (s: keyof typeof SECTION_TITLES) => (lang === 'es' ? SECTION_TITLES[s] : tr(SECTION_TITLES[s]));
+  switch (step.kind) {
+    case 'countdown':
+      return fill(T.prepare, { s: sec(step.section), x: step.next.name });
+    case 'exercise':
+      return `${step.rounds > 1 && step.position === 1 && (step.set ?? 1) === 1 ? fill(T.round, { a: step.round, b: step.rounds }) : ''}${step.sets && step.setStart ? fill(T.set, { a: step.set ?? 1, b: step.sets }) : ''}${step.exercise.name}${step.weight ? `, ${speakKg(step.weight, lang)}` : ''}. ${step.reps ? fill(step.exercise.oneSided ? T.repsSide : T.reps, { n: step.reps }) : speakSeconds(step.seconds, lang)}${step.switchAt !== undefined ? T.half : ''}`;
+    case 'rest':
+      return fill(T.rest, { x: step.next.name });
+    case 'sectionBreak':
+      return fill(T.secDone, { a: sec(step.finished), b: sec(step.next) });
+    default:
+      return '';
+  }
+}
+
+/** Frases fijas de la voz (cuenta atrás y cambio de lado), para tenerlas preparadas desde que se abre la app. */
+export function fixedPhrases(lang: VoiceLang): Array<{ text: string; queue?: boolean }> {
+  const t = VT[lang];
+  return [...[1, 2, 3].map((n) => ({ text: t.count[n], queue: true })), { text: t.sw }];
 }
 
 /** 8 -> "8 kilos"; 7.5 -> "7 kilos y medio" (en el idioma de la voz). */

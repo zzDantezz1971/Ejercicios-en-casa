@@ -2,6 +2,7 @@ import { TextToSpeech } from '@capacitor-community/text-to-speech';
 import { LANG, type Lang } from '../i18n';
 import { IS_ANDROID, IS_NATIVE } from '../platform/native';
 import { KasaNative, type EngineStatus } from '../platform/kasaNative';
+import { fixedPhrases } from './Coach';
 import { duckWhile, loudVoice, stopSpeechDuck } from './MusicDuck';
 
 const CODE: Record<Lang, string> = { ca: 'ca', es: 'es', en: 'en', gl: 'gl', eu: 'eu' };
@@ -134,7 +135,9 @@ export class Voice {
         this.nativeLang = 'es-ES';
         this.lang = 'es';
       }
-      if (this.chosenId) void this.useVoice(this.chosenId);
+      if (this.chosenId) await this.useVoice(this.chosenId);
+      // y las frases fijas (cuenta atrás, cambio de lado) se preparan ya, para que suenen al instante
+      this.precache(fixedPhrases(this.lang));
       return;
     }
     // sin la función nueva (o sin respuesta): como antes, con la lista de idiomas del motor del móvil
@@ -213,6 +216,21 @@ export class Voice {
     return IS_NATIVE || !!this.synth;
   }
 
+  /**
+   * App Android con otro motor de voz (AhoTTS: gallego y euskera, iguales los dos): prepara estas frases en segundo
+   * plano y las guarda en el móvil, para que luego suenen al instante. Con el motor del móvil no hace falta.
+   */
+  precache(items: Array<{ text: string; queue?: boolean }>): void {
+    if (!IS_ANDROID || !this.engine || !this.enabled) return;
+    const seen = new Set<string>();
+    const list = items
+      .filter((i) => i.text.trim())
+      .map((i) => ({ text: speakable(i.text), rate: rateFor(!!i.queue) }))
+      .filter((i) => !seen.has(i.rate + i.text) && !!seen.add(i.rate + i.text));
+    if (!list.length) return;
+    void KasaNative.precache({ engine: this.engine.id, lang: this.nativeLang || 'es-ES', items: list, ...(this.nativeName ? { voice: this.nativeName } : {}) }).catch(() => undefined);
+  }
+
   /** Dice el texto; corta lo que estuviera diciendo antes (o lo pone a la cola con queue). */
   say(text: string, queue = false): void {
     if (!this.enabled) return;
@@ -220,7 +238,7 @@ export class Voice {
     if (IS_NATIVE) {
       // la música de otras apps se pausa o baja mientras habla (la promesa se cumple al acabar la frase)
       const lang = this.nativeLang || 'es-ES';
-      const rate = queue ? 1.15 : 1.02;
+      const rate = rateFor(queue);
       if (this.engine) {
         // otro motor de voz: siempre por el camino propio (el del complemento usa el motor del móvil)
         const speech = KasaNative.speakLoud({ text, lang, rate, queue, engine: this.engine.id, loud: loudVoice(), ...(this.nativeName ? { voice: this.nativeName } : {}) });
@@ -271,6 +289,11 @@ export function engineHas(e: EngineStatus): boolean {
 }
 
 /** 'default' = el motor del móvil; un motor = ese otro; null = ninguno tiene el idioma (se habla en castellano). */
+/** Velocidad de la voz: un poco más rápida para lo que va en cola (la cuenta atrás). */
+function rateFor(queue: boolean): number {
+  return queue ? 1.15 : 1.02;
+}
+
 /** Paquete de AhoTTS (Aholab, UPV/EHU): motor de voz gratuito con gallego y euskera, que Google no tiene. */
 export const AHO_PKG = 'com.aholab.ahottsandroid';
 
