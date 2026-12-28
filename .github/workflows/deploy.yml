@@ -33,13 +33,17 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
-      # las pruebas de pantallas (Playwright) se hacen una vez al día, de madrugada: workflow «Proves nocturnes»
+      # ya no hay app web: solo la página de Google Play y la rutina de la semana que leen las apps (ver web/README.md)
+      - name: Monta la web
+        run: |
+          mkdir site
+          cp web/index.html web/sw.js site/
+          cp public/rutina-setmana.json public/privacidad.html public/icon-192.png site/
+          cp -r public/descarrega site/descarrega
+          touch site/.nojekyll
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: site
   deploy:
     needs: build
     runs-on: ubuntu-latest
