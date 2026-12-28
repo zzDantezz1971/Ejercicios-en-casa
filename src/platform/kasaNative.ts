@@ -9,6 +9,8 @@ export interface KasaNative {
   speakLoud(o: { text: string; lang: string; rate: number; voice?: string; queue?: boolean; engine?: string; loud?: boolean }): Promise<void>;
   /** Pregunta a cada motor de voz instalado si tiene el idioma (sin cambiar el del móvil). */
   voiceStatus(o: { lang: string }): Promise<{ default: string; engines: EngineStatus[] }>;
+  /** Arranca ya un motor de voz (AhoTTS...) para que la primera frase no espere a que cargue. */
+  warmVoice(o: { engine?: string }): Promise<void>;
   /** Corta la voz amplificada (y lo que tuviera en cola). */
   stopLoud(): Promise<void>;
   /** Devuelve el foco: la música vuelve a su volumen. */

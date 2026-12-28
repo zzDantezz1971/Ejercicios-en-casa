@@ -125,6 +125,8 @@ export class Voice {
         this.lang = LANG;
       } else if (pick) {
         this.engine = { id: pick.engine, label: pick.label, voices: (pick.voices ?? []).filter((v) => v.installed) };
+        // AhoTTS tarda en cargar sus voces: se arranca ya, no con la primera frase del entrenamiento
+        void KasaNative.warmVoice({ engine: pick.engine }).catch(() => undefined);
         this.nativeLang = pick.locale || want;
         this.lang = LANG;
       } else {

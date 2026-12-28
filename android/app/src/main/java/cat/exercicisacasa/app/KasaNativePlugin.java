@@ -430,6 +430,8 @@ public class KasaNativePlugin extends Plugin {
         final boolean loud;
         final PluginCall call;
         File file;
+        /** Dicha directamente por el motor (sin archivo ni refuerzo): para motores que no son el del móvil. */
+        boolean direct;
         Phrase(String text, String lang, String voice, float rate, boolean loud, PluginCall call) {
             this.text = text; this.lang = lang; this.voice = voice; this.rate = rate; this.loud = loud; this.call = call;
         }
@@ -491,6 +493,20 @@ public class KasaNativePlugin extends Plugin {
         });
     }
 
+    /**
+     * Arranca ya el motor de voz (p. ej., AhoTTS), para que la primera frase no tenga que esperar a que cargue sus
+     * voces, que puede tardar bastante.
+     */
+    @PluginMethod
+    public void warmVoice(PluginCall call) {
+        String engine = call.getString("engine", null);
+        main.post(() -> {
+            useEngine(engine);
+            startTts();
+        });
+        call.resolve();
+    }
+
     @PluginMethod
     public void stopLoud(PluginCall call) {
         main.post(this::stopAll);
@@ -516,9 +532,25 @@ public class KasaNativePlugin extends Plugin {
                 }
             }
             tts.setSpeechRate(p.rate);
-            p.file = new File(getContext().getCacheDir(), "voz-" + (++utterances) + ".wav");
-            int r = tts.synthesizeToFile(p.text, new Bundle(), p.file, "k" + utterances);
-            if (r != TextToSpeech.SUCCESS) finish(false);
+            String id = "k" + (++utterances);
+            int r;
+            if (ttsEngine != null) {
+                // otro motor (AhoTTS...): que hable él directamente. Así empieza a sonar en cuanto tiene el principio,
+                // en vez de esperar a escribir toda la frase en un archivo (con algunos motores, eso tarda o no acaba nunca)
+                p.direct = true;
+                r = tts.speak(p.text, TextToSpeech.QUEUE_FLUSH, new Bundle(), id);
+            } else {
+                p.file = new File(getContext().getCacheDir(), "voz-" + utterances + ".wav");
+                r = tts.synthesizeToFile(p.text, new Bundle(), p.file, id);
+            }
+            if (r != TextToSpeech.SUCCESS) { finish(false); return; }
+            // si el motor no avisa de que ha acabado, la cola no se queda parada para siempre
+            final Phrase mine = p;
+            main.postDelayed(() -> {
+                if (current != mine) return;
+                try { tts.stop(); } catch (RuntimeException ignored) { }
+                finish(false);
+            }, 15000 + 120L * p.text.length());
         } catch (Exception e) {
             finish(false);
         }
@@ -527,7 +559,7 @@ public class KasaNativePlugin extends Plugin {
     /** El motor de voz ha acabado de escribir el archivo: se reproduce con el refuerzo de volumen. */
     private void synthesized(String id, boolean ok) {
         if (current == null || !("k" + utterances).equals(id)) return;
-        if (!ok) { finish(false); return; }
+        if (!ok || current.direct) { finish(ok); return; }
         try {
             MediaPlayer mp = new MediaPlayer();
             mp.setAudioAttributes(new AudioAttributes.Builder()
