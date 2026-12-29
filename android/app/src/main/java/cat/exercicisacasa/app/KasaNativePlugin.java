@@ -34,6 +34,12 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import com.google.android.play.core.appupdate.AppUpdateInfo;
+import com.google.android.play.core.appupdate.AppUpdateManager;
+import com.google.android.play.core.appupdate.AppUpdateManagerFactory;
+import com.google.android.play.core.appupdate.AppUpdateOptions;
+import com.google.android.play.core.install.model.AppUpdateType;
+import com.google.android.play.core.install.model.UpdateAvailability;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.security.MessageDigest;
@@ -640,6 +646,40 @@ public class KasaNativePlugin extends Plugin {
         caching = null;
         cachingTmp = null;
         main.post(this::cacheNext);
+    }
+
+    /**
+     * Actualitzacions de Google Play (In-App Updates): si Google Play té una versió més nova, ensenya la seva pantalla
+     * «Actualització disponible» amb el botó «Actualitza». Si l'usuari la tanca, no es torna a ensenyar per a la
+     * mateixa versió fins l'endemà. Si havia començat a actualitzar i havia sortit, es continua.
+     * Fora de Google Play (APK de prova) no fa res.
+     */
+    @PluginMethod
+    public void checkUpdate(PluginCall call) {
+        final android.app.Activity act = getActivity();
+        if (act == null) { call.resolve(); return; }
+        final AppUpdateManager mgr;
+        try { mgr = AppUpdateManagerFactory.create(getContext()); }
+        catch (Throwable e) { call.resolve(); return; }
+        final android.content.SharedPreferences sp = getContext().getSharedPreferences("kasa_update", Context.MODE_PRIVATE);
+        mgr.getAppUpdateInfo().addOnSuccessListener(info -> {
+            JSObject r = new JSObject();
+            int st = info.updateAvailability();
+            boolean seguir = st == UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS;
+            boolean hiHa = st == UpdateAvailability.UPDATE_AVAILABLE && info.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE);
+            int code = info.availableVersionCode();
+            boolean ajornada = code == sp.getInt("code", -1) && System.currentTimeMillis() - sp.getLong("t", 0) < 24L * 3600 * 1000;
+            r.put("available", hiHa || seguir);
+            r.put("version", code);
+            if (seguir || (hiHa && !ajornada)) {
+                sp.edit().putInt("code", code).putLong("t", System.currentTimeMillis()).apply();
+                try {
+                    mgr.startUpdateFlow(info, act, AppUpdateOptions.defaultOptions(AppUpdateType.IMMEDIATE));
+                    r.put("shown", true);
+                } catch (Throwable e) { r.put("shown", false); }
+            } else r.put("shown", false);
+            call.resolve(r);
+        }).addOnFailureListener(e -> call.resolve());
     }
 
     @PluginMethod

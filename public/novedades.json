@@ -1,5 +1,11 @@
 [
   {
+    "fecha": "2026-12-29T10:00:15Z",
+    "es": "Cuando hay una versión nueva en Google Play, la app te lo dice al abrirla y se actualiza con un toque.",
+    "ca": "Quan hi ha una versió nova a Google Play, l'app t'ho diu en obrir-la i s'actualitza amb un toc.",
+    "en": "When there is a new version on Google Play, the app tells you when you open it and updates with one tap."
+  },
+  {
     "fecha": "2026-12-27T23:49:37Z",
     "es": "Kasa Fit ahora es totalmente gratis: ya no hay Prémium. «Créala por mí», las tablas hechas, el plan de la semana, todo el historial, los resúmenes, el objetivo de peso, todo el muñeco, todos los temas de color y la copia de seguridad son para todos. Sin anuncios, sin registros y sin pagos. Y llegan dos idiomas nuevos: galego y euskara.",
     "ca": "Kasa Fit ara és totalment gratis: ja no hi ha Prèmium. «Crea-la per mi», les taules fetes, el pla setmanal, tot l’historial, els resums, l’objectiu de pes, tot el ninot, tots els temes de color i la còpia de seguretat són per a tothom. Sense anuncis, sense registres i sense pagaments. I arriben dos idiomes nous: gallec i basc.",
@@ -10,12 +16,6 @@
     "es": "Entrenamiento: el descanso entre ejercicios se distingue mejor, con «Descanso» más grande y la cuenta atrás en verde. Así no parece que ya toca el ejercicio que viene.",
     "ca": "Entrenament: el descans entre exercicis es distingeix millor, amb «Descans» més gran i el compte enrere en verd. Així no sembla que ja toca l’exercici que ve.",
     "en": "Workout: the rest between exercises is easier to tell apart, with a bigger “Rest” label and the countdown in green. So it no longer looks like the next exercise has already started."
-  },
-  {
-    "fecha": "2026-12-20T23:44:10Z",
-    "es": "Prémium: ahora se puede probar 1 mes gratis. Y en catalán, palabras como «cancel·la» ya se ven bien.",
-    "ca": "Prèmium: ara es pot provar 1 mes gratis. I en català, paraules com «cancel·la» ja es veuen bé.",
-    "en": "Premium: you can now try it free for 1 month. And in Catalan, words like «cancel·la» now display correctly."
   },
   {
     "fecha": "2026-12-14T22:47:05Z",

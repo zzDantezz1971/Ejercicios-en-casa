@@ -17,6 +17,8 @@ import { firstRunOfNewVersion, initUpdates, onUpdateReady, updatedFrom } from '.
 import { loadNews, showUpdateDialog } from './ui/components/updateDialog';
 import { h } from './ui/dom';
 import { startTranslating } from './i18n';
+import { IS_ANDROID } from './platform/native';
+import { KasaNative } from './platform/kasaNative';
 
 async function start(): Promise<void> {
   const app = new App(document.getElementById('app')!);
@@ -55,6 +57,16 @@ void start();
 // Funciona sin conexión. Cuando hay una versión nueva, un aviso permite aplicarla con un toque
 // (no aparece durante un entrenamiento).
 initUpdates();
+// App Android (Google Play): al abrirla y al volver a ella, si Google Play tiene una versión nueva, sale su pantalla
+// «Actualización disponible» (no durante un entrenamiento; como mucho una vez al día por versión, ver checkUpdate).
+if (IS_ANDROID) {
+  const miraPlay = (): void => {
+    if (document.querySelector('.screen.workout')) return;
+    void KasaNative.checkUpdate().catch(() => undefined);
+  };
+  setTimeout(miraPlay, 4000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(miraPlay, 1500); });
+}
 onUpdateReady(async () => {
   if (document.querySelector('.update-banner')) return;
   // una versión sin novedades nuevas no avisa: se pondrá sola la próxima vez que se abra la app

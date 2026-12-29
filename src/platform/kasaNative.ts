@@ -13,6 +13,9 @@ export interface KasaNative {
   warmVoice(o: { engine?: string }): Promise<void>;
   /** Prepara y guarda frases con un motor de voz (AhoTTS), en segundo plano, para que luego suenen al instante. */
   precache(o: { engine: string; lang: string; voice?: string; items: Array<{ text: string; rate: number }> }): Promise<void>;
+  /** Google Play: si hay una versión más nueva, enseña su pantalla «Actualización disponible» (como mucho una vez al día
+   *  por versión). Fuera de Google Play no hace nada. */
+  checkUpdate(): Promise<{ available?: boolean; shown?: boolean; version?: number }>;
   /** Corta la voz amplificada (y lo que tuviera en cola). */
   stopLoud(): Promise<void>;
   /** Devuelve el foco: la música vuelve a su volumen. */
